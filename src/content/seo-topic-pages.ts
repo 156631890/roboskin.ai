@@ -7638,13 +7638,13 @@ export const seoTopicPages: SeoTopicPage[] = [
     path: '/robotics-datasets',
     title: 'Robotics Datasets for Robot Learning & Manipulation',
     description:
-      "Plan robot dataset conversion with episode boundaries, action meaning, timing and held-out splits; distinguish a file format from a policy contract.",
+      "Choose public, licensed, or commissioned robotics datasets by embodiment, actions, modalities, access, rights, conversion cost, and acceptance evidence.",
     h1: 'Robotics datasets: data for robot learning and evaluation',
     kicker: 'Robot data pillar',
     intent: 'Structured guide for robotics datasets, robot learning datasets, manipulation datasets, LeRobot datasets, VLA training data, teleoperation data, and humanoid datasets.',
     published: '2026-08-21',
-    updated: "2026-11-16",
-    revisionNote: "November 16, 2026: added a source-backed GEAR DexUMI capture-to-execution readiness matrix and rights checklist; no hardware, loader or policy reproduction. November 5, 2026: added an optional-modality delivery checklist using the Noitom announcement. Earlier conversion evidence and dataset records retained; no data loading or robot test.",
+    updated: "2026-11-29",
+    revisionNote: "November 29, 2026: added a full public-versus-commissioned dataset decision workflow, acceptance receipt, delivery checks and cost boundary for teams evaluating whether to buy robotics datasets. Source records remain version-bounded; no dataset payload, robot, loader or policy was tested. November 16, 2026: added a GEAR DexUMI readiness matrix. Earlier evidence retained.",
     priority: 0.95,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -7653,9 +7653,87 @@ export const seoTopicPages: SeoTopicPage[] = [
     quickAnswer: [
       'A robotics dataset is a structured collection of robot observations, states, actions, task context, outcomes, or environment records used to train, evaluate, or reproduce robotic systems.',
       'Useful dataset scale is not only the number of frames or trajectories. Robot embodiment, action interface, task diversity, failures, calibration, timing, train-test splits, access, and license determine what can be learned or compared.',
-      'This page covers broad robot learning, manipulation, teleoperation, VLA, and humanoid data. RoboSkin.ai’s /datasets directory remains the specialized hub for tactile and visuo-tactile robotics datasets.',
+      'This page covers broad robot learning, manipulation, teleoperation, VLA, and humanoid data. Use public data when its embodiment, action contract, access, rights, and evaluation split fit the decision; commission or license new data only when the missing evidence is explicit and acceptance can be tested.',
+      'RoboSkin.ai’s /datasets directory remains the specialized hub for tactile and visuo-tactile robotics datasets; its current record count is generated from the catalog rather than repeated here as a fixed number.',
     ],
     sections: [
+      {
+        id: 'public-data-or-commissioned-data',
+        heading: 'Should you use a public dataset or commission new robot data?',
+        body: [
+          'Start with the policy decision, not a trajectory target. A team training a language-conditioned tabletop policy needs different evidence from a team validating contact-rich insertion, whole-body humanoid control, or a new tactile sensor. Write the target embodiment, observation channels, action interface, control rate, task family, environment variation, held-out conditions, and rights needed for deployment. Then compare each available dataset against that contract.',
+          'Public data is the lower-friction choice when the embodiment and action semantics are close enough to support pretraining, representation learning, or a documented baseline. Open X-Embodiment is useful for cross-embodiment research but retains constituent-dataset differences. DROID standardizes a Franka-based collection platform and publishes successful and failed trajectories. BridgeData V2 provides WidowX manipulation data in raw and RLDS-oriented forms. These sources establish what their projects report; they do not establish compatibility with a different hand, controller, sensor, product environment, or commercial use.',
+          'Commissioned or separately licensed data becomes relevant when the missing part is material: an unavailable sensor channel, a proprietary workcell, safety-critical edge cases, a specific action space, regional privacy constraints, or rights that the public release does not grant. Buying more episodes does not repair an undefined action convention or an evaluation split that leaks objects, operators, scenes, or sessions.',
+        ],
+        bullets: [
+          'Use public data for pretraining or a baseline when the source contract and reuse terms are documented.',
+          'Use a conversion pilot when the source data is relevant but the container, clocks, or action representation differ.',
+          'Commission new data only after the missing coverage and acceptance tests are written.',
+          'Reject a proposal that quotes only hours, frames, or trajectories without definitions, provenance, failures, and rights.',
+        ],
+        links: [
+          { label: 'Compare tactile and visuo-tactile dataset records', href: '/datasets' },
+          { label: 'Map robot-learning methods and evaluation', href: '/robot-learning' },
+          { label: 'Review teleoperation data capture boundaries', href: '/robot-teleoperation' },
+        ],
+      },
+      {
+        id: 'dataset-buying-requirements',
+        heading: 'Write a robotics dataset requirements sheet before asking for price',
+        body: [
+          'A useful request for quotation describes the deliverable in units that can be checked. Name the robot, end effector, sensors, camera placement, calibration artifacts, controller, action representation, sampling clocks, task definitions, resets, operator instructions, success criteria, failure labels, and environment changes. State whether you need raw recordings, a normalized training format, or both. Specify which fields may be missing and how missingness is encoded.',
+          'Separate collection scale from accepted scale. A proposal may describe attempted episodes, completed episodes, retained episodes after quality control, and trainable episodes after conversion. These are different denominators. Require a manifest that connects every accepted episode to a task, embodiment, session, operator or policy source, timestamps, checksums, quality status, and the files delivered.',
+        ],
+        table: {
+          headers: ['Decision field', 'Minimum request', 'Acceptance evidence'],
+          rows: [
+            ['Embodiment and control', 'Robot, firmware, end effector, controller, action units and reference frame', 'A known command and state trace maps to the documented physical quantity'],
+            ['Observations', 'Sensor models, placement, units, calibration, rate and missing-data policy', 'Sample episodes preserve clocks, calibration references and invalid-value markers'],
+            ['Tasks and outcomes', 'Initial state, instruction, termination, success, failure and intervention definitions', 'Reviewer can recompute the label from retained evidence or a documented adjudication record'],
+            ['Coverage', 'Objects, scenes, operators, sessions, perturbations and planned distribution', 'Manifest totals reconcile with files and category counts'],
+            ['Splits', 'Held-out unit and contamination rules', 'Object, scene, operator or session IDs demonstrate the declared separation'],
+            ['Rights', 'Dataset, code, model, asset, privacy and downstream-use terms', 'Named agreement or public license covers the delivered components at the reviewed version'],
+            ['Delivery', 'Raw and normalized files, schema, loader, checksums, version and change log', 'Fresh environment loads a bounded sample and validates hashes without private author state'],
+          ],
+        },
+      },
+      {
+        id: 'robotics-dataset-cost-boundary',
+        heading: 'Compare total adoption cost, not only the data price',
+        body: [
+          'Public data can be free to access and still be expensive to adopt. Budget for download and storage, schema discovery, conversion, calibration interpretation, action normalization, quality review, deduplication, privacy review, license review, baseline training, and failed integration work. Commissioned data adds hardware time, operators, resets, safety supervision, damaged objects, collection software, reshoots, and acceptance review.',
+          'Request separate prices for discovery or pilot work, collection, labeling, conversion, hosting, updates, and rights. Keep optional sensor channels separate so a vendor cannot describe a modality as included when it exists only in a small subset. A fixed price is comparable only when the acceptance unit and rejection or repair process are the same.',
+          'RoboSkin analysis: run a small delivery before a large order. The pilot should contain ordinary successes, failures, interventions, missing samples, multiple sessions, and at least one held-out condition. A clean showcase episode is not evidence that the production collection and quality process work.',
+        ],
+      },
+      {
+        id: 'dataset-acceptance-receipt',
+        heading: 'Use a delivery receipt that can survive handoff',
+        body: [
+          'At acceptance, record the supplier or source, project and dataset version, collection dates, evidence cutoff, file inventory, hashes, schema version, source URLs, licenses, unresolved rights, loader environment, conversion commit, excluded episodes, accepted counts by unit, and the exact validation commands. Keep paper-reported scale separate from hosted-file counts and your own accepted subset.',
+          'Run checks in layers. First verify files, hashes, paths, readable metadata, and episode boundaries. Then inspect clocks, sensor validity, actions, units, resets, terminal states, failure labels, and split membership. Finally test a bounded baseline or replay appropriate to the source. A successful loader proves that the files can be read; it does not prove physical equivalence, policy performance, safety, or transfer.',
+        ],
+        steps: [
+          'Reconcile manifest totals with stored files and retained episodes.',
+          'Sample each task, embodiment, operator or policy source, and quality status.',
+          'Inspect failures and interventions rather than sampling only successes.',
+          'Confirm that training and evaluation splits honor the declared held-out unit.',
+          'Record every exclusion and rerun the receipt after a dataset update.',
+        ],
+      },
+      {
+        id: 'dataset-selection-decision',
+        heading: 'A practical dataset selection decision',
+        body: [
+          'Choose an existing public dataset when it answers the research question with documented access and rights, even if it is not the largest option. Choose a conversion project when semantics are sufficiently close and the mapping can be tested. Choose commissioned collection when an essential embodiment, modality, environment, action, or rights condition is absent and the expected decision value justifies the full adoption cost.',
+          'Do not buy a robotics dataset on the basis of a search result, headline episode count, demonstration video, or software license. Open the primary paper, project page, repository, dataset card, and license at the version you plan to use. Preserve the reviewed URLs and dates because availability and terms can change. RoboSkin.ai has not downloaded or reproduced the datasets listed on this page unless a record explicitly says otherwise.',
+        ],
+        links: [
+          { label: 'Browse source-reviewed robotics research', href: '/research-index' },
+          { label: 'Compare robot VLA input and action contracts', href: '/robot-vla-models' },
+          { label: 'Discuss a source-backed dataset evaluation brief', href: '/research-services' },
+        ],
+      },
       {
         "id": "dataset-conversion-handoff",
         "heading": "Conversion changes a container, not the meaning of an action",
