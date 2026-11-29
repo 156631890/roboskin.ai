@@ -7713,7 +7713,7 @@ export const seoTopicPages: SeoTopicPage[] = [
           'At acceptance, record the supplier or source, project and dataset version, collection dates, evidence cutoff, file inventory, hashes, schema version, source URLs, licenses, unresolved rights, loader environment, conversion commit, excluded episodes, accepted counts by unit, and the exact validation commands. Keep paper-reported scale separate from hosted-file counts and your own accepted subset.',
           'Run checks in layers. First verify files, hashes, paths, readable metadata, and episode boundaries. Then inspect clocks, sensor validity, actions, units, resets, terminal states, failure labels, and split membership. Finally test a bounded baseline or replay appropriate to the source. A successful loader proves that the files can be read; it does not prove physical equivalence, policy performance, safety, or transfer.',
         ],
-        steps: [
+        bullets: [
           'Reconcile manifest totals with stored files and retained episodes.',
           'Sample each task, embodiment, operator or policy source, and quality status.',
           'Inspect failures and interventions rather than sampling only successes.',
