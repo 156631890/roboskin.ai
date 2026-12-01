@@ -1,5 +1,5 @@
 // Access audit metadata is separate from scientific-source review dates.
-export const datasetAudit = { version: 'v2026.11.17', compiledAt: '2026-11-17', scope: 'Current RoboSkin tactile directory only; not an industry census. This edition corrects the FreeTacMan code-license description: the official README and root LICENSE identify Apache-2.0, while the provider dataset card labels data MIT. Public documentation only; no dataset payload download, code execution or rights clearance. Other records retain their existing access and scientific-source review dates.' };
+export const datasetAudit = { version: 'v2026.12.01', compiledAt: '2026-12-01', scope: 'RoboSkin tactile directory audit. This edition records the Bench2Dex dataset card label and pinned public file listing. The audit covers public documentation and listing metadata. Payload integrity, runtime behavior and file-level rights remain unverified.' };
 export const datasetAccessEvidence = {
   touchscale: {
     access: 'gated',
@@ -127,18 +127,20 @@ export const datasetAccessEvidence = {
   },
   "bench2dex": {
   "access": "public-files",
-  "accessCheckedAt": "2026-09-18",
-  "licenseStatus": "unknown",
-  "dataLicense": "Unknown: no dataset card or dataset-file license found in the reviewed provider manifest. Code MIT is not a dataset license.",
-  "publicFileScale": "5,201 listed paths: 5,200 HDF5 files plus .gitattributes. Unique demonstrations, frames and bytes were not independently recounted.",
-  "verificationScope": "Official project, v1 paper, repository root MIT license and provider manifests inspected. No payload download, checksum or HDF5 validation, simulation run or independent reproduction.",
+  "accessCheckedAt": "2026-12-01",
+  "licenseStatus": "documented",
+  "dataLicense": "Apache-2.0 in the pinned Hugging Face dataset card metadata at 513a460. The card uses a default template and the file listing has no separate LICENSE or NOTICE. File-level rights, simulation assets and checkpoints require separate verification.",
+  "publicFileScale": "5,907 listed paths: 5,901 HDF5, three JSON and three repository metadata files. Unique demonstrations, frames and bytes were not independently recounted.",
+  "verificationScope": "Pinned Hugging Face card, hosting API and file listing checked December 1. The MIT code license, v1 paper and scientific checks are separately dated. Payloads, checksums, HDF5 schema and simulation behavior remain unverified.",
   "splitStatus": "protocol-described",
   "splitDetails": "Paper defines deterministic task-partitioned evaluation seeds and None / Equi. / Inv. / Full perturbation channels, with 50 rollouts per task/channel/policy. Released training/validation/test split membership and leakage remain unknown; a directory name is not a verified split.",
   "formatStatus": "described",
   "formatDetails": "HDF5 episodes. The documented schema aligns frame_index, timestamp_ns and sim_step; action commands precede the next simulator step and observations follow it. Actions include names, control mode, validity and source. Supported fields are not guaranteed in every payload; README says depth is omitted in the current storage workflow.",
-  "revision": "b195787c65046083e6a43776b67bdf1389dfa3eb",
-  "listedFileCount": 5201,
+  "revision": "513a4600d09216596e7cfd885f6b05a27d204107",
+  "listedFileCount": 5907,
   "sources": [
+    "https://huggingface.co/datasets/Bench2Dex/teleopdata/blob/513a4600d09216596e7cfd885f6b05a27d204107/README.md",
+    "https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/513a4600d09216596e7cfd885f6b05a27d204107",
     "https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/b195787c65046083e6a43776b67bdf1389dfa3eb",
     "https://github.com/Bench2Dex/Bench2Dex/blob/f96a8b2b4eb475483af66e9e03916b35bc43f1be/LICENSE",
     "https://arxiv.org/html/2609.15726v1"

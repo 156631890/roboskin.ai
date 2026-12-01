@@ -32,7 +32,7 @@ export const tactileBenchmarkEntries: TactileBenchmarkEntry[] = [
     robots: ['12 simulated bimanual dexterous arm–hand embodiments; 26 task–embodiment settings'],
     metrics: ['Stable terminal success rate (SR)', 'Latched stage completion rate (LSCR)', 'Time to stable success conditional on success', 'Configured drop and high-speed diagnostics'],
     protocol: 'arXiv v1, first submitted 2026-09-14: 26 task–embodiment settings, 50 rollouts per setting/channel/policy, four policies and four channels (20,800 evaluation episodes). Success requires a terminal predicate to hold for the configured dwell, 0.5 s by default. None/Equi./Inv. use matched anchors; Full is sampled independently.',
-    access: 'Official project and MIT code public. teleopdata revision b195787c65046083e6a43776b67bdf1389dfa3eb exposes HDF5 paths; dataset, model and collection-wide asset terms unknown. No payload validation or simulator run by RoboSkin.',
+    access: 'Official project and MIT code public. The December 1 teleopdata listing at 513a460 contains public HDF5 paths. The pinned dataset card labels the data Apache-2.0. File-level terms, simulation assets, checkpoint rights, payload validation and simulator behavior remain unverified.',
     limitation: 'Author-reported technical report; peer-reviewed acceptance and independent reproduction unverified. Main results are not a tactile-on/off ablation. Contact geometry is simulated, not a real sensor output; 12 hand support does not prove zero-shot cross-hand transfer. High-speed diagnostics are not measured forces.',
     paperUrl: 'https://arxiv.org/abs/2609.15726v1',
     projectUrl: 'https://bench2dex.github.io/',
