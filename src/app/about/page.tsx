@@ -27,6 +27,7 @@ export default function AboutPage() {
           <p className="mt-4 max-w-3xl text-soft">
             Looking for the earlier European ROBOSKIN project? The <a href="https://cordis.europa.eu/project/id/231500" className="text-accent underline">European Commission project record</a> covers the 2009 to 2012 research consortium.
             {' '}RoboSkin.ai is an independent publication. Its <Link href="/research-index#research-index-citation-heading" className="text-accent underline">RoboSkin Tactile Research Index</Link> has its own editorial byline, versioned data and citation.
+            {' '}<Link href="/about/name" className="text-accent underline">Compare the four uses of the RoboSkin name</Link>.
           </p>
           <PageHeroVisual visual={pageVisuals.about} className="mt-10" priority />
           <p className="mt-6 max-w-3xl text-soft">Paid work organizes public sources for a specific decision. It does not buy editorial inclusion or imply laboratory affiliation, physical testing, vendor qualification or device compatibility. <Link href="/research-services" className="text-accent underline">See scope and deliverables</Link>.</p>

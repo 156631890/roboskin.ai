@@ -608,6 +608,21 @@ if (failures.length === 0) {
   if (!newsSitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?><urlset')) failures.push('/news-sitemap.xml: invalid XML envelope');
   if (!newsSitemap.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"')) failures.push('/news-sitemap.xml: missing news namespace');
   if (/www\.roboskin\.ai|\.vercel\.app/.test(newsSitemap)) failures.push('/news-sitemap.xml: non-apex URL found');
+  const newsEntries = [...newsSitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+  if ((newsSitemap.match(/<loc>/g) ?? []).length !== newsEntries.length) {
+    failures.push('/news-sitemap.xml: expected one loc per news entry');
+  }
+  for (const [, entry] of newsEntries) {
+    const publication = entry.match(/<news:news>([\s\S]*?)<\/news:news>/)?.[1] ?? '';
+    const publisher = publication.match(/<news:publication>([\s\S]*?)<\/news:publication>/)?.[1] ?? '';
+    if (!/<loc>https:\/\/roboskin\.ai\/news\/[^<]+<\/loc>/.test(entry)
+        || !publisher.includes('<news:name>RoboSkin.ai</news:name>')
+        || !publisher.includes('<news:language>en</news:language>')
+        || !/<news:publication_date>\d{4}-\d{2}-\d{2}T00:00:00Z<\/news:publication_date>/.test(publication)
+        || !/<news:title>[^<]*\S[^<]*<\/news:title>/.test(publication)) {
+      failures.push('/news-sitemap.xml: incomplete Google News entry');
+    }
+  }
 
   const llmsFull = await readFile(path.join(out, 'llms-full.txt'), 'utf8');
   const requiredLlmsRoutes = ['/ai-robotics', '/physical-ai', '/robot-skin', '/tactile-ai', '/physical-ai-touch', '/humanoid-robots', '/robot-learning', '/robot-vla-models', '/robot-foundation-models', '/robots', '/organizations', '/robot-manipulation', '/robot-hands', '/robot-safety', '/robotics-datasets', '/robot-world-models', '/robot-teleoperation', '/datasets', '/benchmarks', '/sensors', '/research-index'];

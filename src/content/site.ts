@@ -247,6 +247,7 @@ export const footerNavigation = [
       { href: '/research-services', label: 'Research services' },
       { href: '/reports/tactile-ai-robot-skin-landscape-2026', label: 'Free sample report' },
       { href: '/about', label: 'About' },
+      { href: '/about/name', label: 'Which RoboSkin?' },
       { href: '/contact', label: 'Contact' },
       { href: '/editorial-policy', label: 'Editorial policy' },
       { href: '/methodology', label: 'Methodology' },

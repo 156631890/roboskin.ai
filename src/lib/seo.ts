@@ -293,6 +293,17 @@ export const pageSeo: Record<string, SeoRoute> = {
     index: true,
     breadcrumbs: ['Home', 'About'],
   },
+  '/about/name': {
+    path: '/about/name',
+    title: 'Which RoboSkin? Publication, Product, Project and Paper',
+    description: 'Distinguish the RoboSkin.ai publication from BeBop Sensors’ fabric product, EU FP7 project 231500 and the MEMS sensor paper using their primary sources.',
+    updated: '2026-12-02',
+    priority: 0.6,
+    changeFrequency: 'monthly',
+    index: true,
+    breadcrumbs: ['Home', 'About', 'Name'],
+    breadcrumbPaths: ['/', '/about', '/about/name'],
+  },
   '/editorial-policy': {
     path: '/editorial-policy',
     title: 'RoboSkin Editorial Policy and Source Standards',
@@ -462,7 +473,8 @@ export function buildOrganizationJsonLd() {
     email: site.contact.primaryEmail,
     description: site.description,
     disambiguatingDescription:
-      'RoboSkin.ai is an independent robot-skin, tactile-AI, and Physical-AI research intelligence platform. It is not affiliated with the former EU FP7 ROBOSKIN consortium or similarly named products unless a cited page states otherwise.',
+      'RoboSkin.ai is an independent tactile robotics publication, distinct from the BeBop RoboSkin product, the former EU FP7 ROBOSKIN consortium (project 231500), and the MEMS RoboSkin paper (DOI 10.1007/s00502-026-01455-0).',
+    subjectOf: canonicalUrl('/about/name'),
     identifier: {
       '@type': 'PropertyValue',
       propertyID: 'domain',
@@ -977,8 +989,13 @@ export function buildResearchIndexJsonLd(entries: ResearchIndexEntry[]) {
         dateModified: pageSeo['/research-index'].updated,
         version: researchIndexRelease.version,
         license: researchIndexRelease.licenseUrl,
-        sameAs: [researchIndexRelease.repositoryUrl, researchIndexRelease.releaseUrl],
-        citation: researchIndexRelease.releaseUrl,
+        identifier: {
+          '@type': 'PropertyValue',
+          propertyID: 'doi',
+          value: researchIndexRelease.doi,
+        },
+        sameAs: [researchIndexRelease.repositoryUrl, researchIndexRelease.releaseUrl, researchIndexRelease.doiUrl],
+        citation: researchIndexRelease.doiUrl,
         inLanguage: 'en',
         isAccessibleForFree: true,
         distribution: [

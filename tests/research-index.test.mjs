@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -83,4 +84,28 @@ test('the research index is indexable, filterable, and visible before interactio
   assert.match(site, /href: '\/research-index'/);
   assert.match(sitemap, /seoRoutes/);
   assert.match(llms, /https:\/\/roboskin\.ai\/research-index/);
+});
+
+test('the archived dataset DOI identifies the 30-record edition across citation formats', async () => {
+  const load = createTypeScriptLoader();
+  const { researchIndexRelease: edition } = load('src/lib/research-index-release.ts');
+  const { researchIndexEntries, researchIndexUpdatedAt } = load('src/lib/research-index.ts');
+  const { buildResearchIndexJsonLd } = load('src/lib/seo.ts');
+  const dataset = buildResearchIndexJsonLd(researchIndexEntries)['@graph'].find((node) => node['@type'] === 'Dataset');
+  assert.equal(edition.version, 'v2026.08.22');
+  assert.equal(researchIndexUpdatedAt, '2026-08-22');
+  assert.equal(edition.recordCount, 30);
+  assert.equal(researchIndexEntries.length, edition.recordCount);
+  assert.match(edition.doi, /^10\.\d+\//);
+  assert.equal(edition.doi, '10.5281/zenodo.22841939');
+  assert.equal(edition.doiUrl, 'https://doi.org/' + edition.doi);
+  assert.equal(dataset.version, edition.version);
+  assert.deepEqual(dataset.identifier, { '@type': 'PropertyValue', propertyID: 'doi', value: edition.doi });
+  assert.deepEqual(dataset.sameAs, [edition.repositoryUrl, edition.releaseUrl, edition.doiUrl]);
+  assert.equal(dataset.citation, edition.doiUrl);
+  assert.match(edition.bibtex, /doi\s*=\s*\{10\.5281\/zenodo\.22841939\}/);
+  for (const citation of [edition.citation, edition.bibtex]) {
+    for (const value of [edition.version, edition.releaseUrl, edition.doiUrl]) assert.ok(citation.includes(value));
+  }
+  assert.ok((await read('public/llms.txt')).includes(edition.doiUrl));
 });
