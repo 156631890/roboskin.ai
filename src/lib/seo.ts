@@ -89,8 +89,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   '/': {
     path: '/',
     title: 'Robot Skin, Tactile AI & Robotics Research',
-    description: "Explore robot skin and tactile AI through source-linked research, sensors, datasets and practical evaluation guides for robotics decisions.",
-    updated: collectionUpdated('2026-11-04', [...blogPosts, ...newsPosts]),
+    description: "Compare tactile sensors and robot learning datasets at RoboSkin.ai. Trace findings to original papers and cite the versioned RoboSkin Tactile Research Index.",
+    updated: collectionUpdated('2026-12-02', [...blogPosts, ...newsPosts]),
     priority: 1,
     changeFrequency: 'weekly',
     index: true,
@@ -213,8 +213,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   '/research-index': {
     path: '/research-index',
     title: 'RoboSkin Tactile Research Index: Sensors, Data, and Evidence',
-    description: "Use the 30-record tactile research taxonomy with versioned exports, source dates, evidence classes and clear limits on current artifact availability.",
-    updated: '2026-11-04',
+    description: "Compare robot skin sensing methods in a citable, 30-record index. Get original papers, CSV and JSON, the editorial byline and the citation for the data release.",
+    updated: '2026-12-02',
     priority: 0.82,
     changeFrequency: 'monthly',
     index: true,
@@ -285,9 +285,9 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/about': {
     path: '/about',
-    title: 'About RoboSkin.ai',
-    description: "Understand RoboSkin.ai editorial authorship, public research resources, evidence limits and paid source research, with routes to inspect the work.",
-    updated: '2026-11-04',
+    title: 'About the Tactile Robotics Research Publication',
+    description: "Meet the editor of RoboSkin.ai, cite the RoboSkin Tactile Research Index, or find the European Commission record for the earlier ROBOSKIN project.",
+    updated: '2026-12-02',
     priority: 0.7,
     changeFrequency: 'monthly',
     index: true,
@@ -527,6 +527,7 @@ export function buildWebsiteJsonLd() {
     '@type': 'WebSite',
     '@id': `${site.url}/#website`,
     name: site.name,
+    alternateName: 'RoboSkin',
     url: site.url,
     publisher: {
       '@id': `${site.url}/#organization`,
