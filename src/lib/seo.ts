@@ -89,7 +89,7 @@ export const pageSeo: Record<string, SeoRoute> = {
   '/': {
     path: '/',
     title: 'Robot Skin, Tactile AI & Robotics Research',
-    description: "Use the RoboSkin Tactile Research Index to compare robot skin, tactile sensors and datasets. Follow the papers or cite the versioned index.",
+    description: "Compare tactile sensors and robot learning datasets at RoboSkin.ai. Trace findings to original papers and cite the versioned RoboSkin Tactile Research Index.",
     updated: collectionUpdated('2026-12-02', [...blogPosts, ...newsPosts]),
     priority: 1,
     changeFrequency: 'weekly',
