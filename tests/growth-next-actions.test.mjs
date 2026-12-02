@@ -42,8 +42,8 @@ test('research index exposes a versioned, licensed, citable GitHub release', asy
   assert.match(jsonRoute, /version: researchIndexRelease\.version/);
   assert.match(jsonRoute, /citation: researchIndexRelease\.citation/);
   assert.match(seo, /license: researchIndexRelease\.licenseUrl/);
-  assert.match(seo, /sameAs: \[researchIndexRelease\.repositoryUrl, researchIndexRelease\.releaseUrl\]/);
-  assert.match(seo, /citation: researchIndexRelease\.releaseUrl/);
+  assert.match(seo, /sameAs: \[researchIndexRelease\.repositoryUrl, researchIndexRelease\.releaseUrl, researchIndexRelease\.doiUrl\]/);
+  assert.match(seo, /citation: researchIndexRelease\.doiUrl/);
 });
 
 test('ROS 2 starter kit is connected to the implementation guide and agent-readable map', async () => {

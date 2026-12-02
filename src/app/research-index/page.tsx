@@ -139,10 +139,15 @@ export default function ResearchIndexPage() {
             <p className="eyebrow">Citation</p>
             <h2 id="research-index-citation-heading" className="mt-4 text-3xl font-bold text-white">Cite the index with its reviewed version</h2>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#c8d1de]">
-              Use the release link below when citing the CSV or JSON. To point readers to the
+              Cite the archived CSV and JSON using the edition DOI. Zenodo lists Steven Yang (RoboSkin.ai) as its creator.
+              To point readers to the
               comparison, its scope and the original papers, link to the{' '}
               <a href="https://roboskin.ai/research-index" className="text-accent underline">RoboSkin Tactile Research Index on RoboSkin.ai</a>.
               Include the edition in either reference.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <a href={researchIndexRelease.doiUrl} className="text-accent underline">DOI {researchIndexRelease.doi}</a>
+              <a href={researchIndexRelease.releaseUrl} className="text-accent underline">GitHub release {researchIndexRelease.version}</a>
             </p>
             <blockquote className="mt-6 border-l-2 border-[#ff6b3d] bg-[#11110f] px-5 py-4 text-sm leading-relaxed text-[#f3efe5]">
               {researchIndexRelease.citation}

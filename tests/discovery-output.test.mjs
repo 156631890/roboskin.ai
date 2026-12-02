@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -57,8 +58,6 @@ test('Google News sitemap includes only recent news and apex URLs', async () => 
   assert.match(route, /xmlns:news="http:\/\/www\.google\.com\/schemas\/sitemap-news\/0\.9"/);
   assert.match(route, /canonicalUrl\(`\/news\/\$\{post\.id\}`\)/);
   assert.match(route, /application\/xml/);
-  assert.match(route, /recentPosts\.length === 0 && newsPosts\[0\]/);
-  assert.match(route, /fallbackEntry/);
   assert.match(crawlerRobots, /https:\/\/roboskin\.ai\/news-sitemap\.xml/);
   const vercelConfig = JSON.parse(vercel);
   assert.ok(vercelConfig.routes?.some((rule) =>
@@ -68,6 +67,35 @@ test('Google News sitemap includes only recent news and apex URLs', async () => 
   assert.match(layout, /@vercel\/analytics\/next/);
   assert.match(layout, /<Analytics \/>/);
   assert.match(packageJson, /"@vercel\/analytics"/);
+});
+
+test('the News sitemap emits complete UTC entries inside the 48-hour window and an empty urlset outside it', async (t) => {
+  const load = createTypeScriptLoader();
+  const { newsPosts } = load('src/lib/news-data.ts');
+  const { GET } = load('src/app/news-sitemap.xml/route.ts');
+  const now = t.mock.method(Date, 'now', () => Date.parse('2026-12-02T00:00:00Z'));
+  // This loader owns the module cache; fixtures exercise the actual route without changing editorial data.
+  newsPosts.splice(0, newsPosts.length, ...[
+    ['today', '2026-12-02'], ['boundary', '2026-11-30'],
+    ['expired', '2026-11-29'], ['future', '2026-12-03'],
+  ].map(([id, date]) => ({ id, date, title: 'Touch & grip' })));
+
+  const response = GET();
+  assert.equal(response.headers.get('content-type'), 'application/xml; charset=utf-8');
+  const xml = await response.text();
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  assert.equal(entries.length, 2);
+  assert.equal(xml.match(/<loc>/g).length, entries.length);
+  for (const [i, [id, date]] of [['today', '2026-12-02'], ['boundary', '2026-11-30']].entries()) {
+    assert.ok(entries[i].includes('<loc>https://roboskin.ai/news/' + id + '</loc>'));
+    assert.match(entries[i], /<news:news>\s*<news:publication>\s*<news:name>RoboSkin\.ai<\/news:name>\s*<news:language>en<\/news:language>\s*<\/news:publication>/);
+    assert.ok(entries[i].includes('<news:publication_date>' + date + 'T00:00:00Z</news:publication_date>'));
+    assert.match(entries[i], /<news:title>Touch &amp; grip<\/news:title>\s*<\/news:news>/);
+  }
+  now.mock.mockImplementation(() => Date.parse('2026-12-02T00:00:00.001Z'));
+  assert.doesNotMatch(await GET().text(), /\/news\/boundary/);
+  now.mock.mockImplementation(() => Date.parse('2026-12-10T00:00:00Z'));
+  assert.equal(await GET().text(), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"></urlset>');
 });
 
 test('crawler robots policy overrides the conflicting static RSC path without breaking /robots navigation', async () => {
