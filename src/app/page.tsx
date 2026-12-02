@@ -97,6 +97,14 @@ const readingGuide = {
       "href": "/research/robot-skin-papers#paper-claim-trace"
     },
     {
+      "label": "Cite the RoboSkin Tactile Research Index",
+      "href": "/research-index#research-index-citation-heading"
+    },
+    {
+      "label": "Choose a first VLA robotics project",
+      "href": "/robot-vla-models#first-vla-project"
+    },
+    {
       "label": "How we handle evidence and corrections",
       "href": "/editorial-policy"
     }
@@ -132,7 +140,7 @@ export default function Home() {
             </div>
             <div className="contact-hero-body">
               <p className="contact-hero-deck">The contact layer of intelligent machines.</p>
-              <p className="contact-hero-description">Explore source-backed robotics research across robot skin, tactile sensors, robot hands, and Physical AI. Find the papers. Understand the evidence.</p>
+              <p className="contact-hero-description">RoboSkin.ai publishes source-backed robotics research across robot skin, tactile sensors, robot hands and Physical AI. Compare sensors, find reusable datasets and trace findings to the original papers.</p>
               <div className="contact-hero-actions">
                 <Link href="/research-index#research-explorer" className="btn-primary">Compare research evidence <span aria-hidden="true">↗</span></Link>
                 <a href="#latest-research" className="contact-text-link">Latest research <span aria-hidden="true">↓</span></a>
