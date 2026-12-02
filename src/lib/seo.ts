@@ -213,8 +213,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   '/research-index': {
     path: '/research-index',
     title: 'RoboSkin Tactile Research Index: Sensors, Data, and Evidence',
-    description: "Use the 30-record tactile research taxonomy with versioned exports, source dates, evidence classes and clear limits on current artifact availability.",
-    updated: '2026-11-04',
+    description: "Compare robot skin sensing methods in a citable, 30-record index. Get original papers, CSV and JSON, the editorial byline and the citation for the data release.",
+    updated: '2026-12-02',
     priority: 0.82,
     changeFrequency: 'monthly',
     index: true,
