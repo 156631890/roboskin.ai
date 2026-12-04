@@ -68,11 +68,14 @@ The resource allowlist includes the landscape sample page (`research-sample`),
 its PDF link (`research-sample-pdf`), and the service entrance (`research-services`).
 These remain internal click events. Direct arrivals are page views.
 
-The research form emits four fixed events through the existing consent-controlled
+The research form emits five fixed events through the existing consent-controlled
 GoogleAnalytics collector: `research_inquiry_start` on the first visible field
 change, `research_inquiry_submit` on a submission attempt, `research_inquiry_error`
 when the delivery cannot be confirmed, and `research_inquiry_accepted` only after
-the existing transport validates an acknowledgement. A pending duplicate submit
+the existing transport validates an acknowledgement. `research_inquiry_email_draft_open`
+records only a click to prepare the fallback message in an email app. It does not
+submit the form, establish that an email app opened, or confirm that a message was
+sent. A pending duplicate submit
 does not emit another attempt. Consent is required at the time of the event;
 earlier stages are never replayed after permission. Withdrawal removes collection.
 
@@ -95,3 +98,9 @@ cannot be reconstructed. Configure event-scoped dimensions or key events only in
 the verified RoboSkin property if operationally needed. Do not assign monetary
 value to an accepted form or label it as a purchase. Realtime receipt remains a
 separate production check from the local transport/consent tests.
+
+
+The [research operations runbook](operations/research-operations.md) separates these
+browser signals from private inquiry qualification, provider payment evidence,
+and report notification receipts. `begin_checkout` is checkout intent, not revenue.
+The checkout return query does not grant access or emit a purchase event.

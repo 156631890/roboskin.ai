@@ -10,10 +10,10 @@ const compiled = ts.transpileModule(readFileSync('src/components/CommercialInqui
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
 
-function mount(fetcher) {
+function mount(fetcher, endpoint = '/api/contact') {
   const hooks = []; let index = 0; let tree; const stages = []; const requests = []; const exports = {};
   runInNewContext(compiled, {
-    exports, process: { env: { NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: '/api/contact' } },
+    exports, process: { env: { NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: endpoint } },
     require(name) {
       if (name === 'react/jsx-runtime') return { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) };
       if (name === 'react') return {
@@ -39,6 +39,7 @@ function mount(fetcher) {
   render();
   return {
     stages, requests,
+    openEmailDraft() { nodes(tree).find(node => node.type === 'a' && node.props.href?.startsWith('mailto:')).props.onClick(); render(); },
     fill() {
       change(n => n.type === 'input' && n.props.autoComplete === 'name', 'Private name');
       change(n => n.type === 'input' && n.props.autoComplete === 'organization', 'Private company');
@@ -89,4 +90,18 @@ test('stage validation excludes preview hosts, lookalike origins, unrelated rout
     assert.equal(researchInquiryEvent(location, 'accepted'), null);
   }
   for (const stage of ['private@example.com', { stage: 'accepted' }, null]) assert.equal(researchInquiryEvent('https://roboskin.ai/research-services', stage), null);
+});
+
+
+test('email-app handoff has its own intent event and cannot become an accepted inquiry', () => {
+  const app = mount(async () => { throw new Error('Opening an email draft must not submit'); }, null);
+  app.fill();
+  app.openEmailDraft();
+  assert.deepEqual(app.stages, ['start', 'email_draft_open']);
+  assert.equal(app.requests.length, 0);
+  assert.deepEqual(researchInquiryEvent('https://roboskin.ai/research-services', 'email_draft_open'), {
+    name: 'research_inquiry_email_draft_open', parameters: { form_id: 'research-services', page_path: '/research-services' },
+  });
+  assert.equal(app.stages.includes('submit'), false);
+  assert.equal(app.stages.includes('accepted'), false);
 });

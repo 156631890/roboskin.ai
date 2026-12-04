@@ -51,6 +51,12 @@ The platform is independent and is not affiliated with similarly named products,
 - [Melexis Tactaxis sensor profile](https://roboskin.ai/sensors/melexis-tactaxis): magnetic 3D force sensing, dated specifications and module availability evidence.
 - [N0-Foundation and NeoForce explained](https://roboskin.ai/tactile-foundation-models#n0-foundation-neoforce): distinguish NeoData, OpenNeoData, the shared force representation and N0-VTLA.
 
+## Research Operations
+
+- [Reader use, inquiry, payment and weekly-delivery evidence](docs/operations/research-operations.md)
+- [December editorial commitments and flagship-resource priorities](docs/operations/research-priorities-2026-12-04.json)
+- Run `npm run audit:operations -- --public` for public evidence, or `npm run audit:operations -- --database --weeks 4` with the documented private read-only scope. Unavailable data remains unknown.
+
 ---
 
 **RoboSkin.ai: mapping the sense of touch for Physical AI.**
