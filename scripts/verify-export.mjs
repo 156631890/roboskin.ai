@@ -83,6 +83,9 @@ function parseCsv(csv) {
 }
 
 const failures = [];
+const inquiryLinkPages = new Set([
+  '/', '/datasets', '/research-index', '/research/bench2dex-visuo-tactile-bimanual-benchmark-2026',
+]);
 for (const absoluteUrl of protectedUrls) {
   const { pathname } = new URL(absoluteUrl);
   const candidates = candidatesFor(pathname);
@@ -95,6 +98,12 @@ for (const absoluteUrl of protectedUrls) {
   }
 
   const html = await readFile(outputFile, 'utf8');
+  if (/<a\b[^>]*\bhref=["'](?:https:\/\/roboskin\.ai)?\/research-services\?[^"']*["']/i.test(html)) {
+    failures.push(`${pathname}: internal inquiry links must use the canonical path`);
+  }
+  if (inquiryLinkPages.has(pathname) && !/<a\b[^>]*\bhref=["']\/research-services#inquiry["']/i.test(html)) {
+    failures.push(`${pathname}: missing the direct link to the inquiry form`);
+  }
   const expectedPath = redirects[pathname] ?? pathname;
   const expectedCanonical = canonicalFor(expectedPath);
   const canonical = canonicalFromHtml(html);

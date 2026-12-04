@@ -64,7 +64,7 @@ export default function TactileDatasetsPage() {
           </div>
         </aside>
       </SeoTopicArticle>
-      <div className="container-shell pb-12"><ResearchResourceActions context="dataset selection and reproduction planning" /></div>
+      <div className="container-shell pb-12"><ResearchResourceActions /></div>
     </>
   );
 }

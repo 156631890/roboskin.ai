@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export const researchPositioning = 'RoboSkin.ai publishes independent research resources and offers paid, source-based research services. Public directories, evidence reviews and downloads remain free to read without an account.';
 
-export default function ResearchResourceActions({ context = 'research' }: { context?: string }) {
+export default function ResearchResourceActions() {
   return <aside className="research-resource-actions" aria-label="Follow research or discuss a decision">
     <div><p className="eyebrow">Put this evidence to work</p>
       <h2>From an open resource to your research decision</h2>
@@ -11,7 +11,7 @@ export default function ResearchResourceActions({ context = 'research' }: { cont
       <a href="#newsletter">Free newsletter / signup status ↓</a>
       <Link href="/rss">Follow current updates via RSS →</Link>
       <Link href="/reports/tactile-ai-robot-skin-landscape-2026">Read the free sample report →</Link>
-      <Link href={`/research-services?source=${encodeURIComponent(context)}#inquiry`}>Discuss a research question →</Link>
+      <Link href="/research-services#inquiry">Discuss a research question →</Link>
     </div>
   </aside>;
 }
