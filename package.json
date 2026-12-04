@@ -19,7 +19,8 @@
     "generate:agent-markdown": "node scripts/generate-agent-markdown.mjs",
     "generate:images": "node scripts/generate-site-images.mjs",
     "audit:seo": "node scripts/audit-on-page-seo.mjs",
-    "audit:links": "node scripts/audit-internal-links.mjs"
+    "audit:links": "node scripts/audit-internal-links.mjs",
+    "audit:operations": "node scripts/audit-research-operations.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

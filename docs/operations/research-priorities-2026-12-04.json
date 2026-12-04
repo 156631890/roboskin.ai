@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "roboskin-research-priorities-v1",
+  "recordedAt": "2026-12-04",
+  "planningTimezone": "Asia/Shanghai",
+  "basis": "Owner-approved project changes; repository source inspection. Private correspondence and business outcomes were not accessed in this checkout.",
+  "baselineCommit": "85f04f62ec347c47a8ed154daed15d630b33eed5",
+  "reviewDates": {
+    "30Day": "2027-01-03",
+    "90Day": "2027-03-04"
+  },
+  "work": [
+    {
+      "id": "editorial-resource-introduction",
+      "priority": "P0",
+      "due": "2026-12-08",
+      "status": "artifact_status_unverified",
+      "ownerRole": "Project owner and editorial reviewer",
+      "deliverables": [
+        "One English resource description",
+        "Short English response draft for the existing editorial conversation",
+        "Verified resource links relevant to household humanoid developers, including applicable ObjectFolder evidence"
+      ],
+      "boundaries": [
+        "Owner review before sending",
+        "No automatic outreach",
+        "Resource inclusion and publication are unverified until observed"
+      ],
+      "evidence": {
+        "draft": null,
+        "ownerReview": null,
+        "recipientReceipt": null,
+        "livePlacement": null
+      }
+    },
+    {
+      "id": "editorial-full-hand-tactile-vla",
+      "priority": "P0",
+      "due": "2026-12-15",
+      "status": "artifact_status_unverified",
+      "ownerRole": "Project owner and editorial reviewer",
+      "deliverables": [
+        "English manuscript and comparison table totaling no more than 600 words",
+        "Primary-paper evidence for full-hand touch and VLA integration",
+        "Author bio, authorized real portrait and reply draft"
+      ],
+      "boundaries": [
+        "Follow the latest existing editorial requirements",
+        "Avoid previously assigned overlapping topics and paid-service promotion",
+        "Owner review before sending; no automatic submission"
+      ],
+      "evidence": {
+        "draft": null,
+        "sourceCheck": null,
+        "ownerReview": null,
+        "recipientReceipt": null,
+        "publication": null
+      }
+    },
+    {
+      "id": "flagship-dataset-reuse-route",
+      "priority": "P1",
+      "status": "implementation_acceptance_unverified",
+      "existingRoutes": [
+        "/datasets",
+        "/guides/lerobot-dataset-format"
+      ],
+      "existingEvidence": [
+        "Directory exposes filtering, comparison and CSV controls",
+        "Public source records distinguish artifact licenses and access limits"
+      ],
+      "acceptance": [
+        "Check current work before adding newly found datasets",
+        "Verify individual details and canonical routing where implemented",
+        "Keep data, code, model and asset terms distinct",
+        "Record download/access state and source revision",
+        "Check LeRobot v2/v3 support with evidence, not a compatibility assumption",
+        "Preserve modalities, force/actions/timestamps and sensor constraints",
+        "Validate commercial-use filtering without inferring permission from a sensor or repository license",
+        "Verify comparison/export and existing SEO/index boundaries"
+      ],
+      "evidence": {
+        "productionCommit": null,
+        "acceptanceRecord": null,
+        "readerUse": null
+      }
+    },
+    {
+      "id": "flagship-first-experiment-route",
+      "priority": "P1",
+      "status": "upstream_pr_open_at_inspection",
+      "upstreamPR": "https://github.com/156631890/roboskin.ai/pull/174",
+      "upstreamHeadAtInspection": "6155e21bfc2fa5f0433e1c3549b3f534216f604f",
+      "existingRoutes": [
+        "/tactile-ai",
+        "/robot-vla-models",
+        "/robot-world-models"
+      ],
+      "acceptance": [
+        "Recheck the upstream PR and current main before editing",
+        "Preserve the canonical experiment worksheet path",
+        "Keep proposed protocol, author-reported results and actual local execution distinct"
+      ],
+      "evidence": {
+        "mergedCommit": null,
+        "productionAcceptance": null,
+        "readerTaskFeedback": null
+      }
+    },
+    {
+      "id": "paid-report-and-inquiry-verification",
+      "priority": "P1",
+      "status": "private_evidence_required",
+      "commands": [
+        "npm run audit:operations -- --public",
+        "npm run audit:operations -- --database --weeks 4"
+      ],
+      "acceptance": [
+        "Compare expected and deployed commit",
+        "Inspect scoped publication weeks and provider-acceptance receipts",
+        "Reconcile actual payment/refund/settlement evidence before reporting income",
+        "Verify inbox receipt and qualified scope separately from browser events",
+        "Keep subscription and research-service pricing, access and terms unchanged"
+      ],
+      "evidence": {
+        "databaseAudit": null,
+        "successfulPayments": null,
+        "settledCash": null,
+        "inboxDelivery": null,
+        "renewalCohort": null,
+        "deliveryHours": null
+      }
+    }
+  ],
+  "deferNewWorkUntilEvidence": [
+    "Additional paid tiers or packages",
+    "Generic AI/robotics topic expansion without a distinct reader need",
+    "Content production justified only by article counts",
+    "Independent hardware validation claims without performed tests"
+  ],
+  "automationChange": "No scheduler or central automation is changed by this repository record."
+}

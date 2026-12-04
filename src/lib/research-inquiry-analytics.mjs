@@ -3,6 +3,7 @@ export const researchInquirySignal = 'roboskin:research-inquiry';
 
 const stages = new Map([
   ['start', 'research_inquiry_start'],
+  ['email_draft_open', 'research_inquiry_email_draft_open'],
   ['submit', 'research_inquiry_submit'],
   ['accepted', 'research_inquiry_accepted'],
   ['error', 'research_inquiry_error'],
