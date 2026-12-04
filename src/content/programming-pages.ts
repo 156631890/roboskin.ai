@@ -512,3 +512,67 @@ export const pythonTactileTutorial: ProgrammingPage = {
 };
 
 export const programmingPages = [roboticsProgramming, ros2Tutorial, pythonTactileTutorial];
+
+// Weekly source review 2026-12-04; historical execution evidence remains unchanged.
+ros2Tutorial.sections.push(...[
+  {
+    "id": "endpoint-qos-review",
+    "heading": "Check the offered and requested QoS separately",
+    "body": [
+      "When a topic exists but an expected subscriber receives nothing, record the publisher’s offered policies and the subscriber’s requested policies before treating the problem as invalid tactile data. ROS 2 uses a request-versus-offered compatibility model. The official Lyrical documentation gives the reliability combinations below. These are documentation rules, not results from a new local ROS run.",
+      "The command already used in this walkthrough, ros2 topic info /tactile/array --verbose, is intended to inspect endpoint information in the environment where the example is running. Retain the node, endpoint role and policy values with the observation time. A policy copied from an old launch file is not evidence that the current endpoint used it."
+    ],
+    "table": {
+      "headers": [
+        "Publisher offers",
+        "Subscriber requests",
+        "Reliability compatible?"
+      ],
+      "rows": [
+        [
+          "Best effort",
+          "Best effort",
+          "Yes"
+        ],
+        [
+          "Best effort",
+          "Reliable",
+          "No"
+        ],
+        [
+          "Reliable",
+          "Best effort",
+          "Yes"
+        ],
+        [
+          "Reliable",
+          "Reliable",
+          "Yes"
+        ]
+      ]
+    },
+    "links": [
+      {
+        "label": "Official Lyrical QoS request-versus-offered rules and compatibility tables",
+        "href": "https://github.com/ros2/ros2_documentation/blob/lyrical/source/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.rst"
+      }
+    ]
+  },
+  {
+    "id": "qos-result-scope",
+    "heading": "Keep connection compatibility separate from data quality",
+    "body": [
+      "The table tests reliability compatibility only. All policies that affect compatibility must agree; compatible reliability with incompatible durability can still prevent a connection. Record the complete relevant profile and investigate the reported mismatch instead of changing one setting until messages happen to appear.",
+      "A useful review record has the topic, message type, publisher identity, subscriber identity, offered policy, requested policy, observed symptom and the next check. For example, a best-effort publisher paired with a reliable subscriber has a documented reliability mismatch. Correcting that pairing would address that mismatch; it would not establish that messages were recorded, that every sample arrived, or that the tactile values were calibrated.",
+      "Keep three outcomes distinct in the handover: the source declares a policy; an actual endpoint reports a policy; and an observed run delivers the intended messages. This update supplies the comparison method and official source. It adds no local launch, recording, replay, latency measurement or hardware validation."
+    ],
+    "links": [
+      {
+        "label": "Return to the guide’s recorded verification scope",
+        "href": "/guides/ros2-tactile-sensing#verification-ladder"
+      }
+    ]
+  }
+]);
+ros2Tutorial.updated = '2026-12-04';
+ros2Tutorial.revisionNote += " December 4, 2026: added endpoint QoS compatibility review based on official Lyrical documentation; no new ROS execution.";

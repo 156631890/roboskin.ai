@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-04",
+  "reviewMode": "automated",
+  "publicationAuthority": "用户持续授权全部自有站自动审稿、修正和上线。",
+  "baseCommit": "b306eaa5942482a281220bdf4580099cba64c3b0",
+  "rollbackDeployment": "dpl_FbVzh8SvKaLyS4NF84LXk52MXdK2",
+  "articles": [
+    {
+      "url": "https://roboskin.ai/guides/ros2-tactile-sensing",
+      "title": "ROS 2 tactile sensing: from synthetic messages to replay",
+      "changeType": "substantive_update",
+      "languageVariant": false,
+      "reviewMode": "automated",
+      "stage": "prepublication_passed",
+      "checks": {
+        "readerTaskAndUsefulness": "逐篇核对来源与最终全文，保持原主题；新增可执行的步骤、对照或边界。",
+        "factsAndUnits": "重要主张对应现站/官方来源；新算例标明假设并复算，未补造规格或测试。",
+        "scopeAndDuplication": "与现文及直接相关页对照，不以仅改日期计数；译文合计一个主题。",
+        "finalPage": "最终HTML、canonical、索引指令、schema、日期、内链与桌面/手机/NoJS通过。",
+        "businessPath": "原业务入口可达；未发真实询盘、邮件、付款或AI调用。"
+      },
+      "sourceReview": {
+        "id": "roboskin.ai::ros2-tactile-sensing",
+        "domain": "roboskin.ai",
+        "url": "https://roboskin.ai/guides/ros2-tactile-sensing",
+        "current_title": "ROS 2 Tactile Sensing: Publish, Inspect, Record & Replay",
+        "source_file": "E:\\CodexWork\\weekly-seo-20261204\\roboskin.ai\\src\\content\\programming-pages.ts",
+        "operation": "append_substantive_sections_to_existing_article",
+        "insertion_anchor": "ros2Tutorial.sections在troubleshooting之前插入；不得放进其他ProgrammingPage对象",
+        "format": "ProgrammingPage.sections array",
+        "metadata_action": "保留现有title/description/intro与历史verification；不把文档审查写成软件或硬件运行成功。",
+        "date_changes": "对象updated和revisionNote同步，保留published及历史verification；ProgrammingArticle显示时间，seo-topic生成TechArticle dateModified，sitemap读page.updated。",
+        "checks": [
+          "npm run lint",
+          "npm test",
+          "npm run build",
+          "npm run verify:export",
+          "npm run audit:links"
+        ],
+        "source_basis": [
+          {
+            "url": "https://github.com/ros2/ros2_documentation/blob/lyrical/source/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.rst",
+            "checked": "2026-12-04",
+            "method": "Read current official raw RST; HTTP 200; reviewed offered/requested reliability matrix and all-policy compatibility condition"
+          }
+        ],
+        "implementation_notes": [
+          "updated改2026-12-04；revisionNote追加本次QoS文档复核与未运行ROS的范围，不覆盖原9/16、11/3、11/19记录。"
+        ],
+        "content_by_language": {
+          "en": [
+            {
+              "id": "endpoint-qos-review",
+              "heading": "Check the offered and requested QoS separately",
+              "body": [
+                "When a topic exists but an expected subscriber receives nothing, record the publisher’s offered policies and the subscriber’s requested policies before treating the problem as invalid tactile data. ROS 2 uses a request-versus-offered compatibility model. The official Lyrical documentation gives the reliability combinations below. These are documentation rules, not results from a new local ROS run.",
+                "The command already used in this walkthrough, ros2 topic info /tactile/array --verbose, is intended to inspect endpoint information in the environment where the example is running. Retain the node, endpoint role and policy values with the observation time. A policy copied from an old launch file is not evidence that the current endpoint used it."
+              ],
+              "table": {
+                "headers": [
+                  "Publisher offers",
+                  "Subscriber requests",
+                  "Reliability compatible?"
+                ],
+                "rows": [
+                  [
+                    "Best effort",
+                    "Best effort",
+                    "Yes"
+                  ],
+                  [
+                    "Best effort",
+                    "Reliable",
+                    "No"
+                  ],
+                  [
+                    "Reliable",
+                    "Best effort",
+                    "Yes"
+                  ],
+                  [
+                    "Reliable",
+                    "Reliable",
+                    "Yes"
+                  ]
+                ]
+              },
+              "links": [
+                {
+                  "label": "Official Lyrical QoS request-versus-offered rules and compatibility tables",
+                  "href": "https://github.com/ros2/ros2_documentation/blob/lyrical/source/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.rst"
+                }
+              ]
+            },
+            {
+              "id": "qos-result-scope",
+              "heading": "Keep connection compatibility separate from data quality",
+              "body": [
+                "The table tests reliability compatibility only. All policies that affect compatibility must agree; compatible reliability with incompatible durability can still prevent a connection. Record the complete relevant profile and investigate the reported mismatch instead of changing one setting until messages happen to appear.",
+                "A useful review record has the topic, message type, publisher identity, subscriber identity, offered policy, requested policy, observed symptom and the next check. For example, a best-effort publisher paired with a reliable subscriber has a documented reliability mismatch. Correcting that pairing would address that mismatch; it would not establish that messages were recorded, that every sample arrived, or that the tactile values were calibrated.",
+                "Keep three outcomes distinct in the handover: the source declares a policy; an actual endpoint reports a policy; and an observed run delivers the intended messages. This update supplies the comparison method and official source. It adds no local launch, recording, replay, latency measurement or hardware validation."
+              ],
+              "links": [
+                {
+                  "label": "Return to the guide’s recorded verification scope",
+                  "href": "/guides/ros2-tactile-sensing#verification-ladder"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_status": "complete_increment_ready_for_automated_review",
+        "target_modified_date": "2026-12-04",
+        "source_sha256_at_draft_check": "a40a891349c2a0ef47ffc49d4589d701d79de422cc7821f42b752ed610ed7add"
+      },
+      "sources": [
+        "https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html",
+        "https://github.com/ros2/ros2_documentation/blob/lyrical/source/Get-Started/Installation/Ubuntu-Install-Debs.rst",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit/actions/runs/32648006098",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit/tree/7bf81d2575e3ef4b62034f4771daf948033b4d76/src",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit/blob/7bf81d2575e3ef4b62034f4771daf948033b4d76/docs/message-contract.md",
+        "https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit/blob/7bf81d2575e3ef4b62034f4771daf948033b4d76/tests/test_contract.py",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit/blob/7bf81d2575e3ef4b62034f4771daf948033b4d76/src/roboskin_tactile_demo/roboskin_tactile_demo/synthetic_publisher.py",
+        "https://github.com/ros2/ros2_documentation/blob/lyrical/source/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.rst",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit/blob/7bf81d2575e3ef4b62034f4771daf948033b4d76/docs/message-contract.md",
+        "https://github.com/ros2/ros2_documentation/blob/lyrical/source/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.rst",
+        "https://github.com/MilanAmighi/Hands-on-tutorial-on-3D-tactile-sensor-integration-in-robotic-fingers",
+        "https://mech.vub.ac.be/multibody/ICRA_conference_workshop.htm",
+        "https://docs.ros.org/en/rolling/p/message_filters/doc/index.html",
+        "https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Quality-of-Service-Settings.html",
+        "https://github.com/ros2/ros2_documentation/blob/lyrical/source/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.rst",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit",
+        "https://github.com/MilanAmighi/Hands-on-tutorial-on-3D-tactile-sensor-integration-in-robotic-fingers",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit/tree/7bf81d2575e3ef4b62034f4771daf948033b4d76",
+        "https://github.com/roboskin-ai/ros2-tactile-starter-kit/actions/runs/32648006098",
+        "https://wa.me/8615755596955",
+        "https://www.aitoolzdir.com",
+        "https://fazier.com"
+      ],
+      "snapshot": "E:\\CodexWork\\weekly-seo-20261204\\pending-verification\\roboskin.ai-guides-ros2-tactile-sensing-local.html",
+      "sha256": "ae70e3b2782e1ee8d48c2b338a9ede520036d930304d8f6b4476fbb65ae4c3dc",
+      "technicalEvidence": "E:\\CodexWork\\weekly-seo-20261204\\pending-verification\\pending-local.json"
+    },
+    {
+      "url": "https://roboskin.ai/guides/lerobot-dataset-format",
+      "title": "LeRobot Dataset Format Explained: Episodes, Timestamps and Validation",
+      "changeType": "substantive_update",
+      "languageVariant": false,
+      "reviewMode": "automated",
+      "stage": "prepublication_passed",
+      "checks": {
+        "readerTaskAndUsefulness": "逐篇核对来源与最终全文，保持原主题；新增可执行的步骤、对照或边界。",
+        "factsAndUnits": "重要主张对应现站/官方来源；新算例标明假设并复算，未补造规格或测试。",
+        "scopeAndDuplication": "与现文及直接相关页对照，不以仅改日期计数；译文合计一个主题。",
+        "finalPage": "最终HTML、canonical、索引指令、schema、日期、内链与桌面/手机/NoJS通过。",
+        "businessPath": "原业务入口可达；未发真实询盘、邮件、付款或AI调用。"
+      },
+      "sourceReview": {
+        "id": "roboskin.ai::lerobot-dataset-format",
+        "domain": "roboskin.ai",
+        "url": "https://roboskin.ai/guides/lerobot-dataset-format",
+        "current_title": "LeRobot Dataset Format Explained: Episodes, Timestamps and Validation",
+        "source_file": "E:\\CodexWork\\weekly-seo-20261204\\roboskin.ai\\src\\content\\engineering-pages.ts",
+        "operation": "append_substantive_sections_to_existing_article",
+        "insertion_anchor": "lerobotTutorial.sections在public-episode之后或checks之前追加，保留所有原下载和complete-code路由",
+        "format": "ProgrammingPage.sections array",
+        "metadata_action": "保留现有title/description/intro与历史verification；不把文档审查写成软件或硬件运行成功。",
+        "date_changes": "对象updated和revisionNote同步，保留published及历史verification；ProgrammingArticle显示时间，seo-topic生成TechArticle dateModified，sitemap读page.updated。",
+        "checks": [
+          "npm run lint",
+          "npm test",
+          "npm run build",
+          "npm run verify:export",
+          "npm run audit:links"
+        ],
+        "source_basis": [
+          {
+            "url": "https://huggingface.co/docs/lerobot/lerobot-dataset-v3",
+            "checked": "2026-12-04",
+            "method": "HTTP 200; current documentation describes multiple episodes per file and metadata"
+          },
+          "现文保留的445行/episode0验证范围及共享分片限制"
+        ],
+        "implementation_notes": [
+          "updated改2026-12-04，revisionNote只追加单episode/共享分片审稿方法；保留旧实测日期与版本。"
+        ],
+        "content_by_language": {
+          "en": [
+            {
+              "id": "episode-shard-scope",
+              "heading": "Separate the selected episode from the files that contain it",
+              "body": [
+                "LeRobot v3 can store multiple episodes in shared data or video files. A file that was downloaded successfully and an episode that was checked successfully are therefore different units of evidence. Record the dataset revision, selected episodes and exact source files before interpreting a validation report. Do not assume that a filename corresponds to only one episode.",
+                "Consider a fictional numeric example with two episodes of three rows each in one six-row file. If a check selects episode 0 and examines three rows, its passing result covers those three selected rows and the conditions actually tested. It does not establish that the other three rows passed, that both episodes have correct labels, or that any accompanying video decodes. The numbers illustrate scope; they are not a new LeRobot execution or a result from the public episode linked above."
+              ],
+              "table": {
+                "headers": [
+                  "Record",
+                  "What to retain",
+                  "What it does not prove"
+                ],
+                "rows": [
+                  [
+                    "Source identity",
+                    "Dataset repository, revision and files actually read",
+                    "That unselected files have the same quality"
+                  ],
+                  [
+                    "Selected scope",
+                    "Episode identifiers and the rows or time range examined",
+                    "That the whole shared file was checked"
+                  ],
+                  [
+                    "Check result",
+                    "Checker version, settings and retained report",
+                    "Physical synchronization, sensor calibration or policy readiness"
+                  ],
+                  [
+                    "Derived output",
+                    "Output files and the filtering or conversion applied",
+                    "That the source report also covers the transformed data"
+                  ]
+                ]
+              },
+              "links": [
+                {
+                  "label": "Official LeRobotDataset v3 storage and metadata documentation",
+                  "href": "https://huggingface.co/docs/lerobot/lerobot-dataset-v3"
+                }
+              ]
+            },
+            {
+              "id": "derived-data-scope",
+              "heading": "Keep a derived dataset tied to its own review",
+              "body": [
+                "When extracting episodes, filtering rows or changing features, preserve the original source and write the derived output separately. Keep a small review manifest with the source revision, selection, transformation version and output identity. This manifest is an editorial tracking suggestion, not an additional required field in the LeRobot format.",
+                "If the transformation changes row counts, episode boundaries or timestamps, state how those changes were produced and rerun the relevant checks on the resulting data. A checksum can identify file bytes; it does not establish correct units, meaningful actions or physically synchronized sensors. Likewise, a preserved source report does not automatically validate new output files.",
+                "For the historical public-sample exercise on this page, keep its pinned dataset, selected episode and reported limitations attached to the result. This addition does not rerun that exercise or expand its 445-row evidence to every episode in the shared shards. Use the actual source metadata and the chosen loader version to identify the relevant boundaries."
+              ],
+              "links": [
+                {
+                  "label": "Read the retained historical public-episode report",
+                  "href": "/tutorials/lerobot-public-sample/reference-verification.json"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_status": "complete_increment_ready_for_automated_review",
+        "target_modified_date": "2026-12-04",
+        "source_sha256_at_draft_check": "bc0d314fee25a05070131372417a4a1dce4d9a8f0281369be3eac92765d4df8c"
+      },
+      "sources": [
+        "https://huggingface.co/docs/lerobot/lerobot-dataset-v3",
+        "https://github.com/huggingface/lerobot/blob/89236ea0f4f81a81ca566081e20dd1ff5f823cbe/src/lerobot/datasets/utils.py",
+        "https://github.com/huggingface/lerobot/blob/89236ea0f4f81a81ca566081e20dd1ff5f823cbe/src/lerobot/datasets/dataset_metadata.py",
+        "https://github.com/huggingface/lerobot/blob/89236ea0f4f81a81ca566081e20dd1ff5f823cbe/src/lerobot/datasets/dataset_writer.py",
+        "https://github.com/huggingface/lerobot/blob/v0.6.1/src/lerobot/datasets/dataset_reader.py",
+        "https://github.com/huggingface/lerobot/blob/v0.6.1/src/lerobot/datasets/lerobot_dataset.py",
+        "https://huggingface.co/spaces/lerobot/visualize_dataset",
+        "https://huggingface.co/spaces/lerobot/visualize_dataset?path=/lerobot/svla_so101_pickplace/episode_0",
+        "https://huggingface.co/docs/lerobot/main/using_dataset_tools#explore-a-dataset-in-the-browser",
+        "https://huggingface.co/docs/lerobot/v0.6.1/using_dataset_tools#dataset-visualization",
+        "https://huggingface.co/docs/lerobot/v0.6.1/installation",
+        "https://github.com/huggingface/lerobot/blob/v0.6.1/src/lerobot/scripts/lerobot_dataset_viz.py",
+        "https://huggingface.co/datasets/lerobot/koch_pick_place_1_lego/tree/afc0b3e54679cb8a94283fbab5a4ccf0d405f10b",
+        "https://github.com/s1g6r/rdq/blob/4dc7271c4d92ca89a767829c4018e0c15d4bb83b/CHANGELOG.md",
+        "https://github.com/s1g6r/rdq/blob/4dc7271c4d92ca89a767829c4018e0c15d4bb83b/docs/raw-video.md",
+        "https://github.com/s1g6r/rdq/blob/4dc7271c4d92ca89a767829c4018e0c15d4bb83b/docs/findings-2026-10.md",
+        "https://github.com/s1g6r/rdq/blob/354734491c6ad8cba37ba558e11b323bb9b8be03/rdq/expected.py",
+        "https://github.com/s1g6r/rdq/blob/4dc7271c4d92ca89a767829c4018e0c15d4bb83b/README.md",
+        "https://docs.astral.sh/uv/getting-started/installation/",
+        "https://pypi.org/project/lerobot/0.6.1/",
+        "https://huggingface.co/docs/lerobot/lerobot-dataset-v3",
+        "https://github.com/huggingface/lerobot/blob/89236ea0f4f81a81ca566081e20dd1ff5f823cbe/src/lerobot/datasets/dataset_reader.py",
+        "https://huggingface.co/docs/lerobot/lerobot-dataset-v3",
+        "https://huggingface.co/docs/lerobot/lerobot-dataset-v3",
+        "https://huggingface.co/docs/lerobot/v0.6.1/using_dataset_tools#dataset-visualization",
+        "https://github.com/huggingface/lerobot/blob/89236ea0f4f81a81ca566081e20dd1ff5f823cbe/src/lerobot/datasets/dataset_metadata.py",
+        "https://github.com/huggingface/lerobot/blob/89236ea0f4f81a81ca566081e20dd1ff5f823cbe/src/lerobot/datasets/utils.py",
+        "https://github.com/huggingface/lerobot/blob/89236ea0f4f81a81ca566081e20dd1ff5f823cbe/src/lerobot/datasets/dataset_writer.py",
+        "https://wa.me/8615755596955",
+        "https://www.aitoolzdir.com",
+        "https://fazier.com"
+      ],
+      "snapshot": "E:\\CodexWork\\weekly-seo-20261204\\pending-verification\\roboskin.ai-guides-lerobot-dataset-format-local.html",
+      "sha256": "88b04064afdfc416cc94b81b95f2f7ce666f38b35cf3eca255e8d35be7e49c93",
+      "technicalEvidence": "E:\\CodexWork\\weekly-seo-20261204\\pending-verification\\pending-local.json"
+    }
+  ],
+  "validationNotes": "lint通过；357项既有测试中9项因Windows CRLF读源正则失败，将隔离副本恢复Git原LF后相关4文件15测试全部通过。生产构建、静态导出、SEO和内链审核通过。QoS与LeRobot更新仅文档研究，保留历史实验日期与范围。",
+  "sourceHashes": {
+    "src/content/programming-pages.ts": "cc4b0efc3ee86343c847b282331ab4d89403328ef045eb94d593c7deaa34331e",
+    "src/content/engineering-pages.ts": "57e078d2eebe193e57c6855e95f0549adffb8597c9661a52755d10f9a2439e91"
+  }
+}
