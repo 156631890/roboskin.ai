@@ -825,7 +825,6 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: "Sensing, inference and evidence",
     intent: 'Definition and system map for tactile AI, touch data, Physical AI tactile feedback, and robot control queries.',
     updated: "2026-12-04",
-    revisionNote: "December 4, 2026: added a proposed grasp-stabilization protocol, matched baselines, synchronized episode requirements and version-specific world-model and VLA evidence. No robot or checkpoint test performed.",
     priority: 0.95,
     changeFrequency: 'weekly',
     schemaType: 'DefinedTerm',
