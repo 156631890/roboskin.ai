@@ -283,7 +283,7 @@ export default function Home() {
           <summary><span>05</span><h3>Short answers to common robot skin and tactile AI questions</h3><span className="contact-fold-icon" aria-hidden="true" /></summary>
           <div className="contact-fold-body"><DirectAnswerSection answers={homeRobotSkinFaq} /><Link href="/faq" className="contact-text-link">More questions & answers ↗</Link></div>
         </details>
-        <ResearchResourceActions context="home" />
+        <ResearchResourceActions />
         <div className="contact-editorial-note"><p>Independent research. Traceable sources. Clear limitations.</p><Link href="/editorial-policy">Our editorial standards ↗</Link><Link href="/contact?requestType=research">Submit research context ↗</Link></div>
       </section>
     </div>

@@ -76,7 +76,7 @@ export default function ResearchIndexPage() {
               <dd className="mt-1 text-xs uppercase text-[#8e98a8]">edition reviewed</dd>
             </div>
           </dl>
-          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#c8d1de]"><a className="underline" href="#newsletter">Weekly brief / signup status</a><Link className="underline" href="/reports/tactile-ai-robot-skin-landscape-2026">Free sample report</Link><Link className="underline" href="/research-services?source=research-index#inquiry">Discuss a research question</Link></p>
+          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#c8d1de]"><a className="underline" href="#newsletter">Weekly brief / signup status</a><Link className="underline" href="/reports/tactile-ai-robot-skin-landscape-2026">Free sample report</Link><Link className="underline" href="/research-services#inquiry">Discuss a research question</Link></p>
         </div>
       </section>
 
