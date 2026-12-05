@@ -1,0 +1,898 @@
+[
+  {
+    "document": "README.md",
+    "sourcePath": "scripts/check-seo-topic-pages.mjs",
+    "sourceLine": 62,
+    "kind": "code_literal",
+    "excerpt": "const readme = await read('README.md');"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "scripts/lib/working-paper-contract.mjs",
+    "sourceLine": 38,
+    "kind": "code_literal",
+    "excerpt": "for (const suffix of ['.pdf', '.tex', '.zip', '/README.md', '/manifest.json']) {"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "scripts/package-python-tactile.py",
+    "sourceLine": 6,
+    "kind": "code_literal",
+    "excerpt": "files = [\"README.md\", \"process_tactile.py\", \"generate_sample.py\", \"test_process_tactile.py\","
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "scripts/tutorial_bundle.py",
+    "sourceLine": 14,
+    "kind": "code_literal",
+    "excerpt": "'LICENSE-CODE.txt', 'LICENSE-DATA.txt', 'README.md',"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "scripts/tutorial_bundle.py",
+    "sourceLine": 26,
+    "kind": "code_literal",
+    "excerpt": "'LICENSE-CODE.txt', 'LICENSE-DATA.txt', 'README.md',"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/app/papers/interaction-as-the-interface/page.tsx",
+    "sourceLine": 111,
+    "kind": "code_literal",
+    "excerpt": "<div className=\"mt-5 flex flex-wrap gap-4 text-sm\"><Link href=\"/publications/interaction-as-the-interface/checks/2026-11-04.json\" className=\"text-accent underline underline-offset-4\">{\"Read the execution and checksum rec"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/aspire-setup.ts",
+    "sourceLine": 95,
+    "kind": "code_literal",
+    "excerpt": "], links: [{label: 'Pinned README: coding-agent packaging and execution warning', href: `${tree}/README.md`}]},"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/aspire-setup.ts",
+    "sourceLine": 118,
+    "kind": "code_literal",
+    "excerpt": "{label: 'Versioned README, claims and code-execution boundary', href: `${tree}/README.md`},"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/engineering-pages.ts",
+    "sourceLine": 153,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Read the field contract and limitations', href: `${lr}/README.md`, download: true },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/engineering-pages.ts",
+    "sourceLine": 201,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Pinned rdq scope and unsupported features', href: 'https://github.com/s1g6r/rdq/blob/4dc7271c4d92ca89a767829c4018e0c15d4bb83b/README.md' },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/engineering-pages.ts",
+    "sourceLine": 216,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Read dependencies, field meanings and licenses', href: '/tutorials/lerobot-loader/README.md', download: true },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/engineering-pages.ts",
+    "sourceLine": 298,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Download field dictionary and recording instructions', href: `${cal}/README.md`, download: true },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/optical-tactile-guides.ts",
+    "sourceLine": 9,
+    "kind": "code_literal",
+    "excerpt": "href: 'https://github.com/gelsightinc/gsrobotics/blob/321d6a22da64529138ff10237335038fd8c5189f/README.md#frequently-asked-questions',"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/optical-tactile-guides.ts",
+    "sourceLine": 161,
+    "kind": "code_literal",
+    "excerpt": "\"href\": \"https://github.com/gelsightinc/gsrobotics/blob/321d6a22da64529138ff10237335038fd8c5189f/README.md#frequently-asked-questions\""
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/programming-pages.ts",
+    "sourceLine": 429,
+    "kind": "code_literal",
+    "excerpt": "links: [{ label: 'Download the behavior tests', href: `${download}/test_process_tactile.py`, download: true }, { label: 'Code license: Apache-2.0', href: `${download}/LICENSE.txt`, download: true }, { label: 'Synthetic d"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/sensor-comparison-pages.ts",
+    "sourceLine": 124,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'GelSight Mini official FAQ, questions 5, 17, 23 and 26 (pinned source)', href: 'https://github.com/gelsightinc/gsrobotics/blob/321d6a22da64529138ff10237335038fd8c5189f/README.md' },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/seo-topic-pages.ts",
+    "sourceLine": 518,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Pinned REKI setup, release status and server warning', href: 'https://github.com/kyutai-labs/reki/blob/12dd1e24acfc01c817e03ecd43f37cc5f9f6b2d1/README.md' },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/seo-topic-pages.ts",
+    "sourceLine": 5257,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'GelSight Mini official FAQ: derived outputs and accuracy scope', href: 'https://github.com/gelsightinc/gsrobotics/blob/321d6a22da64529138ff10237335038fd8c5189f/README.md' },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/content/working-papers.ts",
+    "sourceLine": 17,
+    "kind": "code_literal",
+    "excerpt": "readme: `${releasePath}/README.md`,"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/blog-data.ts",
+    "sourceLine": 342,
+    "kind": "code_literal",
+    "excerpt": "The acquisition table is not a compatibility guarantee for every published board. The reviewed repository lists a 60-pin board for up to 30 rows by 30 columns, and a stacked 30-pin pair for up to 15 by 15. The paper's fa"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/blog-data.ts",
+    "sourceLine": 375,
+    "kind": "code_literal",
+    "excerpt": "We inspected repository commit **e21a8ae** (the source links below pin the full version) on October 24. It includes a Python package, firmware, hardware design files, examples and tests. Its README notes that some tests "
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/blog-data.ts",
+    "sourceLine": 2144,
+    "kind": "code_literal",
+    "excerpt": "- [Pinned Hugging Face dataset-card revision fd2793a](https://huggingface.co/datasets/Arthur12137/SoftVTBench/blob/fd2793a19310b5ba4ac6518f9a17ff43d56f6651/README.md)"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/dataset-evidence.mjs",
+    "sourceLine": 21,
+    "kind": "code_literal",
+    "excerpt": "dataLicenseUrl: 'https://huggingface.co/datasets/dexsuite/lift_franka_franka_umi_tacticle_scripted/blob/f4be6e95af40843da39cd5a88d8bd736393dd59c/README.md',"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/dataset-evidence.mjs",
+    "sourceLine": 380,
+    "kind": "code_literal",
+    "excerpt": "\"publicFileScale\": \"10 paths in the pinned TVL-revise host manifest: 8 split-archive parts, README.md and .gitattributes. Images, frames and bytes were not independently recounted.\","
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/dataset-evidence.mjs",
+    "sourceLine": 390,
+    "kind": "code_literal",
+    "excerpt": "\"https://github.com/Max-Fu/tvl/blob/f489503d829be1eec1f800070cdbec02aede4246/README.md#improved-version-available\","
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 488,
+    "kind": "code_literal",
+    "excerpt": "{ title: 'Pinned scripted Lift tactile dataset card', url: 'https://huggingface.co/datasets/dexsuite/lift_franka_franka_umi_tacticle_scripted/blob/f4be6e95af40843da39cd5a88d8bd736393dd59c/README.md' },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 512,
+    "kind": "code_literal",
+    "excerpt": "Its [card](https://huggingface.co/datasets/dexsuite/lift_franka_franka_umi_tacticle_scripted/blob/f4be6e95af40843da39cd5a88d8bd736393dd59c/README.md) describes scripted successful Lift demonstrations with a Franka arm an"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 948,
+    "kind": "code_literal",
+    "excerpt": "The [versioned dataset guide](https://github.com/SNU-PI/HumanoidToolBench/blob/3fec9bd36933a1648ff7f95468c983f3452243a0/data/README.md) additionally distinguishes the raw 43-joint simulation observation and a 35-value ha"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 4377,
+    "kind": "code_literal",
+    "excerpt": "The public package makes two relevant distinctions in its [pinned documentation](https://github.com/copre-arm/copre/blob/e6449cdd9b217886f08b71529136b3827b3dda0d/README.md): an alarm can clear during continued contact, a"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 4841,
+    "kind": "code_literal",
+    "excerpt": "{ title: 'Cartesian Hand hardware guide and bill of materials', url: 'https://github.com/generalroboticslab/Cartesian_Hand/blob/83b738e8c7bf3b74e08e36250492d774aa432324/hardware/README.md' },"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 4887,
+    "kind": "code_literal",
+    "excerpt": "| Inspect software and installation | [Control-stack README](https://github.com/generalroboticslab/Cartesian_Hand/blob/83b738e8c7bf3b74e08e36250492d774aa432324/README.md) | Linux, Python and native build requirements; ha"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 4888,
+    "kind": "code_literal",
+    "excerpt": "| Find parts and assembly instructions | [Hardware guide and bill of materials](https://github.com/generalroboticslab/Cartesian_Hand/blob/83b738e8c7bf3b74e08e36250492d774aa432324/hardware/README.md) | Required tools, pri"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 4984,
+    "kind": "code_literal",
+    "excerpt": "Two 224-by-224 images can encode different frequency ranges, histories, amplitude windows and mechanical responses. A policy expects the representation it learned, not merely the same tensor dimensions. The public [imple"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 5085,
+    "kind": "code_literal",
+    "excerpt": "The current [pinned README](https://github.com/E-Kovtun/tactile/blob/ffb4db04080d98ff6b61dad04ba0bc0a49f8bd28/README.md) now documents a separate, revised DECO training recipe. It reports action RMSE 0.43880 ± 0.00185 ag"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 5410,
+    "kind": "code_literal",
+    "excerpt": "RoboSkin inspected repository revision \\`fc0684bdb3f325ab1586fc6df987c15839f08733\\` on September 21. The [README](https://github.com/INRoL/crisp/blob/fc0684bdb3f325ab1586fc6df987c15839f08733/README.md) identifies two ass"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/news-data.ts",
+    "sourceLine": 5609,
+    "kind": "code_literal",
+    "excerpt": "On September 20, RoboSkin verified a public, ungated [Hugging Face file listing](https://huggingface.co/datasets/chuqiaoLyu/Xspark-HumanTouch/tree/81822a10cac5def2638db546eaeced581d71a8b5) containing Parquet, video and m"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "src/lib/tactile-datasets.ts",
+    "sourceLine": 50,
+    "kind": "code_literal",
+    "excerpt": "licenseUrl: 'https://huggingface.co/datasets/dexsuite/lift_franka_franka_umi_tacticle_scripted/blob/f4be6e95af40843da39cd5a88d8bd736393dd59c/README.md',"
+  },
+  {
+    "document": "README.md",
+    "sourcePath": "tests/test_tutorial_bundle.py",
+    "sourceLine": 61,
+    "kind": "code_literal",
+    "excerpt": "link = project/'README.md'"
+  },
+  {
+    "document": "docs/operations/research-operations.md",
+    "sourcePath": "scripts/audit-research-operations.mjs",
+    "sourceLine": 82,
+    "kind": "code_literal",
+    "excerpt": "console.error('Research operations audit unavailable. Use --public [--expected-commit SHA] or --database [--weeks 1-13]; see docs/operations/research-operations.md.');"
+  },
+  {
+    "document": "docs/outreach-batch-01.md",
+    "sourcePath": "tests/growth-operations.test.mjs",
+    "sourceLine": 68,
+    "kind": "code_literal",
+    "excerpt": "read('docs/outreach-batch-01.md'),"
+  },
+  {
+    "document": "docs/paid-reports.md",
+    "sourcePath": "scripts/reports.mjs",
+    "sourceLine": 13,
+    "kind": "code_literal",
+    "excerpt": "if (!config.ready) throw new Error('Configure the server settings described in docs/paid-reports.md first.');"
+  },
+  {
+    "document": "docs/seo-webmaster-checklist.md",
+    "sourcePath": "tests/seo-geo-expansion.test.mjs",
+    "sourceLine": 36,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo-webmaster-checklist.md'),"
+  },
+  {
+    "document": "docs/seo/indexing-submission-log.md",
+    "sourcePath": "tests/robotics-growth-cluster.test.mjs",
+    "sourceLine": 22,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/indexing-submission-log.md'),"
+  },
+  {
+    "document": "docs/seo/indexing-submission-log.md",
+    "sourcePath": "tests/seo-geo-expansion.test.mjs",
+    "sourceLine": 37,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/indexing-submission-log.md'),"
+  },
+  {
+    "document": "docs/seo/keyword-query-matrix.md",
+    "sourcePath": "tests/growth-plan.test.mjs",
+    "sourceLine": 105,
+    "kind": "code_literal",
+    "excerpt": "const matrix = await read('docs/seo/keyword-query-matrix.md');"
+  },
+  {
+    "document": "docs/seo/keyword-query-matrix.md",
+    "sourcePath": "tests/robotics-growth-cluster.test.mjs",
+    "sourceLine": 20,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/keyword-query-matrix.md'),"
+  },
+  {
+    "document": "docs/seo/keyword-query-matrix.md",
+    "sourcePath": "tests/robotics-intelligence-expansion.test.mjs",
+    "sourceLine": 36,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/keyword-query-matrix.md'),"
+  },
+  {
+    "document": "docs/seo/keyword-query-matrix.md",
+    "sourcePath": "tests/seo-geo-expansion.test.mjs",
+    "sourceLine": 38,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/keyword-query-matrix.md'),"
+  },
+  {
+    "document": "docs/seo/keyword-query-matrix.md",
+    "sourcePath": "tests/structured-tactile-databases.test.mjs",
+    "sourceLine": 42,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/keyword-query-matrix.md'),"
+  },
+  {
+    "document": "docs/seo/keyword-query-matrix.md",
+    "sourcePath": "tests/tactile-content-cluster.test.mjs",
+    "sourceLine": 22,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/keyword-query-matrix.md'),"
+  },
+  {
+    "document": "docs/seo/keyword-query-matrix.md",
+    "sourcePath": "tests/ui-readability-and-robot-learning.test.mjs",
+    "sourceLine": 39,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/keyword-query-matrix.md'),"
+  },
+  {
+    "document": "docs/seo/research-index-outreach.md",
+    "sourcePath": "tests/discovery-output.test.mjs",
+    "sourceLine": 209,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/research-index-outreach.md'),"
+  },
+  {
+    "document": "docs/seo/search-console-monitoring.md",
+    "sourcePath": "scripts/check-seo-topic-pages.mjs",
+    "sourceLine": 63,
+    "kind": "code_literal",
+    "excerpt": "const monitoringDoc = await read('docs/seo/search-console-monitoring.md');"
+  },
+  {
+    "document": "docs/seo/search-console-monitoring.md",
+    "sourcePath": "tests/discovery-output.test.mjs",
+    "sourceLine": 208,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/search-console-monitoring.md'),"
+  },
+  {
+    "document": "docs/seo/search-console-monitoring.md",
+    "sourcePath": "tests/research-news-structured-data.test.mjs",
+    "sourceLine": 189,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/search-console-monitoring.md'),"
+  },
+  {
+    "document": "docs/seo/search-console-monitoring.md",
+    "sourcePath": "tests/robotics-growth-cluster.test.mjs",
+    "sourceLine": 21,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/search-console-monitoring.md'),"
+  },
+  {
+    "document": "docs/seo/search-console-monitoring.md",
+    "sourcePath": "tests/robotics-intelligence-expansion.test.mjs",
+    "sourceLine": 37,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/search-console-monitoring.md'),"
+  },
+  {
+    "document": "docs/seo/search-console-monitoring.md",
+    "sourcePath": "tests/seo-geo-expansion.test.mjs",
+    "sourceLine": 39,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/search-console-monitoring.md'),"
+  },
+  {
+    "document": "docs/seo/search-console-monitoring.md",
+    "sourcePath": "tests/ui-readability-and-robot-learning.test.mjs",
+    "sourceLine": 40,
+    "kind": "code_literal",
+    "excerpt": "read('docs/seo/search-console-monitoring.md'),"
+  },
+  {
+    "document": "docs/seo/structure-20261030/gsc-tracking.md",
+    "sourcePath": "scripts/verify-structure-production.mjs",
+    "sourceLine": 22,
+    "kind": "code_literal",
+    "excerpt": "await appendFile('docs/seo/structure-20261030/gsc-tracking.md', `\\nProduction verified at ${new Date().toISOString()}. Commit: ${expected}. Deployment response: ${JSON.stringify(deployed)}.\\n`);"
+  },
+  {
+    "document": "public/crawler-robots.txt",
+    "sourcePath": "scripts/preview-export.mjs",
+    "sourceLine": 14,
+    "kind": "code_literal",
+    "excerpt": "const mapped = pathname === '/robots.txt' ? '/crawler-robots.txt' : pathname;"
+  },
+  {
+    "document": "public/crawler-robots.txt",
+    "sourcePath": "scripts/verify-export.mjs",
+    "sourceLine": 173,
+    "kind": "code_literal",
+    "excerpt": "if (crawlerRobotsRoute?.dest !== '/crawler-robots.txt'"
+  },
+  {
+    "document": "public/crawler-robots.txt",
+    "sourcePath": "scripts/verify-export.mjs",
+    "sourceLine": 187,
+    "kind": "code_literal",
+    "excerpt": "failures.push('/crawler-robots.txt: invalid crawler policy');"
+  },
+  {
+    "document": "public/crawler-robots.txt",
+    "sourcePath": "tests/discovery-output.test.mjs",
+    "sourceLine": 49,
+    "kind": "code_literal",
+    "excerpt": "read('public/crawler-robots.txt'),"
+  },
+  {
+    "document": "public/crawler-robots.txt",
+    "sourcePath": "tests/discovery-output.test.mjs",
+    "sourceLine": 103,
+    "kind": "code_literal",
+    "excerpt": "read('public/crawler-robots.txt'),"
+  },
+  {
+    "document": "public/crawler-robots.txt",
+    "sourcePath": "tests/discovery-output.test.mjs",
+    "sourceLine": 116,
+    "kind": "code_literal",
+    "excerpt": "assert.equal(route?.dest, '/crawler-robots.txt');"
+  },
+  {
+    "document": "public/crawler-robots.txt",
+    "sourcePath": "tests/seo-geo.test.mjs",
+    "sourceLine": 15,
+    "kind": "code_literal",
+    "excerpt": "read('public/crawler-robots.txt'),"
+  },
+  {
+    "document": "public/indexnow-key.txt",
+    "sourcePath": "scripts/configure-indexnow.mjs",
+    "sourceLine": 4,
+    "kind": "code_literal",
+    "excerpt": "const keyFile = new URL('../public/indexnow-key.txt', import.meta.url);"
+  },
+  {
+    "document": "public/indexnow-key.txt",
+    "sourcePath": "scripts/configure-indexnow.mjs",
+    "sourceLine": 9,
+    "kind": "code_literal",
+    "excerpt": "console.log('Created public/indexnow-key.txt');"
+  },
+  {
+    "document": "public/indexnow-key.txt",
+    "sourcePath": "scripts/configure-indexnow.mjs",
+    "sourceLine": 11,
+    "kind": "code_literal",
+    "excerpt": "console.log('Reused existing public/indexnow-key.txt');"
+  },
+  {
+    "document": "public/indexnow-key.txt",
+    "sourcePath": "scripts/submit-indexnow.mjs",
+    "sourceLine": 39,
+    "kind": "code_literal",
+    "excerpt": "const key = (await readFile(new URL('../public/indexnow-key.txt', import.meta.url), 'utf8')).trim();"
+  },
+  {
+    "document": "public/indexnow-key.txt",
+    "sourcePath": "scripts/submit-indexnow.mjs",
+    "sourceLine": 66,
+    "kind": "code_literal",
+    "excerpt": "keyLocation: 'https://roboskin.ai/indexnow-key.txt',"
+  },
+  {
+    "document": "public/indexnow-key.txt",
+    "sourcePath": "scripts/verify-production.mjs",
+    "sourceLine": 29,
+    "kind": "code_literal",
+    "excerpt": "const expectedIndexNowKey = (await readFile(new URL('../public/indexnow-key.txt', import.meta.url), 'utf8')).trim();"
+  },
+  {
+    "document": "public/indexnow-key.txt",
+    "sourcePath": "scripts/verify-production.mjs",
+    "sourceLine": 190,
+    "kind": "code_literal",
+    "excerpt": "fetchOk('/indexnow-key.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/generate-agent-markdown.mjs",
+    "sourceLine": 155,
+    "kind": "code_literal",
+    "excerpt": "await writeFile(path.join(markdownRoot, '404.md'), 'Status: 404 Not Found\\n\\n# Page not found\\n\\n[Home](https://roboskin.ai/)\\n\\n[Public sitemap](https://roboskin.ai/sitemap.xml)\\n\\n[Machine-readable resource index](http"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-agent-markdown.mjs",
+    "sourceLine": 18,
+    "kind": "code_literal",
+    "excerpt": "for (const route of ['/sitemap.xml', '/llms.txt']) assert.ok(response.body.includes(`${canonicalOrigin}${route}`), `${pathname}: missing recovery link ${route}`);"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-export.mjs",
+    "sourceLine": 163,
+    "kind": "code_literal",
+    "excerpt": "if (!markdown.startsWith('Status: 404 Not Found') || !markdown.includes('/sitemap.xml') || !markdown.includes('/llms.txt')) {"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-export.mjs",
+    "sourceLine": 594,
+    "kind": "code_literal",
+    "excerpt": "if (!llmsCurated.includes(canonicalFor('/knowledge-graph.json'))) failures.push('/llms.txt: missing knowledge graph discovery URL');"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-export.mjs",
+    "sourceLine": 595,
+    "kind": "code_literal",
+    "excerpt": "if (!llmsCurated.includes(`${graph.counts?.knowledgeEntities} source-reviewed knowledge entities`)) failures.push('/llms.txt: knowledge-entity count differs from the graph');"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-export.mjs",
+    "sourceLine": 596,
+    "kind": "code_literal",
+    "excerpt": "if (!llmsCurated.includes(`${graph.counts?.sourceDocuments} deduplicated primary and official source records`)) failures.push('/llms.txt: source-record count differs from the graph');"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-production.mjs",
+    "sourceLine": 180,
+    "kind": "code_literal",
+    "excerpt": "fetchOk('/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-production.mjs",
+    "sourceLine": 196,
+    "kind": "code_literal",
+    "excerpt": "if (!(llmsResponse.headers.get('content-type') ?? '').includes('text/plain')) throw new Error('/llms.txt has an invalid content type');"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-production.mjs",
+    "sourceLine": 589,
+    "kind": "code_literal",
+    "excerpt": "if (!llms.includes(`${graph.counts.knowledgeEntities} source-reviewed knowledge entities`) || !llms.includes(`${graph.counts.sourceDocuments} deduplicated primary and official source records`) || !llms.includes(canonical"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-production.mjs",
+    "sourceLine": 694,
+    "kind": "code_literal",
+    "excerpt": "'/llms.txt',"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "scripts/verify-server-markdown.mjs",
+    "sourceLine": 51,
+    "kind": "code_literal",
+    "excerpt": "for (const route of ['/sitemap.xml', '/llms.txt', '/llms-full.txt', '/research-index', '/glossary']) {"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "src/app/layout.tsx",
+    "sourceLine": 73,
+    "kind": "code_literal",
+    "excerpt": "<link rel=\"describedby\" type=\"text/markdown\" href=\"/llms.txt\" />"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "src/app/not-found.tsx",
+    "sourceLine": 6,
+    "kind": "code_literal",
+    "excerpt": "{ href: '/llms.txt', label: 'LLM guide', detail: 'Compact machine-readable site guidance.' },"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "src/lib/llms-full.ts",
+    "sourceLine": 174,
+    "kind": "code_literal",
+    "excerpt": "`- Curated LLM guide: ${canonicalUrl('/llms.txt')}`,"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/agent-markdown-verification.test.mjs",
+    "sourceLine": 7,
+    "kind": "code_literal",
+    "excerpt": "const recovery = 'Status: 404 Not Found\\n\\n# Page not found\\n\\n[Map](https://roboskin.ai/sitemap.xml)\\n[Resources](https://roboskin.ai/llms.txt)';"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/agent-readiness.test.mjs",
+    "sourceLine": 89,
+    "kind": "code_literal",
+    "excerpt": "for (const route of ['/sitemap.xml', '/llms.txt', '/llms-full.txt', '/research-index', '/glossary']) {"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/agent-readiness.test.mjs",
+    "sourceLine": 151,
+    "kind": "code_literal",
+    "excerpt": "for (const route of ['/sitemap.xml', '/llms.txt', '/llms-full.txt', '/research-index', '/glossary']) {"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/ai-robotics-physical-ai.test.mjs",
+    "sourceLine": 12,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/ai-robotics-physical-ai.test.mjs",
+    "sourceLine": 77,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/discovery-output.test.mjs",
+    "sourceLine": 30,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/growth-next-actions.test.mjs",
+    "sourceLine": 53,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/growth-operations.test.mjs",
+    "sourceLine": 67,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/growth-plan.test.mjs",
+    "sourceLine": 44,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/llms-full.test.mjs",
+    "sourceLine": 7,
+    "kind": "code_literal",
+    "excerpt": "const llmsSource = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8');"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/research-index.test.mjs",
+    "sourceLine": 69,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/research-index.test.mjs",
+    "sourceLine": 110,
+    "kind": "code_literal",
+    "excerpt": "assert.ok((await read('public/llms.txt')).includes(edition.doiUrl));"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/research-news-structured-data.test.mjs",
+    "sourceLine": 152,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/research-news-structured-data.test.mjs",
+    "sourceLine": 188,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/research-robots.test.mjs",
+    "sourceLine": 117,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/research-services.test.mjs",
+    "sourceLine": 12,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/research-services.test.mjs",
+    "sourceLine": 58,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/robotics-growth-cluster.test.mjs",
+    "sourceLine": 19,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/robotics-intelligence-expansion.test.mjs",
+    "sourceLine": 35,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/robotics-intelligence-expansion.test.mjs",
+    "sourceLine": 67,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/robotics-intelligence-expansion.test.mjs",
+    "sourceLine": 98,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/seo-geo-expansion.test.mjs",
+    "sourceLine": 35,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/seo-geo.test.mjs",
+    "sourceLine": 23,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/seo-geo.test.mjs",
+    "sourceLine": 137,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/seo-geo.test.mjs",
+    "sourceLine": 159,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/site-health.test.mjs",
+    "sourceLine": 22,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/structured-tactile-databases.test.mjs",
+    "sourceLine": 41,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/tactile-content-cluster.test.mjs",
+    "sourceLine": 21,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/llms.txt",
+    "sourcePath": "tests/ui-readability-and-robot-learning.test.mjs",
+    "sourceLine": 36,
+    "kind": "code_literal",
+    "excerpt": "read('public/llms.txt'),"
+  },
+  {
+    "document": "public/publications/interaction-as-the-interface/v0.2/README.md",
+    "sourcePath": "src/app/papers/interaction-as-the-interface/page.tsx",
+    "sourceLine": 111,
+    "kind": "code_literal",
+    "excerpt": "<div className=\"mt-5 flex flex-wrap gap-4 text-sm\"><Link href=\"/publications/interaction-as-the-interface/checks/2026-11-04.json\" className=\"text-accent underline underline-offset-4\">{\"Read the execution and checksum rec"
+  },
+  {
+    "document": "public/resources/gelsight-digit-comparison-instructions.txt",
+    "sourcePath": "src/content/sensor-comparison-pages.ts",
+    "sourceLine": 111,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Read field definitions and comparison instructions', href: '/resources/gelsight-digit-comparison-instructions.txt' },"
+  },
+  {
+    "document": "public/resources/gelsight-digit-comparison-instructions.txt",
+    "sourcePath": "src/lib/google-analytics.mjs",
+    "sourceLine": 59,
+    "kind": "code_literal",
+    "excerpt": "['/resources/gelsight-digit-comparison-instructions.txt', ['gelsight-digit-instructions', 'resource_open']],"
+  },
+  {
+    "document": "public/resources/gelsight-digit-comparison-instructions.txt",
+    "sourcePath": "tests/google-analytics.test.mjs",
+    "sourceLine": 325,
+    "kind": "code_literal",
+    "excerpt": "['/resources/gelsight-digit-comparison-instructions.txt', 'gelsight-digit-instructions', 'resource_open'],"
+  },
+  {
+    "document": "public/resources/gelsight-digit-comparison-instructions.txt",
+    "sourcePath": "tests/referral-landing.test.mjs",
+    "sourceLine": 177,
+    "kind": "code_literal",
+    "excerpt": "['/resources/gelsight-digit-comparison-instructions.txt', 'gelsight-digit-instructions', 'open'],"
+  },
+  {
+    "document": "public/resources/robot-data/v2026.10.28/README.txt",
+    "sourcePath": "src/lib/google-analytics.mjs",
+    "sourceLine": 74,
+    "kind": "code_literal",
+    "excerpt": "['/resources/robot-data/v2026.10.28/README.txt', ['robot-data-instructions', 'resource_open']],"
+  },
+  {
+    "document": "public/resources/tactile-icl/v2026.10.28/README.txt",
+    "sourcePath": "scripts/build-evidence-resources.py",
+    "sourceLine": 131,
+    "kind": "code_literal",
+    "excerpt": "note = {Offline audit of two pinned Lift Bottle episodes; no policy or hardware evaluation. Versioned resources: https://roboskin.ai/resources/tactile-icl/v2026.10.28/README.txt}"
+  },
+  {
+    "document": "public/resources/tactile-icl/v2026.10.28/README.txt",
+    "sourcePath": "src/lib/google-analytics.mjs",
+    "sourceLine": 126,
+    "kind": "code_literal",
+    "excerpt": "['/resources/tactile-icl/v2026.10.28/README.txt', ['tactile-icl-instructions', 'resource_open']],"
+  },
+  {
+    "document": "public/tutorials/lerobot-loader/README.md",
+    "sourcePath": "src/content/engineering-pages.ts",
+    "sourceLine": 216,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Read dependencies, field meanings and licenses', href: '/tutorials/lerobot-loader/README.md', download: true },"
+  },
+  {
+    "document": "public/tutorials/lerobot-public-sample/README.txt",
+    "sourcePath": "src/content/engineering-pages.ts",
+    "sourceLine": 140,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Read download size, commands and limitations', href: '/tutorials/lerobot-public-sample/README.txt' },"
+  },
+  {
+    "document": "public/tutorials/tactile-selection/acceptance-record.md",
+    "sourcePath": "src/content/tactile-decision-depth.ts",
+    "sourceLine": 68,
+    "kind": "code_literal",
+    "excerpt": "{ label: 'Read the acceptance-record field instructions', href: '/tutorials/tactile-selection/acceptance-record.md', download: true },"
+  }
+]

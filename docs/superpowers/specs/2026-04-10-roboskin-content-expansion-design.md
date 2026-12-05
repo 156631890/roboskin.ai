@@ -4,8 +4,6 @@
 
 **Architecture:** Keep the current Next.js App Router structure and the existing dark, technical visual system. This work should extend the content model rather than introducing a new brand system. The site should remain product-led and engineering-first, but each major route needs deeper copy, clearer decision support, and more conversion-oriented detail. The implementation should centralize structured content in `src/content/site.ts` or a small set of adjacent content modules so new sections and pages can reuse the same source of truth.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Tailwind CSS 4
-
 ---
 
 ## Scope

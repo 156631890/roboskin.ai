@@ -6,8 +6,6 @@
 
 **Architecture:** This is a targeted evolution of existing Next.js Server Components, one small Client Component (`Navigation`), and shared Tailwind CSS classes. The implementation should refine global tokens/classes first, then update the homepage composition and shared homepage visual components without introducing new dependencies.
 
-**Tech Stack:** Next.js 15, React 19, Tailwind CSS 4, TypeScript, `next/font`, existing generated image assets.
-
 ---
 
 ## File Structure
@@ -154,8 +152,6 @@ In `src/app/globals.css`, keep the same CSS class names so existing pages contin
   --grid: color-mix(in srgb, var(--secondary) 7%, transparent);
 }
 ```
-
-Adjust `body::before` opacity from `0.2` to `0.13`, `body::after` opacity from `0.055` to `0.035`, and reduce the diagonal line strength from `rgba(0, 229, 255, 0.18)` to `rgba(0, 229, 255, 0.1)`.
 
 Add or update focus-visible rules:
 

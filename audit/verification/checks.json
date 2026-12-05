@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baselineCommit": "94c96e9054522e975c4d74f0db8161d873af065f",
+  "commonEnforcementCommit": "858e5ebdb84415b0ccb32baa3fd7645edf526464",
+  "environment": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "projectNodeRequirement": "22.x",
+    "remoteCiNode": "22",
+    "remoteCiStatus": "not_yet_observed"
+  },
+  "checks": [
+    {
+      "command": "npm test (original commit)",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/baseline-tests.log.gz",
+      "logSha256": "7da301170e230551b246206437ee7f1dbffccda5e96310e97f944c1a72b7253e",
+      "totals": {
+        "tests": 374,
+        "pass": 374,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "npm run lint (original commit)",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/baseline-lint.log.gz",
+      "logSha256": "a8436910b2425305a53e3d13e0d8cd2a6961ed225452866c9dd6aafa200dbf08"
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/final-tests.log.gz",
+      "logSha256": "d769c481891eb320b667b55da854346e157bbf4152decd10c07fdc498ad2f6dc",
+      "totals": {
+        "tests": 428,
+        "pass": 428,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "npm run lint",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/final-lint.log.gz",
+      "logSha256": "a8436910b2425305a53e3d13e0d8cd2a6961ed225452866c9dd6aafa200dbf08"
+    },
+    {
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/final-build.log.gz",
+      "logSha256": "58f0e54347677f0c3fb44bbbfc78353a9570ebca762efca90f61f70c86caf9da"
+    },
+    {
+      "command": "npm run verify:export",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/final-export.log.gz",
+      "logSha256": "bf59cd9c78e3eb4f45d1f74ad39c2969d99d2de7608b1c10d1c211f9523bafd6"
+    },
+    {
+      "command": "node scripts/verify-structure.mjs --batch 3",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/final-structure.log.gz",
+      "logSha256": "b10496b585086133bb8541edb46c5d9075019354eeb4535aa3d65eeaa59e9fb2"
+    },
+    {
+      "command": "ROBOSKIN_RUNTIME=server npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/final-server-build.log.gz",
+      "logSha256": "01f87f401f382468505b381c57fe32d32041c781fd935c93a232a20fd4b0e30c"
+    },
+    {
+      "command": "node scripts/verify-server-markdown.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/final-server-markdown.log.gz",
+      "logSha256": "6881fe2be5bcf59afebe7a6b869f9cf1081b34f01800f9e3036e2525606e084f"
+    },
+    {
+      "command": "node scripts/verify-not-found-server.mjs",
+      "status": "blocked_by_environment",
+      "exitCode": 1,
+      "logArtifact": "audit/verification/logs/final-server-not-found.log.gz",
+      "logSha256": "2031b53fb184129bf78761f1d71c2039088ffb739de51b48ee1f40da6b6aa491"
+    },
+    {
+      "command": "Same 404 assertions with explicit --hostname 127.0.0.1, changed in memory only",
+      "status": "passed_diagnostic",
+      "exitCode": 0,
+      "logArtifact": "audit/verification/logs/final-server-not-found-loopback.log.gz",
+      "logSha256": "311c6f9b78bdab9ae62b533e8aea8ef0dd9fdb5817d81e224baf71c0b50420a3"
+    },
+    {
+      "command": "node scripts/ablation/evaluate.mjs check-ready audit/ablation/preregistration.json",
+      "status": "expected_blocked",
+      "exitCode": 2,
+      "logArtifact": "audit/verification/logs/final-eval-readiness.log.gz",
+      "logSha256": "6f4e7459cddb189c25716dd905e16aa4874c474c8903856863c1e562d712cdf4"
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "conditionBaseline": "audit/ablation/condition-baseline.json",
+  "interpretation": {
+    "realSolverRuns": 0,
+    "realJudgeRuns": 0,
+    "engineeringChecksAreAblationScores": false,
+    "originalServer404Command": "Failed before responding because Next attempted network interface enumeration: uv_interface_addresses returned Unknown system error 1.",
+    "loopbackDiagnostic": "All three original 404 assertions passed when the existing check was executed with only an explicit loopback hostname added in memory. Repository verifier was not changed. This diagnostic does not erase the original environment failure.",
+    "readiness": "Exit 2 is the intentional refusal to run/score with unverified runtime, exposure and isolation, not an engineering test failure."
+  }
+}

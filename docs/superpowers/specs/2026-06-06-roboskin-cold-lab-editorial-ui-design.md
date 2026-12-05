@@ -39,7 +39,6 @@ Shape rules:
 
 Typography rules:
 
-- Keep the current `Space Grotesk` and `Geist Mono` stack.
 - Make display text stronger through scale, line-height, and spacing, not through new fonts.
 - Reduce uppercase eyebrow frequency.
 - Prefer sentence case section language unless a small technical label is justified.
