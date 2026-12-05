@@ -13,7 +13,6 @@ Improve RoboSkin.ai's crawlability, AI-answer readiness, buyer trust, and static
 - Make the contact flow safe for static export by avoiding reliance on `/api/contact` from the client unless an external public endpoint is configured.
 - Strengthen public content with evaluation criteria, data-flow explanation, fit criteria, and better CTA segmentation.
 - Remove public personal email exposure and emphasize domain contact addresses.
-- Re-enable production build enforcement for TypeScript and ESLint.
 
 ## Architecture
 

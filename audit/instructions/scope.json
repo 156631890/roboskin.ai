@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "94c96e9054522e975c4d74f0db8161d873af065f",
+  "description": "Audit scope, not instructions for a coding agent. Research evidence, public documentation, legal notices and operational records are inventoried without treating their contents as disposable prompts.",
+  "dedicatedInstructionFiles": ["CLAUDE.md"],
+  "historicalInstructionPrefixes": ["docs/superpowers/plans/", "docs/superpowers/specs/"],
+  "mixedGuidanceFiles": [
+    "docs/model-card-standard.md",
+    "docs/ga4.md",
+    "docs/research-resource-forms.md",
+    "docs/paid-reports.md",
+    "docs/operations/research-operations.md",
+    "docs/p1-tactile-ai-roadmap.md",
+    "docs/tactile-simulation-reserve-2026-09-16.md",
+    "docs/seo-webmaster-checklist.md",
+    "docs/seo/daily-robotics-research-protocol.md",
+    "docs/seo/geo-maintenance.md",
+    "docs/seo/search-led-content-loop.md",
+    "docs/seo/keyword-query-matrix.md",
+    "docs/seo/NEXT-OPTIMIZATION-HANDOFF.md",
+    "docs/seo/traffic-dashboard-guide.md"
+  ],
+  "manuallyReviewedFiles": [
+    "CLAUDE.md",
+    "docs/model-card-standard.md",
+    "docs/ga4.md",
+    "docs/research-resource-forms.md",
+    "docs/seo-webmaster-checklist.md",
+    "docs/seo/daily-robotics-research-protocol.md",
+    "docs/seo/geo-maintenance.md",
+    "docs/seo/search-led-content-loop.md"
+  ],
+  "classificationMeaning": {
+    "restates_code": "A code/configuration/contract description whose authority belongs in the referenced executable file. Drift is recorded explicitly; a stale claim must not be enforced as a new requirement.",
+    "mechanically_enforceable": "A syntactic, structural, type, artifact or behavioral contract that can be checked. Suggested check anchors are not automatically proof that an existing test fully covers the claim.",
+    "irreducible_judgment": "A semantic/editorial/design/business or contextual decision that a deterministic repository check cannot fully establish. This is a candidate for ablation, not a recommendation to retain it."
+  },
+  "limits": [
+    "Claim units are Markdown paragraphs, individual list/table items and complete fenced examples. Compound units can contain a mechanical component and residual semantic judgment.",
+    "Historical plans/specifications use transparent rule-assisted triage. They have not all been independently proven equivalent to current code.",
+    "File-read references identify concrete deletion dependencies, not instruction exposure. Transcripts are required to establish what a solver actually saw.",
+    "Public llms.txt, tutorial packages and licenses are website deliverables, not repository worker instructions.",
+    "An A/B/C bundle comparison cannot establish that each individual file has zero value."
+  ]
+}

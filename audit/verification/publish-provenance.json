@@ -1,0 +1,28 @@
+{
+  "kind": "github_api_publication_with_exact_tree_equivalence",
+  "reason": "Direct git push had no command-line GitHub credential. The connected GitHub Git Data API publishes the already verified file trees. Commit metadata differs; original experimental pins are preserved.",
+  "mappings": [
+    {
+      "localCommit": "9b3ff8126e48a80044f3344b9b68178fb5f933b9",
+      "publishedCommit": "28bf4793a16dfb1978821e0ca961a3493bb08d18",
+      "treeSha": "0f382e249355f86c84eee85f02d21f4b3e2b3b77",
+      "remoteTreeMatchedLocal": true
+    },
+    {
+      "localCommit": "858e5ebdb84415b0ccb32baa3fd7645edf526464",
+      "publishedCommit": "6977751a8f34cd019c1dab6d074be811102463e2",
+      "treeSha": "f2ff0ac542c1729da05d3e47a4eb27ddb57ae999",
+      "remoteTreeMatchedLocal": true
+    }
+  ],
+  "originalBaselineBundle": {
+    "path": "audit/ablation/common-code.bundle",
+    "sha256": "fb2f9a047ee6e468f5c6a9d5370d8f469ae4740c830784eb13b3ae52676bffbc",
+    "bytes": 18390,
+    "prerequisiteCommit": "94c96e9054522e975c4d74f0db8161d873af065f",
+    "ref": "refs/heads/ablation-common-baseline",
+    "tip": "858e5ebdb84415b0ccb32baa3fd7645edf526464"
+  },
+  "restoreOriginalPinsCommand": "git fetch audit/ablation/common-code.bundle refs/heads/ablation-common-baseline:refs/heads/ablation-common-baseline",
+  "constraint": "The bundle is evaluator-only and remains excluded from every solver snapshot under audit/. It contains only the two enforcement commits on top of the existing baseline, not solver transcripts or results."
+}

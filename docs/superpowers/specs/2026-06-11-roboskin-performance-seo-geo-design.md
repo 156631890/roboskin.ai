@@ -11,17 +11,13 @@ The work should make the existing site faster to render and easier for search en
 RoboSkin.ai is a static-export Next.js site:
 
 - `next.config.ts` uses `output: 'export'`.
-- `images.unoptimized` is enabled, so there is no runtime Next image optimizer.
-- Core SEO helpers already exist in `src/lib/seo.ts`.
 - Pages already use canonical URLs, Open Graph metadata, sitemap entries, robots rules, breadcrumbs, FAQ schema, and `llms.txt`.
 - `/physics-ai` is the canonical RoboSkin page for the `Physics AI` keyword variant while naturally covering `Physical AI`.
-- The project has local SEO tests, including `tests/seo-geo.test.mjs`.
 
 This means the next useful move is not a rewrite. It is a targeted pass on the critical rendering path and entity clarity.
 
 ## Non-Goals
 
-- Do not create `/physical-ai`.
 - Do not add keyword-stuffed pages or hidden text.
 - Do not invent customers, benchmarks, certifications, awards, or product availability claims.
 - Do not add dependencies.
@@ -89,7 +85,6 @@ Verification should include:
 - `npm run lint`
 - `npm run build`
 - Local route smoke checks for `/`, `/physics-ai`, `/research`, and `/contact`
-- Pattern checks confirming no `/physical-ai` route or link was introduced
 
 The existing `tests/seo-geo.test.mjs` has at least one stale assertion from the prior homepage UI polish. It should be updated to match current visible copy while still protecting SEO/GEO requirements.
 
@@ -108,8 +103,6 @@ Do not change unrelated pages unless a verification failure proves a narrow chan
 ## Acceptance Criteria
 
 - Homepage keeps the same user-facing route and content strategy.
-- `/physics-ai` remains the only Physics AI canonical route.
-- No `/physical-ai` route or internal link appears.
 - Non-first-viewport homepage images no longer use high-priority loading.
 - Below-the-fold homepage sections can be deferred by the browser without layout collapse.
 - `llms.txt` gives clear RoboSkin and Physics AI extraction guidance.

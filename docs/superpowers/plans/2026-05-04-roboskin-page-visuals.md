@@ -4,8 +4,6 @@
 
 **Goal:** Add generated images to RoboSkin.ai secondary page heroes.
 
-**Architecture:** Store final WebP assets in `public/generated/pages/`, centralize image metadata in `src/content/site.ts`, and render through `src/components/PageHeroVisual.tsx`.
-
 ---
 
 ### Task 1: Contract Test
@@ -13,10 +11,6 @@
 **Files:**
 - Create: `tests/page-visuals.test.mjs`
 
-- [ ] Assert the nine page-level WebP assets exist.
-- [ ] Assert `src/content/site.ts` exposes `pageVisuals`.
-- [ ] Assert `PageHeroVisual` uses `next/image`.
-- [ ] Assert target pages reference the correct visual key.
 - [ ] Run the focused test and confirm it fails before implementation.
 
 ### Task 2: Generate and Persist Assets
@@ -35,7 +29,6 @@
 - Modify: `src/content/site.ts`
 - Modify: target page files under `src/app/`
 
-- [ ] Add `PageVisual` type and `pageVisuals` metadata.
 - [ ] Render page hero visuals on products, solutions, applications, technology, resources, downloads, comparison, implementation, case-studies, about, contact, glossary, and FAQ.
 - [ ] Keep privacy and terms unchanged.
 

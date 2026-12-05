@@ -224,13 +224,7 @@ The fixed publication flow is:
 
 ## Code Boundaries
 
-Retain the current ownership boundaries:
-
-- `src/lib/seo.ts`: metadata, canonical URLs, and JSON-LD builders.
-- `src/lib/blog-data.ts`: research article content.
-- `src/lib/news-data.ts`: news content, including restored production articles.
-- `src/content/site.ts`: brand, navigation, contact, editorial team, and organization facts.
-- `src/app/sitemap.ts`: generated sitemap entries.
+Retain the current ownership boundaries.
 
 Add the minimum focused modules:
 

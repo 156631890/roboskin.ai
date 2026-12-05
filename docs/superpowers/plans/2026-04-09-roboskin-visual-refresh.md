@@ -6,8 +6,6 @@
 
 **Architecture:** Keep the current App Router structure and the PRD-driven page map, but shift the visual system into a small set of reusable tokens and layout primitives. The work should start at the theme layer, then move to reusable containers/cards/buttons, and finally update the page surfaces one by one so the whole site stays visually consistent while reducing neon, glow, and glass-heavy styling.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Tailwind CSS 4
-
 ---
 
 ### Task 1: Replace the neon theme with a neutral-led palette
@@ -17,20 +15,6 @@
 - Modify: `src/app/layout.tsx`
 
 - [ ] **Step 1: Define the new base tokens**
-
-```css
-:root {
-  --bg: #f6f4ef;
-  --bg-soft: #eeeae2;
-  --panel: #ffffff;
-  --panel-border: #d9d3c8;
-  --text: #111318;
-  --text-soft: #61656f;
-  --primary: #2e5bff;
-  --secondary: #0f766e;
-  --accent: #2e5bff;
-}
-```
 
 - [ ] **Step 2: Swap the global page background and grid treatment**
 

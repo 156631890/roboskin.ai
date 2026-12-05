@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "status": "blocked_before_model_execution",
+  "cliVersion": "0.172.0-alpha.2",
+  "realSolverRuns": 0,
+  "realJudgeRuns": 0,
+  "syscallTracing": "unavailable: PTRACE_TRACEME Operation not permitted",
+  "trials": [
+    {
+      "entrypoint": "fresh_cli",
+      "exitCode": 1,
+      "initialized": false,
+      "modelTurns": 0,
+      "stdoutBytes": 0,
+      "errorLines": [
+        "Error: failed to initialize in-process app-server client: Read-only file system (os error 30)"
+      ],
+      "stderrSha256": "a284fe42a3e1a92202637349a573730f285ea9c45e7c71c13b0bf27e6291ed3b"
+    },
+    {
+      "entrypoint": "stdio_app_server",
+      "exitCode": 1,
+      "initialized": false,
+      "modelTurns": 0,
+      "stdoutBytes": 0,
+      "errorLines": [
+        "Error: Read-only file system (os error 30)"
+      ],
+      "stderrSha256": "989ae02de7aa5a5435ff4a2fe9ae66dd8776287e671690b4c4ac505392fbd705"
+    }
+  ],
+  "interpretation": "Infrastructure startup errors are not task failures, zero scores, unread-document evidence, or an ablation result."
+}

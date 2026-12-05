@@ -44,21 +44,12 @@ The articles will cover:
 - ROS 2 Kilted distributions: https://docs.ros.org/en/kilted/Releases.html
 - ros2_control Kilted release notes: https://control.ros.org/kilted/doc/ros2_controllers/doc/release_notes.html
 
-## Architecture
-
-`src/lib/blog-data.ts` remains the source of truth for research content. It will expose article summaries and full content, plus source metadata.
-
-`src/app/research/page.tsx` will list the updated articles and link to each detail page. `src/app/research/[id]/page.tsx` will render the article content, metadata, breadcrumbs, and Article JSON-LD. Rendering stays static-export compatible through `generateStaticParams()`.
-
 ## Testing
 
 Add `tests/research-content.test.mjs` to verify:
 
-- Full article detail route exists.
-- Research page is not noindex.
 - `blog-data.ts` includes current topics and source URLs.
 - Unsupported terms such as fake patents, fake grants, and named partnerships are absent.
-- Article JSON-LD is wired for detail pages.
 
 ## Verification
 

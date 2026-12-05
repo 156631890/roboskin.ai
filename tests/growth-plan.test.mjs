@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { keywordAssignment, loadKeywordIntentContract } from '../scripts/lib/keyword-intent-contract.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -13,28 +14,28 @@ const priorityRoutes = [
   '/physical-ai-touch',
 ];
 
-const strategicKeywords = [
-  'robot skin',
-  'tactile AI',
-  'humanoid robot skin',
-  'robotic skin',
-  'robot tactile sensing',
-  'tactile sensing robotics',
-  'tactile sensors for robots',
-  'tactile sensor robot hand',
-  'humanoid tactile sensing',
-  'electronic skin robotics',
-  'robot e-skin',
-  'artificial skin for robots',
-  'tactile manipulation',
-  'visuo-tactile manipulation',
-  'tactile dataset robotics',
-  'tactile benchmark robotics',
-  'whole body tactile sensing',
-  'soft tactile sensor',
-  'tactile foundation model',
-  'Physical AI tactile sensing',
-];
+const strategicOwners = {
+  'robot skin': '/robot-skin',
+  'tactile AI': '/tactile-ai',
+  'humanoid robot skin': '/humanoid-robot-skin',
+  'robotic skin': '/robot-skin',
+  'robot tactile sensing': '/tactile-ai',
+  'tactile sensing robotics': '/tactile-ai',
+  'tactile sensors for robots': '/sensors',
+  'tactile sensor robot hand': '/applications/robot-hand-tactile-sensor',
+  'humanoid tactile sensing': '/humanoid-robot-skin',
+  'electronic skin robotics': '/e-skin',
+  'robot e-skin': '/e-skin',
+  'artificial skin for robots': '/robot-skin',
+  'tactile manipulation': '/tactile-manipulation',
+  'visuo-tactile manipulation': '/visuo-tactile',
+  'tactile dataset robotics': '/datasets',
+  'tactile benchmark robotics': '/benchmarks',
+  'whole body tactile sensing': '/humanoid-robot-skin',
+  'soft tactile sensor': '/applications/soft-robotic-skin',
+  'tactile foundation model': '/tactile-foundation-models',
+  'Physical AI tactile sensing': '/physical-ai-touch',
+};
 
 test('the five priority pillars have canonical static routes and legacy redirects', async () => {
   const [topics, redirects, protectedRedirects, llms, ...routeFiles] = await Promise.all([
@@ -101,10 +102,12 @@ test('the internal research graph and homepage expose the semantic authority cha
   assert.match(site, /homeKnowledgeMap/);
 });
 
-test('the keyword matrix assigns all 20 strategic clusters to canonical owners', async () => {
-  const matrix = await read('docs/seo/keyword-query-matrix.md');
+test('the keyword registry preserves the declared owners of the 20 strategic intents', () => {
+  const registry = loadKeywordIntentContract();
 
-  for (const keyword of strategicKeywords) {
-    assert.match(matrix, new RegExp(`\\| ${keyword.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')} \\|`, 'i'));
+  for (const [query, path] of Object.entries(strategicOwners)) {
+    const assignment = keywordAssignment(registry, query);
+    assert.equal(assignment?.ownerUrl, `https://roboskin.ai${path}`, query);
+    assert.ok(assignment.groups.includes('strategic'), query);
   }
 });

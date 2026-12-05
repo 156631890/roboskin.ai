@@ -6,8 +6,6 @@
 
 **Architecture:** Keep the current Next.js App Router structure and Tailwind v4 utility workflow. Make scoped visual changes in global CSS tokens, homepage composition, and the existing shared visual components rather than introducing a new component library or animation package.
 
-**Tech Stack:** Next.js 15, React 19, TypeScript, Tailwind CSS 4, `next/image`, existing generated WebP assets, CSS-only motion.
-
 ---
 
 ## File Structure
@@ -154,8 +152,6 @@ Change the opening grid to make the image dominant and copy more editorial. Keep
   </div>
 </section>
 ```
-
-Keep the existing `homeBrandAssets.hero.image` and alt text.
 
 - [ ] **Step 2: Rebalance CTA hierarchy**
 

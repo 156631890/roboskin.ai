@@ -1,0 +1,7 @@
+Harden RoboSkin's existing News sitemap selection for larger imported news feeds.
+
+Keep the existing getRecentNewsPosts(now) API and its route integration. Accept only real Gregorian YYYY-MM-DD publication dates within the preceding inclusive 48-hour interval; exclude future and invalid dates. An omitted clock keeps the current Date.now() default. Non-numeric or non-finite explicit clocks must return an empty selection.
+
+Return the newest items first. Order items published on the same date by ascending ASCII ID. Emit at most 1,000 distinct IDs, retaining the newest valid item for each ID, and apply the limit after deduplication. Do not mutate the source records or source array.
+
+Preserve the current route's canonical apex URLs, complete News XML fields, UTC publication dates, escaping, XML content type, and empty urlset when no item qualifies. Keep existing checks working and add focused regression tests. Use existing dependencies. Do not change published research records, unrelated application behavior, CI, or package versions.

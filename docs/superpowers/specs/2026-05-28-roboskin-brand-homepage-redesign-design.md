@@ -22,8 +22,6 @@ Generate new ImageGen assets for the homepage brand layer:
 - A wide hero image for the homepage opening scene.
 - A tactile stack detail image for the homepage stack map if the existing image does not carry enough brand presence.
 
-Final project-bound assets live under `public/generated/brand/` and are referenced from `src/content/site.ts`.
-
 ## Verification
 
 Run existing source tests, lint, build, and browser inspection at desktop and mobile widths. The redesign must keep the tested homepage copy strings and asset wiring intact while adding the new brand asset contract.

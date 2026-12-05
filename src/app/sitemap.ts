@@ -1,4 +1,4 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { seoTopicPages } from '@/content/seo-topic-pages';
 import { pageVisuals } from '@/content/site';
 import { blogPosts } from '@/lib/blog-data';

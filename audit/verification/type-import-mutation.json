@@ -1,0 +1,14 @@
+{
+  "rule": "@typescript-eslint/consistent-type-imports",
+  "results": {
+    "invalid": [
+      {
+        "ruleId": "@typescript-eslint/consistent-type-imports",
+        "severity": 2,
+        "message": "All imports in the declaration are only used as types. Use `import type`."
+      }
+    ],
+    "valid": []
+  },
+  "passed": true
+}
