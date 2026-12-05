@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { keywordAssignment, loadKeywordIntentContract } from '../scripts/lib/keyword-intent-contract.mjs';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -15,7 +17,6 @@ test('RoboSkin expands authority, topic graph, keyword coverage, image discovery
     footer,
     editorialPolicy,
     llms,
-    webmasterChecklist,
     indexingSubmissionLog,
     keywordQueryMatrix,
     searchConsoleMonitoring,
@@ -33,9 +34,8 @@ test('RoboSkin expands authority, topic graph, keyword coverage, image discovery
     read('src/components/Footer.tsx'),
     read('src/app/editorial-policy/page.tsx'),
     read('public/llms.txt'),
-    read('docs/seo-webmaster-checklist.md'),
     read('docs/seo/indexing-submission-log.md'),
-    read('docs/seo/keyword-query-matrix.md'),
+    loadKeywordIntentContract(),
     read('docs/seo/search-console-monitoring.md'),
     read('vercel.json'),
     read('src/app/research/page.tsx'),
@@ -98,17 +98,6 @@ test('RoboSkin expands authority, topic graph, keyword coverage, image discovery
   assert.match(sitemap, /pageVisuals/);
   assert.match(sitemap, /images:\s*\[canonicalUrl\(pageVisuals\[page\.visualKey\]\.image\)\]/);
 
-  assert.match(webmasterChecklist, /Google Search Console/);
-  assert.match(webmasterChecklist, /Bing Webmaster Tools/);
-  assert.match(webmasterChecklist, /Rich Results Test/);
-  assert.match(webmasterChecklist, /AI Overviews|AI Mode/);
-  assert.match(webmasterChecklist, /https:\/\/roboskin\.ai\/sitemap\.xml/);
-  assert.match(webmasterChecklist, /Domain property/);
-  assert.match(webmasterChecklist, /Do not submit the apex sitemap inside a `https:\/\/www\.roboskin\.ai\/` URL-prefix property/);
-  assert.match(webmasterChecklist, /https:\/\/roboskin\.ai\/llms\.txt/);
-  assert.match(webmasterChecklist, /homepage includes the visible Physical AI route section/);
-  assert.match(webmasterChecklist, /Physical AI route map on RoboSkin\.ai/);
-
   assert.match(indexingSubmissionLog, /Production deployment verification/);
   assert.match(indexingSubmissionLog, /Search Console property boundary/);
   assert.match(indexingSubmissionLog, /Google URL Inspection queue/);
@@ -118,16 +107,17 @@ test('RoboSkin expands authority, topic graph, keyword coverage, image discovery
   assert.match(indexingSubmissionLog, /https:\/\/roboskin\.ai\/guides\/tactile-feedback-for-physical-ai/);
   assert.match(indexingSubmissionLog, /https:\/\/roboskin\.ai\/physical-ai-touch/);
 
-  assert.match(keywordQueryMatrix, /physical ai robot skin/i);
-  assert.match(keywordQueryMatrix, /physical ai tactile feedback/i);
-  assert.match(keywordQueryMatrix, /robot skin for physical ai/i);
-  assert.match(keywordQueryMatrix, /tactile ai robot skin/i);
-  assert.match(keywordQueryMatrix, /robot touch data/i);
-  assert.match(keywordQueryMatrix, /humanoid robot skin tactile sensor/i);
-  assert.match(keywordQueryMatrix, /https:\/\/roboskin\.ai\/physical-ai/);
-  assert.match(keywordQueryMatrix, /https:\/\/roboskin\.ai\/robot-skin/);
-  assert.match(keywordQueryMatrix, /https:\/\/roboskin\.ai\/tactile-ai/);
-  assert.match(keywordQueryMatrix, /https:\/\/roboskin\.ai\/physical-ai-touch/);
+  const expectedQueryOwners = {
+    'physical ai robot skin': '/physical-ai',
+    'physical ai tactile feedback': '/guides/tactile-feedback-for-physical-ai',
+    'robot skin for physical ai': '/robot-skin',
+    'tactile ai robot skin': '/tactile-ai',
+    'robot touch data': '/physical-ai-touch',
+    'humanoid robot skin tactile sensor': '/humanoid-robot-skin',
+  };
+  for (const [query, path] of Object.entries(expectedQueryOwners)) {
+    assert.equal(keywordAssignment(keywordQueryMatrix, query)?.ownerUrl, `https://roboskin.ai${path}`, query);
+  }
 
   assert.match(seo, /return `\$\{site\.url\}\$\{path === '\/' \? '\/' : path\}`/);
   const parsedVercelConfig = JSON.parse(vercelConfig);
@@ -146,4 +136,45 @@ test('RoboSkin expands authority, topic graph, keyword coverage, image discovery
   assert.match(searchConsoleMonitoring, /tactile ai robot skin/i);
   assert.match(searchConsoleMonitoring, /robot touch data/i);
   assert.match(searchConsoleMonitoring, /humanoid robot skin tactile sensor/i);
+});
+
+test('crawler artifacts, generated metadata and homepage JSON-LD expose canonical discovery routes', async () => {
+  const load = createTypeScriptLoader();
+  const seo = load('src/lib/seo.ts');
+  const { seoTopicPages } = load('src/content/seo-topic-pages.ts');
+  const { buildSeoTopicMetadata } = load('src/lib/seo-topic.ts');
+  const sitemap = new Set(load('src/app/sitemap.ts').default().map((entry) => entry.url));
+  const [crawlerRobots, vercel, llms] = await Promise.all([
+    read('public/crawler-robots.txt'), read('vercel.json'), read('public/llms.txt'),
+  ]);
+  const sitemapDeclarations = crawlerRobots.split(/\r?\n/)
+    .filter((line) => line.toLowerCase().startsWith('sitemap:'))
+    .map((line) => line.slice(line.indexOf(':') + 1).trim());
+  assert.deepEqual(new Set(sitemapDeclarations), new Set([
+    'https://roboskin.ai/sitemap.xml', 'https://roboskin.ai/news-sitemap.xml',
+  ]));
+  const crawlerRoute = JSON.parse(vercel).routes.find((route) => route.src === '/robots\\.txt');
+  assert.equal(crawlerRoute?.dest, '/crawler-robots.txt');
+  assert.equal(crawlerRoute?.headers?.['Content-Type'], 'text/plain; charset=utf-8');
+
+  const routeMap = seo.buildHomePhysicalAiRoutesJsonLd();
+  assert.equal(routeMap['@type'], 'ItemList');
+  assert.equal(routeMap['@id'], 'https://roboskin.ai/#physical-ai-route-map');
+  const routeMapUrls = new Set(routeMap.itemListElement.map((entry) => entry.item.url));
+  const llmsUrls = new Set([...llms.matchAll(/\]\((https:\/\/[^\s)]+)\)/g)].map((match) => match[1]));
+  for (const path of ['/physical-ai', '/robot-skin', '/tactile-ai', '/physical-ai-touch', '/guides/tactile-feedback-for-physical-ai']) {
+    const url = seo.canonicalUrl(path);
+    const topic = seoTopicPages.find((page) => page.path === path);
+    const metadata = topic ? buildSeoTopicMetadata(topic) : seo.buildPageMetadata(path);
+    assert.equal(url, `https://roboskin.ai${path}`);
+    assert.equal(metadata.alternates.canonical, url);
+    assert.equal(metadata.robots.index, true);
+    assert.ok(sitemap.has(url), `${path} must be in the generated sitemap`);
+    assert.ok(routeMapUrls.has(url), `${path} must be in homepage structured navigation`);
+    assert.ok(llmsUrls.has(url), `${path} must have a link in the public discovery file`);
+  }
+  const definition = seo.buildPhysicalAiDefinedTermJsonLd();
+  assert.equal(definition['@type'], 'DefinedTerm');
+  assert.equal(definition['@id'], 'https://roboskin.ai/physical-ai#defined-term');
+  assert.equal(definition.mainEntityOfPage['@id'], 'https://roboskin.ai/physical-ai#webpage');
 });

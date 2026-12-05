@@ -1,0 +1,1063 @@
+{
+  "version": 1,
+  "origin": "https://roboskin.ai",
+  "importedFrom": "https://github.com/156631890/roboskin.ai/blob/94c96e9054522e975c4d74f0db8161d873af065f/docs/seo/keyword-query-matrix.md",
+  "migration": {
+    "sourceRows": 55,
+    "queryOccurrences": 74,
+    "uniqueQueries": 66,
+    "mergedSameOwnerDuplicates": [
+      {
+        "query": "robot learning",
+        "sourceLines": [
+          40,
+          56
+        ]
+      },
+      {
+        "query": "robot hands",
+        "sourceLines": [
+          44,
+          57
+        ]
+      },
+      {
+        "query": "robot safety",
+        "sourceLines": [
+          45,
+          58
+        ]
+      },
+      {
+        "query": "industrial robot safety",
+        "sourceLines": [
+          45,
+          58
+        ]
+      },
+      {
+        "query": "robotics datasets",
+        "sourceLines": [
+          46,
+          59
+        ]
+      },
+      {
+        "query": "robot learning datasets",
+        "sourceLines": [
+          46,
+          59
+        ]
+      },
+      {
+        "query": "robot world models",
+        "sourceLines": [
+          47,
+          60
+        ]
+      },
+      {
+        "query": "robot teleoperation",
+        "sourceLines": [
+          48,
+          61
+        ]
+      }
+    ]
+  },
+  "assignments": [
+    {
+      "query": "robot skin",
+      "ownerUrl": "https://roboskin.ai/robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/humanoid-robot-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        11
+      ],
+      "tier": 1
+    },
+    {
+      "query": "tactile ai",
+      "ownerUrl": "https://roboskin.ai/tactile-ai",
+      "supportingUrls": [
+        "https://roboskin.ai/tactile-foundation-models"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        12
+      ],
+      "tier": 1
+    },
+    {
+      "query": "humanoid robot skin",
+      "ownerUrl": "https://roboskin.ai/humanoid-robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        13
+      ],
+      "tier": 1
+    },
+    {
+      "query": "robotic skin",
+      "ownerUrl": "https://roboskin.ai/robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/e-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        14
+      ],
+      "tier": 1
+    },
+    {
+      "query": "robot tactile sensing",
+      "ownerUrl": "https://roboskin.ai/tactile-ai",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/tactile-sensor-for-robots"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        15
+      ],
+      "tier": 1
+    },
+    {
+      "query": "tactile sensing robotics",
+      "ownerUrl": "https://roboskin.ai/tactile-ai",
+      "supportingUrls": [
+        "https://roboskin.ai/technology"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        16
+      ],
+      "tier": 1
+    },
+    {
+      "query": "tactile sensors for robots",
+      "ownerUrl": "https://roboskin.ai/sensors",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/tactile-sensor-for-robots"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        17
+      ],
+      "tier": 2
+    },
+    {
+      "query": "tactile sensor robot hand",
+      "ownerUrl": "https://roboskin.ai/applications/robot-hand-tactile-sensor",
+      "supportingUrls": [
+        "https://roboskin.ai/humanoid-robot-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        18
+      ],
+      "tier": 2
+    },
+    {
+      "query": "humanoid tactile sensing",
+      "ownerUrl": "https://roboskin.ai/humanoid-robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        19
+      ],
+      "tier": 2
+    },
+    {
+      "query": "electronic skin robotics",
+      "ownerUrl": "https://roboskin.ai/e-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        20
+      ],
+      "tier": 2
+    },
+    {
+      "query": "robot e-skin",
+      "ownerUrl": "https://roboskin.ai/e-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        21
+      ],
+      "tier": 2
+    },
+    {
+      "query": "artificial skin for robots",
+      "ownerUrl": "https://roboskin.ai/robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/applications/soft-robotic-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        22
+      ],
+      "tier": 2
+    },
+    {
+      "query": "tactile manipulation",
+      "ownerUrl": "https://roboskin.ai/tactile-manipulation",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/tactile-sensor-benchmark-robot-manipulation"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        23
+      ],
+      "tier": 2
+    },
+    {
+      "query": "visuo-tactile manipulation",
+      "ownerUrl": "https://roboskin.ai/visuo-tactile",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        24
+      ],
+      "tier": 2
+    },
+    {
+      "query": "tactile dataset robotics",
+      "ownerUrl": "https://roboskin.ai/datasets",
+      "supportingUrls": [
+        "https://roboskin.ai/research-index"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        25
+      ],
+      "tier": 3
+    },
+    {
+      "query": "tactile benchmark robotics",
+      "ownerUrl": "https://roboskin.ai/benchmarks",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/tactile-sensor-benchmark-robot-manipulation"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        26
+      ],
+      "tier": 3
+    },
+    {
+      "query": "whole body tactile sensing",
+      "ownerUrl": "https://roboskin.ai/humanoid-robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        27
+      ],
+      "tier": 3
+    },
+    {
+      "query": "soft tactile sensor",
+      "ownerUrl": "https://roboskin.ai/applications/soft-robotic-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-skin"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        28
+      ],
+      "tier": 3
+    },
+    {
+      "query": "tactile foundation model",
+      "ownerUrl": "https://roboskin.ai/tactile-foundation-models",
+      "supportingUrls": [
+        "https://roboskin.ai/tactile-ai"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        29
+      ],
+      "tier": 3
+    },
+    {
+      "query": "physical ai tactile sensing",
+      "ownerUrl": "https://roboskin.ai/physical-ai-touch",
+      "supportingUrls": [
+        "https://roboskin.ai/physical-ai"
+      ],
+      "groups": [
+        "strategic"
+      ],
+      "sourceLines": [
+        30
+      ],
+      "tier": 3
+    },
+    {
+      "query": "ai and robotics",
+      "ownerUrl": "https://roboskin.ai/ai-robotics",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-learning",
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/robot-foundation-models",
+        "https://roboskin.ai/robot-world-models",
+        "https://roboskin.ai/physical-ai"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        38
+      ]
+    },
+    {
+      "query": "ai in robotics",
+      "ownerUrl": "https://roboskin.ai/ai-robotics",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-learning",
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/robot-foundation-models",
+        "https://roboskin.ai/robot-world-models",
+        "https://roboskin.ai/physical-ai"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        38
+      ]
+    },
+    {
+      "query": "artificial intelligence and robotics",
+      "ownerUrl": "https://roboskin.ai/ai-robotics",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-learning",
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/robot-foundation-models",
+        "https://roboskin.ai/robot-world-models",
+        "https://roboskin.ai/physical-ai"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        38
+      ]
+    },
+    {
+      "query": "humanoid robots",
+      "ownerUrl": "https://roboskin.ai/humanoid-robots",
+      "supportingUrls": [
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/physical-ai",
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        39
+      ]
+    },
+    {
+      "query": "humanoid robotics",
+      "ownerUrl": "https://roboskin.ai/humanoid-robots",
+      "supportingUrls": [
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/physical-ai",
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        39
+      ]
+    },
+    {
+      "query": "robot learning",
+      "ownerUrl": "https://roboskin.ai/robot-learning",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/robot-manipulation",
+        "https://roboskin.ai/datasets",
+        "https://roboskin.ai/tactile-ai"
+      ],
+      "groups": [
+        "parent",
+        "priority"
+      ],
+      "sourceLines": [
+        40,
+        56
+      ]
+    },
+    {
+      "query": "robotics machine learning",
+      "ownerUrl": "https://roboskin.ai/robot-learning",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/robot-manipulation",
+        "https://roboskin.ai/datasets",
+        "https://roboskin.ai/tactile-ai"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        40
+      ]
+    },
+    {
+      "query": "robot vla models",
+      "ownerUrl": "https://roboskin.ai/robot-vla-models",
+      "supportingUrls": [
+        "https://roboskin.ai/tactile-foundation-models",
+        "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation",
+        "https://roboskin.ai/physical-ai-touch"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        41
+      ]
+    },
+    {
+      "query": "vision-language-action models",
+      "ownerUrl": "https://roboskin.ai/robot-vla-models",
+      "supportingUrls": [
+        "https://roboskin.ai/tactile-foundation-models",
+        "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation",
+        "https://roboskin.ai/physical-ai-touch"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        41
+      ]
+    },
+    {
+      "query": "robot foundation models",
+      "ownerUrl": "https://roboskin.ai/robot-foundation-models",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/robot-world-models",
+        "https://roboskin.ai/tactile-foundation-models",
+        "https://roboskin.ai/robotics-datasets"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        42
+      ]
+    },
+    {
+      "query": "generalist robot models",
+      "ownerUrl": "https://roboskin.ai/robot-foundation-models",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/robot-world-models",
+        "https://roboskin.ai/tactile-foundation-models",
+        "https://roboskin.ai/robotics-datasets"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        42
+      ]
+    },
+    {
+      "query": "robot manipulation",
+      "ownerUrl": "https://roboskin.ai/robot-manipulation",
+      "supportingUrls": [
+        "https://roboskin.ai/tactile-manipulation",
+        "https://roboskin.ai/guides/tactile-sensor-benchmark-robot-manipulation",
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        43
+      ]
+    },
+    {
+      "query": "robotic manipulation",
+      "ownerUrl": "https://roboskin.ai/robot-manipulation",
+      "supportingUrls": [
+        "https://roboskin.ai/tactile-manipulation",
+        "https://roboskin.ai/guides/tactile-sensor-benchmark-robot-manipulation",
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        43
+      ]
+    },
+    {
+      "query": "robot hands",
+      "ownerUrl": "https://roboskin.ai/robot-hands",
+      "supportingUrls": [
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor",
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/robot-manipulation"
+      ],
+      "groups": [
+        "parent",
+        "priority"
+      ],
+      "sourceLines": [
+        44,
+        57
+      ]
+    },
+    {
+      "query": "robotic hands",
+      "ownerUrl": "https://roboskin.ai/robot-hands",
+      "supportingUrls": [
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor",
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/robot-manipulation"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        44
+      ]
+    },
+    {
+      "query": "dexterous robot hand",
+      "ownerUrl": "https://roboskin.ai/robot-hands",
+      "supportingUrls": [
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor",
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/robot-manipulation"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        44
+      ]
+    },
+    {
+      "query": "robot safety",
+      "ownerUrl": "https://roboskin.ai/robot-safety",
+      "supportingUrls": [
+        "https://roboskin.ai/humanoid-robots",
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/robot-skin"
+      ],
+      "groups": [
+        "parent",
+        "priority"
+      ],
+      "sourceLines": [
+        45,
+        58
+      ]
+    },
+    {
+      "query": "humanoid robot safety",
+      "ownerUrl": "https://roboskin.ai/robot-safety",
+      "supportingUrls": [
+        "https://roboskin.ai/humanoid-robots",
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/robot-skin"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        45
+      ]
+    },
+    {
+      "query": "industrial robot safety",
+      "ownerUrl": "https://roboskin.ai/robot-safety",
+      "supportingUrls": [
+        "https://roboskin.ai/humanoid-robots",
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/robot-skin"
+      ],
+      "groups": [
+        "parent",
+        "priority"
+      ],
+      "sourceLines": [
+        45,
+        58
+      ]
+    },
+    {
+      "query": "robotics datasets",
+      "ownerUrl": "https://roboskin.ai/robotics-datasets",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-learning",
+        "https://roboskin.ai/robot-teleoperation",
+        "https://roboskin.ai/datasets"
+      ],
+      "groups": [
+        "parent",
+        "priority"
+      ],
+      "sourceLines": [
+        46,
+        59
+      ]
+    },
+    {
+      "query": "robot learning datasets",
+      "ownerUrl": "https://roboskin.ai/robotics-datasets",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-learning",
+        "https://roboskin.ai/robot-teleoperation",
+        "https://roboskin.ai/datasets"
+      ],
+      "groups": [
+        "parent",
+        "priority"
+      ],
+      "sourceLines": [
+        46,
+        59
+      ]
+    },
+    {
+      "query": "robot world models",
+      "ownerUrl": "https://roboskin.ai/robot-world-models",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation",
+        "https://roboskin.ai/tactile-foundation-models"
+      ],
+      "groups": [
+        "parent",
+        "priority"
+      ],
+      "sourceLines": [
+        47,
+        60
+      ]
+    },
+    {
+      "query": "world models for robotics",
+      "ownerUrl": "https://roboskin.ai/robot-world-models",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation",
+        "https://roboskin.ai/tactile-foundation-models"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        47
+      ]
+    },
+    {
+      "query": "robot teleoperation",
+      "ownerUrl": "https://roboskin.ai/robot-teleoperation",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-learning",
+        "https://roboskin.ai/robotics-datasets",
+        "https://roboskin.ai/physical-ai-touch"
+      ],
+      "groups": [
+        "parent",
+        "priority"
+      ],
+      "sourceLines": [
+        48,
+        61
+      ]
+    },
+    {
+      "query": "teleoperation data robotics",
+      "ownerUrl": "https://roboskin.ai/robot-teleoperation",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-learning",
+        "https://roboskin.ai/robotics-datasets",
+        "https://roboskin.ai/physical-ai-touch"
+      ],
+      "groups": [
+        "parent"
+      ],
+      "sourceLines": [
+        48
+      ]
+    },
+    {
+      "query": "imitation learning robotics",
+      "ownerUrl": "https://roboskin.ai/robot-learning",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-vla-models",
+        "https://roboskin.ai/robot-manipulation",
+        "https://roboskin.ai/datasets"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        56
+      ]
+    },
+    {
+      "query": "dexterous robot hands",
+      "ownerUrl": "https://roboskin.ai/robot-hands",
+      "supportingUrls": [
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor",
+        "https://roboskin.ai/humanoid-robot-skin",
+        "https://roboskin.ai/robot-manipulation"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        57
+      ]
+    },
+    {
+      "query": "robot demonstration data",
+      "ownerUrl": "https://roboskin.ai/robot-teleoperation",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-learning",
+        "https://roboskin.ai/robotics-datasets",
+        "https://roboskin.ai/physical-ai-touch"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        61
+      ]
+    },
+    {
+      "query": "physical ai robot skin",
+      "ownerUrl": "https://roboskin.ai/physical-ai",
+      "supportingUrls": [
+        "https://roboskin.ai/",
+        "https://roboskin.ai/robot-skin",
+        "https://roboskin.ai/guides/tactile-feedback-for-physical-ai"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        62
+      ]
+    },
+    {
+      "query": "humanoid robot tactile sensing",
+      "ownerUrl": "https://roboskin.ai/humanoid-robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/",
+        "https://roboskin.ai/applications",
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        63
+      ]
+    },
+    {
+      "query": "embodied ai touch",
+      "ownerUrl": "https://roboskin.ai/physical-ai-touch",
+      "supportingUrls": [
+        "https://roboskin.ai/",
+        "https://roboskin.ai/physical-ai",
+        "https://roboskin.ai/tactile-ai"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        64
+      ]
+    },
+    {
+      "query": "robot manipulation tactile sensor",
+      "ownerUrl": "https://roboskin.ai/guides/tactile-sensor-benchmark-robot-manipulation",
+      "supportingUrls": [
+        "https://roboskin.ai/",
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor",
+        "https://roboskin.ai/technology"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        65
+      ]
+    },
+    {
+      "query": "vla and world-action model for robots",
+      "ownerUrl": "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation",
+      "supportingUrls": [
+        "https://roboskin.ai/",
+        "https://roboskin.ai/tactile-foundation-models",
+        "https://roboskin.ai/research/feelworld-visuo-tactile-world-model-2026"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        66
+      ]
+    },
+    {
+      "query": "physical ai tactile feedback",
+      "ownerUrl": "https://roboskin.ai/guides/tactile-feedback-for-physical-ai",
+      "supportingUrls": [
+        "https://roboskin.ai/physical-ai",
+        "https://roboskin.ai/tactile-ai",
+        "https://roboskin.ai/physical-ai-touch"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        67
+      ]
+    },
+    {
+      "query": "robot skin for physical ai",
+      "ownerUrl": "https://roboskin.ai/robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/physical-ai",
+        "https://roboskin.ai/",
+        "https://roboskin.ai/humanoid-robot-skin"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        68
+      ]
+    },
+    {
+      "query": "tactile ai robot skin",
+      "ownerUrl": "https://roboskin.ai/tactile-ai",
+      "supportingUrls": [
+        "https://roboskin.ai/robot-skin",
+        "https://roboskin.ai/technology",
+        "https://roboskin.ai/guides/tactile-sensor-for-robots"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        69
+      ]
+    },
+    {
+      "query": "robot touch data",
+      "ownerUrl": "https://roboskin.ai/physical-ai-touch",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/robot-touch-sensor",
+        "https://roboskin.ai/research",
+        "https://roboskin.ai/physical-ai"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        70
+      ]
+    },
+    {
+      "query": "humanoid robot skin tactile sensor",
+      "ownerUrl": "https://roboskin.ai/humanoid-robot-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/applications/robot-hand-tactile-sensor",
+        "https://roboskin.ai/robot-skin",
+        "https://roboskin.ai/research"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        71
+      ]
+    },
+    {
+      "query": "tactile sensor benchmark",
+      "ownerUrl": "https://roboskin.ai/benchmarks",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/tactile-sensor-benchmark-robot-manipulation",
+        "https://roboskin.ai/sensors",
+        "https://roboskin.ai/research-index"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        72
+      ]
+    },
+    {
+      "query": "tactile datasets robot learning",
+      "ownerUrl": "https://roboskin.ai/datasets",
+      "supportingUrls": [
+        "https://roboskin.ai/physical-ai-touch",
+        "https://roboskin.ai/research/freetacman-robot-free-visuotactile-data-collection-2025",
+        "https://roboskin.ai/research-index"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        73
+      ]
+    },
+    {
+      "query": "tactile foundation models",
+      "ownerUrl": "https://roboskin.ai/tactile-foundation-models",
+      "supportingUrls": [
+        "https://roboskin.ai/tactile-ai",
+        "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation",
+        "https://roboskin.ai/news/touchworld-tactile-foundation-model-dexterous-manipulation-2026"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        74
+      ]
+    },
+    {
+      "query": "visuo-tactile world models robot manipulation",
+      "ownerUrl": "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation",
+      "supportingUrls": [
+        "https://roboskin.ai/research/feelworld-visuo-tactile-world-model-2026",
+        "https://roboskin.ai/research/dream-tac-tactile-world-action-model-2026",
+        "https://roboskin.ai/news/touchworld-tactile-foundation-model-dexterous-manipulation-2026"
+      ],
+      "groups": [
+        "priority"
+      ],
+      "sourceLines": [
+        75
+      ]
+    },
+    {
+      "query": "how to choose a tactile sensor",
+      "ownerUrl": "https://roboskin.ai/guides/how-to-choose-a-tactile-sensor",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/tactile-sensor-for-robots",
+        "https://roboskin.ai/sensors"
+      ],
+      "groups": [
+        "long-tail-20261012"
+      ],
+      "sourceLines": [
+        102
+      ]
+    },
+    {
+      "query": "tactile sensing minimally invasive surgery",
+      "ownerUrl": "https://roboskin.ai/applications",
+      "supportingUrls": [
+        "https://roboskin.ai/guides/how-to-choose-a-tactile-sensor#special-cases"
+      ],
+      "groups": [
+        "long-tail-20261012"
+      ],
+      "sourceLines": [
+        103
+      ],
+      "ownerSection": "surgical-robotics"
+    },
+    {
+      "query": "tactile super-resolution explained",
+      "ownerUrl": "https://roboskin.ai/technology",
+      "supportingUrls": [
+        "https://roboskin.ai/research/tacprint-wearable-tactile-contact-reproduction-2026"
+      ],
+      "groups": [
+        "long-tail-20261012"
+      ],
+      "sourceLines": [
+        104
+      ],
+      "ownerSection": "tactile-super-resolution"
+    },
+    {
+      "query": "magnet-based tactile skin explained",
+      "ownerUrl": "https://roboskin.ai/e-skin",
+      "supportingUrls": [
+        "https://roboskin.ai/sensors/reskin",
+        "https://roboskin.ai/technology#tactile-super-resolution"
+      ],
+      "groups": [
+        "long-tail-20261012"
+      ],
+      "sourceLines": [
+        105
+      ],
+      "ownerSection": "magnet-based-tactile-skin"
+    }
+  ]
+}

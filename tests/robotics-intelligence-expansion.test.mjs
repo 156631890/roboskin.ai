@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { loadKeywordIntentContract } from '../scripts/lib/keyword-intent-contract.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -33,7 +34,7 @@ test('robotics intelligence parents are crawlable and assigned to one canonical 
     read('src/content/site.ts'),
     read('src/app/page.tsx'),
     read('public/llms.txt'),
-    read('docs/seo/keyword-query-matrix.md'),
+    loadKeywordIntentContract(),
     read('docs/seo/search-console-monitoring.md'),
     read('config/protected-urls.json'),
     read('scripts/verify-export.mjs'),
@@ -47,7 +48,7 @@ test('robotics intelligence parents are crawlable and assigned to one canonical 
     assert.match(site, new RegExp(`href: '${route}'`));
     assert.match(home, /homeRoboticsIntelligence/);
     assert.match(llms, new RegExp(`https://roboskin\\.ai${route}`));
-    assert.match(matrix, new RegExp(`https://roboskin\\.ai${route}`));
+    assert.ok(matrix.assignments.some((entry) => entry.ownerUrl === `https://roboskin.ai${route}`));
     assert.match(monitoring, new RegExp(`https://roboskin\\.ai${route}`));
     assert.match(protectedUrls, new RegExp(`https://roboskin\\.ai${route}`));
     assert.match(verifier, new RegExp(route));
