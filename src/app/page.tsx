@@ -23,6 +23,13 @@ import {
   buildPhysicalAiDefinedTermJsonLd,
 } from '@/lib/seo';
 
+const heroSrcSet = [
+  '/generated/brand/roboskin-contact-cyber-v3-480.webp 480w',
+  '/generated/brand/roboskin-contact-cyber-v3-900.webp 900w',
+  '/generated/brand/roboskin-contact-cyber-v3-1200.webp 1200w',
+  `${homeBrandAssets.hero.image} 1536w`,
+].join(', ');
+
 const homeRobotSkinFaq = directAnswerBlocks.slice(0, 3).map((item) => ({
   question: item.question, answer: item.answer, href: item.href, ctaLabel: item.ctaLabel,
 }));
@@ -115,6 +122,8 @@ const readingGuide = {
 export default function Home() {
   return (
     <div className="robo-home">
+      <link rel="preload" as="image" imageSrcSet={heroSrcSet}
+        imageSizes="(max-width: 800px) 100vw, 1536px" fetchPriority="high" />
       <JsonLd data={buildGraphJsonLd([
         buildPageJsonLd('/'), buildBreadcrumbJsonLd('/'), buildFaqJsonLd(homeRobotSkinFaq, '/'),
         buildPhysicalAiDefinedTermJsonLd(), buildHomePhysicalAiRoutesJsonLd(),
@@ -128,8 +137,10 @@ export default function Home() {
           </div>
           <div className="contact-hero-stage">
             <div className="contact-hero-art">
-              <Image src={homeBrandAssets.hero.image} alt={homeBrandAssets.hero.imageAlt}
-                fill priority sizes="(max-width: 700px) 100vw, (min-width: 1480px) 960px, 72vw" />
+              <picture>
+                <source media="(max-width: 800px)" srcSet={heroSrcSet} sizes="100vw" />
+                <Image src={homeBrandAssets.hero.image} alt={homeBrandAssets.hero.imageAlt} fill loading="eager" fetchPriority="high" />
+              </picture>
               <span className="contact-hero-coordinate" aria-hidden="true">01 / The contact layer</span>
             </div>
             <div className="contact-hero-copy">
