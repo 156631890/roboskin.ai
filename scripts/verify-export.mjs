@@ -1,10 +1,11 @@
+import { parseCsv } from './lib/research-index-csv.mjs';
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { getNewsletterConfig } from '../src/lib/newsletter-config.mjs';
 import { validateDatasetDistributions } from './lib/dataset-structured-data.mjs';
 import { inspectWorkingPaper } from './lib/working-paper-contract.mjs';
+import { canonicalFor, canonicalFromHtml, canonicalOrigin } from './lib/release-urls.mjs';
 
-const canonicalOrigin = 'https://roboskin.ai';
 const root = process.cwd();
 const out = path.join(root, 'out');
 const protectedUrls = JSON.parse(await readFile(path.join(root, 'config/protected-urls.json'), 'utf8'));
@@ -23,11 +24,6 @@ const candidatesFor = (pathname) => {
   const relative = pathname.replace(/^\//, '');
   return [path.join(out, `${relative}.html`), path.join(out, relative, 'index.html')];
 };
-const canonicalFor = (pathname) => pathname === '/'
-  ? canonicalOrigin
-  : new URL(pathname, canonicalOrigin).href;
-const canonicalFromHtml = (html) => html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1]
-  ?? html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i)?.[1];
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -53,34 +49,6 @@ function parseJsonLd(html, label, failures) {
   });
 }
 
-function parseCsv(csv) {
-  const rows = csv.trim().split(/\r?\n/);
-  const parseRow = (row) => {
-    const cells = [];
-    let cell = '';
-    let quoted = false;
-
-    for (let index = 0; index < row.length; index += 1) {
-      const character = row[index];
-      if (character === '"' && quoted && row[index + 1] === '"') {
-        cell += '"';
-        index += 1;
-      } else if (character === '"') {
-        quoted = !quoted;
-      } else if (character === ',' && !quoted) {
-        cells.push(cell);
-        cell = '';
-      } else {
-        cell += character;
-      }
-    }
-    cells.push(cell);
-    return cells;
-  };
-
-  const columns = parseRow(rows[0]);
-  return rows.slice(1).map((row) => Object.fromEntries(columns.map((column, index) => [column, parseRow(row)[index]])));
-}
 
 const failures = [];
 const inquiryLinkPages = new Set([

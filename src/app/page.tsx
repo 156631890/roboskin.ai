@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import IntentLink from '@/components/IntentLink';
 import JsonLd from '@/components/JsonLd';
 import ResearchResourceActions from '@/components/ResearchResourceActions';
 import AiRobotClosedLoop from '@/components/AiRobotClosedLoop';
@@ -21,6 +22,13 @@ import {
   buildHomePhysicalAiRoutesJsonLd, buildPageJsonLd, buildPageMetadata,
   buildPhysicalAiDefinedTermJsonLd,
 } from '@/lib/seo';
+
+const heroSrcSet = [
+  '/generated/brand/roboskin-contact-cyber-v3-480.webp 480w',
+  '/generated/brand/roboskin-contact-cyber-v3-900.webp 900w',
+  '/generated/brand/roboskin-contact-cyber-v3-1200.webp 1200w',
+  `${homeBrandAssets.hero.image} 1536w`,
+].join(', ');
 
 const homeRobotSkinFaq = directAnswerBlocks.slice(0, 3).map((item) => ({
   question: item.question, answer: item.answer, href: item.href, ctaLabel: item.ctaLabel,
@@ -114,6 +122,8 @@ const readingGuide = {
 export default function Home() {
   return (
     <div className="robo-home">
+      <link rel="preload" as="image" imageSrcSet={heroSrcSet}
+        imageSizes="(max-width: 800px) 100vw, 1536px" fetchPriority="high" />
       <JsonLd data={buildGraphJsonLd([
         buildPageJsonLd('/'), buildBreadcrumbJsonLd('/'), buildFaqJsonLd(homeRobotSkinFaq, '/'),
         buildPhysicalAiDefinedTermJsonLd(), buildHomePhysicalAiRoutesJsonLd(),
@@ -127,8 +137,10 @@ export default function Home() {
           </div>
           <div className="contact-hero-stage">
             <div className="contact-hero-art">
-              <Image src={homeBrandAssets.hero.image} alt={homeBrandAssets.hero.imageAlt}
-                fill priority sizes="(max-width: 700px) 100vw, (min-width: 1480px) 960px, 72vw" />
+              <picture>
+                <source media="(max-width: 800px)" srcSet={heroSrcSet} sizes="100vw" />
+                <Image src={homeBrandAssets.hero.image} alt={homeBrandAssets.hero.imageAlt} fill loading="eager" fetchPriority="high" />
+              </picture>
               <span className="contact-hero-coordinate" aria-hidden="true">01 / The contact layer</span>
             </div>
             <div className="contact-hero-copy">
@@ -151,22 +163,22 @@ export default function Home() {
           <section className="mt-8" aria-labelledby="topic-hubs-heading">
             <h2 id="topic-hubs-heading" className="quiet-label">Topic hubs</h2>
             <nav className="home-topic-rail" aria-label="Topic hubs">
-              {homeTopicHubs.map((hub) => <div key={hub.href} className="signal-panel p-4"><Link href={hub.href} data-structure-position="home_hub" className="font-semibold text-white underline underline-offset-4">{hub.label}</Link><p className="mt-2 text-sm text-soft">{hub.description}</p></div>)}
+              {homeTopicHubs.map((hub) => <div key={hub.href} className="signal-panel p-4"><IntentLink href={hub.href} data-structure-position="home_hub" className="font-semibold text-white underline underline-offset-4">{hub.label}</IntentLink><p className="mt-2 text-sm text-soft">{hub.description}</p></div>)}
             </nav>
           </section>
           <nav className="contact-database-strip" aria-label="RoboSkin research databases">
             {researchDatabases.map((item) => (
-              <Link key={item.href} href={item.href}>
+              <IntentLink key={item.href} href={item.href}>
                 <span className="contact-database-count">{String(item.count).padStart(2, '0')}</span>
                 <span><strong>{item.label}</strong><small>{item.detail}</small></span>
                 <span className="contact-arrow" aria-hidden="true">↗</span>
-              </Link>
+              </IntentLink>
             ))}
           </nav>
           <nav className="contact-utility-links mt-6" aria-label="Research tools">
-            <Link href="/vla/models">Compare VLA models ↗</Link>
-            <Link href="/guides/lerobot-dataset-format#download">LeRobot dataset validation ↗</Link>
-            <Link href="/guides/gelsight-vs-digit#evaluation-plan">GelSight vs DIGIT evaluation plan ↗</Link>
+            <IntentLink href="/vla/models">Compare VLA models ↗</IntentLink>
+            <IntentLink href="/guides/lerobot-dataset-format#download">LeRobot dataset validation ↗</IntentLink>
+            <IntentLink href="/guides/gelsight-vs-digit#evaluation-plan">GelSight vs DIGIT evaluation plan ↗</IntentLink>
           </nav>
         </div>
       </section>

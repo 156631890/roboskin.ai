@@ -5,15 +5,17 @@ import { reportMembershipFailure } from './diagnostics.mjs';
 export function validateReport(input, now = new Date()) {
   const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
   const date = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
-  if (!input || !/^\d{4}-\d{2}-\d{2}$/.test(input.weekStart) || new Date(input.weekStart).getUTCDay() !== 1
+  const weekStart = new Date(input?.weekStart);
+  if (!input || !/^\d{4}-\d{2}-\d{2}$/.test(input.weekStart) || weekStart.getUTCDay() !== 1
+    || weekStart.toISOString().slice(0, 10) !== input.weekStart
     || !text(input.title, 180) || !text(input.summary, 1000) || !date(input.sourceCutoff)
     || !date(input.reviewedAt) || !date(input.publishedAt) || !text(input.reviewedBy, 120)
     || input.approved !== true) throw new Error('Report requires a Monday issue date and an explicit editorial approval record.');
   if (new Date(input.sourceCutoff) > new Date(input.reviewedAt) || new Date(input.reviewedAt) > now
     || new Date(input.publishedAt) < new Date(input.reviewedAt)
-    || new Date(input.publishedAt) - new Date(input.sourceCutoff) > 7 * 86400000
-    || new Date(input.publishedAt) < new Date(input.weekStart)
-    || new Date(input.publishedAt) >= new Date(+new Date(input.weekStart) + 7 * 86400000)) throw new Error('Report dates are inconsistent or the evidence cutoff is stale.');
+    || new Date(input.publishedAt) - new Date(input.sourceCutoff) >= 7 * 86400000
+    || new Date(input.publishedAt) < weekStart
+    || new Date(input.publishedAt) >= new Date(+weekStart + 7 * 86400000)) throw new Error('Report dates are inconsistent or the evidence cutoff is stale.');
   const content = input.content;
   if (!content || !text(content.introduction, 5000) || !Array.isArray(content.sections) || !content.sections.length || content.sections.length > 20
     || !Array.isArray(content.sources) || content.sources.length < 2 || content.sources.length > 100) throw new Error('Report must contain analysis and a source register.');
@@ -44,16 +46,20 @@ export async function publishReport(db, input, now = new Date()) {
 
 export async function dispatchReports({ db, service, mail, config, now = () => new Date() }) {
   const deadline = Date.now() + 180000;
-  const stamp = now().toISOString();
+  const selectedAt = now();
+  const stamp = selectedAt.toISOString();
+  const retryDelay = 15 * 60000;
   const { rows: reports } = await db.query(`SELECT id,title,summary FROM paid_reports
     WHERE published_at<=$1 AND source_cutoff>$2 ORDER BY week_start DESC LIMIT 1`,
-  [stamp, new Date(+now() - 7 * 86400000).toISOString()]);
+  [stamp, new Date(+selectedAt - 7 * 86400000).toISOString()]);
   if (!reports.length) return { sent: 0, failed: 0, held: 0, staleReport: true };
   const report = reports[0];
   const candidates = await db.query(`SELECT DISTINCT m.id FROM report_members m JOIN report_checkouts c ON c.member_id=m.id
     LEFT JOIN report_deliveries d ON d.member_id=m.id AND d.report_id=$3
-    WHERE m.email_delivery=true AND c.mode=$1 AND c.store_id=$2 AND c.entitled=true AND c.period_end>$4
-    AND (d.state IS NULL OR d.state='pending') ORDER BY m.id LIMIT 20`, [config.mode, config.storeId, report.id, stamp]);
+    WHERE m.email_delivery=true AND c.mode=$1 AND c.store_id=$2 AND c.entitled=true
+    AND c.period_start<=$4 AND c.period_end>$4
+    AND (d.state IS NULL OR (d.state='pending' AND (d.last_attempt_at IS NULL OR d.last_attempt_at<=$5)))
+    ORDER BY m.id LIMIT 20`, [config.mode, config.storeId, report.id, stamp, new Date(+selectedAt - retryDelay).toISOString()]);
   const held = await db.query(`SELECT count(*)::integer AS count FROM report_deliveries WHERE report_id=$1 AND state='held'`, [report.id]);
   const result = { sent: 0, failed: 0, held: held.rows[0].count, staleReport: false };
   for (const candidate of candidates.rows) {
@@ -71,15 +77,16 @@ export async function dispatchReports({ db, service, mail, config, now = () => n
         const { rows } = await tx.query(`SELECT d.*,m.email,m.email_delivery FROM report_deliveries d JOIN report_members m ON m.id=d.member_id
           WHERE d.report_id=$1 AND d.member_id=$2 FOR UPDATE OF d`, [report.id, candidate.id]);
         const row = rows[0];
+        const attemptedAt = now();
         if (!row.email_delivery || ['sent','held'].includes(row.state)) return null;
-        if (row.last_attempt_at && +now() - +new Date(row.last_attempt_at) < 15 * 60000) return null;
-        if (row.first_attempt_at && +now() - +new Date(row.first_attempt_at) >= 23 * 3600000) {
+        if (row.last_attempt_at && +attemptedAt - +new Date(row.last_attempt_at) < retryDelay) return null;
+        if (row.first_attempt_at && +attemptedAt - +new Date(row.first_attempt_at) >= 23 * 3600000) {
           await tx.query(`UPDATE report_deliveries SET state='held' WHERE report_id=$1 AND member_id=$2`, [report.id, candidate.id]);
           result.held++;
           return null;
         }
         await tx.query(`UPDATE report_deliveries SET first_attempt_at=COALESCE(first_attempt_at,$3),last_attempt_at=$3,attempts=attempts+1
-          WHERE report_id=$1 AND member_id=$2`, [report.id, candidate.id, stamp]);
+          WHERE report_id=$1 AND member_id=$2`, [report.id, candidate.id, attemptedAt.toISOString()]);
         return row;
       });
       if (!delivery) continue;

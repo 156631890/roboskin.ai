@@ -1,8 +1,10 @@
+import { connection } from 'next/server';
 import { site } from '@/content/site';
 import { getRecentNewsPosts } from '@/lib/news-sitemap';
 import { canonicalUrl } from '@/lib/seo';
 
-export const dynamic = 'force-static';
+// The offline export takes a build-time snapshot. The server opts into request-time rendering below.
+export const revalidate = false;
 
 function escapeXml(value: string) {
   return value
@@ -13,7 +15,9 @@ function escapeXml(value: string) {
     .replaceAll("'", '&apos;');
 }
 
-export function GET() {
+export async function GET() {
+  const live = process.env.ROBOSKIN_RUNTIME === 'server';
+  if (live) await connection();
   const recentPosts = getRecentNewsPosts();
   const entries = recentPosts
     .map(
@@ -39,6 +43,9 @@ export function GET() {
     '</urlset>';
 
   return new Response(xml, {
-    headers: { 'content-type': 'application/xml; charset=utf-8' },
+    headers: {
+      'content-type': 'application/xml; charset=utf-8',
+      ...(live && { 'cache-control': 'no-store' }),
+    },
   });
 }

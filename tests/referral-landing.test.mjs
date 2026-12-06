@@ -190,3 +190,23 @@ test('sensor comparison resource events contain only fixed IDs and public paths'
   for (const [path] of resources) tracker.clickLink(`https://other.example${path}`);
   assert.equal(tracker.events.filter(event => event.event === 'Sensor Evaluation Template Download').length, resources.length);
 });
+
+test('navigation sequences preserve exactly the initial document referral under effect replay', () => {
+  const paths = ['/datasets', '/sensors', '/research-index'];
+  const referrers = [
+    ['', null], ['https://gemini.google.com/app', 'Gemini'],
+    ['https://www.google.com/search', 'Google'], ['https://chatgpt.com/c/thread', 'ChatGPT'],
+  ];
+  for (const [referrer, source] of referrers) {
+    for (const first of paths) for (const second of paths) for (const last of paths) {
+      const tracker = mountTracker(referrer);
+      tracker.render(first);
+      tracker.render(second + '?utm_source=chatgpt.com');
+      tracker.render(last + '#reading');
+      const landings = tracker.events.filter(entry => entry.event === 'Referral Landing');
+      assert.deepEqual(landings, source ? [{
+        event: 'Referral Landing', source, path: first, batch: growthBatches.growthBatchForPath(first),
+      }] : []);
+    }
+  }
+});

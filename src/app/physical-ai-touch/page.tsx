@@ -1,17 +1,10 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import SeoTopicArticle from '@/components/SeoTopicArticle';
 import { getSeoTopicPage } from '@/content/seo-topic-pages';
-import { buildSeoTopicMetadata } from '@/lib/seo-topic';
+import { createSeoTopicRoute } from '@/lib/seo-topic-route';
 
-const page = getSeoTopicPage('/physical-ai-touch');
+const route = createSeoTopicRoute(
+  getSeoTopicPage('/physical-ai-touch'),
+  'Physical AI and touch topic not found',
+);
 
-export function generateMetadata(): Metadata {
-  if (!page) return { title: 'Physical AI and touch topic not found' };
-  return buildSeoTopicMetadata(page);
-}
-
-export default function PhysicalAiTouchPage() {
-  if (!page) notFound();
-  return <SeoTopicArticle page={page} />;
-}
+export const generateMetadata = route.generateMetadata;
+export default route.Page;
