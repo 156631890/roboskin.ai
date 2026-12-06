@@ -67,6 +67,11 @@ const readingGuide = {
     ],
     "rows": [
       [
+        "Decide whether a camera needs help during a grasp",
+        "Compare vision alone with vision plus touch on the same task",
+        "Which failures happen after contact, and which action could change the outcome?"
+      ],
+      [
         "Choose a contact measurement",
         "Sensor records and application guides",
         "Exact configuration, calibration, timing and task requirements"
@@ -92,6 +97,10 @@ const readingGuide = {
     }
   ],
   "links": [
+    {
+      "label": "When is touch worth adding to robot vision?",
+      "href": "/guides/when-touch-is-worth-adding-to-vision"
+    },
     {
       "label": "Compare sensors and their evidence",
       "href": "/sensors"
@@ -210,7 +219,7 @@ export default function Home() {
     <section id={readingGuide.id} className="pb-14">
       <div className="container-shell">
         <div className="signal-panel p-6 md:p-8">
-          <p className="text-sm text-soft">Reading guide reviewed November 4, 2026. Existing research dates and service terms remain separately identified.</p>
+          <p className="text-sm text-soft">Reading guide updated December 7, 2026.</p>
           <h2 className="mt-4 text-3xl font-semibold text-white">{readingGuide.heading}</h2>
           {readingGuide.body.map((text) => <p key={text} className="mt-4 leading-relaxed text-soft">{text}</p>)}
           <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={readingGuide.heading}>

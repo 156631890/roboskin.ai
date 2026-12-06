@@ -9,6 +9,8 @@ import { buildBreadcrumbJsonLd, buildGraphJsonLd, buildPageJsonLd, buildPageMeta
 
 export const metadata: Metadata = buildPageMetadata('/research-services');
 
+const samplePdf = '/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf';
+
 const included = [
   ['Decision brief', 'An 8-12 page PDF that answers one defined commercial or technical question.'],
   ['Evidence register', '15-25 traceable primary or official sources with access notes and claim boundaries.'],
@@ -32,12 +34,12 @@ export default function ResearchServicesPage() {
         <div className="container-shell services-hero-grid">
           <div className="services-hero-copy">
             <span className="eyebrow">Research services</span>
-              <h1>Tactile robotics research services</h1>
-              <p>The RoboSkin Research Sprint supports one decision about robot skin, tactile sensors, datasets or models. Get a source-backed brief in five business days after kickoff.</p>
+            <h1>Tactile robotics research services</h1>
+            <p>The RoboSkin Research Sprint helps robotics teams make one decision from published evidence, such as whether recurring grasp failures justify a tactile sensing trial. The US$1,500 pilot delivers a brief in five business days after kickoff. Your team handles physical testing, vendor qualification and procurement.</p>
             <p className="services-positioning">{researchPositioning}</p>
             <div className="services-hero-actions">
-              <a href="#inquiry" className="btn-primary">Start a Research Sprint</a>
-              <Link href="/reports/tactile-ai-robot-skin-landscape-2026" className="services-text-link">Download the free sample {'->'}</Link>
+              <a href="#inquiry" className="btn-primary">Request Sprint scope and availability</a>
+              <a href={samplePdf} download className="services-text-link">Download the free sample report (PDF)</a>
             </div>
           </div>
           <figure className="services-hero-visual">
@@ -83,7 +85,7 @@ export default function ResearchServicesPage() {
         <div className="container-shell">
           <div className="services-section-heading">
             <h2 id="questions-heading">Questions the Sprint can resolve</h2>
-            <p>Each engagement begins with a decision, not a broad topic.</p>
+            <p>If you are considering a tactile sensor, the <Link href="/guides/when-touch-is-worth-adding-to-vision" className="underline underline-offset-4">touch-versus-vision decision guide</Link> can help you describe the contact event your camera misses.</p>
           </div>
           <div className="services-question-list">
             {sprintQuestions.map((question, index) => (
@@ -146,7 +148,7 @@ export default function ResearchServicesPage() {
           </div>
           <div className="services-sample-actions">
             <Link href="/reports/tactile-ai-robot-skin-landscape-2026" className="btn-primary">Open sample report</Link>
-            <a href="/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf" download>Download PDF {'->'}</a>
+            <a href={samplePdf} download>Download sample PDF</a>
           </div>
         </div>
       </section>
@@ -179,8 +181,8 @@ export default function ResearchServicesPage() {
         <div className="container-shell services-inquiry-grid">
           <div className="services-inquiry-intro">
             <p className="section-label">Commercial inquiry</p>
-            <h2 id="inquiry-heading">Tell us the decision, not the whole industry.</h2>
-            <p>We will reply within two business days with fit, proposed scope, timing, and payment steps.</p>
+            <h2 id="inquiry-heading">What decision will the brief inform?</h2>
+            <p>For a touch-versus-vision question, describe the task, where vision loses track of contact, and what evidence would change your next experiment. We will reply within two business days with fit, proposed scope, timing, and payment steps.</p>
             <div>
               <span>Direct email</span>
               <a href={`mailto:${site.contact.inquiryEmail}`}>{site.contact.inquiryEmail}</a>
