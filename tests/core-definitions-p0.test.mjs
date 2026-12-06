@@ -170,6 +170,15 @@ for (const pathname of [...definitionPaths, '/sensors', ...workflowPaths]) {
   });
 }
 
+test('the dataset introduction and catalog schema count the same published records as the JSON export', async () => {
+  const document = renderRoute('/datasets');
+  const { entries } = await load('src/app/datasets.json/route.ts').GET().json();
+  const intro = document.querySelector('h1 + p').textContent;
+  assert.equal(Number(intro.match(/\b(\d+) records\b/)?.[1]), entries.length);
+  const datasets = graphNodes(document).filter((node) => node?.['@type'] === 'Dataset');
+  assert.equal(datasets.length, entries.length);
+});
+
 test('dataset selection, sensor comparison and ROS 2 practice form a contextual reading loop', () => {
   for (const pathname of workflowPaths) {
     const targets = new Set(contextLinks(renderRoute(pathname)).map(({ href }) => new URL(href, 'https://roboskin.ai').pathname));

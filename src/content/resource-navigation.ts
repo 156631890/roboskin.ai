@@ -37,7 +37,7 @@ export function resourceGroupFor(path: string) {
     '/guides/gelsight-vs-digit',
     '/guides/optical-vs-capacitive-tactile-sensors',
   ].includes(path)) return 'hardware';
-  if (path.startsWith('/applications/') || ['/humanoid-robot-skin', '/humanoid-robots', '/robot-hands', '/robot-manipulation', '/tactile-manipulation', '/robot-safety', '/guides/slip-detection-robot-hand'].includes(path)) return 'applications';
+  if (path.startsWith('/applications/') || ['/humanoid-robot-skin', '/humanoid-robots', '/robot-hands', '/robot-manipulation', '/tactile-manipulation', '/robot-safety', '/guides/slip-detection-robot-hand', '/guides/when-touch-is-worth-adding-to-vision'].includes(path)) return 'applications';
   if (/models|datasets|benchmarks/.test(path) || ['/robot-learning', '/robot-teleoperation', '/visuo-tactile', '/guides/tactile-in-context-learning-tactile-eta-vs-gpt-6-astra'].includes(path)) return 'models-data';
   return 'foundations';
 }

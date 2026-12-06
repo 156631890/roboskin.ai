@@ -29,7 +29,8 @@ test('the audited production URL inventory is protected', async () => {
   const protectedUrls = JSON.parse(await read('config/protected-urls.json'));
   const redirects = JSON.parse(await read('config/protected-redirects.json'));
 
-  assert.equal(protectedUrls.length, 230);
+  assert.equal(protectedUrls.length, 231);
+  assert.ok(protectedUrls.includes('https://roboskin.ai/guides/when-touch-is-worth-adding-to-vision'));
   assert.ok(protectedUrls.includes('https://roboskin.ai/about/name'));
   for (const slug of ['teleoperation-recording', 'dataset-acceptance', 'tactile-sensor-validation', 'manipulation-evaluation', 'tactile-model-validation']) {
     assert.ok(protectedUrls.includes(`https://roboskin.ai/faq/${slug}`));

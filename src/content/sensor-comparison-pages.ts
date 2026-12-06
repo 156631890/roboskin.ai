@@ -61,6 +61,7 @@ export const sensorComparisonPages: SeoTopicPage[] = [
           ],
         },
         links: [
+          { label: 'Check whether touch would change the grasp decision', href: '/guides/when-touch-is-worth-adding-to-vision' },
           { label: 'Compare sensors by task and coverage', href: '/sensors#task-selection' },
           { label: 'Choose fingertip, finger and palm sensing', href: '/applications/robot-hand-tactile-sensor' },
         ],

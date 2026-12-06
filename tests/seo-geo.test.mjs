@@ -234,7 +234,7 @@ test('static SEO routes share evidence-based lastmod dates with sitemap and WebP
   const newsDate = newestPublication(load('src/lib/news-data.ts').newsPosts);
   assert.equal(pageSeo['/research'].updated, [researchDate, '2026-11-04'].sort().at(-1));
   assert.equal(pageSeo['/news'].updated, [newsDate, '2026-11-04'].sort().at(-1));
-  assert.equal(pageSeo['/'].updated, [researchDate, newsDate, '2026-12-02'].sort().at(-1));
+  assert.equal(pageSeo['/'].updated, [researchDate, newsDate, '2026-12-07'].sort().at(-1));
 
   assert.match(seo, /dateModified: route\.updated/);
   assert.match(seo, /dateModified: pageSeo\['\/research-index'\]\.updated/);
