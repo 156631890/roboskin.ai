@@ -1,3 +1,4 @@
+import { parseCsv } from './lib/research-index-csv.mjs';
 import { inspectPage } from './audit-on-page-seo.mjs';
 import { entityTypes, validateSchema, vocabulary } from './lib/schema-semantics.mjs';
 import { validateResearchSchema } from './lib/research-schema-policy.mjs';
@@ -49,37 +50,6 @@ function parseJsonLd(html, pathname) {
   });
 }
 
-function parseCsv(csv) {
-  const rows = csv.trim().split(/\r?\n/);
-  const parseRow = (row) => {
-    const cells = [];
-    let cell = '';
-    let quoted = false;
-
-    for (let index = 0; index < row.length; index += 1) {
-      const character = row[index];
-      if (character === '"' && quoted && row[index + 1] === '"') {
-        cell += '"';
-        index += 1;
-      } else if (character === '"') {
-        quoted = !quoted;
-      } else if (character === ',' && !quoted) {
-        cells.push(cell);
-        cell = '';
-      } else {
-        cell += character;
-      }
-    }
-    cells.push(cell);
-    return cells;
-  };
-
-  const columns = parseRow(rows[0]);
-  return rows.slice(1).map((row) => {
-    const cells = parseRow(row);
-    return Object.fromEntries(columns.map((column, index) => [column, cells[index]]));
-  });
-}
 
 function validateHtml(html, pathname, expectedPath = pathname, indexable = true) {
   const canonical = canonicalFromHtml(html);

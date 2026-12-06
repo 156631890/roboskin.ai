@@ -1,3 +1,4 @@
+import { parseCsv } from './lib/research-index-csv.mjs';
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { getNewsletterConfig } from '../src/lib/newsletter-config.mjs';
@@ -53,34 +54,6 @@ function parseJsonLd(html, label, failures) {
   });
 }
 
-function parseCsv(csv) {
-  const rows = csv.trim().split(/\r?\n/);
-  const parseRow = (row) => {
-    const cells = [];
-    let cell = '';
-    let quoted = false;
-
-    for (let index = 0; index < row.length; index += 1) {
-      const character = row[index];
-      if (character === '"' && quoted && row[index + 1] === '"') {
-        cell += '"';
-        index += 1;
-      } else if (character === '"') {
-        quoted = !quoted;
-      } else if (character === ',' && !quoted) {
-        cells.push(cell);
-        cell = '';
-      } else {
-        cell += character;
-      }
-    }
-    cells.push(cell);
-    return cells;
-  };
-
-  const columns = parseRow(rows[0]);
-  return rows.slice(1).map((row) => Object.fromEntries(columns.map((column, index) => [column, parseRow(row)[index]])));
-}
 
 const failures = [];
 const inquiryLinkPages = new Set([
