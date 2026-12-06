@@ -73,6 +73,10 @@ test('the News sitemap emits complete UTC entries inside the 48-hour window and 
   const load = createTypeScriptLoader();
   const { newsPosts } = load('src/lib/news-data.ts');
   const { GET } = load('src/app/news-sitemap.xml/route.ts');
+  if (process.env.ROBOSKIN_RUNTIME === 'server') {
+    delete process.env.ROBOSKIN_RUNTIME;
+    t.after(() => { process.env.ROBOSKIN_RUNTIME = 'server'; });
+  }
   const now = t.mock.method(Date, 'now', () => Date.parse('2026-12-02T00:00:00Z'));
   // This loader owns the module cache; fixtures exercise the actual route without changing editorial data.
   newsPosts.splice(0, newsPosts.length, ...[
@@ -80,7 +84,7 @@ test('the News sitemap emits complete UTC entries inside the 48-hour window and 
     ['expired', '2026-11-29'], ['future', '2026-12-03'],
   ].map(([id, date]) => ({ id, date, title: 'Touch & grip' })));
 
-  const response = GET();
+  const response = await GET();
   assert.equal(response.headers.get('content-type'), 'application/xml; charset=utf-8');
   const xml = await response.text();
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
@@ -93,9 +97,14 @@ test('the News sitemap emits complete UTC entries inside the 48-hour window and 
     assert.match(entries[i], /<news:title>Touch &amp; grip<\/news:title>\s*<\/news:news>/);
   }
   now.mock.mockImplementation(() => Date.parse('2026-12-02T00:00:00.001Z'));
-  assert.doesNotMatch(await GET().text(), /\/news\/boundary/);
+  assert.doesNotMatch(await (await GET()).text(), /\/news\/boundary/);
+  now.mock.mockImplementation(() => Date.parse('2026-12-03T00:00:00Z'));
+  const nextDay = await (await GET()).text();
+  assert.deepEqual([...nextDay.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url), [
+    'https://roboskin.ai/news/today', 'https://roboskin.ai/news/future',
+  ]);
   now.mock.mockImplementation(() => Date.parse('2026-12-10T00:00:00Z'));
-  assert.equal(await GET().text(), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"></urlset>');
+  assert.equal(await (await GET()).text(), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"></urlset>');
 });
 
 test('crawler robots policy overrides the conflicting static RSC path without breaking /robots navigation', async () => {

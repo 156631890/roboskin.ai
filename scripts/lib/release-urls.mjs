@@ -1,3 +1,5 @@
+import domino from '@mixmark-io/domino';
+
 export const canonicalOrigin = 'https://roboskin.ai';
 
 export function canonicalFor(pathname) {
@@ -5,8 +7,20 @@ export function canonicalFor(pathname) {
 }
 
 export function canonicalFromHtml(html) {
-  return html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1]
-    ?? html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i)?.[1];
+  // Ordinary exports put the whole head before the much larger hydration/body payload.
+  // A marker inside a quoted attribute, script or comment can look like a closing
+  // head in raw text. The parser must actually reach the appended body in that case.
+  const end = /<\/head\s*>/i.exec(html);
+  let document;
+  if (end) {
+    const prefix = html.slice(0, end.index + end[0].length);
+    document = domino.createDocument(prefix + '<body data-release-verifier="body">');
+  }
+  if (!document?.body?.hasAttribute('data-release-verifier')) document = domino.createDocument(html);
+  const links = Array.from(document.head?.querySelectorAll('link[rel]') ?? []).filter((link) =>
+    link.getAttribute('rel').toLowerCase().split(/\s+/).includes('canonical')
+  );
+  return links.length === 1 ? links[0].getAttribute('href') ?? undefined : undefined;
 }
 
 export function verifyWwwRedirect(requestUrl, response) {

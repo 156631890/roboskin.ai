@@ -100,7 +100,7 @@ test('an RSS response preserves original dates, XML text and newest-first update
     const edgeHeader = routes.find((route) => route.src === '/feed\\.xml');
     assert.equal(edgeHeader.headers['Content-Type'], response.headers.get('content-type'));
     const xml = await response.text();
-    const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([_, item]) => item);
+    const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => item);
     assert.equal(items.length, Math.min(expected.length, 50));
     for (const [i, item] of items.entries()) {
       const row = expected[i];

@@ -25,6 +25,24 @@ test('export and live verifiers read the exact editorial canonical regardless of
   assert.equal(canonicalFromHtml('<link rel="alternate" href="/">'), undefined);
 });
 
+test('only a unique link with a real canonical relation and href in the document head qualifies', () => {
+  const canonical = '<link rel="CANONICAL" href="https://roboskin.ai">';
+  const decoys = [
+    '<link data-rel="canonical" href="https://wrong.invalid">',
+    `<script>const sample = '<link rel="canonical" href="https://wrong.invalid">';</script>`,
+    '<!-- </head><link rel="canonical" href="https://wrong.invalid"> -->',
+    '<meta name="description" content="literal </head> in text">',
+    '<script>const end = "</head>";</script>',
+  ];
+  for (const decoy of decoys) {
+    const page = (head) => '<html><head>' + head + '</head><body>' + canonical + '</body></html>';
+    assert.equal(canonicalFromHtml(page(decoy)), undefined);
+    assert.equal(canonicalFromHtml(page(decoy + canonical)), apex);
+    assert.equal(canonicalFromHtml(page(canonical + decoy + canonical)), undefined);
+  }
+  assert.equal(canonicalFromHtml('<link rel="canonical" data-href="https://wrong.invalid">'), undefined);
+});
+
 test('live verifier accepts permanent redirects to the same canonical destination across wire URL spellings', () => {
   for (const path of paths) {
     const request = new URL(path, 'https://www.roboskin.ai');
