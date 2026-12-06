@@ -3772,7 +3772,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     revisionNote: "December 7, 2026: corrected the directory count to use the live catalog. November 8, 2026: added TouchScale release-scope, license and action-label evidence. Public metadata review only; no gated payload access or training.",
     title: "Tactile Datasets for Robot Learning: Index",
     description: "Compare tactile datasets by contact origin, episodes, access and reuse terms; distinguish paper scale, listed files and inspected payloads.",
-    introduction: `A tactile dataset is a collection of recorded or simulated contact observations, often aligned with images, robot state or actions. This index contains ${tactileDatasetEntries.length} records organized by sensor type, task and license. Each record gives a source-review date and a download route. Check its access notes for file verification and reuse restrictions.`,
+    introduction: `A tactile dataset is a collection of recorded or simulated contact observations, often aligned with images, robot state or actions. This tactile dataset index contains ${tactileDatasetEntries.length} records organized by sensor type, task and license. Each record gives a source-review date and a download route. Check its access notes for file verification and reuse restrictions.`,
     h1: "Tactile Datasets Index: What Each Dataset Contains",
     kicker: 'Source-linked dataset directory',
     intent: 'Resource guide for tactile datasets, robot learning touch data, visuo-tactile datasets, and tactile manipulation dataset searches.',
