@@ -165,3 +165,25 @@ test('Organization schema strengthens brand identity without inventing a postal 
   assert.match(seo, /knowsAbout:/);
   assert.doesNotMatch(seo, /address:\s*\{[\s\S]*?'@type': 'PostalAddress'/);
 });
+
+test('a duplicate public Markdown mapping aborts before replacing existing output', async (t) => {
+  const { rm } = await import('node:fs/promises');
+  const root = await mkdtemp(path.join(os.tmpdir(), 'roboskin-markdown-collision-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const output = path.join(root, '_agent-markdown');
+  await mkdir(output);
+  const marker = path.join(output, 'previous.md');
+  await writeFile(marker, 'previous build');
+  const slugs = ['datasets', 'robot-skin', 'a-123'];
+  for (const slug of slugs) {
+    await mkdir(path.join(root, slug));
+    const flatFile = path.join(root, `${slug}.html`);
+    const nestedFile = path.join(root, slug, 'index.html');
+    await writeFile(flatFile, publicHtml(`/${slug}`));
+    await writeFile(nestedFile, publicHtml(`/${slug}`));
+    await assert.rejects(generateAgentMarkdown(root), /same Markdown asset/);
+    assert.equal(await readFile(marker, 'utf8'), 'previous build');
+    await rm(flatFile);
+    await rm(nestedFile);
+  }
+});

@@ -242,3 +242,25 @@ test('deployment and measurement are gated and reproducible', async () => {
   assert.match(outreach, /No paid links, automated posting, or fabricated endorsements/);
   assert.match(gitignore, /\.artifacts\//);
 });
+
+test('news selection is exactly the closed UTC publication interval for every sampled clock', () => {
+  const load = createTypeScriptLoader();
+  const { newsPosts } = load('src/lib/news-data.ts');
+  const { getRecentNewsPosts } = load('src/lib/news-sitemap.ts');
+  const day = 86_400_000;
+  const start = Date.UTC(2026, 11, 28);
+  const fixtures = Array.from({ length: 8 }, (_, index) => ({
+    id: `day-${index}`,
+    published: start + index * day,
+    date: new Date(start + index * day).toISOString().slice(0, 10),
+    updated: '2026-12-31',
+  })).reverse();
+  newsPosts.splice(0, newsPosts.length, ...fixtures);
+  for (let index = -1; index <= 10; index++) {
+    for (const offset of [-1, 0, 1, day / 2]) {
+      const now = start + index * day + offset;
+      const expected = fixtures.filter(({ published }) => now >= published && now - published <= 2 * day);
+      assert.deepEqual(getRecentNewsPosts(now), expected, new Date(now).toISOString());
+    }
+  }
+});

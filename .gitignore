@@ -49,3 +49,7 @@ dev-server*.log
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local build transcripts
+/build.log
+/build-full.log
