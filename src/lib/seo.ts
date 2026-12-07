@@ -359,7 +359,7 @@ export const pageSeo: Record<string, SeoRoute> = {
     path: '/research-services',
     title: 'Tactile Robotics Research Services: Research Sprint',
     description: 'Scope a RoboSkin Research Sprint for tactile sensor research, robot hands, datasets or models. Review the US$1,500 pilot fee and free sample.',
-    updated: '2026-12-07',
+    updated: '2026-12-08',
     priority: 0.86,
     changeFrequency: 'monthly',
     index: true,

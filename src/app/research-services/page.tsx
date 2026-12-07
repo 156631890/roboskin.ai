@@ -6,6 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { researchPositioning } from '@/components/ResearchResourceActions';
 import { site } from '@/content/site';
 import sampleReport from '@/content/sample-report-2026.json';
+import buyerQuestions from '../../../public/resources/tactile-research-buyer-questions.json';
 import { buildBreadcrumbJsonLd, buildGraphJsonLd, buildPageJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata('/research-services');
@@ -43,6 +44,7 @@ export default function ResearchServicesPage() {
             <div className="services-hero-actions">
               <a href="#inquiry" className="btn-primary">Request Sprint scope and availability</a>
               <a href={samplePdf} download className="services-text-link">Download the free sample report (PDF)</a>
+              <a href="#buyer-questions" className="services-text-link">Find a question for your buying decision</a>
             </div>
           </div>
           <figure className="services-hero-visual">
@@ -195,6 +197,32 @@ export default function ResearchServicesPage() {
           <p className="mt-5 max-w-4xl text-sm leading-relaxed text-soft">{"For tactile sensor research on a robot hand, send the hand revision, mounting constraints and the signal needed for your task. A scoped brief can compare documented models, identify unknowns that block the shortlist, and list questions to resolve with the supplier or on a bench. Scope and availability are confirmed before work starts."}</p>
           <div className="mt-5 flex flex-wrap gap-4 text-sm"><Link href="/reports/tactile-ai-robot-skin-landscape-2026" className="text-accent underline underline-offset-4">{"Inspect the free sample structure"}</Link><Link href="/methodology#evidence-types" className="text-accent underline underline-offset-4">{"Check what a source review establishes"}</Link><Link href="/contact?requestType=correction" className="text-accent underline underline-offset-4">{"Send a public-page correction instead"}</Link></div>
           <p className="mt-5 text-xs text-soft">Reading guidance updated <time dateTime="2026-11-04">November 4, 2026</time>.</p>
+        </div>
+      </section>
+
+      <section id="buyer-questions" className="pb-12 pt-8 scroll-mt-28" aria-labelledby="buyer-questions-heading">
+        <div className="container-shell">
+          <h2 id="buyer-questions-heading" className="text-2xl font-semibold text-white md:text-3xl">Questions to ask before buying tactile technology or research</h2>
+          <p className="mt-4 max-w-3xl text-soft">Choose the decision you face. Each entry gives a question for your brief, evidence to request and a source you can check.</p>
+          <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+            {buyerQuestions.decisions.map((decision) => (
+              <details key={decision.id} id={`buyer-${decision.id.toLowerCase()}`} className="scroll-mt-28 py-3">
+                <summary className="cursor-pointer py-1 font-semibold text-white">{decision.title}</summary>
+                <div className="mt-3 max-w-3xl space-y-3 pb-3 text-sm leading-relaxed text-soft">
+                  <p className="font-semibold text-white">{decision.question}</p>
+                  <p>{decision.check}</p>
+                  <p>{decision.limit}</p>
+                  {decision.fixedQuestions.length > 0 && (
+                    <ul aria-label="Related evaluation questions" className="list-disc space-y-1 pl-5">
+                      {decision.fixedQuestions.map((item) => <li key={item.id}>{item.question}</li>)}
+                    </ul>
+                  )}
+                  <p><Link href={decision.path} className="text-accent underline">{decision.guideLabel}</Link>{' · '}<a href={decision.source.url} className="text-accent underline">{decision.source.label}</a></p>
+                </div>
+              </details>
+            ))}
+          </div>
+          <a className="mt-5 inline-block text-sm text-accent underline" href="/resources/tactile-research-buyer-questions.json" download>Download all buyer questions and sources (JSON)</a>
         </div>
       </section>
 

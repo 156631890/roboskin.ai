@@ -1,0 +1,301 @@
+{
+  "edition": "2026-12-08",
+  "title": "Tactile robotics buyer decision questions",
+  "fixedQuestionEdition": "2026-11-25",
+  "decisions": [
+    {
+      "id": "B01",
+      "title": "Compare paid and open datasets",
+      "buyer": "Robotics data lead",
+      "stage": "Shortlist",
+      "question": "Should we buy this robotics dataset or use an open release for our contact task?",
+      "check": "Ask for one representative episode, the release revision, task and split manifest, action and tactile channels, and file-level terms. Compare both offers on the same task before committing budget.",
+      "limit": "The dataset card describes the release. Reuse of selected files and dependencies still needs its own review.",
+      "path": "/faq/dataset-acceptance#paid-versus-open-dataset",
+      "source": {
+        "label": "DROID dataset documentation",
+        "url": "https://droid-dataset.github.io/droid/the-droid-dataset.html"
+      },
+      "fixedQuestions": [],
+      "guideLabel": "How do paid robotics datasets compare with free alternatives for a contact-rich project?"
+    },
+    {
+      "id": "B02",
+      "title": "Shortlist fingertip sensor technologies",
+      "buyer": "Gripper integration engineer",
+      "stage": "Shortlist",
+      "question": "Which optical, capacitive or magnetic fingertip sensor should we shortlist for this gripper?",
+      "check": "Start with pad geometry, load direction and the signal your controller consumes. Compare documented outputs, readout electronics and calibration assumptions for each candidate.",
+      "limit": "An optical image, an estimated force and a slip label have different meanings. A shortlist still needs a common fixture trial.",
+      "path": "/guides/optical-vs-capacitive-tactile-sensors",
+      "source": {
+        "label": "GelSight Mini specifications",
+        "url": "https://www.gelsight.com/wp-content/uploads/productsheet/Mini/GelSight_Datasheet_GSMini.pdf"
+      },
+      "fixedQuestions": [
+        {
+          "id": "R01",
+          "question": "How should I choose a tactile sensor for a robot gripper that needs to detect slipping?"
+        },
+        {
+          "id": "R02",
+          "question": "What should I compare when choosing an optical versus capacitive tactile sensor for a robot gripper?"
+        },
+        {
+          "id": "R10",
+          "question": "What does an optical tactile sensor observe before software estimates shear force or slip?"
+        },
+        {
+          "id": "R18",
+          "question": "What role does mounting geometry play when selecting a tactile sensor for edge contacts?"
+        }
+      ],
+      "guideLabel": "Optical vs Capacitive Tactile Sensors: An Engineer's Comparison"
+    },
+    {
+      "id": "B03",
+      "title": "Scope a research order",
+      "buyer": "Engineering lead commissioning research",
+      "stage": "Quote",
+      "question": "What will the US$1,500 Research Sprint deliver for our decision, who provides it, and when does it begin?",
+      "check": "Send one decision, model or dataset revision and constraints. Agree the researcher, evidence check, written scope, kickoff and due date. Inspect the nine-page sample and check the payee in the quote.",
+      "limit": "The five business days start at the agreed kickoff. Physical testing, supplier qualification and certification need separate arrangements.",
+      "path": "/research-services#sprint-kickoff",
+      "source": {
+        "label": "Research and billing terms",
+        "url": "https://roboskin.ai/terms#service-provider"
+      },
+      "fixedQuestions": [],
+      "guideLabel": "Who will do the work, and when does the five-day Sprint start?"
+    },
+    {
+      "id": "B04",
+      "title": "Specify a teleoperation data collection order",
+      "buyer": "Data acquisition lead",
+      "stage": "Request a quote",
+      "question": "Which recording and acceptance requirements belong in a teleoperation collection brief?",
+      "check": "Specify streams and clock domains, action conventions, interventions and reset policy. Ask for a sample recording and replay it before approving the larger collection.",
+      "limit": "Collection volume alone cannot establish synchronized streams, usable actions or rights to reuse the records.",
+      "path": "/faq/teleoperation-recording",
+      "source": {
+        "label": "RLDS episode and step format",
+        "url": "https://github.com/google-research/rlds"
+      },
+      "fixedQuestions": [],
+      "guideLabel": "Robot Teleoperation Data Recording FAQ"
+    },
+    {
+      "id": "B05",
+      "title": "Set a slip acceptance test",
+      "buyer": "Test engineer selecting a gripper sensor",
+      "stage": "Pilot acceptance",
+      "question": "What slip test would justify buying a sensor for smooth or fragile objects?",
+      "check": "Specify grip force, surfaces and motion, label stable, borderline and slipping trials using an independent reference, and score detector timing separately from successful recovery. Track damage as well as drops.",
+      "limit": "Published results apply to the objects, motion and thresholds in that study. Set acceptance limits with the buyer’s own fixture.",
+      "path": "/guides/slip-detection-robot-hand",
+      "source": {
+        "label": "NIST slip detector evaluation",
+        "url": "https://www.nist.gov/publications/calibration-and-analysis-tactile-sensors-slip-detectors"
+      },
+      "fixedQuestions": [
+        {
+          "id": "R04",
+          "question": "How can I test slip detection separately from grip recovery on a robot gripper?"
+        },
+        {
+          "id": "R05",
+          "question": "How do tactile slip detectors handle smooth, flat objects at low grip force?"
+        },
+        {
+          "id": "R06",
+          "question": "What is the difference between rotational slip and translational slip in a robot grasp?"
+        },
+        {
+          "id": "R07",
+          "question": "How can I collect independent ground truth for slip in a tabletop grasp test?"
+        },
+        {
+          "id": "R08",
+          "question": "What should I include in a tactile sensor acceptance test for picking fragile objects?"
+        },
+        {
+          "id": "R09",
+          "question": "How should I define slip, stable and borderline grasps when evaluating tactile sensing?"
+        },
+        {
+          "id": "R20",
+          "question": "How do I compare a tactile slip detection paper's results with the needs of my own gripper?"
+        }
+      ],
+      "guideLabel": "Slip detection for robot hands"
+    },
+    {
+      "id": "B06",
+      "title": "Confirm the package and total cost",
+      "buyer": "Procurement engineer",
+      "stage": "Budget and quote",
+      "question": "What is included in a GelSight Mini quote, and what would we need to buy separately?",
+      "check": "Request the exact SKU, mount, interfaces, software terms, spares, destination, taxes and lead time. Compare the dated quote against the model’s datasheet.",
+      "limit": "Current price, availability and landed cost require a supplier quote for the destination and configuration.",
+      "path": "/sensors/gelsight-mini",
+      "source": {
+        "label": "Manufacturer’s GelSight Mini site",
+        "url": "https://www.gelsightmini.com/"
+      },
+      "fixedQuestions": [],
+      "guideLabel": "GelSight Mini optical tactile sensor: from RGB to 3D"
+    },
+    {
+      "id": "B07",
+      "title": "Check force and shear evidence",
+      "buyer": "Metrology or integration lead",
+      "stage": "Technical due diligence",
+      "question": "Can these force, shear and repeatability claims be compared on our fingertip mount?",
+      "check": "Request the calibration file, axis definitions, load range, independent reference and mounting conditions. Repeat reference loads after remounting. Separate raw image resolution from force uncertainty.",
+      "limit": "A sensor can detect contact without providing calibrated force in newtons. Require model-specific evidence for the claimed quantity.",
+      "path": "/faq/tactile-sensor-validation#force-uncertainty-budget",
+      "source": {
+        "label": "NIST uncertainty guidance",
+        "url": "https://www.nist.gov/pml/nist-technical-note-1297"
+      },
+      "fixedQuestions": [
+        {
+          "id": "R12",
+          "question": "How do I compare published force sensitivity, resolution and repeatability across tactile sensors?"
+        },
+        {
+          "id": "R16",
+          "question": "How can I compare two fingertip sensors without confounding the results with different mounting and friction?"
+        },
+        {
+          "id": "R19",
+          "question": "When does a robot gripper need calibrated force rather than a contact image?"
+        }
+      ],
+      "guideLabel": "How can I put an uncertainty bound on an estimated robot fingertip force?"
+    },
+    {
+      "id": "B08",
+      "title": "Request vendor integration evidence",
+      "buyer": "Controls engineer",
+      "stage": "Supplier due diligence",
+      "question": "Which files and interfaces should a sensor supplier demonstrate before we place an order?",
+      "check": "Ask for a short raw capture, protocol and units, timestamps, calibration revision, SDK terms and wiring for the quoted hardware. Read one record against the documented interface.",
+      "limit": "An SDK example establishes a software contract for its stated version. Check the intended controller and hardware revision separately.",
+      "path": "/guides/how-to-choose-a-tactile-sensor",
+      "source": {
+        "label": "Original DIGIT design and interface context",
+        "url": "https://arxiv.org/abs/2005.14679"
+      },
+      "fixedQuestions": [
+        {
+          "id": "R17",
+          "question": "What raw data, interface details and calibration files should a tactile sensor vendor provide?"
+        }
+      ],
+      "guideLabel": "How to choose a tactile sensor"
+    },
+    {
+      "id": "B09",
+      "title": "Budget for latency and drift",
+      "buyer": "Controls lead",
+      "stage": "Integration acceptance",
+      "question": "Will latency, clock alignment or drift make this sensor unsuitable for our controller?",
+      "check": "Log acquisition, publication, receipt and control action with their clock domains. Measure under load, check stale samples and repeat a reference load over time.",
+      "limit": "Stream rate does not establish end-to-end delay. Clock definitions and a target-system trace are both needed.",
+      "path": "/guides/ros2-tactile-sensing",
+      "source": {
+        "label": "ROS 2 clock and time design",
+        "url": "https://design.ros2.org/articles/clock_and_time.html"
+      },
+      "fixedQuestions": [
+        {
+          "id": "R03",
+          "question": "How can I evaluate a tactile sensor's latency and drift before choosing one?"
+        },
+        {
+          "id": "R13",
+          "question": "How should I measure tactile sensor response time from contact to controller action?"
+        },
+        {
+          "id": "R14",
+          "question": "Which timestamps should I log to tell whether a robot tactile reading is stale?"
+        }
+      ],
+      "guideLabel": "ROS 2 tactile sensing: from synthetic messages to replay"
+    },
+    {
+      "id": "B10",
+      "title": "Plan fingertip replacement",
+      "buyer": "Maintenance engineer",
+      "stage": "Lifetime cost",
+      "question": "Which fingertip can we replace, and how do we accept it after a skin change?",
+      "check": "Ask how the sensing surface is supplied and mounted. Record baseline output and repeat the same reference contacts after replacement before comparing drift or costs.",
+      "limit": "Replacement procedures and calibration checks depend on the exact skin, sensor and geometry.",
+      "path": "/guides/optical-tactile-sensor-maintenance",
+      "source": {
+        "label": "ReSkin project and replaceable skin design",
+        "url": "https://reskin.dev/"
+      },
+      "fixedQuestions": [
+        {
+          "id": "R11",
+          "question": "How do magnetic tactile sensors compare with vision-based sensors for replacing worn robot fingertips?"
+        },
+        {
+          "id": "R15",
+          "question": "How do I check whether a tactile sensor still works after changing its protective skin?"
+        }
+      ],
+      "guideLabel": "How to Replace Optical Tactile Sensor Gel: Maintenance Guide"
+    },
+    {
+      "id": "B11",
+      "title": "Decide whether touch merits a trial",
+      "buyer": "Robotics product lead",
+      "stage": "Problem definition",
+      "question": "Would a tactile trial resolve a failure our camera cannot distinguish?",
+      "check": "Identify the failed contact event, the observable tactile cue and the control action it could change. Compare a vision baseline with a touch-assisted trial on the same task.",
+      "limit": "A study on another robot supports a test design. Local success still needs a controlled trial.",
+      "path": "/guides/when-touch-is-worth-adding-to-vision",
+      "source": {
+        "label": "Vision and touch grasp study",
+        "url": "https://arxiv.org/abs/1805.11085v2"
+      },
+      "fixedQuestions": [],
+      "guideLabel": "When is it worth adding touch to robot vision?"
+    },
+    {
+      "id": "B12",
+      "title": "Find the right RoboSkin organization",
+      "buyer": "Buyer checking a robot cover supplier",
+      "stage": "Provider identification",
+      "question": "Does my RoboSkin inquiry belong with the publication or with the manufacturer of knitted robot covers?",
+      "check": "For custom evidence reviews, contact Steven Yang at the publication. For knitted outer covers, identify QiTeng in the exhibitor listing and obtain the supplier’s own model documentation and quote.",
+      "limit": "The disclosed past collaboration does not establish current supply rights, product performance or certificate coverage.",
+      "path": "/about/name",
+      "source": {
+        "label": "IOTE QiTeng exhibitor record",
+        "url": "https://www.iotesensor.cn/sz/ExhibitorView-7213"
+      },
+      "fixedQuestions": [],
+      "guideLabel": "Which RoboSkin are you looking for?"
+    },
+    {
+      "id": "B13",
+      "title": "Choose a subscription or a one-off brief",
+      "buyer": "Research reader or team lead",
+      "stage": "Purchase",
+      "question": "Should we subscribe to weekly reports or commission an answer to one decision?",
+      "check": "Choose the weekly subscription for recurring editorial reports. For a scoped decision with a comparison matrix and readout, request a Sprint quote. Check renewal and refund terms before purchase.",
+      "limit": "A subscription and a custom brief use distinct scopes and billing arrangements.",
+      "path": "/weekly-reports",
+      "source": {
+        "label": "Subscription and custom research terms",
+        "url": "https://roboskin.ai/terms"
+      },
+      "fixedQuestions": [],
+      "guideLabel": "RoboSkin Research Reports"
+    }
+  ]
+}
