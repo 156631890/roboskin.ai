@@ -83,7 +83,7 @@ export default function TermsPage() {
           <div className="container-shell">
             <span className="eyebrow">Terms</span>
             <h1 className="mt-5 text-4xl font-bold md:text-6xl">Terms of Service</h1>
-            <p className="mt-5 max-w-3xl">Last updated: October 16, 2026. Navigation guide reviewed November 4, 2026.</p>
+            <p className="mt-5 max-w-3xl">Service terms dated October 16, 2026. Provider and billing guidance updated December 7, 2026.</p>
           </div>
         </header>
 
@@ -114,11 +114,16 @@ export default function TermsPage() {
                   This site is provided for robot skin category information, contact requests, and research inquiries. You agree not to misuse the site or submit false information.
                 </p>
               </div>
-              <div>
-                <h2 className="text-2xl font-semibold">Services</h2>
+              <div id="service-provider" className="scroll-mt-28">
+                <h2 className="text-2xl font-semibold">Research provider and billing contacts</h2>
                 <p className="mt-3">
                   Public research pages and the free Newsletter are available without a report membership. The weekly report subscription described below is a separate digital service. Bespoke research work is quoted individually and begins only after you accept a written scope, price, delivery schedule and payment terms; sending an inquiry does not create a charge.
                 </p>
+                <dl className="mt-4 space-y-4">
+                  <div><dt className="font-semibold">Publication and research provider</dt><dd><Link className="legal-link" href={site.editorial.lead.path}>{site.editorial.lead.name}</Link> operates RoboSkin.ai as an individual. He publishes the reports, handles membership support and provides custom research under the RoboSkin.ai name.</dd></div>
+                  <div><dt className="font-semibold">Subscription receipts and report access</dt><dd>Waffo.com Limited issues your subscription receipt. For a missing report, an access problem or a refund request, contact RoboSkin at <a className="legal-link" href={`mailto:${site.contact.legalEmail}`}>{site.contact.legalEmail}</a> with the purchase email and order reference.</dd></div>
+                  <div><dt className="font-semibold">Custom research orders</dt><dd>You agree the <Link className="legal-link" href="/research-services#sprint-kickoff">Research Sprint scope</Link> with {site.editorial.lead.name}. Before accepting the written quote, check its payee, invoice or receipt details, delivery date and cancellation terms.</dd></div>
+                </dl>
               </div>
               <div>
                 <h2 className="text-2xl font-semibold">Weekly report subscriptions</h2>

@@ -74,7 +74,8 @@ export default function PrivacyPolicyPage() {
           <div className="container-shell">
             <span className="eyebrow">Privacy</span>
             <h1 className="mt-5 text-4xl font-bold md:text-6xl">Privacy Policy</h1>
-            <p className="mt-5 max-w-3xl">Last updated: October 27, 2026. Navigation guide reviewed November 4, 2026.</p>
+            <p className="mt-5 max-w-3xl">Privacy policy updated December 7, 2026.</p>
+            <p className="mt-3 max-w-3xl"><Link className="legal-link" href={site.editorial.lead.path}>{site.editorial.lead.name}</Link> operates RoboSkin.ai as an individual. He is the contact for how this site uses information from readers, members and research clients. Send privacy requests to <a className="legal-link" href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>.</p>
           </div>
         </header>
 
@@ -157,6 +158,7 @@ export default function PrivacyPolicyPage() {
                 <h2 id="privacy-contact" className="text-2xl font-semibold">Contact</h2>
                 <p className="mt-3">
                   For privacy questions, email <a className="legal-link" href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>.
+                  {' '}For a request about a service inquiry or membership, name the service and the email you used. If the question concerns a subscription payment, see the <Link className="legal-link" href="/terms#service-provider">billing and support contacts</Link>.
                 </p>
               </div>
             </div>

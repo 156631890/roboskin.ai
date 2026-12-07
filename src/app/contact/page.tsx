@@ -28,6 +28,7 @@ export default function ContactPage() {
               <p>WhatsApp: <a className="text-accent hover:text-white" href={`https://wa.me/${site.contact.whatsappDial}`} target="_blank" rel="noreferrer">{site.contact.whatsapp}</a></p>
               <p>WeChat: <span className="text-white">{site.contact.wechat}</span></p>
               <p>Legal: <a className="text-accent hover:text-white" href={`mailto:${site.contact.legalEmail}`}>{site.contact.legalEmail}</a></p>
+              <p><Link href={site.editorial.lead.path} className="text-accent underline">{site.editorial.lead.name}</Link> operates RoboSkin.ai as an individual. For supplier onboarding or an invoice question, see the <Link href="/terms#service-provider" className="text-accent underline">research and billing contacts</Link>.</p>
             </div>
           </div>
           <PageHeroVisual visual={pageVisuals.contact} className="self-center" priority />
