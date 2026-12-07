@@ -365,12 +365,12 @@ test('production verification accepts an honest updated-only editorial date', as
   assert.doesNotMatch(verifier, /!html\.includes\('Published '\) \|\| !html\.includes\('Updated '\)/);
 });
 
-test('the organization identifies its own profile and describes the three other uses of RoboSkin', () => {
+test('the publication identifies its own profile and describes other uses of RoboSkin', () => {
   const { buildOrganizationJsonLd, buildBreadcrumbJsonLd, pageSeo } = createTypeScriptLoader()('src/lib/seo.ts');
   const org = buildOrganizationJsonLd();
   assert.deepEqual(org.sameAs, ['https://github.com/roboskin-ai']);
   assert.equal(org.subjectOf, 'https://roboskin.ai/about/name');
-  for (const term of ['BeBop RoboSkin', 'EU FP7 ROBOSKIN', '231500', '10.1007/s00502-026-01455-0']) {
+  for (const term of ['QiTeng', 'BeBop RoboSkin', 'EU FP7 ROBOSKIN', '231500', '10.1007/s00502-026-01455-0']) {
     assert.ok(org.disambiguatingDescription.includes(term));
   }
   assert.equal(pageSeo['/about/name'].index, true);

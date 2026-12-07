@@ -15,12 +15,11 @@ export default function NamePage() {
         <span aria-current="page">Name</span>
       </nav>
       <h1 className="max-w-4xl text-4xl font-bold md:text-5xl">
-        RoboSkin.ai, BeBop RoboSkin, EU FP7 ROBOSKIN and the MEMS paper are distinct
+        Which RoboSkin are you looking for?
       </h1>
       <p className="mt-5 max-w-3xl leading-relaxed text-soft">
         RoboSkin.ai publishes independent, source-linked research on tactile robotics.
-        The same name also appears on a fabric sensor, a European research project and a paper
-        on a MEMS sensor. Use the source for the item you mean to cite.
+        The name also appears on QiTeng’s knitted robot covers, BeBop’s fabric sensor, a European research project and a paper on a MEMS sensor. Use the source for the item you mean to cite.
       </p>
       <div className="mt-8 overflow-x-auto">
         <table className="w-full min-w-[38rem] border-collapse text-left text-sm leading-relaxed [&_th]:p-4 [&_td]:p-4 [&_tr]:border-b [&_tr]:border-white/15 [&_tr]:align-top [&_a]:text-accent [&_a]:underline">
@@ -31,6 +30,12 @@ export default function NamePage() {
               <th scope="row">RoboSkin.ai</th>
               <td>Independent editorial publication covering robot skin and tactile AI. Its editors maintain the RoboSkin Tactile Research Index.</td>
               <td><Link href="/">RoboSkin.ai homepage</Link></td>
+            </tr>
+            <tr>
+              <th scope="row">QiTeng’s RoboSkin</th>
+              <td>Dongguan Qiteng Intelligent Technology Co., Ltd. uses the brand for knitted outer covers for robots. Steven Yang discloses a past collaboration with the company.</td>
+              <td><a href="https://www.iotesensor.cn/sz/ExhibitorView-7213">IOTE exhibitor profile (Chinese and English)</a><br />
+                <Link href="/about#past-collaboration">Steven Yang’s disclosure</Link></td>
             </tr>
             <tr>
               <th scope="row">BeBop RoboSkin</th>

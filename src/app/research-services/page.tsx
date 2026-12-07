@@ -5,11 +5,14 @@ import CommercialInquiryForm from '@/components/CommercialInquiryForm';
 import JsonLd from '@/components/JsonLd';
 import { researchPositioning } from '@/components/ResearchResourceActions';
 import { site } from '@/content/site';
+import sampleReport from '@/content/sample-report-2026.json';
 import { buildBreadcrumbJsonLd, buildGraphJsonLd, buildPageJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata('/research-services');
 
-const samplePdf = '/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf';
+const samplePdf = sampleReport.pdfPath;
+const freeTacManCode = 'https://github.com/OpenDriveLab/FreeTacMan/blob/9285740a5d33385d3a9cf5ccdb185e3387b547bd';
+const freeTacManCard = 'https://huggingface.co/datasets/OpenDriveLab/FreeTacMan/blob/030316fb41d6fa1e58cccb4bbe0f6fddbb932671/README.md';
 
 const included = [
   ['Decision brief', 'An 8-12 page PDF that answers one defined commercial or technical question.'],
@@ -45,7 +48,7 @@ export default function ResearchServicesPage() {
           <figure className="services-hero-visual">
             <Image
               src="/generated/authority/roboskin-index-cover.webp"
-              alt="Robotic hand evaluating tactile sensor modules on a structured research workbench."
+              alt="Illustration of a robotic hand and tactile sensor modules on the RoboSkin.ai research cover."
               fill
               priority
               sizes="(min-width: 960px) 46vw, 100vw"
@@ -144,12 +147,30 @@ export default function ResearchServicesPage() {
           <div>
             <p className="section-label">Free sample report</p>
             <h2 id="sample-heading">Inspect the structure before buying research.</h2>
-            <p>The sample shows the taxonomy, comparison tables, evidence labels, and source register used in a RoboSkin brief.</p>
+            <p>The RoboSkin.ai sample is a nine-page landscape brief. Turn to pages 4–5 for the dataset comparison, page 8 for the method and page 9 for the 17 source URLs. The PDF preserves the <time dateTime={sampleReport.edition}>{sampleReport.edition}</time> edition.</p>
           </div>
           <div className="services-sample-actions">
             <Link href="/reports/tactile-ai-robot-skin-landscape-2026" className="btn-primary">Open sample report</Link>
             <a href={samplePdf} download>Download sample PDF</a>
           </div>
+        </div>
+      </section>
+
+      <section id="worked-example" className="pb-12 pt-8 scroll-mt-28" aria-labelledby="worked-example-heading">
+        <div className="container-shell">
+          <h2 id="worked-example-heading" className="text-2xl font-semibold text-white md:text-3xl">Can one license entry cover FreeTacMan’s dataset and code?</h2>
+          <p className="mt-4 max-w-4xl text-sm leading-relaxed text-soft">Public worked example from RoboSkin.ai, <time dateTime="2026-12-07">December 7, 2026</time>. Suppose a robotics team needs to enter a dataset and its companion software in a reuse register before downloading either. Page 4 of the August sample lists MIT for FreeTacMan. Here is how to check which artifact that label describes.</p>
+          <div className="mt-5 overflow-x-auto" role="region" aria-label="FreeTacMan evidence by artifact" tabIndex={0}>
+            <table className="w-full min-w-[36rem] text-left text-sm">
+              <thead><tr><th scope="col" className="p-3">Versioned source</th><th scope="col" className="p-3">What the publisher says</th><th scope="col" className="p-3">What to record</th></tr></thead>
+              <tbody className="text-soft">
+                <tr className="border-t border-white/10"><th scope="row" className="p-3"><a className="text-accent underline" href={freeTacManCard}>Provider’s dataset card</a></th><td className="p-3">The card declares MIT in its license field.</td><td className="p-3">Dataset card, revision 030316f. Record MIT as the provider’s label.</td></tr>
+                <tr className="border-t border-white/10"><th scope="row" className="p-3"><a className="text-accent underline" href={`${freeTacManCode}/LICENSE`}>Code repository license</a></th><td className="p-3">The root file contains the Apache License, Version 2.0.</td><td className="p-3">Code repository, revision 9285740. Keep its license with the code entry.</td></tr>
+                <tr className="border-t border-white/10"><th scope="row" className="p-3"><a className="text-accent underline" href={`${freeTacManCode}/README.md`}>README at the same revision</a></th><td className="p-3">The project uses Apache 2.0 “unless specified otherwise.”</td><td className="p-3">Flag file-specific notices for review once the team chooses its files.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 max-w-4xl text-sm leading-relaxed text-soft"><strong>Decision.</strong> Open two register entries, one for the dataset and one for the code. Attach the corresponding source and revision to each. Approval for a particular bundle still requires the team to identify the files and dependencies it will use and inspect their notices. This example covers documentation only.</p>
         </div>
       </section>
 
@@ -174,6 +195,17 @@ export default function ResearchServicesPage() {
           <p className="mt-5 max-w-4xl text-sm leading-relaxed text-soft">{"For tactile sensor research on a robot hand, send the hand revision, mounting constraints and the signal needed for your task. A scoped brief can compare documented models, identify unknowns that block the shortlist, and list questions to resolve with the supplier or on a bench. Scope and availability are confirmed before work starts."}</p>
           <div className="mt-5 flex flex-wrap gap-4 text-sm"><Link href="/reports/tactile-ai-robot-skin-landscape-2026" className="text-accent underline underline-offset-4">{"Inspect the free sample structure"}</Link><Link href="/methodology#evidence-types" className="text-accent underline underline-offset-4">{"Check what a source review establishes"}</Link><Link href="/contact?requestType=correction" className="text-accent underline underline-offset-4">{"Send a public-page correction instead"}</Link></div>
           <p className="mt-5 text-xs text-soft">Reading guidance updated <time dateTime="2026-11-04">November 4, 2026</time>.</p>
+        </div>
+      </section>
+
+      <section id="sprint-kickoff" className="services-method scroll-mt-28" aria-labelledby="kickoff-heading">
+        <div className="container-shell services-method-grid">
+          <h2 id="kickoff-heading">Who will do the work, and when does the five-day Sprint start?</h2>
+          <div className="services-method-copy">
+            <p><Link href={site.editorial.lead.path}>{site.editorial.lead.name}</Link> provides the Sprint as the individual operator of RoboSkin.ai. Agree with him who will prepare the brief, check the evidence and lead the readout, and record those roles in your written scope.</p>
+            <p>Send the decision question, relevant robot or dataset version, constraints and available source documents. Agree the kickoff and delivery dates in writing once the scope and inputs are ready. The five business days run from that kickoff. If inputs arrive late or the question changes, confirm the revised scope and dates in writing.</p>
+            <p>At delivery, check the PDF against the agreed question and trace a conclusion through its comparison matrix to the source register. Use the included clarification round to flag a factual issue with its page and source. Check the <Link href="/terms#service-provider">contracting and payment details for custom work</Link> before accepting the quote.</p>
+          </div>
         </div>
       </section>
 
