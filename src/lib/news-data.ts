@@ -33,6 +33,85 @@ export type NewsSummary = Pick<
 
 export const newsPosts: NewsPost[] = [
   {
+    id: 'niantic-spatial-vega-robot-localization',
+    title: 'Niantic Spatial Vega: what it can tell a robot about where it is',
+    seoTitle: 'Niantic Spatial Vega for Robot Localization',
+    seoDescription: 'Niantic Spatial Vega reconstructs sites and estimates camera pose. See what its benchmarks measure and what a warehouse robot pilot still needs to verify.',
+    excerpt: 'Vega can render a digital twin and localize a camera against a map. A warehouse robot pilot still has to verify collision geometry, pose reliability and safe behavior when localization fails.',
+    author: 'RoboSkin.ai Editorial Team',
+    date: '2026-12-09',
+    updated: '2026-12-09',
+    sourceDate: '2026-12-08',
+    readTime: '7 min read',
+    category: 'Physical AI analysis',
+    image: '/generated/pages/application-contexts.webp',
+    imageAlt: 'Editorial illustration of robotics application contexts.',
+    imageCaption: 'RoboSkin editorial illustration, not a Vega reconstruction or a pilot site.',
+    evidenceStatus: 'Analysis of Niantic Spatial’s December 8 disclosures and published technical references. No access to Vega or independent site trial.',
+    sourceTitle: 'Niantic Spatial: Introducing Vega, December 8, 2026',
+    sourceUrl: 'https://www.nianticspatial.com/blog/vega',
+    sources: [
+      { title: 'Niantic Spatial: Vega for Localization, December 8, 2026', url: 'https://nianticspatial.com/blog/vega-localization' },
+      { title: 'Niantic Spatial: Vega product scope and availability', url: 'https://nianticspatial.com/vega' },
+      { title: 'HorizonGS: original benchmark project and dataset', url: 'https://github.com/Sage-PhysicalAI/HorizonGS' },
+      { title: 'Nav2: mapping and localization documentation', url: 'https://docs.nav2.org/rolling/configuration_and_development/first_time_robot_setup_guide/sensors/mapping_localization/' },
+    ],
+    technicalFocus: ['Niantic Spatial Vega', 'visual robot localization', 'Gaussian splatting', 'collision geometry', 'real-to-sim robotics'],
+    content: `# Niantic Spatial Vega: what it can tell a robot about where it is
+
+Niantic Spatial’s Vega uses imagery to reconstruct a physical site and estimate where a camera is within it. For warehouse and inspection robots, the useful idea is to start from the same site capture for simulation and localization. The December 8 launch describes both capabilities, but does not establish that a particular robot can navigate the site reliably. A good-looking reconstruction, a dependable camera pose and a completed route each need different evidence.
+
+## What Vega produces from a site capture
+
+The [launch announcement](https://www.nianticspatial.com/blog/vega) describes photorealistic 3D reconstruction at metric scale and visual relocalization. Relocalization estimates the position and orientation of a query camera relative to an earlier map. It can give a robot a fresh reference when its previous position is uncertain. It does not decide where the robot should drive or tell it that the aisle ahead is clear.
+
+The [product page](https://nianticspatial.com/vega) shows a Gaussian splat and a mesh packaged together as USDZ. The splat represents the appearance of a scene from new viewpoints. The mesh describes surfaces and can provide geometry for collision checks in a simulator. Niantic describes a separate neural map for estimating camera poses. The fact that these products can refer to the same physical site is useful, but a team still needs to verify which files it receives and how their frames, scale and revisions line up.
+
+| Output | Question it can help answer | Evidence to request |
+| --- | --- | --- |
+| Gaussian splat | What would a camera see from this viewpoint? | Held-out views at the robot’s camera height, including dim aisles and uncommon viewing angles |
+| Metric mesh | How wide is the passage, and which surfaces should the simulator treat as solid? | Independent dimensions at pinch points; review of thin barriers, glass and missing or misregistered surfaces |
+| Neural map and camera pose | Where was this image taken, and which way was the camera facing? | Position and heading errors against independently surveyed references, rejected matches and confidently wrong matches |
+| Robot navigation result | Did the robot complete the route under the stated conditions? | Route attempts, interventions, stops and recovery outcomes on the actual robot |
+
+## What the reconstruction benchmark measures
+
+In its launch report, Niantic compares methods on five large [HorizonGS](https://github.com/Sage-PhysicalAI/HorizonGS) scenes using one RTX PRO 6000. Its reported time is per scene. The LPIPS score estimates perceptual similarity between images; lower is better in this comparison.
+
+| Configuration | Reported time per scene | LPIPS |
+| --- | --- | --- |
+| Vega one-shot | 35 minutes, 3 seconds | 0.191 |
+| Vega with optional refinement | 1 hour, 59 minutes, 18 seconds | 0.152 |
+| Spirula, 500,000 iterations | 9 hours, 23 minutes, 5 seconds | 0.205 |
+
+Those results support a narrower conclusion than the headline about speed: in Niantic’s five-scene comparison, one-shot Vega finished sooner than the stated Spirula run and had a lower image-distance score. Refinement took longer and improved that score. The test does not measure time to capture, survey, export and approve a new warehouse map. Nor does LPIPS tell you whether a rack edge is displaced by enough to make a narrow corridor unsafe. If clearance drives the decision, measure the clearance independently.
+
+## How fast is Vega at visual localization?
+
+Niantic’s [localization write-up](https://nianticspatial.com/blog/vega-localization) gives an average of **under 100 milliseconds to match one new image** against its neural map. That is a vendor-reported image localization average. It is not a control-loop rate, a deployment latency guarantee or a measure of the slowest updates. The article also shows localization across changes in lighting and viewpoints. Those examples motivate a trial; they do not give the failure rate for a warehouse with repeated rack faces.
+
+A pose can be numerically plausible and still put the robot one aisle over. In a pilot, count confident wrong matches separately from cases where the system returns no match. Count how often useful poses are available as well as how accurate accepted poses are. Measure how old the camera observation is when the navigation stack receives the usable result, not just how long one model call takes.
+
+## What to check in a warehouse or inspection pilot
+
+1. **Start with one route and a known baseline.** Pick a route with an ordinary stretch and a hard one, such as a repeated aisle or a reflective threshold. Record how the current localization setup handles it before adding another input. Keep the robot, operating conditions and route comparable.
+2. **Use ground truth from outside the model.** Survey a few fixed reference positions and headings. Hold back query images from a separate run, with the robot’s actual camera mounting and realistic lighting. Keep rejected and wrong poses in the denominator; successful matches alone are not a coverage measure.
+3. **Verify the camera-to-robot handoff.** A camera pose and a robot-base pose refer to different points. Check the rigid transform, clock and map revision. Log agreement with the existing localization stack before allowing results to influence motion. [Nav2’s mapping and localization guide](https://docs.nav2.org/rolling/configuration_and_development/first_time_robot_setup_guide/sensors/mapping_localization/) shows how map alignment sits alongside odometry and obstacle information; it does not document a Vega integration.
+4. **Keep geometry and live hazards on separate checks.** Measure the tightest clearances independently. Then ask how the existing system handles a newly parked pallet, a person or another temporary obstruction. A map captured yesterday cannot establish what is in the aisle now.
+5. **Record degraded behavior before declaring readiness.** In a controlled test, observe what happens when a result is late, absent, conflicts with other sensors or refers to a retired map version. Keep protective functions independent of the visual estimate. Define acceptable behavior and thresholds with the team responsible for the site and robot, rather than copying a benchmark number.
+
+A practical example is an inspection cart that must stop by a particular cabinet. Vega’s proposed role is to help identify the cart’s position in the correct aisle. The mesh and site measurements tell you whether the passage fits the cart. The deployed navigation and protective systems still have to handle a person standing at the cabinet. Passing one of those checks does not waive the others.
+
+## Can teams deploy Vega now?
+
+At announcement, Niantic said Vega was available through custom integrations and listed January 2027 as the target for general availability. The reviewed materials do not establish a public Vega SDK, self-hosting rights, pricing, offline operation or a deployment service level. Ask for the exact deliverables, whether camera imagery must leave the site, who may retain or reuse it, how maps are updated, and what the integration reports when it cannot localize an image. Existing Niantic products or prior demos should not be used to infer Vega-specific terms.
+
+For a civil robot pilot, Vega is worth evaluating if repeat site capture or recovering position is a real bottleneck. Keep the evaluation separate from the controller decision, and require an advantage over the current system on the intended route. Explore RoboSkin’s [Physical AI evidence ladder](/physical-ai) for how to interpret the stages of a robot claim, or [SoftMimicGen’s simulation-to-real study](/research/softmimicgen-synthetic-data-sim-to-real-2026) for a separate example of why simulated and physical outcomes need their own measurements.
+
+*RoboSkin reviewed Niantic’s launch, localization and availability disclosures and the linked technical references in December 2026. We did not obtain Vega access, inspect its outputs or run a physical deployment.*
+`,
+  },
+  {
     id: "anthropic-robotics-security-physical-ai",
     title: "Anthropic’s robotics security hire: what it reveals about Physical AI",
     seoTitle: "Anthropic Robotics: What Its Security Hire Reveals",
