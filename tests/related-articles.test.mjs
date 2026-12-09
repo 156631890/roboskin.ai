@@ -25,7 +25,7 @@ test('tactile world model reviews link to the matching model family instead of z
 
 test('an industrial safety brief does not inherit unrelated tactile hardware recommendations', () => {
   const related = ids(getRelatedArticles(news('iso-10218-2025-industrial-robot-safety-scope'), newsPosts));
-  assert.deepEqual(related, ['copre-proprioceptive-contact-detection']);
+  assert.deepEqual(related, ['anthropic-robotics-security-physical-ai', 'copre-proprioceptive-contact-detection']);
 });
 
 test('magnetic sensor reviews stay connected to calibration and shared hardware methods', () => {
