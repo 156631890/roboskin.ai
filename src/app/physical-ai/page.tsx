@@ -239,6 +239,9 @@ export default function PhysicalAiPage() {
             <p className="mt-4 text-base leading-relaxed text-soft">
               <Link href="/news/anthropic-robotics-security-physical-ai" className="font-semibold text-[#ffd5c5] underline underline-offset-4">What Anthropic’s robotics security hire reveals</Link> applies this evidence ladder to hiring claims, simulation scores and physical robot demonstrations.
             </p>
+            <p className="mt-4 text-base leading-relaxed text-soft">
+              <Link href="/news/niantic-spatial-vega-robot-localization" className="font-semibold text-[#ffd5c5] underline underline-offset-4">What Niantic Spatial Vega can tell a robot about where it is</Link> separates reconstruction benchmarks, camera pose and actual route performance.
+            </p>
             <ul className="mt-6 grid gap-3">{evidenceLadder.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm font-semibold text-[#ffd5c5] underline underline-offset-4">{link.label}</Link></li>)}</ul>
           </div>
         </section>
