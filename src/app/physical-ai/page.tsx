@@ -236,6 +236,9 @@ export default function PhysicalAiPage() {
               </table>
             </div>
             {evidenceLadder.subsections.map((section) => <div key={section.heading} className="mt-6"><h3 className="text-xl font-semibold text-white">{section.heading}</h3>{section.body.map((text) => <p key={text} className="mt-3 text-base leading-relaxed text-soft">{text}</p>)}</div>)}
+            <p className="mt-4 text-base leading-relaxed text-soft">
+              <Link href="/news/anthropic-robotics-security-physical-ai" className="font-semibold text-[#ffd5c5] underline underline-offset-4">What Anthropic’s robotics security hire reveals</Link> applies this evidence ladder to hiring claims, simulation scores and physical robot demonstrations.
+            </p>
             <ul className="mt-6 grid gap-3">{evidenceLadder.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm font-semibold text-[#ffd5c5] underline underline-offset-4">{link.label}</Link></li>)}</ul>
           </div>
         </section>

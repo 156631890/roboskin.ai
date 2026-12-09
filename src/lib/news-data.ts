@@ -33,6 +33,79 @@ export type NewsSummary = Pick<
 
 export const newsPosts: NewsPost[] = [
   {
+    id: "anthropic-robotics-security-physical-ai",
+    title: "Anthropic’s robotics security hire: what it reveals about Physical AI",
+    seoTitle: "Anthropic Robotics: What Its Security Hire Reveals",
+    seoDescription: "What Anthropic’s removed robotics security listing confirms about internal robot builds, and what it does not prove about humanoids or onboard Claude.",
+    excerpt: "A removed job listing points to in-house robot builds, not a confirmed Anthropic humanoid. The bigger question is what happens when a model can move a machine.",
+    author: "RoboSkin.ai Editorial Team",
+    date: "2026-12-09",
+    updated: "2026-12-09",
+    readTime: "8 min read",
+    category: "Physical AI analysis",
+    image: "/generated/pages/application-contexts.webp",
+    imageAlt: "RoboSkin editorial illustration of robotics application contexts.",
+    imageCaption: "RoboSkin editorial illustration. It does not depict Anthropic hardware.",
+    evidenceStatus: "Analysis of a preserved job posting, original reporting and published technical sources. No independent robot testing.",
+    sourceTitle: "Anthropic: Claude plays robotics, July 9, 2026",
+    sourceUrl: "https://www.anthropic.com/research/claude-plays-robotics",
+    sources: [{"title":"Business Insider: original reporting on the removed job post, December 8","url":"https://www.businessinsider.com/anthropic-is-building-robots-in-house-deleted-job-posting-reveals-2026-12"},{"title":"Second Summit: preserved Greenhouse listing and salary range","url":"https://secondsummit.ai/job-details/it-and-security/california/san-francisco/anthropic-platform-security-engineering-robotics-security-re-aff56d/"},{"title":"Anthropic: Model Hardware Standard research preview, August 27","url":"https://www.anthropic.com/news/model-hardware-standard-research-preview"},{"title":"Anthropic: Fable 5.2 release and RoboDojo Sim results, November 9","url":"https://www.anthropic.com/claude-fable-and-mythos-5-2"},{"title":"NIST SP 800-82 Rev. 3: Guide to Operational Technology Security","url":"https://csrc.nist.gov/pubs/sp/800/82/r3/final"}],
+    technicalFocus: ["Anthropic robotics","Physical AI","robot safety","onboard inference","tactile sensing"],
+    content: `# Anthropic’s robotics security hire: what it reveals about Physical AI
+
+Anthropic’s removed robotics security job listing described work on both third-party robot hardware and in-house builds. That is evidence of internal robotics work, not a confirmed Anthropic humanoid, an on-device Claude release, or a shipping robot. The clearest signal is what the team wanted to protect: the robot, its onboard computer, and the equipment around it. Once model decisions can move a machine, those components become part of the AI system.
+
+## What the job posting actually said
+
+The role was titled Platform Security Engineering — Robotics Security Researcher. It named an internal robotics team and covered vendor platforms and arms, internal robot builds, and connected equipment in the facilities where those robots operate. Its language about onboard computers was conditional: they might hold model weights in the future. A robot can use Claude without storing or running the main model locally. The posting did not identify a released on-device model or quantify the number of robots or deployments.
+
+The annual salary range was **US$320,000–405,000**, not a confirmed $400,000 offer. [Business Insider reported on December 8](https://www.businessinsider.com/anthropic-is-building-robots-in-house-deleted-job-posting-reveals-2026-12) that the listing was removed after its inquiry. The [original Greenhouse URL](https://job-boards.greenhouse.io/anthropic/jobs/5502405008) redirected to the general careers board when RoboSkin checked on December 9; a [preserved copy](https://secondsummit.ai/job-details/it-and-security/california/san-francisco/anthropic-platform-security-engineering-robotics-security-re-aff56d/) retains the title, range and job description. Removal does not establish why the company took it down or whether the work continued.
+
+| Claim | What the reviewed sources support | What remains unverified |
+| --- | --- | --- |
+| Anthropic works on robots internally | The preserved hiring text describes in-house builds and an internal robotics team | Whether those builds are complete robots, modified vendor platforms or test fixtures |
+| Claude can control physical hardware in experiments | Anthropic published experiments and demonstrations involving real robots | Reliability in an unattended fleet, operating hours or a commercial rollout |
+| Anthropic is investigating onboard compute | The role considered protecting model weights that could eventually be stored on a robot | Which model, if any, runs locally; what happens without a network connection |
+| Anthropic is building a proprietary humanoid | Its public robotics study included a simulated humanoid | An in-house humanoid body, product name, release date or production plan |
+
+## How the hire fits Anthropic’s published robotics work
+
+In July, Anthropic’s [Claude plays robotics study](https://www.anthropic.com/research/claude-plays-robotics) compared interfaces from direct low-level commands to higher-level instructions for a pretrained controller. It included a real Unitree Go2 quadruped and a **simulated** humanoid. The researchers found that performance depended heavily on the interface: higher-level control could make a task possible that direct control did not solve reliably. A model directing a walking policy is not doing the same work as the policy that stabilizes each step.
+
+In August, Anthropic and HHMI Janelia’s collaboration appeared in Anthropic’s [Model Hardware Standard research preview](https://www.anthropic.com/news/model-hardware-standard-research-preview). MHS gives software a common way to discover instruments, read measurements and request supported actions. It can make lab and manufacturing equipment easier for an agent to coordinate. It does not tell you where the model runs, and adopting a common interface does not qualify a specific robot, cell or task as safe.
+
+In November, Anthropic [reported a 64.9% RoboDojo Sim score for Claude Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) at Max effort in its internal runs. RoboDojo uses a simulated two-arm robot and camera observations. Anthropic separately showed physical demonstrations such as opening a bottle cap. The benchmark score belongs to the simulation, not to that bottle-cap demonstration, and neither source establishes a physical humanoid success rate. The December listing adds a different kind of evidence: what an employer says it wants a specialist to protect.
+
+## Where robot security and physical safety meet
+
+There are three questions a reader should separate: **where inference runs, what the model can ask the robot to do, and what independently prevents unsafe motion**. A cloud model can choose an approved task while software inside the robot closes the motion loop. A local model can shorten a network-dependent part of the path without making the whole system deterministic or safe. In a mixed design, different parts of the workload can live in different places. The job listing does not say which design Anthropic uses.
+
+The job’s scope also points to three different maintenance problems: knowing which software a robot booted, protecting sensitive artifacts if a device leaves the lab, and keeping track of which version is installed across a fleet. Verified boot and signed updates address software provenance; controlled access and encryption address confidentiality. Neither proves a camera frame is current or a motion is safe. Robot acceptance still has to cover the physical interface and the people who maintain it.
+
+For a concrete example, consider a gripper inserting a plastic connector. A model may choose the insertion step. The controller must still keep the motion within the cell’s validated limits. If contact data is stale or invalid, the system needs a defined response that does not depend on getting another language-model answer. Whether to stop, hold, or release cannot be set by a generic rule: releasing a suspended object may make the situation worse. The safe response belongs to the task and its hazard assessment.
+
+Security asks whether observations, commands and software come from an authorized source and remain trustworthy. Safety asks whether a commanded motion is acceptable for the machine, object and people nearby. A correctly authenticated command can still be unsafe; enforcing a motion limit does not authenticate a sensor reading. [NIST’s final operational technology security guide](https://csrc.nist.gov/pubs/sp/800/82/r3/final) treats performance, reliability and safety as constraints on security design. That guidance is not an assessment of Anthropic’s equipment.
+
+## Where tactile feedback helps, and where it does not
+
+A camera can show a connector entering a socket while missing contact behind the gripper. Touch or wrist force can give the local system a second observation to help distinguish normal seating from an obstruction. But adding a tactile sensor does not fix an unclear authority boundary. The controller needs to know how old the observation is, whether it is calibrated for the mounted geometry, and what to do if it is missing, saturated or inconsistent with other measurements. A tactile image is also not a calibrated force measurement unless the system establishes that relationship.
+
+A useful evaluation compares the same hardware, task and objects with and without the new contact input. Keep failed insertions, damage, interventions and timing separate from successes. A test should report both the time of the physical event and when the system used the corresponding reading. Sensor frame rate cannot substitute for that measurement. See RoboSkin’s guides to [when touch is worth adding to vision](/guides/when-touch-is-worth-adding-to-vision) and [ROS 2 tactile sensing and timestamps](/guides/ros2-tactile-sensing).
+
+## What to ask before treating a demo as deployment evidence
+
+1. **Name the robot and task.** Ask for the body, end effector, sensor configuration, operating conditions and trial denominator. Keep simulator scores, edited demonstrations and repeated real-hardware results in separate rows.
+2. **Identify which component can authorize motion.** Ask what the model proposes, what the controller executes, and which protective functions are independent of model output.
+3. **Ask for the response to unavailable inputs.** Look for documented behavior when instructions are delayed, the network is unavailable, or a sensor reading is no longer valid. Check whether the claim applies to the intended load and workspace.
+4. **Separate data rights from operational readiness.** Know where model artifacts, firmware and recordings live, who is responsible for updates, and what evidence applies after a hardware or software revision.
+5. **Ask what failed.** Success rate alone hides stuck parts, damaged objects, human resets and delayed recovery. Require those outcomes and their denominators before comparing two systems.
+
+Is Anthropic building a humanoid? The cited public evidence does not establish that. Is Anthropic already testing model-directed work on physical machines? Yes, in the experiments it published. The hiring signal makes the boundary between those claims more important: experimental control is one milestone; putting it behind a safe, observable and maintainable system is another.
+
+*RoboSkin.ai reviewed the original job URL, the preserved posting, the reporting and Anthropic’s technical disclosures on December 9, 2026. We did not inspect Anthropic hardware, reproduce its benchmark runs or verify any fleet deployment.*
+`,
+  },
+  {
     id: 'non-imaging-optical-tactile-sensor-selection',
     title: 'How to choose a non-imaging optical tactile sensor for a robot',
     seoTitle: 'Non-Imaging Optical Tactile Sensors: Robot Selection Guide',
