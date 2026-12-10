@@ -822,17 +822,17 @@ export const seoTopicPages: SeoTopicPage[] = [
     revisionNote: "November 4, 2026: reviewed this overview and added source-specific boundaries for measurement, simulation, representation learning and executed feedback. Original worksheets and previously reviewed research retain their dates; no new hardware experiment is claimed.",
     path: '/tactile-ai',
     title: "Tactile AI: From Sensor Signal to Policy",
-    description: "Understand tactile AI from measured contact to learned representations and actions; compare data origin, prediction targets, feedback timing and evidence.",
+    description: "Plan a first tactile AI robot experiment: compare sensors, slip detection, matched baselines, synchronized data, world models and VLA evidence.",
     introduction: "Tactile AI is the use of learning and inference to turn contact signals into robot perception, representations or actions. Tactile AI connects a sensor and calibrated data pipeline to an encoder, policy and evaluation protocol. Its value depends on whether measured touch improves a defined task under comparable conditions.",
     h1: "Tactile AI Explained: From Sensor Signal to Learned Policy",
     kicker: "Sensing, inference and evidence",
     intent: 'Definition and system map for tactile AI, touch data, Physical AI tactile feedback, and robot control queries.',
-    updated: "2026-11-04",
+    updated: "2026-12-04",
     priority: 0.95,
     changeFrequency: 'weekly',
     schemaType: 'DefinedTerm',
     visualKey: 'resources',
-    keywords: ['tactile AI', 'tactile intelligence', 'tactile perception', 'tactile learning', 'touch intelligence', 'tactile representation learning', 'multimodal tactile AI', 'robot tactile sensing'],
+    keywords: ['tactile AI', 'tactile intelligence', 'tactile perception', 'tactile learning', 'touch intelligence', 'tactile representation learning', 'multimodal tactile AI', 'robot tactile sensing', 'tactile AI experiment', 'robot tactile manipulation experiment', 'tactile VLA ablation', 'tactile world model evaluation'],
     startHere: {
       heading: "Put tactile AI into practice",
       links: [
@@ -845,6 +845,7 @@ export const seoTopicPages: SeoTopicPage[] = [
       'Tactile AI uses learning or inference to turn contact observations into representations, predictions or decisions; the surrounding sensing and control stack determines how those outputs can be used.',
       'It can support contact classification, slip response, manipulation and evaluation. Reliability or safer interaction must be demonstrated for the particular sensing and action pipeline.',
       'The phrase is broader than a single tactile sensor. It describes the full stack from contact surface to model, controller, benchmark, and feedback loop.',
+      'For a first tactile AI experiment, test grasp stabilization under repeatable disturbances with an independent slip label, matched no-touch and simple threshold baselines, held-out objects, and physical success and latency measurements.' ,
     ],
     sections: [
 {
@@ -932,6 +933,230 @@ export const seoTopicPages: SeoTopicPage[] = [
           'For a tactile-versus-vision comparison, keep the robot, tasks, controller budget and success criterion matched.',
           'Report the number of independent trials and failures with the metric. Count a subset once, and keep prediction error separate from task success.',
         ],
+      },
+      {
+        "id": "first-tactile-ai-experiment",
+        "heading": "How to build your first tactile AI robot manipulation experiment",
+        "body": [
+          "Start with a controlled grasp, lift and hold task, not a full foundation model. Ask whether touch detects impending slip early enough to improve grasp recovery without excessive gripping force. Predefine an observable success criterion, such as holding a non-fragile object for a specified interval after a repeatable disturbance, without a drop, human intervention or violation of application-specific force limits. Specify the permitted displacement and abort conditions before collecting data.",
+          "Use a fixed gripper test rig or a suitable robot with a parallel gripper, at least one fingertip sensor, an external camera and independent object-motion tracking. Add a calibrated force reference if making a force claim; do not treat optical pixels or magnetic readings as Newtons. Use an appropriately guarded workspace, emergency stop, approved force and motion limits and a catch tray. A qualified operator must validate the fixture and safety procedures before any physical test. The protocol below is a proposed experiment, not RoboSkin.ai test results."
+        ],
+        "table": {
+          "headers": [
+            "Candidate sensing route",
+            "Practical starting check",
+            "What not to infer"
+          ],
+          "rows": [
+            [
+              "DIGIT",
+              "Log native RGB frames, unloaded appearance and marker or deformation changes during a reference slip event.",
+              "Depth, shear or absolute force without an appropriate estimator and calibration."
+            ],
+            [
+              "GelSight Mini",
+              "Compare marker motion and reconstruction against known reference geometry, then independently label object displacement.",
+              "A reconstructed surface alone is not a calibrated force measurement or slip ground truth."
+            ],
+            [
+              "ReSkin",
+              "Log raw magnetic channels and skin placement, check drift and recalibrate after remounting or replacement.",
+              "A transfer result on one skin does not guarantee calibration on all skins or contact geometries."
+            ]
+          ]
+        },
+        "subsections": [
+          {
+            "heading": "Collect a matched pilot",
+            "body": [
+              "Select multiple objects spanning mass, surface friction and compliance, with consistent fixtures and repeatable disturbances. For example, plan 15 training objects with 20 recorded episodes each, then reserve six different objects for a test with ten repetitions per condition. With five conditions that is 300 training episodes and 300 test attempts, excluding calibration, separate validation episodes and training repeats. These are illustrative planning quantities, not a statistically justified universal minimum. Use pilot variability and the independent object-level unit to plan a confirmatory sample.",
+              "Keep object identities, sessions, disturbance settings, sensor revisions and episode boundaries intact. Split by held-out object or session before fitting preprocessing and models; adjacent frames are not independent test cases. Randomize or counterbalance condition order and record resets, dropped objects, missing observations, rejected attempts, interventions and the reasons for exclusions."
+            ]
+          },
+          {
+            "heading": "Log a synchronized episode",
+            "body": [
+              "Capture raw tactile observations, external camera frames, robot joint and end-effector state, gripper width, commanded and executed actions, independent motion and calibrated force where available. Store episode ID, object ID, sensor serial or revision, calibration ID, frame ID, units, acquisition timestamp, arrival timestamp, clock domain, validity mask and trial outcome. Keep raw observations distinct from estimated force, predicted slip and controller decisions.",
+              "As a planning example, an external RGB stream might run at 30 frames per second, an optical tactile stream at its supported native mode, and force or state logging at 100 Hz if the device supports it. These are not measured or required rates; measure the actual data rate, exposure, buffering, missing samples, skew and end-to-end delay. ROS 2 message_filters can match message header timestamps using exact or approximate policies, but matching does not correct acquisition latency or clock drift. Preserve native timestamps, verify a shared time base with repeatable events and report alignment tolerance, drop counts and missing data rather than filling gaps silently."
+            ]
+          }
+        ],
+        "links": [
+          {
+            "label": "Download the existing blank experiment worksheet",
+            "href": "/resources/tactile-experiment-worksheet.csv",
+            "download": true
+          },
+          {
+            "label": "Compare optical tactile sensors",
+            "href": "/guides/gelsight-vs-digit"
+          },
+          {
+            "label": "Slip detection and recovery guide",
+            "href": "/guides/slip-detection-robot-hand"
+          },
+          {
+            "label": "ROS 2 acquisition and timestamps",
+            "href": "/guides/ros2-tactile-sensing"
+          },
+          {
+            "label": "LeRobot episode format and checks",
+            "href": "/guides/lerobot-dataset-format"
+          },
+          {
+            "label": "ROS 2 message_filters documentation",
+            "href": "https://github.com/ros2/message_filters/blob/rolling/doc/index.rst"
+          }
+        ]
+      },
+      {
+        "id": "tactile-experiment-baselines",
+        "heading": "Compare tactile AI against matched baselines and ablations",
+        "body": [
+          "A stronger policy is not automatically evidence for touch. Use the same robot, object set, perturbation protocol, observation history, action interface, allowed motion and force, reset rules, training budget and success predicate wherever the comparison permits. Report any unavoidable differences. Use independent motion measurements to label slip, not the tactile detector being evaluated."
+        ],
+        "table": {
+          "headers": [
+            "Condition",
+            "Inputs and decision",
+            "What it tests"
+          ],
+          "rows": [
+            [
+              "A. Fixed grip",
+              "Fixed permitted gripping setting with no learned correction.",
+              "Classical reference."
+            ],
+            [
+              "B. No-touch learned policy",
+              "Vision and robot state with matched action interface.",
+              "Learning without touch."
+            ],
+            [
+              "C. Threshold feedback",
+              "Vision, robot state and a calibrated tactile event threshold with bounded correction.",
+              "Whether a simple tactile controller is sufficient."
+            ],
+            [
+              "D. Learned feedback",
+              "Same observations as C, with a trained temporal slip estimator or corrective policy.",
+              "Added value of learning beyond the simple tactile baseline."
+            ],
+            [
+              "E. Modality ablation",
+              "Matched D architecture and evaluation protocol with tactile input disabled; preferably train a matched no-touch variant, and separately test missing or shuffled input offline.",
+              "Whether the learned result depends on usable tactile information; corrupted-input stress tests are not the same as a matched retrained baseline."
+            ]
+          ]
+        },
+        "subsections": [
+          {
+            "heading": "Measure the complete action loop",
+            "body": [
+              "Report task successes and total attempts, per-object results, absolute percentage-point differences and uncertainty intervals that respect repeated trials within objects. Include drops, excess-force events, interventions, incomplete attempts, recovery duration, peak calibrated gripping force and time from independently labeled slip onset to observed corrective response. For slip detection, report precision, recall, F1, false alerts per trial or unit time and detection lead or lag. A model with good offline F1 may still be too slow to prevent a drop.",
+              "Example pilot decision thresholds could be a 15 percentage-point improvement over the matched no-touch policy, a 30% relative reduction in drops when the baseline drop rate is nonzero, and no rise in peak force at equivalent task success. These are proposed targets, not measured outcomes or universal acceptance standards. Select thresholds with the operator and task constraints before evaluation, and use confidence intervals rather than treating a small sample as proof."
+            ]
+          },
+          {
+            "heading": "Progress only when the previous interface works",
+            "body": [
+              "Week 1: validate the hardware, calibration, logging and independent event labels on an approved fixture. Week 2: train and evaluate a small contact or slip detector against a threshold baseline, with object-level held-out data. Week 3: if the safety review and detector checks pass, test a bounded corrective controller in the same fixture and evaluate complete physical trials. Week 4: compare an action-conditioned predictor with the reactive controller, then consider language-conditioned action selection only if the new task requires it. This is a suggested sequence contingent on available hardware, safety review and observed performance, not a delivery promise."
+            ]
+          }
+        ],
+        "links": [
+          {
+            "label": "Compare published experiment evidence",
+            "href": "/benchmarks#experiment-evidence"
+          },
+          {
+            "label": "Tactile sensor calibration",
+            "href": "/guides/tactile-sensor-calibration"
+          },
+          {
+            "label": "Find usable tactile datasets and check access",
+            "href": "/datasets"
+          }
+        ]
+      },
+      {
+        "id": "world-model-vla-tactile-evidence",
+        "heading": "How robot world models and vision-language-action models use touch",
+        "body": [
+          "An action-conditioned tactile world model predicts the consequence of a candidate action from current visual, tactile and robot-state observations. Start with interpretable targets such as future slip probability or object displacement, and evaluate the forecast at a fixed prediction horizon against held-out physical observations. Then ask whether planning with the predictor improves complete robot trials. Some world models predict subgoals rather than counterfactual actions; inspect the documented conditioning before using them as planners.",
+          "A tactile-enhanced vision-language-action (VLA) model chooses or refines actions from task instructions and multimodal observations. Touch can enter as semantic evidence for a high-level decision, an input to a learned action policy, or feedback to a separate low-level controller. A practical Touch-to-Action architecture uses a nominal policy or plan plus a bounded contact correction, subject to independent controller limits. Compare the actual prediction, action and feedback interfaces, not model names. The studies below use different robots, outcomes and protocols; they are not a shared leaderboard."
+        ],
+        "table": {
+          "headers": [
+            "Study and version",
+            "Author-reported evidence",
+            "Interpretation and limit"
+          ],
+          "rows": [
+            [
+              "Visuo-Tactile World Models (arXiv:2602.06001v1, Feb 2026)",
+              "The abstract reports 33% improvement on object permanence, 29% on motion-law compliance and up to 35% higher real-robot planning success; section 4.2 compares five tasks with five trials per task.",
+              "Predictive touch can help action planning in this setup. The reported gains are author-defined improvements, not a universal percentage-point effect. Real-robot plans were executed open-loop; this does not establish fast reactive control."
+            ],
+            [
+              "Tactile-VLA (arXiv:2507.09160v1, Jul 2025), Table 1",
+              "USB: 5% for pi0-base, 0% for pi0-fast and 35% for Tactile-VLA. Charger: 40%, 25% and 90%, respectively.",
+              "The compared system combines tactile fusion, reasoning and hybrid position-force control. The aggregate improvement does not isolate touch from the changed control architecture."
+            ],
+            [
+              "VLA-Touch (arXiv:2507.17294v2, Jul 2025), Table 1",
+              "Interpolant controller versus its no-touch variant: cup placement 10/20 vs 5/20, wiping 12/20 vs 7/20, peeling 10/20 vs 5/20. The base RDT comparison is 7/20, 5/20 and 6/20.",
+              "The ablation is a more direct test of tactile feedback in that controller. These are specifically v2 manipulation-component evaluations, not full-system interleaved outcomes or the later RA-L revision. The official repository identifies the accepted 2026 RA-L paper; compare tables only within their own versions."
+            ],
+            [
+              "ManiFeel (arXiv:2505.18472, May 2025)",
+              "The study describes a simulation benchmark with real-world validation and varies tactile modality, representation and policy design.",
+              "Tactile benefits depend on task and modality. A benchmark result does not establish deployment readiness or transfer across arbitrary sensors."
+            ]
+          ]
+        },
+        "links": [
+          {
+            "label": "VT-WM v1, section 4.2 and Figure 7",
+            "href": "https://arxiv.org/html/2602.06001v1"
+          },
+          {
+            "label": "Tactile-VLA v1, Tables 1 and 2",
+            "href": "https://arxiv.org/html/2507.09160v1"
+          },
+          {
+            "label": "VLA-Touch v2, Tables 1 and 2 and ablation",
+            "href": "https://arxiv.org/html/2507.17294v2"
+          },
+          {
+            "label": "VLA-Touch official code repository",
+            "href": "https://github.com/clear-nus/vla-touch"
+          },
+          {
+            "label": "ManiFeel paper",
+            "href": "https://arxiv.org/abs/2505.18472"
+          },
+          {
+            "label": "Compare robot world models",
+            "href": "/robot-world-models"
+          },
+          {
+            "label": "Compare VLA inputs and action interfaces",
+            "href": "/robot-vla-models"
+          },
+          {
+            "label": "Visuo-tactile world model research guide",
+            "href": "/guides/visuo-tactile-world-models-robot-manipulation"
+          }
+        ],
+        "subsections": [
+          {
+            "heading": "What would support a stronger claim?",
+            "body": [
+              "Test forecast calibration and error, then matched planning with and without tactile conditioning. For a VLA refinement claim, compare a tactile controller with its matched no-touch version and retain a classical controller baseline. Track command cadence, tactile observation age and actuator delay, and evaluate sensor dropouts offline before any authorized physical stress test. Report held-out objects, source-specific task definitions, all attempt counts and actual failures. None of these papers establishes universal tactile intelligence, safety certification or arbitrary cross-sensor generalization. RoboSkin.ai reviewed the linked paper versions and has not reproduced their experiments, run checkpoints or validated hardware for this guide."
+            ]
+          }
+        ]
       },
       {
         "id": "contact-evidence-chain",
@@ -1152,6 +1377,8 @@ export const seoTopicPages: SeoTopicPage[] = [
       },
     ],
     faqs: [
+      { question: 'How should I plan a first tactile AI experiment for robot manipulation?', answer: 'Start with a controlled grasp, lift and hold task. Log synchronized tactile, vision, robot state and actions, independently label slip, and compare fixed grip, no-touch learning, threshold feedback and learned touch on held-out objects. Measure task success, force and recovery latency. Use the blank worksheet to keep proposed settings separate from observations.' },
+      { question: 'How do world models and VLA models use tactile information?', answer: 'An action-conditioned world model predicts future contact or observations for candidate actions; a tactile-enhanced VLA or corrective controller uses measured touch to choose or refine actions. Read version-specific prediction, physical task and tactile-ablation results separately. An improved rollout does not prove closed-loop control or universal transfer.' },
       { question: 'Does a tactile prediction score prove robot control performance?', answer: 'No. A representation or prediction metric evaluates a particular output and reference. A robot policy additionally needs matched physical trials, timing, calibration and failure accounting; improved offline error is not a task-success or safety guarantee.' },
       {
         question: 'Is tactile AI only machine learning?',
