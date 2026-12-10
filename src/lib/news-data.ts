@@ -4,6 +4,7 @@ export interface NewsSource {
 }
 
 export interface NewsPost {
+  openingSectionHeading?: string;
   id: string;
   title: string;
   seoTitle?: string;
@@ -212,8 +213,9 @@ Is Anthropic building a humanoid? The cited public evidence does not establish t
   },
   {
     id: "luxtac-robot-tactile-sensor-shear-calibration",
+    openingSectionHeading: "What a LuxTac taxel measures",
     title: "How much force can LuxTac measure on a robot gripper?",
-    seoTitle: "LuxTac Robot Tactile Sensor: Shear and Force Calibration",
+    seoTitle: "LuxTac Tactile Sensor: Range and Calibration",
     seoDescription: "Evaluate LuxTac for a robot gripper. Compare measured force error, shear direction, stream rate and insertion trials before designing your own calibration test.",
     excerpt: "LuxTac uses one optical array and two gel cartridges. Its force calibration, shear measurements and robot insertion trials answer three different engineering questions.",
     author: "RoboSkin.ai Editorial Team",
@@ -274,8 +276,9 @@ RoboSkin reviewed the [v1 preprint](https://arxiv.org/abs/2611.23575v1) and the 
   },
   {
     id: 'tacinf-tactile-vla-grip-force-sim-to-real',
+    openingSectionHeading: "What the Tacinf experiments say about grip force",
     title: 'Tacinf tests whether a robot can learn how firmly to grasp',
-    seoTitle: 'Tacinf: Tactile VLA Grip Force and Sim-to-Real Results',
+    seoTitle: "Tacinf Tactile VLA: Grip Force and Transfer",
     seoDescription: 'Compare Tacinf grasp success, predicted grip force and measured force. See which training mix helps when object position and identity both change.',
     excerpt: 'Tacinf ranks tactile policies in simulation and tests them on a robot. Two comparisons show why the best choice depends on force error and the objects you expect.',
     author: 'RoboSkin.ai Editorial Team',
@@ -337,8 +340,9 @@ The project links a [three-source checkpoint listing](https://huggingface.co/xia
   },
   {
     id: 'tactilelab-shear-sensitive-simulation',
+    openingSectionHeading: "What TactileLab measures in simulation",
     title: 'TactileLab: what simulated tactile flow adds to robot manipulation',
-    seoTitle: 'TactileLab: Shear-Sensitive Tactile Simulation',
+    seoTitle: "TactileLab: Shear-Sensitive Touch Simulation",
     seoDescription: 'Understand TactileLab tactile flow, its sticking-contact assumption and the sensor-transfer checks needed before using it for robot manipulation.',
     excerpt: 'The November 5 preprint connects shear-sensitive simulation with physical manipulation. Its contact assumption and sensor translation define where to test next.',
     author: 'RoboSkin.ai Editorial Team',
@@ -397,8 +401,9 @@ This is source-based reporting plus a proposed evaluation workflow. It is not a 
   },
   {
     id: 'vtam-visuo-tactile-world-action-model',
+    openingSectionHeading: "VTAM training and robot inference inputs",
     title: 'VTAM v2: a tactile world-action model without tactile pretraining',
-    seoTitle: 'VTAM v2: Tactile World-Action Model Explained',
+    seoTitle: "VTAM v2: Tactile World-Action Model",
     seoDescription: 'Read the November VTAM revision: video pretraining, task-level tactile adaptation, inference boundaries and a practical plan for comparing robot policies.',
     excerpt: 'VTAM’s November 5 revision separates video pretraining from tactile adaptation. We explain that distinction and how to assess its inference and transfer claims.',
     author: 'RoboSkin.ai Editorial Team',
@@ -455,8 +460,9 @@ Our conclusion is a research recommendation: assess VTAM when you want to study 
   },
   {
     id: 'touchscale-dataset-release-and-robot-learning',
+    openingSectionHeading: "TouchScale dataset access and licensing",
     title: 'TouchScale dataset: separate the 500-hour study from available data',
-    seoTitle: 'TouchScale Dataset: Release, License & Robot Use',
+    seoTitle: "TouchScale Dataset: Release and Reuse",
     seoDescription: 'Check TouchScale’s 500-hour paper against its 100-hour data card, gated access and noncommercial license before planning tactile robot learning.',
     excerpt: 'The November 2 paper revision supports a timely dataset review. The study corpus, currently described release and robot action labels require separate checks.',
     author: 'RoboSkin.ai Editorial Team',
@@ -518,9 +524,10 @@ For format preparation, use the [LeRobot dataset guide](/guides/lerobot-dataset-
   },
   {
     id: 'tactus-tactile-glove-data-collection',
+    openingSectionHeading: "Tactus glove measurements and test conditions",
     title: 'Tactus tactile glove: reading the evidence before collecting robot learning data',
-    seoTitle: 'Tactus Glove: Touch and Pose Data Evidence',
-    seoDescription: 'Read Tactus force and pose metrics with their calibration conditions, then plan session records, causal tracking and a separate robot-transfer evaluation.',
+    seoTitle: "Tactus Glove: Touch and Pose Data",
+    seoDescription: "The Tactus glove records tactile data and hand pose for robot learning. Review the reported measurements, calibration conditions and collection limits.",
     excerpt: 'A new sensing-glove preprint raises a practical question: what must a human demonstration record preserve before it can support contact-aware robot learning?',
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-10-31', updated: '2026-11-04', sourceDate: '2026-10-29',
@@ -851,9 +858,10 @@ Original source review: October 15, 2026. Official-source follow-up: November 4,
   },
   {
     id: 'activewam-active-vision-world-action-model',
+    openingSectionHeading: "ActiveWAM experiment results",
     title: 'ActiveWAM makes camera motion part of the robot action',
-    seoTitle: 'ActiveWAM Unifies Camera and Bimanual Robot Actions',
-    seoDescription: 'Separate ActiveWAM camera control, retained history, physical trial denominators and timing stages before evaluating active robot perception.',
+    seoTitle: "ActiveWAM: Camera and Robot Actions",
+    seoDescription: "ActiveWAM lets a robot plan camera movement and bimanual actions together. Read what the experiments tested and where the evidence applies.",
     excerpt: 'ActiveWAM treats where a robot looks as part of the same action sequence as bimanual manipulation, while using transformed video histories only during training.',
     category: 'Active robot perception',
     image: '/generated/news/activewam-active-vision-world-action-model.png',
@@ -936,9 +944,10 @@ Evidence and editorial review: November 4, 2026. Original publication date retai
   },
   {
     id: 'radmcs-underwater-haptic-diver-guidance',
+    openingSectionHeading: "What the RADMCS trials measured",
     title: 'RADMCS steers scuba divers with low-thrust haptic cues',
-    seoTitle: 'RADMCS Tests Thruster Haptics for Scuba Divers',
-    seoDescription: "Separate RADMCS cue detection, supervised wall following and ocean fit tests; review signal validity, human intervention and prototype evidence limits.",
+    seoTitle: "RADMCS Haptic Guidance for Scuba Divers",
+    seoDescription: "RADMCS uses low-thrust haptic cues for scuba diver guidance. Read how the authors tested underwater assistance and what their trials establish.",
     excerpt: 'A tank-mounted wearable robot uses two underwater thrusters as directional haptic cues, but its wall-following behavior depends on a distance estimate that failed in one documented run.',
     category: 'Wearable haptics',
     image: '/generated/news/radmcs-underwater-haptic-diver-guidance.png',
@@ -1021,8 +1030,9 @@ For a future evaluation, record observation age, command expiry, intervention an
   },
   {
     id: 'humanoidtoolbench-tool-selection-mobile-execution',
+    openingSectionHeading: "What HumanoidToolBench evaluates",
     title: 'HumanoidToolBench separates tool choice from task completion',
-    seoTitle: 'HumanoidToolBench Tests Tool Choice and Execution',
+    seoTitle: "HumanoidToolBench: Tool Choice and Execution",
     seoDescription: "Read HumanoidToolBench event rates, shared-source demonstrations and action chunks correctly; separate fine-tuned hardware results from simulation.",
     excerpt: 'HumanoidToolBench tracks contact, correct selection, lifting and final success across stationary and mobile Unitree G1 tool-use tasks instead of collapsing them into one score.',
     category: 'Humanoid benchmarks',
@@ -1113,8 +1123,9 @@ The [versioned dataset guide](https://github.com/SNU-PI/HumanoidToolBench/blob/3
   },
   {
     id: 'interevolve-reward-program-humanoid-manipulation',
+    openingSectionHeading: "How InterEvolve evaluates reward programs",
     title: 'InterEvolve searches reward programs instead of retraining a humanoid',
-    seoTitle: 'InterEvolve Searches Humanoid Reward Programs at Test Time',
+    seoTitle: "InterEvolve: Humanoid Reward Programs",
     seoDescription: "Separate InterEvolve reward search, replayed latent prompts and feedback control; interpret task-family cost, fixed verification and transfer limits.",
     excerpt: 'InterEvolve uses an LLM, numerical tuning and parallel simulation to revise staged reward programs while keeping the Unitree G1 control policy fixed.',
     category: 'Humanoid loco-manipulation',
@@ -1201,8 +1212,9 @@ For a proposed physical replication, record the prompt sequence, object mesh, po
   },
   {
     id: 'reactive-humanoid-multi-contact-hand-bracing',
+    openingSectionHeading: "Humanoid hand bracing in the planner and on the robot",
     title: "Reactive multi-contact planning selects a humanoid hand brace in about 10 ms",
-    seoTitle: "Humanoid Hand Bracing: Planner Time vs Physical Recovery",
+    seoTitle: "Humanoid Hand Bracing and Recovery",
     seoDescription: "Distinguish 9.7 ms hand-contact planning from motion, touchdown detection and recovery; review modeled stability and the limited hardware comparison.",
     excerpt: 'A two-stage planner previews reachable hand contacts with a learned post-impact stability model, letting a humanoid brace against nearby surfaces before foot-only recovery fails.',
     category: 'Humanoid contact control',
@@ -1283,8 +1295,9 @@ For an integration review, keep assumed friction, impact model, contact geometry
   },
   {
     id: 'continual-6dof-grasp-synthesis-memory',
+    openingSectionHeading: "What continual 6-DoF grasping learns from memory",
     title: 'Continual 6-DoF grasping learns from outcomes without weight updates',
-    seoTitle: 'Continual 6-DoF Grasping Uses Outcome Memory',
+    seoTitle: "Continual 6-DoF Grasping With Outcome Memory",
     seoDescription: "Assess memory-based grasp adaptation, outcome labels and recall budgets; separate sequential tests, merged memories and the current public code release.",
     excerpt: 'A memory-based grasp pipeline turns successes, failures and optional demonstrations into immediate proposal and score changes instead of repeatedly fine-tuning a network.',
     category: 'Adaptive robot grasping',
@@ -1370,8 +1383,9 @@ The public model README specifies a Panda-specific grasp-center frame, rather th
   },
   {
     id: 'jfm-rigid-soft-finger-jacobian-flow',
+    openingSectionHeading: "How JFM represents finger motion",
     title: 'JFM learns a resolution-consistent Jacobian for a rigid-soft finger',
-    seoTitle: 'JFM Models a Tendon-Driven Rigid-Soft Finger',
+    seoTitle: "JFM Models a Tendon-Driven Rigid-Soft Finger",
     seoDescription: "Assess JFM’s data splits, clock pairing and inverse-command test; resolution-consistent prediction is distinct from physical closed-loop validation.",
     excerpt: "Jacobian Flow Matching models tendon-to-joint sensitivity as a continuous field and reduces sampling-dependent prediction error on the authors’ recorded finger trajectories.",
     category: 'Soft robotic hands',
@@ -1451,8 +1465,9 @@ These are proposed follow-up checks. Retain separate angular-error and physical-
   },
   {
     id: 'skelewam-sparse-skeleton-world-action-model',
+    openingSectionHeading: "What SkeleWAM encodes and predicts",
     title: 'SkeleWAM compresses manipulation into a sparse 3D skeleton',
-    seoTitle: 'SkeleWAM Uses Sparse 3D Skeletons for Manipulation',
+    seoTitle: "SkeleWAM: Skeleton World-Action Modeling",
     seoDescription: "Separate SkeleWAM training supervision, action consensus and measured outcomes; inspect landmark calibration, executed horizons and layout failures.",
     excerpt: 'SkeleWAM replaces visual-future reconstruction with robot joints, object centers and interaction points, using future geometry as training-only supervision.',
     category: 'Robot world models',
@@ -1536,8 +1551,9 @@ For a new object, retain the RGB-D estimate, landmark identities and action pref
   },
   {
     id: 'tacdyn-wam-implicit-tactile-dynamics',
+    openingSectionHeading: "What the TacDyn-WAM contact experiments show",
     title: 'TacDyn-WAM predicts contact dynamics without generating future touch pixels',
-    seoTitle: 'TacDyn-WAM Predicts Implicit Tactile Dynamics',
+    seoTitle: "TacDyn-WAM Predicts Tactile Dynamics",
     seoDescription: "Read TacDyn-WAM single-pass prediction, cached tactile context and action-chunk timing; distinguish per-task data from pretrained backbone dependencies.",
     excerpt: 'TacDyn-WAM separates visual futures from implicit tactile dynamics, replacing iterative tactile-pixel generation with a contact-aware latent target.',
     category: 'Tactile world models',
@@ -1619,8 +1635,9 @@ For a reproduction, first document the sensor preprocessing and target-data acce
   },
   {
     id: 'touchtherm-tactile-thermal-digital-twins',
+    openingSectionHeading: "What the TouchTherm digital twins encode",
     title: 'TouchTherm gives digital twins tactile texture and cooling dynamics',
-    seoTitle: 'TouchTherm Builds Tactile-Thermal Digital Twins',
+    seoTitle: "TouchTherm Tactile-Thermal Digital Twins",
     seoDescription: "Distinguish TouchTherm tactile rendering from collision mechanics and cooling from contact heat transfer; review calibration and held-out evidence.",
     excerpt: 'TouchTherm augments coarse collision meshes with registered tactile micro-height fields and time-varying surface temperature for multimodal simulation.',
     category: 'Tactile simulation',
@@ -1705,8 +1722,9 @@ For a proposed robot study, retain acquisition/calibration revisions and choose 
   },
   {
     id: 'ditto-x-reverse-dexterous-teleoperation',
+    openingSectionHeading: "The role of reverse takeover in DITTO-X",
     title: 'DITTO-X makes a robot hand align the operator before takeover',
-    seoTitle: 'DITTO-X Adds Reverse Dexterous Teleoperation',
+    seoTitle: "DITTO-X: Reverse Dexterous Teleoperation",
     seoDescription: "Review DITTO-X takeover signals, per-hand feedback, six-user study and successful-intervention selection; distinguish reported episodes from verified downloads.",
     excerpt: 'DITTO-X runs an actuated hand exoskeleton in both directions, rendering robot contact to a human and matching the operator to the robot before intervention.',
     category: 'Haptic teleoperation',
@@ -1783,8 +1801,9 @@ For the next collection campaign, retain attempted, accepted and discarded corre
   },
   {
     id: 'flashdexretarget-multi-motion-dexterous-data',
+    openingSectionHeading: "How FlashDexRetarget scales motion data",
     title: 'FlashDexRetarget trains one policy across many human hand motions',
-    seoTitle: 'FlashDexRetarget Scales Dexterous Motion Retargeting',
+    seoTitle: "FlashDexRetarget for Dexterous Hand Motion",
     seoDescription: "Interpret FlashDexRetarget cumulative motion conversion, success-filtered errors, compute budgets and selected hardware replay before planning data generation.",
     excerpt: 'FlashDexRetarget amortizes physics-based retargeting across a motion collection, using object geometry, hand-contact distance and future references.',
     category: 'Dexterous data generation',
@@ -1957,8 +1976,9 @@ Finally, seeking uncertain contact is not a force limiter. The study does not se
   },
   {
     id: 'occludex-visuo-tactile-self-occlusion-dexterity',
+    openingSectionHeading: "How OccluDex handles hand self-occlusion",
     title: 'OccluDex fuses 3D geometry and touch when robot hands block the view',
-    seoTitle: 'OccluDex Handles Self-Occlusion with Vision and Touch',
+    seoTitle: "OccluDex: Touch and Vision Under Occlusion",
     seoDescription: "Review OccluDex binary-contact inputs, frozen representation transfer and matched-view hardware tests; distinguish masking, unseen scales and force feedback.",
     excerpt: 'OccluDex pretrains a 3D visuo-tactile encoder on human demonstrations, then freezes it for dexterous policies operating under hand-induced occlusion.',
     category: 'Visuo-tactile dexterity',
@@ -2045,8 +2065,9 @@ A proposed transfer check should retain timestamp alignment, channel order, cont
   },
   {
     id: 'membrane-coupled-delta-array-micro-object-manipulation',
+    openingSectionHeading: "How the membrane changes what the delta array can move",
     title: 'A stretchable membrane lets a delta array manipulate sub-pitch objects',
-    seoTitle: 'Membrane-Coupled Delta Array Moves Smaller Objects',
+    seoTitle: "Membrane-Coupled Delta Array for Small Objects",
     seoDescription: "Separate visual-feedback routing from learned membrane control; compare final-position criteria, simulation timing, coupled motion and hardware transfer limits.",
     excerpt: 'A nylon-spandex membrane couples 64 three-axis delta robots into a continuous surface, removing actuator spacing as a hard object-size floor.',
     category: 'Soft manipulation hardware',
@@ -2130,8 +2151,9 @@ For adoption, specify final position, orientation, holding interval, allowed ret
   },
   {
     id: 'funco-grasp-cross-embodiment-dexterous-grasping',
+    openingSectionHeading: "What FunCo-Grasp transfers between hands",
     title: 'FunCo-Grasp transfers grasp structure across different robot hands',
-    seoTitle: 'FunCo-Grasp Transfers Grasps Across Robot Hands',
+    seoTitle: "FunCo-Grasp: Transfer Across Robot Hands",
     seoDescription: "Inspect FunCo-Grasp functional annotations, IK realization and held-out hand tests; separate warm generation time from complete physical grasp execution.",
     excerpt: 'FunCo-Grasp maps unlike robot hands into shared functional parts and canonical frames before generating an executable dexterous grasp.',
     category: 'Cross-embodiment grasping',
@@ -2221,8 +2243,9 @@ For a proposed comparison, retain unsuccessful candidates and realized configura
   },
   {
     id: 'tarl-tactile-reward-learning-demonstrations',
+    openingSectionHeading: "What the TaRL reward experiments establish",
     title: 'TaRL learns contact-rich rewards from tactile demonstrations',
-    seoTitle: 'TaRL Learns Rewards from Tactile Demonstrations',
+    seoTitle: "TaRL Learns Rewards From Touch Demonstrations",
     seoDescription: "Separate TaRL progress labels, normalized touch, reward transfer and policy training; interpret physical results with their undisclosed trial denominator.",
     excerpt: 'TaRL regresses task progress from successful and failed tactile demonstrations, then uses that signal to shape contact-rich reinforcement learning.',
     category: 'Tactile reward learning',
@@ -2302,8 +2325,9 @@ For a new task, document three separate checks: whether the progress labels matc
   },
   {
     id: 'haco-haptic-active-compliance-dexterous-manipulation',
+    openingSectionHeading: "How HACo combines touch and joint torque",
     title: 'HACo grounds dexterous actions in touch and joint torque',
-    seoTitle: 'HACo Haptic Active Compliance for Dexterous Robots',
+    seoTitle: "HACo: Haptic Active Compliance for Robots",
     seoDescription: "Trace HACo compliant action targets, cumulative ablations and physical trials. Inspect the public code and two-second sample without assuming full data access.",
     excerpt: 'HACo learns compliant bimanual actions from regulated demonstrations and conditions them on fingertip tactile signals plus hand-joint torque.',
     category: 'Force-aware dexterity',
@@ -2384,8 +2408,9 @@ Before adapting it, write down which fields supervise learning, which feed infer
   },
   {
     id: 'single-element-tackiness-tactile-sensor',
+    openingSectionHeading: "What the tactile sensor measures independently",
     title: 'A single-element tactile sensor separates pressure from tackiness',
-    seoTitle: 'Single-Element Tactile Sensor Measures Tackiness',
+    seoTitle: "Single-Element Tactile Sensor for Tackiness",
     seoDescription: "Interpret a Hall sensor’s compression and pull-off signals; distinguish peak stress, separation work, scripted handling and replacement calibration.",
     excerpt: 'A soft magnet and one Hall sensor generate opposite-polarity signals for compression and pull-off, enabling continuous pressure and tackiness tracking.',
     category: 'Electronic skin hardware',
@@ -2470,8 +2495,9 @@ These are proposed acceptance records, not additional author experiments. A volt
   },
   {
     id: 'wrench-act-direct-wrench-control-manipulation',
+    openingSectionHeading: "What Wrench-ACT predicts and controls",
     title: 'Wrench-ACT makes force and torque the robot policy action',
-    seoTitle: 'Wrench-ACT Uses Direct Wrench Actions for Manipulation',
+    seoTitle: "Wrench-ACT: Direct Wrench Control for Robots",
     seoDescription: "Review Wrench-ACT wrench inputs and outputs, operator-assisted peg setup, task results, policy/controller rates and limits of force-based evaluation.",
     excerpt: 'Wrench-ACT pairs force-reflecting bilateral demonstrations with an ACT policy that directly commands a six-dimensional target wrench.',
     category: 'Force-control learning',
@@ -2551,8 +2577,9 @@ This proposed review prevents an easier starting condition or an incomplete low-
   },
   {
     id: 'univlat-whole-body-tactile-vla-humanoid',
+    openingSectionHeading: "What changes when Uni-VLaT adds whole-body touch",
     title: 'Uni-VLaT gives humanoid VLA policies whole-body touch',
-    seoTitle: 'Uni-VLaT Whole-Body Tactile VLA for Humanoids',
+    seoTitle: "Uni-VLaT: Whole-Body Touch for Humanoid VLA",
     seoDescription: "Trace Uni-VLaT sensor channels, pooled tokens, action chunks and 500 Hz control; review checkpoint selection, participant coverage and tactile limits.",
     excerpt: 'Uni-VLaT adapts pretrained humanoid VLA policies with textile electronic skin across eight body regions and predicts future touch, body state and visual features during training.',
     category: 'Whole-body tactile learning',
@@ -2638,8 +2665,9 @@ Evaluation design matters as much as timing. All retained demonstrations are use
   },
   {
     id: 'uvta-human-tactile-demonstrations-dexterous-manipulation',
+    openingSectionHeading: "What the UVTA demonstrations contain",
     title: 'UVTA scales dexterous policies with human tactile demonstrations',
-    seoTitle: 'UVTA Human Tactile Data for Dexterous Manipulation',
+    seoTitle: "UVTA: Human Tactile Data for Dexterity",
     seoDescription: "Review UVTA per-task co-training, staged scores and the public 5,749-episode manifest; separate code and data licenses, auxiliary touch targets and deployment.",
     excerpt: "UVTA co-trains human and robot vision-touch-action data with a separate policy for each task. The public release now has code and a dataset manifest, with limits distinct from the paper corpus.",
     category: 'Human tactile data',
@@ -2722,8 +2750,9 @@ Before reuse, pin the code and dataset revisions, record the artifact-specific t
   },
   {
     id: 'tacgoosebumps-shear-encoding-tactile-sensor',
+    openingSectionHeading: "How TacGooseBumps encodes shear",
     title: 'TacGooseBumps adds shear cues to normal-only tactile sensors',
-    seoTitle: 'TacGooseBumps Shear Encoding for Tactile Sensors',
+    seoTitle: "TacGooseBumps: Shear Cues for Tactile Sensors",
     seoDescription: "Assess TacGooseBumps surface geometry, clock alignment and damage criteria; shear-dependent patterns are distinct from calibrated force or retrofit reliability.",
     excerpt: 'TacGooseBumps retrofits ordinary pressure arrays with an electronics-free dome film that converts tangential loading into learnable spatial patterns.',
     category: 'Tactile sensor hardware',
@@ -2809,8 +2838,9 @@ This is a proposed evaluation checklist. Surface friction, compliance, policy tr
   },
   {
     id: 'dextag-tactile-guided-dexterous-retargeting',
+    openingSectionHeading: "What DexTaG transfers from human touch",
     title: 'DexTaG uses human touch to guide dexterous policy retargeting',
-    seoTitle: 'DexTaG Tactile-Guided Dexterous Retargeting',
+    seoTitle: "DexTaG: Touch-Guided Dexterous Retargeting",
     seoDescription: "Separate DexTaG human-touch rewards, simulated actor observations and tactile-free hardware control; review retry denominators and artifact-specific access.",
     excerpt: 'DexTaG records full-hand tactile maps during human tool use, rewards simulated robot contact patterns during retargeting and distills a vision-proprioception controller.',
     category: 'Dexterous policy learning',
@@ -2982,8 +3012,9 @@ For a new application, test retention during the intended motion and record fail
   },
   {
     id: 'tactic-tactile-encoder-fusion-benchmark',
+    openingSectionHeading: "What the TACTIC encoder benchmark compares",
     title: 'TACTIC finds no single best tactile encoder for contact-rich manipulation',
-    seoTitle: 'TACTIC Tactile Encoder and Fusion Benchmark',
+    seoTitle: "TACTIC Tactile Encoder and Fusion Benchmark",
     seoDescription: "Read TACTIC encoder adaptation, random versus temporal CLIP sampling, task-stage criteria and selected robustness tests; public metadata is not a reproduction.",
     excerpt: 'TACTIC crosses five tactile encoders with five conditioning methods on four real robot tasks. Its central result is conditional: the best combination changes with the contact problem.',
     category: 'Tactile learning benchmark',
@@ -3062,8 +3093,9 @@ For a small pilot, record sensor cartridge, blank-reference capture, backbone re
   },
   {
     id: 'vistacalign-human-robot-tactile-demonstrations',
+    openingSectionHeading: "How VisTacAlign aligns human and robot data",
     title: 'VisTacAlign turns human touch into robot training data',
-    seoTitle: 'VisTacAlign Human-to-Robot Tactile Demonstrations',
+    seoTitle: "VisTacAlign: Human-to-Robot Touch Data",
     seoDescription: "Review VisTacAlign task-specific alignment, force-proportional units, comparison conditions and action timing; separate signal matching from calibration.",
     excerpt: 'VisTacAlign retargets a human glove and stereo camera rig into a tactile robot hand’s observation space, then co-trains one policy on human and robot demonstrations.',
     category: 'Visuo-tactile learning',
@@ -3143,8 +3175,9 @@ For adaptation, retain the human and robot contact sample distributions, units, 
   },
   {
     id: 'phase-tactile-retrieval-few-shot-insertion',
+    openingSectionHeading: "What PHASE uses tactile retrieval to match",
     title: 'PHASE retrieves tactile insertion experience one contact phase at a time',
-    seoTitle: 'PHASE Tactile Retrieval for Few-Shot Insertion',
+    seoTitle: "PHASE: Tactile Retrieval for Robot Insertion",
     seoDescription: "Separate PHASE’s offline phase retrieval from runtime insertion; inspect prior versus target data, 100-trial denominators and shifted-start limitations.",
     excerpt: 'OMRON SINIC X and University of Tokyo researchers segment insertion demonstrations by tactile-proprioceptive contact phase, then retrieve matching prior segments for few-shot policy learning.',
     category: 'Few-shot tactile insertion',
@@ -3229,8 +3262,9 @@ For a new fixture, record protective stops, timeout, drift and recovery as well 
   },
   {
     id: 'da-grd-tactile-grasp-recovery',
+    openingSectionHeading: "When DA-GRD uses touch to recover a grasp",
     title: 'DA-GRD uses sparse touch to recover a grasp after the object moves',
-    seoTitle: 'DA-GRD: Tactile Grasp Recovery After Object Motion',
+    seoTitle: "DA-GRD: Tactile Grasp Recovery",
     seoDescription: "Read DA-GRD’s grasp-coverage stopping rule, success-conditioned probe counts and planar recovery limits before comparing contact cost or task reliability.",
     excerpt: 'A*STAR, NTU and Tsinghua researchers stop tactile exploration when the remaining object poses support the same grasp. Real hardware reaches 71.7% lift success, but only 38.3% task-conditioned success.',
     category: 'Tactile grasp recovery',
@@ -3313,8 +3347,9 @@ This suggested evaluation extends the [manipulation decision map](/robot-manipul
   },
   {
     id: 'torque-observation-alignment-direct-drive-grasping',
+    openingSectionHeading: "How torque alignment supports direct-drive grasping",
     title: 'Torque-change alignment transfers a simulated grasp policy to a direct-drive hand',
-    seoTitle: 'Torque Alignment for Zero-Shot Direct-Drive Grasping',
+    seoTitle: "Torque Alignment for Direct-Drive Grasping",
     seoDescription: "Review 9-DoF torque-change grasping, the 62.2% versus 100% alignment ablation, 210-trial protocol and limits of current-derived contact cues.",
     excerpt: 'Sogang University researchers calibrate motor current, subtract consecutive torque readings and inject measured noise. The hand succeeds in 208 of 210 object trials without vision or tactile sensors.',
     category: 'Proprioceptive grasping',
@@ -3397,8 +3432,9 @@ The last column is an integration checklist, not a demonstrated transfer result.
   },
   {
     id: 'outcome-sensitive-impact-aware-dexterous-catching',
+    openingSectionHeading: "How the dexterous catching experiments measure impact",
     title: 'Outcome-sensitive search teaches a dexterous hand to catch with less impact',
-    seoTitle: 'Outcome-Sensitive Search for Dexterous Robot Catching',
+    seoTitle: "Outcome-Sensitive Robot Dexterous Catching",
     seoDescription: "Read outcome-sensitive catching through separate repair, completion and impact metrics; examine simulated error validation and physical transfer limits.",
     excerpt: 'A simulation-only study searches the short pre-contact motion window where small action changes alter impact. Its imitation policy beats the privileged teacher, but physical contact transfer remains untested.',
     category: 'Impact-aware manipulation',
@@ -3483,8 +3519,9 @@ For evaluation, retain both the 93.6% catch-completion rate and the stricter 90.
   },
   {
     id: 'body-grounded-replanning-physical-manipulation',
+    openingSectionHeading: "What changes under body-grounded replanning",
     title: 'Body-grounded replanning lets joint load change the robot strategy',
-    seoTitle: 'Body-Grounded Replanning for Physical Robot Adaptation',
+    seoTitle: "Body-Grounded Replanning for Robot Contact",
     seoDescription: "Separate body-triggered strategy selection from dynamics planning; review raw effort, matched baselines and active-motion versus elapsed-time metrics.",
     excerpt: 'Microsoft Research Asia, Waseda, Chiba and NII researchers move proprioceptive evidence into high-level replanning. Hardware success reaches 96.3%, while LLM pause time is excluded.',
     category: 'Physical AI planning',
@@ -3572,8 +3609,9 @@ For a proposed receiving test, log rejected choices and unavailable responses as
   },
   {
     id: 'polyumi-visual-tactile-audio-demonstration-interface',
+    openingSectionHeading: "Which signals PolyUMI records and aligns",
     title: 'PolyUMI records vision, touch and contact audio in one wireless interface',
-    seoTitle: 'PolyUMI: Visual-Tactile-Audio Robot Demonstrations',
+    seoTitle: "PolyUMI Records Vision, Touch and Audio",
     seoDescription: "Distinguish PolyUMI slip-control and VisTA experiments, validation protocols, synchronization and finger-only BOM from complete integration and reproduction.",
     excerpt: 'Northwestern University and TU Darmstadt researchers share a transferable sensing finger and VisTA policy for multimodal demonstrations. The release is substantial, but its paper and repository specifications do not yet fully agree.',
     category: 'Multimodal tactile learning',
@@ -3656,8 +3694,9 @@ An integration record should therefore include capture and receive timestamps, a
   },
   {
     id: 'propra-fingertip-sensor-pretraining',
+    openingSectionHeading: "What PROPRA learns from fingertip signals",
     title: 'PROPRA anchors pre-touch and tactile signals to robot state and future actions',
-    seoTitle: 'PROPRA Pretrains Proximity and Tactile Robot Sensors',
+    seoTitle: "PROPRA Pretrains Tactile and Proximity Sensors",
     seoDescription: "Review PROPRA pretraining, policy fine-tuning, sampling differences and task-specific results; distinguish future-action training anchors from runtime inputs.",
     excerpt: 'AIST researchers pretrain sparse fingertip signals against proprioception and upcoming actions. Average real-robot success reaches 75.0%, but the advantage varies by task and remains within seed variation.',
     category: 'Tactile representation learning',
@@ -3743,8 +3782,9 @@ The contact threshold used for the probe is in sensor AD units, not a calibrated
   },
   {
     id: 'whole-hand-force-regulation-without-tactile-sensors',
+    openingSectionHeading: "What the whole-hand force regulation experiment measured",
     title: 'Whole-hand force regulation tracks contact without tactile sensors',
-    seoTitle: 'Whole-Hand Force Regulation Without Tactile Sensors',
+    seoTitle: "Whole-Hand Force Regulation Without Touch Sensors",
     seoDescription: "Separate whole-hand geometry-based contact estimates, force-solver timing, 30 Hz pose updates and the limits of three physical recovery runs.",
     excerpt: 'MIT, Seoul National University and Yonsei University researchers regulate contacts across finger sides, backs and palm from an object model and joint state. The approach is fast, but depends on pose tracking and quasi-static assumptions.',
     category: 'Dexterous grasp control',
@@ -3829,8 +3869,9 @@ Use the [tactile manipulation interface comparison](/tactile-manipulation#contac
   },
   {
     id: 'res-hil-human-guided-residual-rl-manipulation',
+    openingSectionHeading: "When a human intervenes during Res-HIL training",
     title: 'Res-HIL learns corrections around a frozen manipulation policy',
-    seoTitle: 'Res-HIL: Human-Guided Residual RL for Manipulation',
+    seoTitle: "Res-HIL: Human-Guided Residual RL",
     seoDescription: "Review Res-HIL intervention labels, duplicate replay roles and human-time costs; separate frozen base weights, residual updates and successful-cycle timing.",
     excerpt: "Res-HIL uses interventions as corrective targets and reward shaping around a frozen base policy. Review task evidence, residual updates and the remaining human workload.",
     category: 'Human-in-the-loop learning',
@@ -3924,8 +3965,9 @@ Zero initialization preserves the base behavior only at the start. A residual ma
   },
   {
     id: 'tactilestep-sole-pressure-humanoid-locomotion',
+    openingSectionHeading: "How TactileStep measures foot-terrain interaction",
     title: 'TactileStep closes the loop on Unitree G1 sole pressure',
-    seoTitle: 'TactileStep: Sole Tactile Feedback for Humanoid Locomotion',
+    seoTitle: "TactileStep: Sole Pressure for Humanoid Control",
     seoDescription: "Interpret TactileStep force, center-of-pressure and area features; separate sampling delay, impact definitions and near-robot sound from broad claims.",
     excerpt: 'Tsinghua University researchers feed force, center-of-pressure and contact-area features from pressure insoles into a humanoid parkour policy. Hardware measurements improve on several terrains, while long-term sensor behavior and faster motion remain untested.',
     category: 'Humanoid tactile sensing',
@@ -4014,8 +4056,9 @@ A proposed acceptance record should retain insole revision, calibration, feature
   },
   {
     id: 'anthropomimetic-forearm-carpal-stiffness',
+    openingSectionHeading: "The robotic forearm stiffness tests",
     title: 'An open robotic forearm tests how eight carpal bones redirect wrist stiffness',
-    seoTitle: 'Open Anthropomimetic Forearm Tests Carpal Wrist Stiffness',
+    seoTitle: "Open Robotic Forearm With Articulated Carpal Bones",
     seoDescription: "Interpret carpal-wrist stiffness direction, single-build statistics and quasi-static tests; inspect assembly repeatability and file-specific release terms.",
     excerpt: 'A University of Electro-Communications team compares anatomically shaped, fused and ellipsoidal wrist skeletons. Its open release includes CAD, printable parts, firmware and analysis data under file-specific licenses.',
     category: 'Soft robotic hardware',
@@ -4101,8 +4144,9 @@ As reviewed on November 4, the [versioned release](https://github.com/TogoLab/an
   },
   {
     id: 'camp-cooperative-arm-hand-motion-planning',
+    openingSectionHeading: "What CAMP optimizes in constrained spaces",
     title: 'CAMP plans arm motion and hand shape together in constrained spaces',
-    seoTitle: 'CAMP Arm-Hand Motion Planning: Results and Code Status',
+    seoTitle: "CAMP: Joint Robot Arm and Hand Planning",
     seoDescription: "Separate CAMP geometric feasibility, sampled-path validation and physical task completion; interpret solver timing, static scenes and contact limits.",
     excerpt: 'CAMP combines layered hand search, local arm relaxation and compact trajectory optimization. Its physical trials validate reaching prescribed configurations, not autonomous grasping or button actuation.',
     category: 'Dexterous motion planning',
@@ -4196,8 +4240,9 @@ CAMP uses a fixed arm-hand platform, not a walking humanoid. It is relevant to t
   },
   {
     id: 'support-enhanced-granular-jamming-gripper',
+    openingSectionHeading: "How structural support changes granular jamming grasping",
     title: 'A support rod turns granular jamming into a continuum-robot gripper',
-    seoTitle: 'Support-Enhanced Granular-Jamming Gripper: Test Results',
+    seoTitle: "Granular Jamming Gripper With Structural Support",
     seoDescription: "Compare granular-gripper capture regions with reaching error; review v2 evidence, volume-based fill ratios and the missing end-to-end task denominator.",
     excerpt: 'The design couples a compliant membrane and particles with a direct load path at a bending robot tip. Mechanical tests are quantitative; the complete autonomous sequence is demonstrated without a reported success rate.',
     category: 'Adaptive grippers',
@@ -4290,8 +4335,9 @@ This is a proposed combined test, not a denominator supplied by the paper. Do no
   },
   {
     id: 'internw0-contact-aware-world-model-pipetting',
+    openingSectionHeading: "What the InternW0 pipetting trial evaluates",
     title: "InternW0 links asynchronous world prediction with contact-aware pipetting",
-    seoTitle: "InternW0: Contact-Aware Pipetting Results and Model Access",
+    seoTitle: "InternW0: Contact-Aware Pipetting",
     seoDescription: "Review InternW0 cached prediction, action clocks and release scope; distinguish public simulation assets from unverified contact-aware pipetting reproduction.",
     excerpt: "Shanghai AI Laboratory combines slower world prediction with faster action updates and contact-aware post-training. Its laboratory results require careful separation of task progress, full completion and model-side latency.",
     category: "Contact-aware world models",
@@ -4381,8 +4427,9 @@ The [release evaluation guide](https://github.com/InternRobotics/InternW0/blob/e
   },
   {
     id: 'glotouch-global-local-haptic-search',
+    openingSectionHeading: "What GLoTouch searches for without external vision",
     title: 'GLoTouch lets one parallel gripper search and identify objects without external vision',
-    seoTitle: 'GLoTouch: Haptic Object Search Without External Vision',
+    seoTitle: "GLoTouch: Haptic Search With a Parallel Gripper",
     seoDescription: "Review GLoTouch’s known-mesh search, matching-quality gates and 50-trial hardware result; separate development recognition from complete retrieval.",
     excerpt: 'GLoTouch turns one parallel gripper into a long-range force probe and a local visuotactile matcher. It retrieved 38 of 50 model-specified targets on hardware, but requires known scene geometry and a target mesh.',
     category: 'Haptic perception',
@@ -4462,8 +4509,9 @@ These are proposed receiving checks. The 84/100 simulation result includes runti
   },
   {
     id: 'copre-proprioceptive-contact-detection',
+    openingSectionHeading: "What the CoPRE low-force experiments measure",
     title: 'CoPRE detects weak robot contact from proprioception without force labels',
-    seoTitle: 'CoPRE: Weak Contact Detection for Low-Cost Robot Arms',
+    seoTitle: "CoPRE: Contact Detection From Robot State",
     seoDescription: "Review CoPRE detection windows, calibration trade-offs and newly linked MIT implementation; distinguish a confirmed alarm from measured force or a safety stop.",
     excerpt: 'CoPRE learns the expected joint-torque response from contact-free motion and scores the residual through a noise-weighted Jacobian. It improves recall on ARX and G1 arms, with robot-specific calibration and unquantified downstream task success.',
     category: 'Proprioceptive touch',
@@ -4548,8 +4596,9 @@ Record readiness, score, threshold, confirmation, reference event and executed r
   },
   {
     id: 'berkeley-quad-hand-asymmetric-qdd-design',
+    openingSectionHeading: "What the Berkeley QUAD Hand design trades off",
     title: 'Berkeley QUAD Hand trades finger symmetry for backdrivability and sustained force',
-    seoTitle: 'Berkeley QUAD Hand: Asymmetric QDD Robot Hand Design',
+    seoTitle: "Berkeley QUAD Hand: Asymmetric QDD Design",
     seoDescription: "Understand QUAD Hand posture coverage, zero-current backdrive tests and calculated heating; compare passive coupling with measured control performance.",
     excerpt: 'The Berkeley QUAD Hand couples its middle and ring fingers so a larger quasi-direct-drive motor can provide closure and thermal headroom. Hardware tests show broad static grasp coverage, but not autonomous task performance.',
     category: 'Dexterous robot hands',
@@ -4634,8 +4683,9 @@ For the [hand-selection comparison](/robot-hands#mechanics-measurement-task), ke
   },
   {
     id: 'lima-asynchronous-diffusion-dexterous-manipulation',
+    openingSectionHeading: "What LiMA updates at different rates",
     title: 'LiMA separates slow visual imagination from faster dexterous action refinement',
-    seoTitle: 'LiMA: Asynchronous Diffusion for Dexterous Manipulation',
+    seoTitle: "LiMA: Asynchronous Diffusion for Robot Hands",
     seoDescription: "Separate LiMA cached intent, denoising allocation and amortized latency; inspect task definitions, visual failures and the limits of its physical evidence.",
     excerpt: 'LiMA amortizes a slow world-action Dreamer across faster action refinements for bimanual dexterous tasks. It improves the latency-performance trade-off on one H100, but remains vision-only and generates chunks at 325 milliseconds.',
     category: 'Dexterous world-action models',
@@ -4724,8 +4774,9 @@ The [learning-change checklist](/robot-learning#learning-change-contract) helps 
   },
   {
     id: 'better-curriculum-tactile-reflex-fragile-grasping',
+    openingSectionHeading: "How a tactile reflex shapes the demonstrations",
     title: 'A tactile reflex becomes the teacher for fragile grasping',
-    seoTitle: 'Better Curriculum: Tactile Reflex Data for Fragile Grasping',
+    seoTitle: "Tactile Reflex Training for Fragile Robot Grasps",
     seoDescription: "Separate Better Curriculum’s demonstration controller, tactile-free learner and runtime gripper arbiter; review trial counts, contact proxies and timing.",
     excerpt: "Better Curriculum uses tactile feedback to shape demonstrations for RGB-and-proprioception policies. Its optional runtime gripper arbiter remains a separate source of disturbance correction.",
     category: 'Tactile robot learning',
@@ -4807,8 +4858,9 @@ Nominal 25 Hz capture does not establish fresh camera input at every control ste
   },
   {
     id: 'visforce-visual-force-grounding-dexterous-manipulation',
+    openingSectionHeading: "What the VisForce policy receives as a force goal",
     title: 'VisForce draws force goals into a dexterous robot policy',
-    seoTitle: 'VisForce: Visual Force Grounding for Dexterous Manipulation',
+    seoTitle: "VisForce: Visual Force Grounding for Robots",
     seoDescription: "Assess VisForce actuator-force cues, offline goals and user-selected stages; distinguish learned joint commands from autonomous sequencing and force regulation.",
     excerpt: 'VisForce overlays actuator-force cues at fingertips and combines current and goal images through cross-attention. Real-robot trials improve over four baselines, but the arrows are not measured contact-force vectors.',
     category: 'Force-aware VLA',
@@ -4891,8 +4943,9 @@ Use the [robot-learning comparison](/robot-learning#learning-change-contract) to
   },
   {
     id: 'cablevla-tactile-cable-routing-vla',
+    openingSectionHeading: "What CableVLA evaluates in cable routing",
     title: 'CableVLA combines cable topology with tactile residual control',
-    seoTitle: 'CableVLA: Tactile VLA Results for Cable Routing',
+    seoTitle: "CableVLA: Touch and Topology for Cable Routing",
     seoDescription: "Inspect CableVLA contact-history gating, executed action chunks and simulation labels; separate transfer preparation from limited hardware success evidence.",
     excerpt: 'CableVLA adds topology prediction and a contact-gated tactile residual to pi0.5. It improves a 345-rollout simulation benchmark, while real-robot transfer remains a 10-trial result.',
     category: 'Visuo-tactile robot learning',
@@ -4975,8 +5028,9 @@ Zero-shot transfer here means no target-domain weight adaptation. The physical s
   },
   {
     id: 'cartesian-hand-all-linear-in-hand-manipulation',
+    openingSectionHeading: "What the Cartesian Hand demonstrates with linear fingers",
     title: 'The Cartesian Hand replaces finger joints with seven linear axes',
-    seoTitle: 'Cartesian Hand: Seven Linear Axes for In-Hand Manipulation',
+    seoTitle: "Cartesian Hand: Seven Linear Axes",
     seoDescription: "Examine Cartesian Hand kinematics, configured-object trials and released control limits; distinguish joint resistance, contact force and task completion.",
     excerpt: 'Two stacked parallel grippers and four sliding fingertips operate caps, tools and lab equipment. The mechanism succeeds in a configured 350-trial test, but it does not sense contact force or location.',
     category: 'Dexterous hand hardware',
@@ -5077,8 +5131,9 @@ The November 4 recheck of the pinned hardware notes also matters: software trave
   },
   {
     id: 'spectrobot-high-bandwidth-single-point-tactile-sensing',
+    openingSectionHeading: "What SpectRobot measures at one contact point",
     title: 'SpectRobot turns single-point vibration into tactile policy input',
-    seoTitle: 'SpectRobot Tactile Sensing: Bandwidth, Results and Data',
+    seoTitle: "SpectRobot: Single-Point Tactile Sensing",
     seoDescription: "Distinguish SpectRobot sampling, spectrogram history and motor updates; review complete-sort denominators, public implementation and reproducibility limits.",
     excerpt: 'Wormsensing and Hugging Face researchers encode remote vibration sensors as spectrograms for a robot policy. Longer history mattered more than extending the tested band from 10 to 100 kHz.',
     category: 'Tactile sensing hardware',
@@ -5164,8 +5219,9 @@ Finally, the stored spectrogram videos cannot reconstruct the discarded raw vibr
   },
   {
     id: 'tactile-jepa-topology-aware-electronic-skin-pretraining',
+    openingSectionHeading: "How Tactile-JEPA uses sensor topology",
     title: 'Tactile-JEPA pretrains electronic-skin encoders on taxel topology',
-    seoTitle: 'Tactile-JEPA Results, Datasets, Code and Limitations',
+    seoTitle: "Tactile-JEPA: Distributed Touch Pretraining",
     seoDescription: "Review Tactile-JEPA topology requirements, sensor-specific training and offline policy error; distinguish original results from the repository follow-up.",
     excerpt: "Tactile-JEPA learns sensor-specific encoders with graph-based masking. Review the original perception and policy results separately from a later repository training recipe.",
     category: 'Tactile representation learning',
@@ -5255,8 +5311,9 @@ A receiving experiment should pin the recipe, split and checkpoint together. The
   },
   {
     id: 'touch2robot-tactile-feedback-human-demonstrations',
+    openingSectionHeading: "What the Touch2Robot study evaluated",
     title: 'Touch2Robot adds simulated robot contact to human demonstrations',
-    seoTitle: 'Touch2Robot: Tactile Demonstration Results and Limits',
+    seoTitle: "Touch2Robot: Contact Feedback in Demonstrations",
     seoDescription: "Read Touch2Robot binary contact regions, F1 and onset-delay metrics alongside staged task scores; distinguish visual feedback from measured tactile control.",
     excerpt: 'The system lets demonstrators see reconstructed robot contact in VR. It improves four-task replay and downstream scores, while contact fidelity remains partial.',
     category: 'Robot demonstration data',
@@ -5338,8 +5395,9 @@ For a collection pilot, retain measured glove contacts, simulated robot contacts
   },
   {
     id: 'when-touch-matters-cluttered-dexterous-grasping',
+    openingSectionHeading: "When does touch matter in the cluttered grasping tests?",
     title: 'When Does Touch Matter tests tactile and wrench feedback in clutter',
-    seoTitle: 'When Does Touch Matter? Dexterous Grasping Results',
+    seoTitle: "When Does Touch Matter for Dexterous Grasping?",
     seoDescription: "Interpret grasping success per episode, policy-visible touch and shared compliance; review the v2 results, recovery limits and available trial browser.",
     excerpt: 'A USC and University of New Mexico study holds demonstrations and control fixed while varying policy-visible sensing. The advantage grows in confined, cluttered scenes.',
     category: 'Dexterous manipulation benchmarks',
@@ -5427,8 +5485,9 @@ For a replication, record acquisition clocks, reference-command timing and contr
   },
   {
     id: 'zerotouch-tactile-supervision-visual-grasp-control',
+    openingSectionHeading: "What ZeroTouch measures during grasp control",
     title: 'ZeroTouch learns visual grasp-force control from tactile supervision',
-    seoTitle: 'ZeroTouch: Visual Grasp Control, Force Errors and Limits',
+    seoTitle: "ZeroTouch: Visual Grasp Control With Touch Data",
     seoDescription: "Evaluate ZeroTouch current-force and target errors separately from threshold stopping; review sensor-reference limits, hidden loads and grasp-control scope.",
     excerpt: 'The Skoltech preprint uses tactile supervision to predict contact and stop gripper closure from vision and robot state. Its force estimates and physical grasp results answer different questions.',
     category: 'Tactile robot control',
@@ -5517,8 +5576,9 @@ These are proposed engineering checks. The study’s settled-force target comes 
   },
   {
     id: 'crisp-contact-simulation-geometry-solvers-release',
+    openingSectionHeading: "What CRISP benchmarks in assembly simulation",
     title: 'CRISP details contact simulation for tight-tolerance robot assembly',
-    seoTitle: 'CRISP Robot Simulation: Contact Results, Access and License',
+    seoTitle: "CRISP Contact-Rich Robot Simulation",
     seoDescription: "Evaluate CRISP collision and solver evidence, ambiguous contact-force distributions and versioned research access before using simulated tactile signals.",
     excerpt: 'Seoul National University’s CRISP paper examines contact geometry and solver behavior in robot assembly. The public package provides examples and binaries under a restricted research license.',
     category: 'Robotics simulation tools',
@@ -5607,8 +5667,9 @@ The earlier versioned observations above remain historical; reproduce with a mat
   },
   {
     id: 'agile-wam-tactile-world-action-model-robot-control',
+    openingSectionHeading: "How Agile-WAM pairs prediction and control timing",
     title: 'Agile-WAM pairs fast touch prediction with robot actions',
-    seoTitle: 'Agile-WAM: Tactile Robot Control, Results and Latency',
+    seoTitle: "Agile-WAM: Tactile Prediction and Robot Control",
     seoDescription: "Assess Agile-WAM predictive-loss ablations, action prefixes and recovery evidence; retain baseline differences and unresolved timing discrepancies.",
     excerpt: 'The UC Davis and Analog Devices preprint combines action generation with visual and tactile prediction. Its task results are promising, but its latency claims need a closer reading.',
     content: `# Agile-WAM pairs fast touch prediction with robot actions
@@ -5709,8 +5770,9 @@ The demonstrations deliberately include corrective behavior, and the project sho
   },
   {
     id: 'touchsight-twintouch-bare-hand-tactile-prediction',
+    openingSectionHeading: "What TouchSight learns from glove recordings",
     title: 'TouchSight learns bare-hand touch prediction from glove recordings',
-    seoTitle: 'TouchSight & TwinTouch-20H: Data, Results and Access',
+    seoTitle: "TouchSight and TwinTouch-20H Tactile Data",
     seoDescription: "Evaluate TouchSight label provenance, active-taxel errors and generated-video splits; distinguish glove units, geometric contact and physical force calibration.",
     excerpt: 'The preprint combines measured glove signals with generated bare-hand video. Its 20-hour paired dataset and 500-hour training source describe different kinds of scale.',
     content: `# TouchSight learns bare-hand touch prediction from glove recordings
@@ -5809,8 +5871,9 @@ For downstream use, select a permitted held-out recording with independent conta
   },
   {
     id: 'fibtac-pneumatic-fiber-gripper-tactile-sensing-2026',
+    openingSectionHeading: "How FibTac measures touch through a fiber",
     title: 'FibTac combines pneumatic gripping and tactile sensing',
-    seoTitle: 'FibTac: Pneumatic Tactile Gripper and Lab Results',
+    seoTitle: "FibTac: Pneumatic Tactile Gripper",
     seoDescription:
       "Read FibTac’s motion-dependent sensing, task splits and open-loop pneumatics; distinguish classification, flow estimation and verified release permissions.",
     excerpt:
@@ -5897,8 +5960,9 @@ For a new gripper or medium, record commanded pressure, robot motion, camera tim
   },
   {
     id: 'twins-aist-body-surface-tactile-demonstrations-2026',
+    openingSectionHeading: "Why TWINS records touch on the forearms and chest",
     title: 'TWINS captures touch beyond the robot hand',
-    seoTitle: 'AIST TWINS: Body-Surface Touch and Robot Demonstrations',
+    seoTitle: "AIST TWINS: Body-Surface Tactile Recording",
     seoDescription:
       "Inspect TWINS body-surface demonstrations, assistant contact cues and compliance changes; separate 219 sensing cells, tracking error and task evidence.",
     excerpt:
@@ -5996,8 +6060,9 @@ A proposed follow-up should preserve cell identity, mounting, normalization, ass
   },
   {
     id: 'gemini-robotics-2-whole-body-vla-dexterity-2026',
+    openingSectionHeading: "What Gemini Robotics 2 controls",
     title: 'Gemini Robotics 2 extends VLA control from whole-body motion to dexterous hands',
-    seoTitle: 'Gemini Robotics 2: Whole-Body VLA and Dexterity',
+    seoTitle: "Gemini Robotics 2: Whole-Body VLA Control",
     seoDescription:
       "Compare Gemini Robotics 2 model interfaces, chart aggregation, access and safety-evaluation limits; distinguish embodied reasoning from robot action control.",
     excerpt:
@@ -6125,8 +6190,9 @@ This article analyzes Google DeepMind’s own release post, model cards, and saf
   },
   {
     id: 'lerobot-v060-world-models-vla-evaluation-2026',
+    openingSectionHeading: "What changed in LeRobot v0.6",
     title: 'LeRobot v0.6 connects world models, VLAs, evaluation, and corrective data collection',
-    seoTitle: 'LeRobot v0.6: World Models, VLAs and Evaluation',
+    seoTitle: "LeRobot v0.6: World Models and Evaluation",
     seoDescription:
       "Review LeRobot v0.6 rollout evidence, correction recording, version compatibility and model licensing; separate framework support from verified robot outcomes.",
     excerpt:
@@ -6466,8 +6532,9 @@ A different product category also requires a different source check. ISO's [publ
   },
   {
     id: 'twisted-yarn-textile-capacitive-robot-skin-2026',
+    openingSectionHeading: "What changes when twisted-yarn robot skin is tested",
     title: 'Twisted-yarn robot skin gains pressure sensitivity but loses proximity range',
-    seoTitle: 'Twisted-Yarn Robot Skin: Pressure vs Proximity',
+    seoTitle: "Twisted-Yarn Robot Skin: Pressure and Proximity",
     seoDescription: 'Compare yarn-layer trade-offs, junction stress, step response and robot reaction timing before evaluating a textile capacitive sensing surface.',
     excerpt:
       'A new textile capacitive robot-skin study shows that adding twisted-yarn layers improves pressure sensitivity and strength while shortening proximity range.',
@@ -6572,8 +6639,9 @@ This brief summarizes the authors' arXiv preprint and adds RoboSkin.ai analysis.
   },
   {
     id: 'eit-pneumatic-hybrid-robot-skin-force-map-2026',
+    openingSectionHeading: "What the hybrid robot skin measures",
     title: 'Hybrid robot skin combines EIT location maps with pneumatic force sensing',
-    seoTitle: 'EIT–Pneumatic Robot Skin: Localization and Force Limits',
+    seoTitle: "EIT-Pneumatic Robot Skin and Force Maps",
     seoDescription: 'Separate the EIT testbed from chest integration, pad-level force from localization, and reported reconstruction speed from robot control.',
     excerpt:
       'A 2026 preprint combines electrical impedance tomography with pneumatic sensing to improve force reconstruction across a large-area humanoid robot skin.',
@@ -6666,8 +6734,9 @@ This article summarizes an arXiv preprint and adds RoboSkin.ai analysis for robo
   },
   {
     id: 'self-powered-textile-artificial-skin-three-channel-robot-control-2026',
+    openingSectionHeading: "What the textile artificial skin channels measure",
     title: 'Self-powered textile artificial skin uses three channels for touch and robot control',
-    seoTitle: 'Three-Channel Textile Artificial Skin Controls a Robot Arm',
+    seoTitle: "Self-Powered Textile Artificial Skin",
     seoDescription:
       "A three-channel textile combines touch localization, pressure and wearable robot commands. Review the signal, power and six-class evaluation boundaries.",
     excerpt:
@@ -6761,8 +6830,9 @@ This brief summarizes the publisher’s abstract, highlights and article metadat
   },
   {
     id: 'underwater-self-healing-electronic-skin-nus-2026',
+    openingSectionHeading: "What the underwater self-healing electronic skin recovered",
     title: 'Underwater self-healing electronic skin combines touch, damage detection, and repair',
-    seoTitle: 'Underwater Self-Healing Skin: Recovery and Repair Limits',
+    seoTitle: "Underwater Self-Healing Electronic Skin",
     seoDescription: 'Distinguish electrical restoration, mechanical healing and post-repair calibration in the NUS underwater sensor study, with practical acceptance checks.',
     excerpt:
       'NUS researchers combined self-powered touch sensing, damage detection, and underwater self-repair in one electronic skin system for soft robotics and marine machines.',
@@ -6845,8 +6915,9 @@ This brief summarizes the NUS report and the associated Advanced Materials paper
   {
     seoDescription: "Inspect TouchWorld six-task results, cached subgoals and residual action timing; separate predictive contact metrics, physical success and release evidence.",
     id: 'touchworld-tactile-foundation-model-dexterous-manipulation-2026',
+    openingSectionHeading: "What the TouchWorld model proposes",
     title: 'TouchWorld separates tactile prediction from fast contact correction in robot manipulation',
-    seoTitle: 'TouchWorld Tactile Foundation Model for Robot Manipulation',
+    seoTitle: "TouchWorld: Tactile Prediction and Correction",
     excerpt:
       'The TouchWorld preprint proposes a hierarchical tactile foundation model that combines contact prediction with fast feedback for dexterous, contact-rich robot tasks.',
     content: `# TouchWorld separates tactile prediction from fast contact correction in robot manipulation
@@ -6965,8 +7036,9 @@ The reviewed [TouchAnything repository](https://github.com/Jianyi2004/TouchAnyth
   },
   {
     id: 'color-changing-mechanochromic-tactile-sensor-2026',
+    openingSectionHeading: "How the color-changing tactile sensor maps pressure",
     title: 'Color-changing tactile sensor turns robot contact into real-time pressure maps',
-    seoTitle: 'Mechanochromic Tactile Sensing: Colour and Calibration',
+    seoTitle: "Color-Changing Tactile Sensor Pressure Maps",
     seoDescription: 'Understand colour-changing tactile sensing, its evidence limits and the optical, calibration and timing checks needed before robot integration.',
     excerpt:
       'A Queen Mary-led mechanochromic sensor converts contact, strain, and pressure into visible color fields that a standard camera can observe in real time.',
@@ -7056,8 +7128,9 @@ The mechanism and experimental conditions are attributed to Queen Mary's report 
   },
   {
     id: 'single-pixel-tactile-skin-compressive-sampling-2026',
+    openingSectionHeading: "What the single-pixel tactile skin reconstructs",
     title: 'Single-pixel tactile skin targets the wiring bottleneck in large-area robot touch',
-    seoTitle: 'Single-Pixel Tactile Skin: Readout and Reconstruction Limits',
+    seoTitle: "Single-Pixel Tactile Skin: Readout Limits",
     seoDescription: 'Separate single-output tactile acquisition, reconstructed maps, classification and robot control using the public SPTS preprint and an evaluation checklist.',
     excerpt:
       'A flexible 10 x 10 tactile array uses compressive sampling and one summed output channel to reduce wiring and readout demands for responsive robot skin.',
@@ -7143,8 +7216,9 @@ RoboSkin.ai read the public preprint's results and methods. We did not operate t
   },
   {
     id: 'service-robots-200000-units-logistics-tactile-ai',
+    openingSectionHeading: "What the IFR service robot sales data cover",
     title: 'Service robot sales reached almost 200,000 units: logistics makes tactile AI practical',
-    seoTitle: 'IFR 2024 Robot Sales: Logistics and Tactile Adoption Limits',
+    seoTitle: "Service Robot Sales and Tactile Applications",
     seoDescription: 'What IFR 2024 service robot data and Amazon Vulcan show about contact sensing, item eligibility and logistics pilot evaluation.',
     excerpt:
       'IFR sample data shows professional service robot sales reached almost 200,000 units in 2024, while Amazon Vulcan shows why contact sensing and tactile control matter in logistics.',
@@ -7301,8 +7375,9 @@ For procurement or replication planning, request the acquisition configuration, 
   },
   {
     id: 'full-hand-tactile-sensing-robot-hands-vision-control',
+    openingSectionHeading: "What the full-hand tactile sensing study measured",
     title: 'Full-hand tactile sensing moves robot hands beyond vision-only control',
-    seoTitle: 'Full-Hand Tactile Sensing: Coverage, Pixels and Control',
+    seoTitle: "Full-Hand Tactile Sensing for Robot Hands",
     seoDescription: 'Compare F-TAC Hand, Sparsh and Digit 360 by coverage, pixel scale and evaluation scope, without confusing optical sensing with force accuracy.',
     excerpt:
       'A historical comparison of F-TAC Hand, Sparsh and Digit 360 separates coverage, visual sampling and task evidence for robot hand integrators.',
@@ -7390,8 +7465,9 @@ RoboSkin.ai reviewed the F-TAC Hand publisher article and Meta's dated announcem
   },
   {
     id: 'global-robot-installations-542000-physical-ai-touch',
+    openingSectionHeading: "What the global robot installations data show",
     title: 'Global robot installations passed 542,000 units: why Physical AI needs touch',
-    seoTitle: 'IFR 2024 Industrial Robots: Installation and Tactile Limits',
+    seoTitle: "Global Robot Installations and Contact Sensing",
     seoDescription: 'Read 542,000 industrial robot installations as historical market context, then define a task-level sensing trial without inferring tactile adoption.',
     excerpt:
       'Historical IFR installation data provides context for task-level sensing decisions; it does not measure tactile adoption or a market for robot skin.',

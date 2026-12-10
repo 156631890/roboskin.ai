@@ -34,9 +34,10 @@ const pageContracts = [
 ];
 
 test('secondary page visual assets exist and are wired into page heroes', async () => {
-  const [site, component, ...pages] = await Promise.all([
+  const [site, component, framedImage, ...pages] = await Promise.all([
     read('src/content/site.ts'),
     read('src/components/PageHeroVisual.tsx'),
+    read('src/components/FramedImage.tsx'),
     ...pageContracts.map(([path]) => read(path)),
   ]);
 
@@ -49,7 +50,8 @@ test('secondary page visual assets exist and are wired into page heroes', async 
 
   assert.match(site, /pageVisuals/);
   assert.match(component, /PageHeroVisual/);
-  assert.match(component, /next\/image/);
+  assert.match(component, /FramedImage/);
+  assert.match(framedImage, /next\/image/);
 
   pageContracts.forEach(([, visualKey], index) => {
     assert.match(pages[index], /PageHeroVisual/);

@@ -16,7 +16,7 @@ export default function SolutionsPage() {
           <span className="eyebrow">Use cases</span>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
             <h1 className="text-4xl font-bold text-white md:text-6xl">
-              Solve the right tactile sensing problem
+              Tactile sensing problems and how to test them
             </h1>
             <Link href="/guides/tactile-sensor-for-robots" className="text-accent text-sm font-semibold hover:text-[#ff9b73]">
               Compare sensor requirements {'->'}

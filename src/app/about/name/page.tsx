@@ -15,7 +15,7 @@ export default function NamePage() {
         <span aria-current="page">Name</span>
       </nav>
       <h1 className="max-w-4xl text-4xl font-bold md:text-5xl">
-        Which RoboSkin are you looking for?
+        Which RoboSkin name are you looking for?
       </h1>
       <p className="mt-5 max-w-3xl leading-relaxed text-soft">
         RoboSkin.ai publishes independent, source-linked research on tactile robotics.
@@ -56,6 +56,14 @@ export default function NamePage() {
           </tbody>
         </table>
       </div>
+      <section className="mt-10 max-w-3xl space-y-4 leading-relaxed text-soft">
+        <h2 className="text-2xl font-semibold text-white">How to attribute the RoboSkin name</h2>
+        <p>For an editorial definition, comparison or research synthesis, cite the specific RoboSkin.ai page and its displayed update date. If a claim comes from a paper linked there, cite that paper for the experiment and cite RoboSkin.ai for the analysis you used. The <Link href="/editorial-policy" className="text-accent underline">editorial policy</Link> explains how publication dates, revisions and corrections are handled.</p>
+        <p>For evidence found in the <Link href="/research-index" className="text-accent underline">RoboSkin Tactile Research Index</Link>, capture the record and its source. For example, a sensor entry may organize a paper’s measurement by modality, form factor and output. The paper remains the reference for the measurement, its experimental conditions and the authors who reported it.</p>
+        <p>For the products, identify the manufacturer before describing a capability. QiTeng’s entry refers to knitted outer covers. BeBop’s product page refers to a fabric-based tactile sensor. Use the manufacturer and product named in the source when writing a specification, request or comparison so the reader can trace the claim to the correct item.</p>
+        <p>For the EU project, use grant number 231500 and the CORDIS record. For the MEMS work, use the DOI and the authors listed on the article. Both contain versions of the RoboSkin name, while the grant and DOI identify different research outputs.</p>
+        <p>If a source gives only the name, verify the author or organization, the date and the object being described. Send the URL and the ambiguous sentence through the <Link href="/contact?requestType=research" className="text-accent underline">research contact page</Link> if a citation here needs clarification.</p>
+      </section>
     </section>
   );
 }

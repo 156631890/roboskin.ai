@@ -15,9 +15,9 @@ const slipStudy = {
 
 export const whenTouchGuide: SeoTopicPage = {
   path: '/guides/when-touch-is-worth-adding-to-vision',
-  title: 'When Is It Worth Adding Touch to Robot Vision?',
-  h1: 'When is it worth adding touch to robot vision?',
-  description: 'Decide when tactile feedback improves a robot grasp. Compare vision-only, wrench and fingertip evidence, then design a matched trial to justify the cost.',
+  title: "When to Add Touch to Robot Vision",
+  h1: "When is it worth adding touch to robot vision?",
+  description: "Decide when adding touch to robot vision helps with slip or blocked contact. Compare published tests and plan a fair vision-only trial.",
   introduction: 'Add touch when two grasps look alike on camera but need different actions once the fingers make contact. A slipping part may need a regrasp while a stable part can be lifted. If your robot usually misses the part before contact, improve the view first.',
   kicker: 'Robot manipulation guide',
   intent: 'Decide whether an observed handling failure justifies adding tactile feedback to a visual manipulation system.',

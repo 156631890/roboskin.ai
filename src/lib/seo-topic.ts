@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import type { SeoTopicPage } from '@/content/seo-topic-pages';
 import { pageVisuals, site } from '@/content/site';
-import { buildEditorialTeamJsonLd, canonicalUrl } from '@/lib/seo';
+import { buildEditorialTeamJsonLd, buildSearchTitle, canonicalUrl } from '@/lib/seo';
 
 export function buildSeoTopicMetadata(page: SeoTopicPage): Metadata {
   const url = canonicalUrl(page.path);
   const visual = pageVisuals[page.visualKey];
 
   return {
-    title: page.title,
+    title: buildSearchTitle(page.title),
     description: page.description,
     keywords: page.keywords,
     authors: [{ name: site.editorial.name, url: canonicalUrl(site.editorial.path) }],

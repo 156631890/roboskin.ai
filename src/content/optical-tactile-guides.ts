@@ -41,8 +41,8 @@ const microchipPortfolio = {
 export const opticalTactileGuides: SeoTopicPage[] = [
   {
     path: '/guides/optical-tactile-sensor-maintenance',
-    title: 'Optical Tactile Sensor Gel Replacement & Maintenance',
-    description: 'Maintain GelSight Mini and original DIGIT gels using official sources: wear signs, replacement limits, cleaning, calibration checks and spare cartridges.',
+    title: "Optical Tactile Sensor Gel Replacement",
+    description: "Trace documented optical tactile sensor gel replacement and cleaning for GelSight Mini and DIGIT. Check wear signs, cartridge limits and recalibration.",
     h1: 'How to Replace Optical Tactile Sensor Gel: Maintenance Guide',
     kicker: 'Engineering guide / Optical tactile sensor maintenance',
     intent: 'Help readers identify gel wear and follow the documented maintenance path for their exact optical tactile sensor.',

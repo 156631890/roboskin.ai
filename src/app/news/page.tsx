@@ -16,7 +16,7 @@ export default function NewsPage() {
         <div className="container-shell inner-masthead-grid">
           <div>
             <span className="eyebrow">News / Research signal</span>
-            <h1>Robot Skin and Tactile AI News</h1>
+            <h1>Tactile robotics news for robot skin and Physical AI</h1>
           </div>
           <div className="inner-masthead-note">
             <strong>{String(newsItems.length).padStart(2, '0')}</strong>
@@ -33,7 +33,7 @@ export default function NewsPage() {
 
       <section id="reading-dates-and-evidence" className="pb-12 pt-8 scroll-mt-28">
         <div className="container-shell">
-          <h2 className="text-2xl font-semibold text-white md:text-3xl">{"Follow a development without losing its evidence date"}</h2>
+          <h2 className="text-2xl font-semibold text-white md:text-3xl">Trace tactile robotics news to its primary source</h2>
           <p className="mt-4 max-w-4xl text-sm leading-relaxed text-soft">{"A publication date tells you when a brief appeared here. An updated date tells you that its content changed. Neither establishes that a paper, product or dataset first became available on that day. Open the brief for the source date and the substance of the revision."}</p>
           <div className="mt-6 overflow-x-auto rounded-md border border-white/10" tabIndex={0} role="region" aria-label="Follow a development without losing its evidence date">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm"><thead><tr><th scope="col" className="border-b border-white/10 px-4 py-3 text-white">{"Signal in a report"}</th><th scope="col" className="border-b border-white/10 px-4 py-3 text-white">{"Next question"}</th><th scope="col" className="border-b border-white/10 px-4 py-3 text-white">{"Useful route"}</th></tr></thead><tbody>

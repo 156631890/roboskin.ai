@@ -179,9 +179,9 @@ export const roboticsProgramming: ProgrammingPage = {
 };
 
 export const ros2Tutorial: ProgrammingPage = {
-  path: '/guides/ros2-tactile-sensing', title: 'ROS 2 Tactile Sensing: Publish, Inspect, Record & Replay',
+  path: '/guides/ros2-tactile-sensing', title: "ROS 2 Tactile Sensing: Publish and Replay",
   h1: 'ROS 2 tactile sensing: from synthetic messages to replay',
-  description: 'Follow a source-checked ROS 2 tactile message and replay workflow. Explore an ICRA hardware tutorial, with runtime and compatibility limits stated.',
+  description: "Follow a ROS 2 tactile sensing workflow. Publish a synthetic tactile field, validate its message contract, then record and replay it with rosbag2.",
   kicker: 'ROS 2 tutorial', intent: 'An executable, version-scoped tactile message and recording walkthrough.',
   updated: '2026-11-19', priority: 0.76, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
   revisionNote: 'November 3, 2026: rechecked the pinned source, reran four dependency-free tests and added a verification ladder. The original September record is retained; ROS runtime and hardware validation remain pending. November 19, 2026: Added a worked clock, sample-age and pairing audit.',
@@ -358,9 +358,9 @@ export const ros2Tutorial: ProgrammingPage = {
 
 export const pythonTactileTutorial: ProgrammingPage = {
   path: '/guides/python-tactile-data-processing',
-  title: 'Process Tactile Sensor Data with Python: CSV, Heatmaps and Contact Events',
-  h1: 'Process Tactile Sensor Data with Python: CSV, Heatmaps and Contact Events',
-  description: 'Run a hardware-free Python exercise with synthetic tactile CSV data. Validate missing values and timestamps, plot a heatmap, detect teaching contact events and export results.',
+  title: "Python Tactile Data Processing: CSV and Heatmaps",
+  h1: "Python tactile data processing with synthetic sensor data",
+  description: "Run a Python tactile data processing exercise with synthetic CSVs. Check missing samples and timestamps, generate heatmaps and flag contact events.",
   kicker: 'Python tutorial', intent: 'A complete beginner tactile data processing project with reproducible outputs.',
   updated: '2026-11-03', priority: 0.78, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
   keywords: ['Python tactile data processing', 'tactile CSV', 'tactile heatmap', 'Python robotics'],

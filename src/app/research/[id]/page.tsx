@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleBody from '@/components/ArticleBody';
 import EditorialReview from '@/components/EditorialReview';
+import FramedImage from '@/components/FramedImage';
 import JsonLd from '@/components/JsonLd';
 import ResearchResourceActions from '@/components/ResearchResourceActions';
 import ResearchNextSteps from '@/components/ResearchNextSteps';
@@ -16,6 +16,7 @@ import {
   buildGraphJsonLd,
   buildResearchArticleBreadcrumbJsonLd,
   buildResearchArticlePageJsonLd,
+  buildSearchTitle,
   canonicalUrl,
   socialImageUrl,
 } from '@/lib/seo';
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: ResearchArticlePageProps): Pr
   const url = canonicalUrl(`/research/${post.id}`);
 
   return {
-    title: post.seoTitle ?? post.title,
+    title: buildSearchTitle(post.seoTitle ?? post.title),
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 } },
     description: post.seoDescription ?? post.excerpt,
     authors: [{ name: post.author, url: canonicalUrl(site.editorial.path) }],
@@ -143,10 +144,9 @@ export default async function ResearchArticlePage({ params }: ResearchArticlePag
 
           <figure className="article-cover">
             <div className="research-cover-image">
-            <Image
+            <FramedImage
               src={post.image}
               alt={`Illustration for ${post.title}`}
-              fill
               priority
               sizes="(min-width: 1280px) 1120px, 100vw"
               className="object-cover"
@@ -159,7 +159,7 @@ export default async function ResearchArticlePage({ params }: ResearchArticlePag
 
           <div className="article-grid">
             <div className="article-reading-surface">
-              <ArticleBody content={post.content} hubBacklink />
+              <ArticleBody content={post.content} hubBacklink openingSectionHeading={post.openingSectionHeading} />
               {relatedDatasets.length > 0 && <section className="mt-8 border-t border-white/10 pt-6" aria-labelledby="article-dataset-evidence">
                 <h2 id="article-dataset-evidence">Check the data behind this research</h2>
                 <p>Compare the reported collection with the publicly listed files, dataset license, split documentation and dated access evidence.</p>
@@ -195,7 +195,7 @@ export default async function ResearchArticlePage({ params }: ResearchArticlePag
               {relatedPosts.map((related) => (
                 <Link key={related.id} href={`/research/${related.id}`} className="article-related-card">
                   <span className="relative block aspect-video border-b border-white/8 bg-[#020408]">
-                    <Image src={related.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                    <FramedImage src={related.image} alt="" sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                   </span>
                   <span className="block p-5">
                     <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#8e98a8]">{related.category}</span>

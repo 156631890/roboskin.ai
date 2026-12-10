@@ -67,7 +67,7 @@ test('every News and Research preview has a decodable supported asset, including
     '@/lib/related-articles': load('src/lib/related-articles.ts'),
     '@/lib/topic-graph': {},
     '@/lib/tactile-datasets': {},
-    ...Object.fromEntries(['ArticleBody', 'EditorialReview', 'JsonLd', 'ResearchResourceActions', 'ResearchNextSteps'].map(name => [`@/components/${name}`, {}])),
+    ...Object.fromEntries(['ArticleBody', 'EditorialReview', 'FramedImage', 'JsonLd', 'ResearchResourceActions', 'ResearchNextSteps'].map(name => [`@/components/${name}`, {}])),
   };
   const images = new Set();
   for (const [kind, posts] of [['research', research.blogPosts], ['news', news.newsPosts]]) {

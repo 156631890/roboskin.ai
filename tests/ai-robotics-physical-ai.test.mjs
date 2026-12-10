@@ -21,7 +21,7 @@ test('AI and robotics is an answer-first crawlable hub with explicit model and c
   assert.equal(hub.generateMetadata().alternates.canonical, 'https://roboskin.ai/ai-robotics');
   assert.equal(hub.default().type, load('src/components/SeoTopicArticle.tsx').default);
   assert.match(topics, /path: '\/ai-robotics'/);
-  assert.match(topics, /h1: 'How artificial intelligence works in robots'/);
+  assert.match(topics, /h1: ["']How AI in robotics connects models and physical action["']/);
   assert.match(topics, /Artificial intelligence and robotics are related but different/);
   assert.match(topics, /goal or instruction → multimodal observation → representation and state estimation → reasoning or planning → policy action → robot control → physical motion and contact → new observation/);
 

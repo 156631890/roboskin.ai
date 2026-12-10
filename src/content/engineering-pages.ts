@@ -15,9 +15,9 @@ const lerobotSource = 'https://github.com/huggingface/lerobot/blob/89236ea0f4f81
 export const lerobotTutorial: ProgrammingPage = {
   path: '/guides/lerobot-dataset-format',
   revisionNote: "November 4, 2026: inspected the versioned temporal reader and added an episode-boundary review. The September and October execution records below retain their original dates and scope; this addition is source review, not a new loader run. November 19, 2026: Added a provenance split audit with a worked example.",
-  title: 'LeRobot Dataset Format Explained: Episodes, Timestamps and Validation',
-  h1: 'LeRobot Dataset Format Explained: Episodes, Timestamps and Validation',
-  description: 'Read LeRobot v3 metadata and episode timing, inspect video, state and action with the official visualizer, and run a bounded Python numeric checker.',
+  title: "LeRobot Dataset Format: Episodes and Validation",
+  h1: "LeRobot dataset format and episode validation",
+  description: "Inspect the LeRobot dataset format for episode metadata, timestamps, video, state and actions. Run a Python check with stated validation limits.",
   kicker: 'Robot data tutorial', intent: 'Understand the LeRobot dataset format and run bounded robot dataset validation before training.',
   published: checked, updated: '2026-11-19', priority: 0.8, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
   keywords: ['lerobot dataset format', 'lerobot dataset v3', 'lerobot dataset visualizer', 'robot dataset validation'],
