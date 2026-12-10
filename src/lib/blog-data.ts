@@ -1,4 +1,5 @@
 export interface BlogPost {
+  openingSectionHeading?: string;
   id: string;
   title: string;
   seoTitle?: string;
@@ -25,9 +26,10 @@ export type BlogSummary = Pick<
 export const blogPosts: BlogPost[] = [
   {
     id: "noitom-itw-ego-plus-optional-touch-data-2026",
+    openingSectionHeading: "What Noitom ITW-Ego Plus includes and what is optional",
     title: "Noitom ITW-Ego Plus Explained: Optional Touch and Data Acceptance",
-    seoTitle: "Noitom ITW-Ego Plus: Optional Touch & Data Review",
-    seoDescription: "Review Noitom ITW-Ego Plus modality choices, HiPHI-Hand release limits and practical checks for timing, touch provenance, robot mapping and data access.",
+    seoTitle: "Noitom ITW-Ego Plus: Optional Touch Data",
+    seoDescription: "Noitom ITW-Ego Plus adds optional touch to egocentric recording. Check which signals depend on the hardware configuration and what still needs validation.",
     excerpt: "A source-reviewed guide to optional touch, delivered data and robot transfer: what the announcement establishes and which evidence an integration team still needs.",
     category: "Research data review",
     sourceTitle: "Noitom Robotics introduces ITW-Ego Plus at CoRL 2026 — issuer release, November 5, 2026",
@@ -192,8 +194,9 @@ ReflexArc is useful reading when a team already has a tactile response path but 
   },
   {
     id: "panotac-spatial-pressure-shear-feedback-limits-2026",
+    openingSectionHeading: "What the PanoTac output can measure independently",
     title: "PanoTac Explained: Spatial Pressure, Shear Feedback and Hardware Limits",
-    seoTitle: "PanoTac: Spatial Pressure, Shear & Hardware Limits",
+    seoTitle: "PanoTac: Spatial Pressure and Shear",
     seoDescription: "Compare PanoTac’s measured and projected signals, task ablations, sample sizes, hardware limits and source-specific cost and acquisition-rate claims.",
     excerpt: "A practical reading of dense contact and sparse magnetic sensing: what the fused grid represents, which tasks benefit and what remains unverified for integration.",
     category: "Tactile sensing",
@@ -288,8 +291,9 @@ PanoTac is most useful as evidence for matching contact geometry and load-relate
   },
   {
     id: "opentac-custom-tactile-skins-readout-limits-2026",
+    openingSectionHeading: "What OpenTac measures in normal and shear contact",
     title: "OpenTac Explained: Custom Tactile Skins, Shear Feedback and Partial-Readout Limits",
-    seoTitle: "OpenTac: Custom Tactile Skins & Readout Limits",
+    seoTitle: "OpenTac: Custom Tactile Skin and Readout",
     seoDescription: "Check OpenTac array and board compatibility, partial-readout limits, shear-cover calibration and separate code, hardware and asset licenses.",
     excerpt: "A source-reviewed guide to OpenTac fabrication, normal/shear sensing and adaptive acquisition, separating reported robot results from the work still needed for integration.",
     author: "RoboSkin.ai Editorial Team",
@@ -388,9 +392,10 @@ OpenTac is worth evaluating when a team needs a custom contact surface and can o
   },
   {
     id: 'softmimicgen-synthetic-data-sim-to-real-2026',
+    openingSectionHeading: "How SoftMimicGen expands a demonstration library",
     title: 'SoftMimicGen Explained: Synthetic Data, Sim-to-Real Results and Tactile Limits',
-    seoTitle: 'SoftMimicGen: Robot Data, Sim-to-Real & Tactile Limits',
-    seoDescription: "Assess SoftMimicGen generation and policy success, dataset-size tradeoffs, three real-robot comparisons, tactile limits and separate artifact licenses.",
+    seoTitle: "SoftMimicGen: Synthetic Robot Training Data",
+    seoDescription: "SoftMimicGen expands demonstrations for deformable-object manipulation. See the training setup, reported robot transfer results and tactile limits.",
     excerpt: 'A source-reviewed guide to turning deformable-object demonstrations into training data: what transfers to real robots, what remains unmeasured, and what to verify before adoption.',
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-10-23',
@@ -538,8 +543,9 @@ Initial source review completed October 23, 2026; the November 4 update rechecke
   },
   {
     id: 'slipsense-multimodal-slip-detection-2026',
+    openingSectionHeading: "What SlipSense measures with the TacV5 sensor",
     title: 'SlipSense: from pressure and vibration to a timely regrasp',
-    seoTitle: 'SlipSense: Slip Detection, Latency & Regrasp Evidence',
+    seoTitle: "SlipSense: Multimodal Slip Detection",
     seoDescription: 'Review SlipSense detection labels, latency tails, transfer tests and recovery failures, with checks for replacing its sensor or compute platform.',
     excerpt: 'Pressure and vibration improve slip recognition together. Independent motion labels and five failed recoveries explain why detector quality and controller quality need separate tests.',
     content: `# SlipSense: from pressure and vibration to a timely regrasp
@@ -625,8 +631,9 @@ This review uses the September 14, 2026 v1. The arXiv comments report acceptance
   },
   {
     id: 'touch2trace-tactile-cable-tracing-2026',
+    openingSectionHeading: "Which joints the Touch2Trace policy controls",
     title: 'Touch2Trace: what makes a tactile cable-tracing policy work',
-    seoTitle: 'Touch2Trace: Cable Tracing, Control Rate & Tactile History',
+    seoTitle: "Touch2Trace: Tactile Cable Tracing",
     seoDescription: 'Review Touch2Trace control timing, encoder pretraining, cable transfer and trial accounting before reproducing tactile cable tracing.',
     excerpt: 'A 60 Hz tactile policy traces farther than a joint-only baseline, but the useful lesson is how sensor detail, pretraining, temporal context and action timing interact.',
     content: `# Touch2Trace: what makes a tactile cable-tracing policy work
@@ -719,8 +726,9 @@ This review uses the September 14, 2026 v1. Its arXiv comments report CoRL 2026 
   },
   {
     id: 'visible-touch-contact-overlays-visuomotor-policies-2026',
+    openingSectionHeading: "How Visible Touch maps a taxel into the camera image",
     title: 'Visible Touch: how contact overlays reach a visual robot policy',
-    seoTitle: 'Visible Touch: Contact Overlays, Calibration & Robot Results',
+    seoTitle: "Visible Touch: Contact Overlays for Robot Vision",
     seoDescription: 'Review Visible Touch contact overlays, sensor-to-camera calibration, final-stage robot outcomes and the checks needed after replacing a sensor.',
     excerpt: 'Rendering contact as image arrows reuses a visual policy’s input pathway. The hardware and ablations show why spatial alignment, signal normalization and training still matter.',
     content: `# Visible Touch: how contact overlays reach a visual robot policy
@@ -817,8 +825,9 @@ This review uses the September 12, 2026 v1. The arXiv record reports CoRL 2026 a
   },
   {
     id: 'dextouch-wm-human-touch-world-model-2026',
+    openingSectionHeading: "What DexTouch-WM observes and predicts",
     title: 'DexTouch-WM learns robot contact dynamics from human touch',
-    seoTitle: 'DexTouch-WM: Human Touch Data for Robot World Models',
+    seoTitle: "DexTouch-WM Learns Robot Contact From Human Touch",
     seoDescription: 'Read DexTouch-WM human-touch transfer, policy ranking, score calibration and mixed real-robot outcomes from synthetic training data.',
     excerpt:
       'Human tactile pretraining improves the paper’s contact predictions, but synthetic training data does not consistently improve real-robot policy scores. Here is what each experiment measures.',
@@ -918,9 +927,10 @@ No official code, model-weight, or dataset download was found in the paper and a
   },
   {
     id: 'bench2dex-visuo-tactile-bimanual-benchmark-2026',
+    openingSectionHeading: "How Bench2Dex converts teleoperation into observations",
     title: 'Bench2Dex benchmarks bimanual robots with simulated touch',
-    seoTitle: 'Bench2Dex: Visuo-Tactile Benchmark, Data & Code Review',
-    seoDescription: 'Inspect Bench2Dex simulated touch, HDF5 fields, versioned evaluation protocols and resource licenses before comparing or training robot policies.',
+    seoTitle: "Bench2Dex Visuo-Tactile Bimanual Benchmark",
+    seoDescription: "Bench2Dex evaluates bimanual manipulation with simulated touch. Check available code, training data and evaluation inputs before using its results.",
     excerpt:
       'Bench2Dex connects teleoperation, replay, tactile maps, and evaluation across 12 hand embodiments. We examine the data contract and distinguish simulation access from physical sensor validation.',
     content: `# Bench2Dex benchmarks bimanual robots with simulated touch
@@ -1041,8 +1051,9 @@ Use the [benchmark directory](/benchmarks) to compare evaluation questions and t
   },
   {
     id: 'tacprint-wearable-tactile-contact-reproduction-2026',
+    openingSectionHeading: "How TacPrint estimates dense contact from sparse capacitance",
     title: 'TacPrint reconstructs contact from 24 tactile cells',
-    seoTitle: 'TacPrint: Wearable Touch, Depth Reconstruction & Grasp Data',
+    seoTitle: "TacPrint Wearable Tactile Contact Reconstruction",
     seoDescription:
       "Examine TacPrint simulated labels, physical calibration, sparse sensing and delayed feedback before transferring its contact-reproduction results.",
     excerpt:
@@ -1142,8 +1153,9 @@ A useful follow-up should retain all boundary contacts, separate simulated and p
   },
   {
     id: 'tacverse-cross-sensor-tactile-dataset-2026',
+    openingSectionHeading: "What the TacVerse dataset contains",
     title: 'TacVerse tests whether touch transfers between sensors',
-    seoTitle: 'TacVerse Dataset: 106,800 Images, Transfer Results & Access',
+    seoTitle: "TacVerse Tactile Dataset and Sensor Transfer",
     seoDescription:
       "Review TacVerse sensor transfer, target-label budgets, trial isolation, journal publication and gated-data limits before reproducing its perception tasks.",
     excerpt:
@@ -1269,10 +1281,10 @@ For comparisons, use the [benchmark record](/benchmarks#benchmark-tacverse), [ta
   },
   {
     id: 'univtac-platform-encoder-benchmark-2026',
+    seoDescription: "UniVTAC separates tactile simulation, data generation and robot policy evaluation. Check the code, dataset links and Isaac Sim requirements.",
+    openingSectionHeading: "UniVTAC simulator code and dataset access",
     title: 'UniVTAC separates tactile simulation, representation learning, and policy evaluation',
-    seoTitle: 'UniVTAC: Code, Datasets & Isaac Sim Version Guide',
-    seoDescription:
-      "Use UniVTAC versioned data and installation paths, then compare task-level encoder results, real-robot evidence and separate code and data licenses.",
+    seoTitle: "UniVTAC: Tactile Simulation, Code and Datasets",
     excerpt:
       'Choose the matching code branch and dataset before using UniVTAC. This guide separates its tactile encoder, simulation benchmark, public downloads and paper-reported physical results.',
     content: `# UniVTAC: code, datasets and simulator versions
@@ -1514,10 +1526,10 @@ The paper describes a Tianji Marvin 7-DoF arm with two ViTai GF225 tactile senso
   },
   {
     id: 'vision-based-tactile-intelligence-robotics-survey-2026',
+    seoDescription: "A robotics survey connects vision-based tactile sensors to calibration, tactile learning and robot action. Use it to find the right sensing mechanism.",
+    openingSectionHeading: "What vision-based tactile sensors measure",
     title: 'Vision-based tactile intelligence connects sensor optics to robot action',
-    seoTitle: 'Vision-Based Tactile Sensors for Robotics: 2026 Survey Map',
-    seoDescription:
-      "Use the vision-based tactile survey to connect optical design, inferred quantities and task-specific acceptance tests without treating taxonomy as a benchmark.",
+    seoTitle: "Vision-Based Tactile Sensors in Robotics",
     excerpt:
       'A 2026 review maps vision-based tactile sensing as one integrated stack: deformable contact hardware, optical readout, tactile representations, learning, simulation, datasets, and robot action.',
     content: `# Vision-based tactile intelligence connects sensor optics to robot action
@@ -1678,8 +1690,9 @@ The HTML header lists Great Bay University, Tsinghua University, The University 
   },
   {
     id: 'adept-visuo-tactile-dexterity-rl-2026',
+    openingSectionHeading: "Which robot configurations ADEPT evaluates",
     title: 'ADEPT reports a 3/10 to 8/10 tactile ablation on dexterous insertion',
-    seoTitle: 'ADEPT Visuo-Tactile Dexterous RL for Robot Manipulation',
+    seoTitle: "ADEPT: Visuo-Tactile Learning for Robot Insertion",
     seoDescription:
       "Separate ADEPT training-seed stability, task-specific sim-to-real deployment and the ten-trial tactile comparison, with current source and availability limits.",
     excerpt:
@@ -1788,8 +1801,9 @@ The arXiv article is distributed under CC BY 4.0. That article license does not 
   },
   {
     id: 'prism-contact-rich-industrial-skill-dataset-2026',
+    openingSectionHeading: "What the PRISM dataset records",
     title: 'PRISM maps 5,000+ contact-rich industrial robot trajectories',
-    seoTitle: 'PRISM Contact-Rich Industrial Robotics Dataset',
+    seoTitle: "PRISM Dataset for Contact-Rich Robot Tasks",
     seoDescription:
       "Review PRISM modality coverage, native timestamps, task-level pretraining results and the updated official data route without assuming verified payload access.",
     excerpt:
@@ -2033,8 +2047,9 @@ The [robot learning](/robot-learning) hub explains the additional steps required
   },
   {
     id: 'softvtbench-deformation-aware-visuo-tactile-dataset-2026',
+    openingSectionHeading: "What the SoftVTBench release documents",
     title: 'SoftVTBench separates deformable-task completion from contact quality',
-    seoTitle: 'SoftVTBench Visuo-Tactile Dataset and Deformation Benchmark',
+    seoTitle: "SoftVTBench: Visuo-Tactile Deformation Benchmark",
     seoDescription:
       "Read SoftVTBench simulated data, deformation-threshold calibration, score sensitivity and conflicting release descriptions before comparing policies.",
     excerpt:
@@ -2156,8 +2171,9 @@ Treat Apache-2.0 as the label shown on the current SoftVTBench dataset card, not
   },
   {
     id: 'hitac-wam-hierarchical-tactile-world-action-model-2026',
+    openingSectionHeading: "What HiTac-WAM predicts before robot action",
     title: 'HiTac-WAM forecasts contact, deformation, and slip before robot action',
-    seoTitle: 'HiTac-WAM Hierarchical Tactile World Action Model',
+    seoTitle: "HiTac-WAM: Contact, Deformation and Slip",
     seoDescription:
       "Evaluate HiTac-WAM with matched candidate budgets, task-specific forecast monitoring and separate prediction, intervention and physical-task outcomes.",
     excerpt:
@@ -2242,8 +2258,9 @@ The reported percentages are not an external leaderboard. They come from the aut
   },
   {
     id: 't-rex-tactile-reactive-dexterous-manipulation-2026',
+    openingSectionHeading: "What the T-Rex release changed",
     title: 'T-Rex adds high-rate tactile reaction to dexterous robot policies',
-    seoTitle: 'T-Rex Tactile-Reactive Dexterous Manipulation',
+    seoTitle: "T-Rex Tactile-Reactive Robot Manipulation",
     seoDescription:
       "Interpret T-Rex partial-credit task scores, tactile timing and its public dataset revision without confusing the reported 100-hour corpus with released data.",
     excerpt:
@@ -2366,8 +2383,9 @@ The result also does not isolate one causal factor by itself. Dataset collection
   },
   {
     id: 'robotacdex-humanoid-visual-tactile-action-dataset-2026',
+    openingSectionHeading: "How the RoboTacDex dataset is organized",
     title: 'RoboTacDex maps 6,000+ humanoid visual-tactile trajectories',
-    seoTitle: 'RoboTacDex Humanoid Visual-Tactile-Action Dataset',
+    seoTitle: "RoboTacDex: Humanoid Visual-Tactile Dataset",
     seoDescription: 'Review RoboTacDex recording rates, physical trial counts, tactile failure modes and the evidence still needed for dataset access and reuse.',
     excerpt:
       'RoboTacDex reports 6,000+ Unitree G1 trajectories across 19 tasks, an author-reported 23 skills, and 22 objects, but public dataset access remains pending.',
@@ -2464,8 +2482,9 @@ The phrase millisecond synchronization is an author claim about the collection s
   },
   {
     id: 'tactidex-tactile-guided-dexterous-benchmark-2026',
+    openingSectionHeading: "What the TactiDex benchmark aligns",
     title: 'TactiDex benchmarks contact-level human-to-robot dexterity',
-    seoTitle: 'TactiDex Tactile-Guided Dexterous Manipulation Benchmark',
+    seoTitle: "TactiDex Tactile-Guided Dexterity Benchmark",
     seoDescription: 'Understand TactiDex human tactile data, simulation success metrics and open-loop robot deployment before using its contact-guided transfer results.',
     excerpt:
       'TactiDex aligns whole-hand tactile signals with kinematic and object states to evaluate physically grounded human-to-robot dexterous transfer.',
@@ -2558,8 +2577,9 @@ The official project page reviewed on November 4 links the paper and demonstrati
   },
   {
     id: 'tac4loco-plantar-tactile-humanoid-locomotion-2026',
+    openingSectionHeading: "What the Tac4Loco study reports",
     title: 'Tac4Loco uses plantar pressure to adapt humanoid locomotion',
-    seoTitle: 'Tac4Loco Plantar Tactile Sensing for Humanoid Locomotion',
+    seoTitle: "Tac4Loco: Plantar Sensing for Humanoid Walking",
     seoDescription:
       "Review Tac4Loco ordinal load mapping, sensor timing, terrain results and replacement-insole checks without inferring calibrated force accuracy.",
     excerpt:
@@ -2671,8 +2691,9 @@ The paper states that code and experiment configurations will be released, but t
   },
   {
     id: 'feelworld-visuo-tactile-world-model-2026',
+    openingSectionHeading: "What FeelWorld predicts about contact and slip",
     title: 'FeelWorld predicts contact, tactile force states, and slip for robot planning',
-    seoTitle: 'FeelWorld Visuo-Tactile World Model for Robot Planning',
+    seoTitle: "FeelWorld: Visuo-Tactile Robot World Model",
     seoDescription: 'Read FeelWorld contact, point-cloud latent and slip predictions separately from its 40-trial-per-task planning results and execution limits.',
     excerpt:
       'FeelWorld adds explicit contact, force-related tactile, and slip prediction to a visual world model for contact-rich robot planning.',
@@ -2758,9 +2779,10 @@ The paper also does not establish production latency, hardware durability, calib
   },
   {
     id: 'ht-bench-full-hand-tactile-representations-2026',
+    openingSectionHeading: "What the HT-Bench tactile benchmark measures",
     title: 'HT-Bench full-hand tactile benchmark for robot manipulation',
-    seoTitle: 'HT-Bench Full-Hand Tactile Benchmark for Robot Learning',
-    seoDescription: 'Understand HT-Bench retrieval, pressure-map metrics, task-level splits and 15-trial robot evaluations without conflating representation and control.',
+    seoTitle: "HT-Bench Tactile Benchmark for Robot Learning",
+    seoDescription: "The HT-Bench tactile benchmark pairs full-hand contact with egocentric views. Compare the reported vision-to-touch split and real-robot evaluations.",
     excerpt:
       'HT-Bench v2 pairs egocentric vision with millions of full-hand tactile frames, corrects the vision-to-tactile metric split, and adds four real-robot evaluations.',
     content: `# HT-Bench full-hand tactile benchmark for robot manipulation
@@ -2860,6 +2882,8 @@ Version 2 says the authors will release the data, evaluation protocols, pretrain
   },
   {
     id: 'sparsh-x-multisensory-touch-representations-2025',
+    openingSectionHeading: "What the Sparsh-X tactile experiments evaluate",
+    seoTitle: "Sparsh-X Multisensory Touch Representations",
     title: 'Sparsh-X multisensory touch representations for tactile AI',
     excerpt:
       'Sparsh-X fuses image, audio, motion, and pressure from Digit 360, showing how multisensory touch can improve tactile AI for robot manipulation.',
@@ -2934,6 +2958,8 @@ RoboSkin.ai did not run Sparsh-X, download its training data or reproduce its ma
   },
   {
     id: 'mitas-multi-resolution-tactile-imitation-learning-2026',
+    openingSectionHeading: "Why MiTaS uses more than one sensing resolution",
+    seoTitle: "MiTaS Multi-Resolution Tactile Imitation Learning",
     title: 'MiTaS multi-resolution tactile imitation learning for robot hands',
     excerpt:
       'A technical note on MiTaS, heterogeneous tactile sensors, GelSight and event-based touch fusion, and why tactile frequency matters for robot hand learning.',
@@ -3007,8 +3033,9 @@ RoboSkin.ai reviewed the paper, not a running implementation. We did not reprodu
   },
   {
     id: 'dream-tac-tactile-world-action-model-2026',
+    openingSectionHeading: "What Dream-Tac predicts during robot manipulation",
     title: 'Dream-Tac: A Unified Tactile World Action Model for Contact-Rich Robot Manipulation',
-    seoTitle: 'Dream-Tac Tactile World Model for Robot Manipulation',
+    seoTitle: "Dream-Tac Tactile World Action Model",
     excerpt:
       'Dream-Tac models action-conditioned tactile futures for contact-rich robot manipulation, showing why robot skin data needs prediction, not only reaction.',
     content: `# Dream-Tac: A Unified Tactile World Action Model for Contact-Rich Robot Manipulation
@@ -3095,8 +3122,9 @@ Neither more tactile data nor a faster inference setting guarantees useful antic
   },
   {
     id: 'open-source-magnetic-tactile-calibration-2024',
+    openingSectionHeading: "Why cross-gripper magnetic tactile calibration matters",
     title: 'Open-source magnetic tactile calibration for gripper-agnostic touch',
-    seoTitle: 'Open-Source Magnetic Tactile Calibration for Robot Grippers',
+    seoTitle: "Magnetic Tactile Calibration for Robot Grippers",
     seoDescription: "Review magnetic tactile calibration, force-reference requirements, squared-error units and the checks needed after changing a gripper cover.",
     excerpt:
       "Review magnetic tactile calibration, force-reference requirements, squared-error units and the checks needed after changing a gripper cover.",
@@ -3251,8 +3279,9 @@ Compare [automatic magnetic calibration](/research/open-source-magnetic-tactile-
   },
   {
     id: 'freetacman-robot-free-visuotactile-data-collection-2025',
+    openingSectionHeading: "What the FreeTacMan study reports",
     title: 'FreeTacMan robot-free visuo-tactile data collection for tactile AI',
-    seoTitle: 'FreeTacMan Visuo-Tactile Data Collection for Tactile AI',
+    seoTitle: "FreeTacMan Robot-Free Tactile Data Collection",
     excerpt:
       'A research note on FreeTacMan, robot-free visuo-tactile datasets, tactile AI data collection, and why robot skin models need contact diversity.',
     content: `# FreeTacMan robot-free visuo-tactile data collection for tactile AI
@@ -3325,8 +3354,9 @@ RoboSkin.ai reviewed the cited paper; we did not build the device, collect demon
   },
   {
     id: 'humanoid-visual-tactile-action-dataset-2025',
+    openingSectionHeading: "What the GIST dataset samples contain",
     title: 'GIST humanoid visual-tactile-action dataset maps 101.9K soft-object samples',
-    seoTitle: 'GIST Humanoid Visual-Tactile-Action Dataset: 101.9K Samples',
+    seoTitle: "GIST Humanoid Visual-Tactile-Action Dataset",
     seoDescription:
       'GIST reports 101.9K samples across four towel and sponge pressure conditions, 2,124 hand tactile units, dual camera views, and ACT baselines.',
     excerpt:
@@ -3438,6 +3468,8 @@ The ACT study also does not show that dense touch always outperforms a 42-locati
   },
   {
     id: 'tactile-robotics-outlook-research-landscape-2025',
+    openingSectionHeading: "Which problems the tactile robotics outlook identifies",
+    seoTitle: "Tactile Robotics Research Outlook",
     title: 'Tactile Robotics outlook for robot skin research priorities',
     seoDescription: "Use the Tactile Robotics outlook to separate hardware, data and control evidence, compare research fairly and define an integration trial.",
     excerpt:
@@ -3518,6 +3550,8 @@ For a concrete shortlist, bring the target contact decision, candidate papers an
   },
   {
     id: 'wet-slippage-bionic-fingertip-eskin-2026',
+    openingSectionHeading: "Why wet slippage detection needs a sensor-specific test",
+    seoTitle: "Wet Slippage Detection With Fingertip E-Skin",
     title: 'Wet slippage detection for bionic fingertip e-skin',
     seoDescription: "Review wet-slip sensing conditions, the meaning of 98.3% material classification, and the evidence still needed for robot grasp recovery.",
     excerpt:
@@ -3597,6 +3631,8 @@ Use the [gripper integration guide](/applications/robot-gripper-tactile-sensor) 
   },
   {
     id: 'spiking-touch-encoding-large-area-eskin-2026',
+    openingSectionHeading: "What the spiking touch encoding study evaluates",
+    seoTitle: "Spiking Touch Encoding for Large-Area E-Skin",
     title: 'Energy constrained touch encoding for large-area e-skin',
     seoDescription: "Separate spiking tactile hardware results, estimated chip power and full-system energy, with a practical latency and power review worksheet.",
     excerpt:
@@ -3682,6 +3718,8 @@ For a bounded adoption decision, compare the complete acquisition and control pa
   },
   {
     id: 'origami-capacitive-robotic-eskin-2026',
+    openingSectionHeading: "Why origami capacitive robotic e-skin geometry matters",
+    seoTitle: "Origami Capacitive Robotic E-Skin",
     title: 'Origami capacitive robotic e-skin for large-area tactile sensing',
     seoDescription: "Review origami e-skin localization, load and training conditions, non-adjacent contact limits, and the checks needed for a new robot mounting.",
     excerpt:
@@ -3762,6 +3800,8 @@ For another manufacturing route, see [OpenTac's flexible-PCB and readout limits]
   },
   {
     id: 'slip-actuated-etextile-tactile-sensing-2025',
+    openingSectionHeading: "What slip-actuated tactile sensing measures",
+    seoTitle: "Slip-Actuated Tactile Sensing With E-Textiles",
     title: 'Slip-actuated bionic tactile sensing with E-textile',
     seoDescription: "Review E-textile slip feedback, detection-delay comparisons and controller limits, with a practical framework for testing grasp recovery.",
     excerpt:
@@ -4008,8 +4048,9 @@ Do not convert a translation score into force accuracy, a force error into a gra
   },
   {
     id: 'dexskin-high-coverage-conformable-robotic-skin-2025',
+    openingSectionHeading: "What the DexSkin study tests on robot hands",
     title: 'DexSkin and high-coverage conformable robotic skin for manipulation',
-    seoTitle: 'DexSkin Conformable Robot Skin for Dexterous Manipulation',
+    seoTitle: "DexSkin Conformable Robot Skin",
     seoDescription: "Distinguish DexSkin response alignment from force calibration, and evaluate coverage, sensor replacement and task recovery evidence.",
     excerpt:
       "Distinguish DexSkin response alignment from force calibration, and evaluate coverage, sensor replacement and task recovery evidence.",
@@ -4090,6 +4131,8 @@ For an alternative fabrication and interference tradeoff, see [eFlesh](/research
   },
   {
     id: 'fluid-based-robot-skin-thermal-contact-2025',
+    openingSectionHeading: "What the fluid-based robot skin verifies about contact",
+    seoTitle: "Fluid-Based Robot Skin and Thermal Contact",
     title: 'Fluid-based robot skin for contact detection and thermal display',
     seoDescription: "Review fluid-based contact and thermal skin, channel localization limits and a practical acceptance matrix for an installed robot exterior.",
     excerpt:
@@ -4264,6 +4307,8 @@ The accessible source for this pass is the university report. The linked publish
   {
     seoDescription: "Read the single-material hydrogel skin study: EIT channel selection, localization errors, contact conductivity, environmental effects and reuse limits.",
     id: 'single-material-soft-robotic-skin-2025',
+    openingSectionHeading: "What a single-material soft robotic skin measures",
+    seoTitle: "Single-Material Soft Robotic Skin",
     title: 'Single-material soft robotic skin for multimodal e-skin sensing',
     excerpt:
       'A peer-reviewed single-material robotic skin uses wrist-mounted EIT electrodes and data-driven channel selection to interpret touch, strain, heat, damage, environment, and proprioception across a soft hand.',
@@ -4380,6 +4425,8 @@ The November 4 review directly read the author-accepted manuscript in the Univer
   },
   {
     id: 'full-hand-tactile-sensing-2025',
+    openingSectionHeading: "Why full-hand tactile sensing changes grasp evaluation",
+    seoTitle: "Full-Hand Tactile Sensing for Adaptive Grasping",
     title: 'Full-hand tactile sensing for adaptive dexterous grasping',
     seoDescription: "Understand F-TAC Hand coverage, pixel-scale limits and task-led evaluation of distributed tactile sensing for dexterous manipulation.",
     excerpt:
@@ -4545,6 +4592,8 @@ RoboSkin.ai did not test hardware or reproduce a decoupling model. The decision 
   },
   {
     id: 'event-based-opto-tactile-2025',
+    openingSectionHeading: "How event-based tactile sensing reduces redundant samples",
+    seoTitle: "Event-Based Tactile Sensing for Robot Touch",
     title: 'Event-based tactile sensing for sparse, low-latency robot touch',
     seoDescription: "Separate event-camera timestamps from tactile decision latency, and compare localization accuracy, valid estimates and system power.",
     excerpt:
@@ -4628,6 +4677,8 @@ This paper does not establish a microsecond robot control loop, a universal powe
   },
   {
     id: 'self-healing-multimodal-eskin-2026',
+    openingSectionHeading: "Which properties the self-healing multimodal e-skin study tests",
+    seoTitle: "Self-Healing Multimodal E-Skin",
     title: 'Self-healing multimodal e-skin: useful direction, careful claims',
     excerpt:
       'A conservative guide to self-healing e-skin claims, multimodal sensing, damage recovery, and what must be validated before deployment language is credible.',
@@ -4712,6 +4763,8 @@ Use “self-healing” with the property, damage and conditions attached. That m
   },
   {
     id: 'ros2-kilted-tactile-pipeline-2026',
+    openingSectionHeading: "Why ROS 2 tactile sensor replay needs a defined message contract",
+    seoTitle: "ROS 2 Tactile Sensor Data Pipeline",
     title: 'ROS 2 tactile sensor pipeline for robot skin data replay',
     seoDescription: 'Plan ROS 2 tactile recordings with explicit units, frames, filtering and timing. Separate Kilted wrench interfaces from a Lyrical synthetic replay tutorial.',
     excerpt:
@@ -4824,6 +4877,8 @@ RoboSkin.ai did not install or execute ROS 2, benchmark a controller or validate
   },
   {
     id: 'large-area-flexible-tactile-arrays-2025',
+    openingSectionHeading: "What flexible tactile arrays require on curved robot surfaces",
+    seoTitle: "Flexible Tactile Arrays on Curved Surfaces",
     title: 'Large-area flexible tactile arrays for curved robot surfaces',
     excerpt:
       'A deployment-focused article on large-area tactile arrays, curved-surface coverage, adjustable resolution, slip detection, and manufacturing tradeoffs.',

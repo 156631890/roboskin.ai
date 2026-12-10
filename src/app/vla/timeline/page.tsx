@@ -79,7 +79,7 @@ const readingGuide = {
 
 export default function VlaTimelinePage() {
   return <VlaAssetLayout path="/vla/timeline" eyebrow="Research chronology" title="VLA model timeline"
-    intro="Trace the development of vision-language-action models, related policy methods and tactile extensions, from RT-1 to the most recent paper in this reviewed selection.">
+    intro="The VLA model timeline follows reviewed vision-language-action models and related policies from RT-1 onward. Each entry distinguishes the paper date from later code, weight and evaluation milestones.">
     <section className="pb-16">
       <div className="container-shell">
         <p className="mb-8 max-w-4xl text-sm leading-relaxed text-[#aeb8c7]">Dates below are the first arXiv submission dates linked in each entry, rather than code-release or conference dates.

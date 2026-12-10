@@ -48,7 +48,7 @@ export default function MethodologyPage() {
         <div className="container-shell">
           <div className="max-w-4xl">
             <p className="section-label">Research methodology</p>
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white md:text-6xl">How RoboSkin.ai traces claims to evidence</h1>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white md:text-6xl">RoboSkin research methodology</h1>
             <p className="mt-5 text-base leading-relaxed text-soft md:text-lg">
               RoboSkin.ai organizes public robotics research into definitions, model records, and practical reading routes.
               Our method keeps the cited source, the claim it supports, the evaluation conditions, and the remaining uncertainty together.

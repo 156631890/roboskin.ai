@@ -87,10 +87,10 @@ export const seoTopicPages: SeoTopicPage[] = [
   ...engineeringPages,
   {
     path: '/ai-robotics',
-    title: 'AI and Robotics: Models, Learning & Physical Action',
+    title: "AI in Robotics: Models, Sensors and Control",
     description:
-      "Understand how AI models connect to robot sensors, action adapters and controllers, with a practical method for tracing failures across those interfaces.",
-    h1: 'How artificial intelligence works in robots',
+      "See how AI in robotics connects perception, learned policy, physical sensors and control. Identify which components make decisions and which execute actions.",
+    h1: "How AI in robotics connects models and physical action",
     kicker: 'AI and robotics hub',
     intent: 'Answer-first guide to AI in robotics, robot AI, embodied AI, VLMs, VLA models, world models, robot policies, control, and tactile feedback.',
     updated: "2026-11-04",
@@ -1219,9 +1219,9 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/e-skin',
     revisionNote: "November 4, 2026: reviewed the existing mechanisms and added a compatibility test matrix. Corrected F3T hybrid sensing; retained earlier dated research and anchors. No device test.",
-    title: 'E-Skin in Robotics: Electronic Skin and Robot Skin',
+    title: "E-Skin: Electronic Skin, Materials and Uses",
     description:
-      "Evaluate e-skin for robotics by separating transduction, readout, calibration and host behavior, with magnetic, EIT, iontronic and textile evidence.",
+      "Learn how e-skin measures pressure, strain or temperature. Compare its use on robots and wearables, and identify the evidence behind performance claims.",
     h1: 'E-skin in robotics',
     kicker: 'Core concept',
     intent: 'Definition page for e-skin, electronic skin, soft robotic skin, and flexible tactile sensor searches.',
@@ -2866,8 +2866,8 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/guides/robot-skin-vs-e-skin',
-    title: 'Robot Skin vs E-Skin: What Is the Difference?',
-    description: "Understand robot skin versus e-skin through material, wearable and robot experiments. Compare evidence levels and write a clear integration brief.",
+    title: "Robot Skin vs E-Skin: Uses and Differences",
+    description: "Compare robot skin vs e-skin by application and sensing role. See when the terms overlap and how tactile AI uses the resulting signal.",
     h1: 'Robot skin vs e-skin',
     kicker: 'Comparison guide',
     intent: 'Comparison page for robot skin vs e-skin, robotic skin vs electronic skin, and terminology disambiguation searches.',
@@ -3209,9 +3209,9 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/guides/tactile-feedback-for-physical-ai',
     revisionNote: "November 4, 2026: rechecked the cited v1 papers and added limits for using latency and resolution ablations in hardware decisions. September resource-access observations remain historical; no new data download or robot test was performed.",
-    title: 'From Tactile Sensing to Robot Action: What the Evidence Shows',
-    description: 'Compare tactile detection, control and task outcomes across six studies, with trial counts, training limits and dated resource-access checks.',
-    h1: 'From Tactile Sensing to Robot Action: What the Evidence Shows',
+    title: "Tactile Feedback for Physical AI: What to Test",
+    description: "Use tactile feedback evidence to distinguish contact detection, control improvements and robot task outcomes. Check baselines and transfer limits.",
+    h1: "Tactile feedback for Physical AI",
     kicker: 'Tactile feedback · evidence review',
     intent: 'Existing tactile feedback guide expanded to explain when perception improvements change robot actions and how to select evidence and data; no duplicate research URL.',
     updated: '2026-11-04',
@@ -4618,9 +4618,9 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/guides/visuo-tactile-world-models-robot-manipulation',
     revisionNote: "November 4, 2026: revisited the cited full papers, corrected the Dream-Tac gain description and added execution-interface questions. Original publication date and the September DexTouch-WM update remain; no models were run.",
-    title: 'Visuo-Tactile World Models: Compare 5 Systems',
+    title: "Visuo-Tactile World Models for Robot Manipulation",
     description:
-      'Compare visuo-tactile world models by predicted states, robot action interfaces, reported trial protocols and transfer limits, with primary sources.',
+      "Compare visuo-tactile world models by predictions, control role, evaluation and limits. Follow the original sources for five robot learning systems.",
     h1: 'Visuo-tactile world models for robot manipulation',
     kicker: '2026 world-model guide',
     intent: 'Technical comparison for visuo-tactile world models, tactile world models, robot world models, and contact-rich manipulation searches.',
@@ -4993,10 +4993,10 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/sensors',
-    title: "Tactile Sensing: Types, Specs, Comparison",
-    description: "Compare tactile sensors by raw and inferred outputs, model-specific coverage, calibration and dated specifications; map the signal to the task.",
+    title: "Tactile Sensor Comparison by Type and Output",
+    description: "Use this tactile sensor comparison to check resolution, force range, sample rate, interface and sources. Compare optical, magnetic and soft sensor records.",
     introduction: "Tactile sensing is the conversion of physical interaction at a surface into observable signals. Geometry, force or contact state may then be inferred through device-specific calibration and processing; a recorded signal is not automatically used by a policy. This tactile sensing index covers 17 sensors across vision-based, magnetic and soft sensing systems. Compare spatial resolution, force range, sampling rate, interface and public specification sources; a missing published value is not a measured zero.",
-    h1: "Tactile Sensing — Sensor Types, Specifications and Comparison",
+    h1: "Tactile sensing for robots: sensor comparison",
     kicker: 'Source-reviewed sensor directory',
     intent: 'Technical directory for tactile sensors for robots, tactile sensor robot hand, robot gripper sensors, optical tactile sensors, and magnetic tactile skins.',
     published: '2026-08-19',
@@ -5816,9 +5816,9 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/visuo-tactile',
-    title: 'Visuo-Tactile Robotics: Perception, Data and Manipulation',
+    title: "Visuo-Tactile Robotics: Vision, Touch and Control",
     description:
-      "Choose a vision-touch design by signal provenance, runtime inputs, timing and matched evaluation; distinguish inferred contact from physical measurement.",
+      "Learn how visuo-tactile robotics combines visual and contact information. Compare sensing roles, data alignment and the robot decisions they support.",
     h1: 'Visuo-tactile robotics: combining sight and touch',
     kicker: 'Multimodal tactile AI pillar',
     intent: 'Pillar guide for visuo-tactile perception, visuo-tactile manipulation, vision touch fusion, multimodal tactile AI, and robot learning.',
@@ -6195,7 +6195,7 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/robot-vla-models',
     title: "VLA Robotics Models: Interfaces and Touch",
-    description: "Compare selected VLA models by action interface, tactile pathway, artifact access and evaluation protocol; distinguish transfer from configuration changes.",
+    description: "Learn how VLA robotics models turn perception and instructions into actions. Compare input interfaces, tactile feedback and limits of reported results.",
     introduction: "VLA robotics refers to vision-language-action systems that use visual observations and language instructions to produce or condition robot actions. This VLA robotics guide covers 11 selected source-reviewed VLA records, including their parameters, training data, weight availability and tactile input. Source availability and reported results do not establish independent reproduction or readiness for your robot.",
     h1: "VLA Robotics Models: Architecture, Open Weights and Touch Input",
     kicker: 'Vision-language-action guide',

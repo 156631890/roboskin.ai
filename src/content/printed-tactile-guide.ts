@@ -3,8 +3,8 @@ import type { SeoTopicPage } from '@/content/seo-topic-pages';
 export const printedTactileGuide: SeoTopicPage = {
   "path": "/guides/3d-printed-tactile-sensors",
   "revisionNote": "November 4, 2026: rechecked the original fabrication sources and added a within-print, replacement and geometry-transfer comparison. No fabrication or calibration experiment was performed.",
-  "title": "3D-Printed Tactile Sensors: Fabrication & Calibration",
-  "description": "Compare printed housings, optical structures, conductive sensing and hybrid tactile skins, with X-Hinges evidence, calibration, electronics and license limits.",
+  "title": "3D-Printed Tactile Sensors: Fabrication Options",
+  "description": "Compare 3D-printed tactile sensors by the part that is printed, required electronics, contact geometry and the available calibration evidence.",
   "h1": "3D-printed tactile sensors: choose a fabrication route",
   "kicker": "Source-reviewed engineering guide",
   "intent": "Help labs distinguish what is actually printed and budget the remaining sensing, calibration and integration work.",

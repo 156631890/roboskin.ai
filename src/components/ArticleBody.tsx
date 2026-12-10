@@ -45,9 +45,17 @@ function renderInline(text: string): ReactNode[] {
   return nodes;
 }
 
-export default function ArticleBody({ content, hubBacklink = false }: { content: string; hubBacklink?: boolean }) {
+type ArticleBodyProps = {
+  content: string;
+  hubBacklink?: boolean;
+  openingSectionHeading?: string;
+};
+
+export default function ArticleBody({ content, hubBacklink = false, openingSectionHeading }: ArticleBodyProps) {
   const lines = content.split('\n');
   const headings = getArticleHeadings(content);
+  const openingSection = headings[0];
+  if (openingSection && openingSectionHeading) openingSection.heading = openingSectionHeading;
   const headingIds = new Map([...headings, ...getArticleSubheadings(content)].map((heading) => [heading.line, heading.id]));
   const elements: ReactNode[] = [];
   let listItems: string[] = [];
@@ -143,7 +151,7 @@ export default function ArticleBody({ content, hubBacklink = false }: { content:
     if (trimmed.startsWith('## ')) {
       elements.push(
         <h2 key={`h2-${index}`} id={headingIds.get(index)} className="mt-10 scroll-mt-24 text-2xl font-semibold tracking-tight text-white">
-          {trimmed.slice(3)}
+          {index === openingSection?.line ? openingSection.heading : trimmed.slice(3)}
         </h2>,
       );
       return;

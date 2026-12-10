@@ -123,8 +123,8 @@ const readingGuide = {
 };
 
 export default function VlaConceptsPage() {
-  return <VlaAssetLayout path="/vla/concepts" eyebrow="Concept disambiguation" title="VLA vs VDA vs world models vs HFM"
-    intro="Compare model roles from the point of view of a VLA system: what enters the model, what comes out, and which part of the robot’s decision loop it can support. These labels describe overlapping dimensions.">
+  return <VlaAssetLayout path="/vla/concepts" eyebrow="Concept disambiguation" title="VLA model concepts: VDA, world models and HFM"
+    intro="These VLA model concepts compare what enters each model, what comes out and which part of a robot’s decision loop it supports. A diffusion action head, a world model and a tactile encoder can sit beside the same vision-language-action policy.">
     <section className="pb-12">
       <div className="container-shell">
         <div className="signal-panel p-6 text-sm leading-relaxed text-[#c8d1de]">
@@ -185,7 +185,7 @@ export default function VlaConceptsPage() {
       </div>
       <div className="container-shell mt-6">
         <div className="signal-panel p-6 md:p-8">
-          <h2 className="text-2xl font-semibold text-white">Read a system by its interfaces</h2>
+          <h2 className="text-2xl font-semibold text-white">Use VLA model concepts to identify interfaces</h2>
           <p className="mt-4 max-w-5xl leading-relaxed text-[#c8d1de]">Check what observations are available at inference, what is predicted, which controller executes the result, and which experiment supports the claimed behavior.
             In <a href="https://arxiv.org/abs/2507.17294" className={linkClass}>VLA-Touch</a>, touch contributes to high-level planning and action refinement around a base policy.
             That modular composition shows why a tactile encoder, VLA and controller can coexist without becoming the same model category.</p>
