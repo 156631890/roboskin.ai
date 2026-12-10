@@ -34,6 +34,79 @@ export type NewsSummary = Pick<
 
 export const newsPosts: NewsPost[] = [
   {
+    id: 'touchcompass-tactile-feedback-world-action-model',
+    title: 'TouchCompass: how live touch changes a robot’s next move',
+    seoTitle: 'TouchCompass: Live Tactile Feedback for Robots',
+    seoDescription: 'TouchCompass uses live touch to correct a robot’s current move and update its next one. See what the eight-task study measured and how to test the idea.',
+    excerpt: 'A new preprint uses fingertip touch twice: to adjust the movement already underway and to update the one the robot is still planning. The difference shows up in a four-task comparison.',
+    author: 'RoboSkin.ai Editorial Team',
+    date: '2026-12-10',
+    updated: '2026-12-10',
+    sourceDate: '2026-12-08',
+    readTime: '7 min read',
+    category: 'Tactile world models',
+    image: '/generated/authority/tactile-ai-loop.webp',
+    imageAlt: 'RoboSkin editorial illustration of a tactile sensing and robot feedback loop.',
+    imageCaption: 'RoboSkin editorial illustration, not the TouchCompass architecture or experimental hardware.',
+    evidenceStatus: 'Analysis of the December 8 arXiv v1 preprint and its author-reported physical robot trials. RoboSkin did not reproduce the experiments.',
+    sourceTitle: 'Liu et al.: Touch in the Loop, arXiv v1, December 8, 2026',
+    sourceUrl: 'https://arxiv.org/abs/2612.13532v1',
+    sources: [
+      { title: 'TouchCompass: live tactile feedback architecture and robot experiments', url: 'https://arxiv.org/html/2612.13532v1#S4.SS3' },
+      { title: 'TouchCompass: scoring and baseline implementation', url: 'https://arxiv.org/html/2612.13532v1#A3' },
+      { title: 'TouchCompass: training controls and statistical results', url: 'https://arxiv.org/html/2612.13532v1#A4' },
+    ],
+    technicalFocus: ['TouchCompass', 'live tactile feedback', 'visuo-tactile world-action model', 'contact-rich manipulation', 'TouchAtlas'],
+    content: `# TouchCompass: how live touch changes a robot’s next move
+
+TouchCompass uses live fingertip touch twice: to correct the robot’s movement already underway and to update the next movement while the model is still generating it. That matters when a part catches after the robot has committed to a trajectory. A local correction can help now; the next plan also needs to know what changed. In the [December 8 preprint](https://arxiv.org/abs/2612.13532v1), the authors report **73.75 versus 50.75** on an eight-task composite score, not a 73.75% rate of completing those tasks.
+
+## Where live touch enters the loop
+
+A world-action model here predicts both what the robot will do and what its sensors may observe as a result. It operates on a short block of robot commands called an action chunk. If touch is read only at the start of a chunk, a fingertip can already be feeling a new contact while the commands still reflect the old one. If touch adjusts only the current movement, the next plan can still be based on information collected before that adjustment.
+
+TouchCompass combines two responses, described in the [architecture section](https://arxiv.org/html/2612.13532v1#S4.SS3). Contact-Reactive Action Correction (CRAC) compares observed and predicted touch to adjust commands during execution. Streaming Interaction Modulation (SIM) incorporates ongoing touch and corrections into the model’s generation of the next chunk. The prediction is a reference, not a substitute for the real sensor.
+
+| How touch is used | What can change after new contact? | What to check in a lab |
+| --- | --- | --- |
+| At the start of planning only | A later plan can use a newer observation, but the current chunk has no touch-based correction. | When was the observation used by the planner actually acquired? |
+| During execution only | The running commands can change, but the next plan is not being updated by the same live stream. | Does a useful correction persist across the boundary between chunks? |
+| During execution and next-chunk generation | Both can use the evolving contact, as in TouchCompass. | Does the added feedback improve task completion, or merely change the trajectory? |
+
+## What the real-robot results show
+
+In [Section 5 and Table 2](https://arxiv.org/html/2612.13532v1#S5), the authors used an xArm7, a Robotiq 2F-85 gripper, two Xense G1-WS fingertip sensors and RGB-D cameras. They ran 20 trials per method per task. Five tasks used binary success. Peeling, wiping and brush writing instead used progress scores on a 0–5 rubric, scaled to 100. The final measure weighted all eight tasks equally. The authors report a 23-point advantage over N₀-TWAM, their highest-scoring baseline on the aggregate, with a 95% bootstrap confidence interval of 14.25 to 31.75 points for the difference.
+
+Gear assembly is easier to interpret on its own: TouchCompass completed 17 of 20 trials, versus 7 of 20 for N₀-TWAM and 10 of 20 for the strongest baseline score on that task. Bottle uprighting went the other way against N₀-TWAM, 12 of 20 versus 13 of 20; that difference does not establish a regression. In the comparison against N₀-TWAM, only gear assembly, cucumber peeling and brush writing remained statistically significant after correcting for the eight task-level comparisons. The **79.75** score belongs to a separate configuration with additional TouchAtlas pretraining.
+
+## How much did streaming into the next plan matter?
+
+The authors kept the fast action correction enabled while comparing variants on four tasks: gear assembly, vase wiping, brush writing and bottle uprighting. [Appendix D, Table 8](https://arxiv.org/html/2612.13532v1#A4) reports:
+
+| Next-chunk configuration | Four-task mean, out of 100 |
+| --- | ---: |
+| Streaming enabled during training and inference | 70.50 |
+| Trained without streaming using a matched training schedule | 43.00 |
+| Streaming disabled only at inference | 41.75 |
+
+The comparison with the retrained variant is more useful than turning off a feature at inference alone: it tests whether the gap remains when the model is trained without that conditioning. It does not isolate the effect of adding tactile hardware, and the four-task results should not be compared directly with the eight-task headline. A different robot, gripper, sensor or part family could change the result.
+
+## What to measure before adding a second feedback path
+
+The paper reports 1.2-second command chunks at 15 Hz and approximately one second to generate the next chunk on an A100. The 33 ms correction interval and 133 ms streaming update interval describe components, not elapsed time from contact to an observable change in the robot. Sensor capture, processing and command application can contribute separately.
+
+Start with one repeatable, low-risk bench task where contact often changes before a move ends. A gear that catches at the entrance to a fixture is a better test of live feedback than a sequence that normally succeeds without touching anything unexpected.
+
+1. **Use the same task and hardware.** Compare chunk-start sensing, current-motion correction, and current-motion correction plus streaming into the next plan. Keep the fixture, limits and trial mix fixed. If streaming is trained into the model, distinguish a simple inference toggle from a retrained control.
+2. **Record when touch becomes useful.** On a shared clock, capture the observation time, the corresponding applied command, the chunk boundary and the first next-chunk command. Check the distribution of observation ages, not just the average compute time. Record missing data and interventions rather than filtering those runs out.
+3. **Judge success independently of the touch signal.** For example, define seated gear depth before starting. Report first-pass seating, eventual seating, interventions, damage and cycle time separately. A controller that looks smoother can still spend more time recovering or leave a part short of the seating criterion.
+
+The paper also describes TouchAtlas as 32,081 trajectories spanning 105 tasks and 26 contact behaviors. Those are author-reported dataset counts, not verification that the data files, code or weights are available under reusable licenses. If your team is deciding whether to add touch at all rather than how to route it, start with RoboSkin’s [visuo-tactile sensing guide](/visuo-tactile). The [VTAM v2 analysis](/news/vtam-visuo-tactile-world-action-model) addresses a different decision: what tactile data the model needs before deployment.
+
+*RoboSkin reviewed the December 8 preprint, its evaluation protocol and its supplementary comparisons. We did not run TouchCompass, inspect a downloadable TouchAtlas release, or reproduce the robot results.*
+`,
+  },
+  {
     id: 'niantic-spatial-vega-robot-localization',
     title: 'Niantic Spatial Vega: what it can tell a robot about where it is',
     seoTitle: 'Niantic Spatial Vega for Robot Localization',
