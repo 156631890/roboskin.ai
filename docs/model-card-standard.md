@@ -2,8 +2,6 @@
 
 Standard introduced: 2026-10-12. Applies to editorial records for robot world models and vision-language-action (VLA) models. This is an authoring and evidence standard, not a claim that every existing record already exposes every field as a separate property.
 
-The public explanation is [/methodology](https://roboskin.ai/methodology). The existing [/editorial-policy](https://roboskin.ai/editorial-policy) remains the policy for attribution, evidence boundaries, automation, independence, and corrections.
-
 ## Common eight-field card
 
 Template clarified: 2026-10-13. Use these eight visible fields, in this order, for both world-model and VLA cards and for the future individual pages linked from `/world-models/tracker`. Keep the detailed evidence worksheet below with each record. This compact authoring template does not change the current strict tracker JSON schema.
@@ -38,12 +36,7 @@ Retain supporting metadata alongside the worksheet: stable ID, `year_basis`, sou
 
 Preserve stable IDs and public URLs. Use the current types and validators when editing production data; do not paste the full authoring template below into a strict runtime record.
 
-| Current source | Purpose and relevant fields |
-| --- | --- |
-| `src/lib/robot-ai-models.ts` — `RobotAiModelEntry` | Shared model directory and VLA subset: `id`, `name`, `organization`, `creatorOrganizations`, `releaseDate`, `category`, `inputModalities`, `outputType`, `embodiments`, `trainingDataSummary`, `realRobotEvaluation`, `availability`, `license`, `paperUrl`, `projectUrl`, optional `researchUrl`, `tactileInput`, `evidenceLimitations`, `primarySources`, `sourceReviewed`. |
-| `src/lib/robot-world-models.ts` — `RobotWorldModelEvidenceEntry` | Detailed world-model comparisons: `predictionTarget`, `actionConditioning`, `operationalRole`, `robotSensorTaskBoundary`, `realRobotEvidence`, separate `artifacts` summaries, `evidenceStatus`, `limitations`, `internalEvidencePath`, `primarySources`, and `sourceReviewed`, alongside identity and release date. |
-| `src/lib/world-model-tracker.types.ts` — `TrackerEntry` | Dated tracker: `paperTitle`, `sourceUrl`, `institutions`, predicted output modalities in `predicts`, `tactileSensor`, `robotPlatform`, `realRobotEval`, `openSource`, `evidenceLevel`, `verdict`, `briefUrl`, `sources`, `lastVerified`, and `authorCheck`, alongside identity and first submission date. `src/lib/world-model-tracker-validation.mjs` enforces the current exact keys. |
-| `src/lib/tactile-vla-evidence.ts` — `TactileVlaEvidenceEntry` | Integration record keyed by `modelId`: `integrationRole`, `touchPath`, `actionPath`, `evaluationBoundary`, `metricDefinition`, `artifactBoundary`, `evidenceBoundary`, `sourceUrls`, and `sourceReviewed`. |
+Use the authoritative [model types](../src/lib/robot-ai-models.ts), [world-model types](../src/lib/robot-world-models.ts), [tracker types](../src/lib/world-model-tracker.types.ts), and [tactile-VLA types](../src/lib/tactile-vla-evidence.ts). The [tracker validator](../src/lib/world-model-tracker-validation.mjs) and [editorial contract tests](../tests/instruction-contracts.test.mjs) enforce their structural boundaries.
 
 Family, version, state representation, individual license provenance, and detailed evaluation conditions are not standalone properties in every existing contract. Record them in the corresponding supported description and a source-audit note until a separately reviewed schema change introduces structured fields. Never invent values to satisfy the template.
 

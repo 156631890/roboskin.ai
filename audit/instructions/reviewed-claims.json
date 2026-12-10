@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "94c96e9054522e975c4d74f0db8161d873af065f",
+  "method": "Manual semantic review of complete model-card standard and cited runtime contracts. Coverage statements distinguish syntax/provenance consistency from factual source verification.",
+  "claims": [
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 3,
+      "endLine": 3,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [],
+      "reason": "Scope and introduction date describe the editorial standard, not a code invariant. Retain as reference metadata if the human standard remains.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 5,
+      "endLine": 5,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "src/app/methodology/page.tsx",
+        "src/app/editorial-policy/page.tsx"
+      ],
+      "reason": "Names two existing public policy routes. This navigation pointer adds no separate worker requirement.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 9,
+      "endLine": 9,
+      "classification": "mechanically_enforceable",
+      "review": "confirmed_unimplemented_contract",
+      "anchors": [
+        "src/lib/world-model-tracker.types.ts"
+      ],
+      "reason": "Eight visible fields and their order can be tested, but this authoring template expressly differs from the current tracker schema. Existing production validators do not establish complete template coverage.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 13,
+      "endLine": 13,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/robot-ai-models.ts",
+        "scripts/instruction-contracts.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.identity"
+      ],
+      "reason": "Unique nonempty identity is checked; whether the name and variant match the primary source still requires source review.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 14,
+      "endLine": 14,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/robot-ai-models.ts",
+        "tests/model-entity-owner.test.mjs"
+      ],
+      "reason": "Organizational attribution cannot be inferred from a string/type. Existing entity tests protect particular mappings, not every future ownership claim.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 15,
+      "endLine": 16,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs",
+        "src/lib/world-model-tracker-validation.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.source-url",
+        "editorial.source-reference"
+      ],
+      "reason": "URL syntax and membership in a source list are enforceable. A real inspected paper or code release, exact version and reason for unknown status require external evidence.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 17,
+      "endLine": 18,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/robot-ai-models.ts",
+        "src/lib/world-model-tracker.types.ts"
+      ],
+      "reason": "Training/evaluation roles and inference-input versus predicted-output meaning require semantic source interpretation; an empty array does not establish absence of data.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 19,
+      "endLine": 19,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs",
+        "src/lib/world-model-tracker-validation.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.date",
+        "editorial.chronology"
+      ],
+      "reason": "Calendar validity/order is checked. Deriving the year from the right publication/announcement source rather than ingestion cannot be established by date syntax alone.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 20,
+      "endLine": 22,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/app/editorial-policy/page.tsx"
+      ],
+      "reason": "Bounded original summary and distinguishing a blank worksheet from real facts are editorial judgments.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 24,
+      "endLine": 33,
+      "classification": "mechanically_enforceable",
+      "review": "confirmed_unimplemented_contract",
+      "anchors": [
+        "src/lib/world-model-tracker.types.ts",
+        "src/lib/robot-ai-models.ts"
+      ],
+      "reason": "The eight-field authoring worksheet could become a checked authoring format. It is not the production schema; deleting it on existing runtime validation would falsely claim coverage.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 35,
+      "endLine": 35,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs",
+        "src/lib/world-model-tracker.types.ts"
+      ],
+      "mechanicalRules": [
+        "editorial.required",
+        "editorial.sources"
+      ],
+      "reason": "Supporting-field presence is partly checkable. Reasons for unknowns, supported projection choices and avoiding semantic overloading need judgment; the worksheet fields are not all runtime properties.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 39,
+      "endLine": 39,
+      "classification": "mechanically_enforceable",
+      "review": "confirmed_scope_limited_enforcement",
+      "anchors": [
+        "src/lib/world-model-tracker-validation.mjs",
+        "tests/world-model-tracker.test.mjs",
+        "tests/url-contract.test.mjs",
+        "scripts/instruction-contracts.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.identity",
+        "editorial.model-reference"
+      ],
+      "reason": "Strict tracker keys and protected URL output are checked. Identity validity and cross-references are checked; preservation of every prior model ID still requires baseline-aware comparison.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 43,
+      "endLine": 43,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "src/lib/robot-ai-models.ts"
+      ],
+      "reason": "The complete field list restates RobotAiModelEntry, verified against its actual type declaration.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 44,
+      "endLine": 44,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "src/lib/robot-world-models.ts"
+      ],
+      "reason": "The field descriptions restate RobotWorldModelEvidenceEntry, verified against the actual type declaration.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 45,
+      "endLine": 45,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "src/lib/world-model-tracker.types.ts",
+        "src/lib/world-model-tracker-validation.mjs"
+      ],
+      "reason": "The TrackerEntry field list, predicted-output meaning and strict-key behavior already appear in its type comments and validator.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 46,
+      "endLine": 46,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "src/lib/tactile-vla-evidence.ts"
+      ],
+      "reason": "The field list restates TactileVlaEvidenceEntry, verified against its actual type declaration.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 48,
+      "endLine": 52,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/world-model-tracker.types.ts",
+        "src/lib/robot-ai-models.ts"
+      ],
+      "reason": "Some proposed evidence fields are absent from current contracts. Choosing the supported description and distinguishing unknown/undisclosed/not-applicable values requires judgment; never inventing values is not a compiler guarantee.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 56,
+      "endLine": 56,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.identity",
+        "editorial.model-reference"
+      ],
+      "reason": "Slug uniqueness and referential integrity are enforced; published aliases, real ownership and avoiding conflation of similarly named systems require source interpretation.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 57,
+      "endLine": 58,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/robot-ai-models.ts"
+      ],
+      "reason": "Category enums are typed, but family/checkpoint identity and which source version supports a claim require review.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 59,
+      "endLine": 59,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs",
+        "src/lib/world-model-tracker-validation.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.date",
+        "editorial.chronology"
+      ],
+      "reason": "Real dates and ordering are checked. Publication/release/review semantics are distinct factual claims and are not established by those checks.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 60,
+      "endLine": 60,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.source-url",
+        "editorial.sources",
+        "editorial.source-reference"
+      ],
+      "reason": "HTTPS syntax, labels, uniqueness and reference membership are enforced. Source locators, disagreements and correspondence between claim and source still require evidence review.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 61,
+      "endLine": 67,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/robot-ai-models.ts",
+        "src/lib/robot-world-models.ts",
+        "src/lib/world-model-tracker.types.ts",
+        "src/lib/tactile-vla-evidence.ts"
+      ],
+      "reason": "Input/output/state/action/planning/embodiment/data distinctions require interpreting the actual scientific interface and experiment. Typed fields do not establish correct scientific meaning, units, tested hardware or corpus scope.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 68,
+      "endLine": 70,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs",
+        "src/lib/world-model-tracker-validation.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.required",
+        "editorial.source-url"
+      ],
+      "reason": "Separate artifact/license text fields and allowed statuses are checked. Runnable code, downloadable weights, actual terms and scope cannot be inferred from a URL or nonempty string.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 71,
+      "endLine": 73,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs",
+        "src/lib/world-model-tracker.types.ts"
+      ],
+      "mechanicalRules": [
+        "editorial.required"
+      ],
+      "reason": "Boundary/status fields must exist, but experimental conditions, absence-versus-failure, and source review versus independent reproduction are semantic evidence distinctions.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 77,
+      "endLine": 81,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/world-model-tracker.types.ts",
+        "src/lib/world-model-tracker-validation.mjs",
+        "tests/world-model-tracker.test.mjs",
+        "src/lib/robot-world-models.ts"
+      ],
+      "reason": "Enums, A/B/C consistency, nullability and some counts are enforced. Correctly assigning unknown/none, proving correspondence, recognizing conditioning semantics and not fabricating results remain judgments. D can conservatively represent insufficient evidence; do not treat label syntax as proof of source truth.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 85,
+      "endLine": 164,
+      "classification": "mechanically_enforceable",
+      "review": "confirmed_unimplemented_contract",
+      "anchors": [
+        "src/lib/world-model-tracker.types.ts",
+        "src/lib/robot-ai-models.ts"
+      ],
+      "reason": "Detailed authoring worksheet is a proposed format with fields absent from current production types. It could be a separately validated artifact; the new production validator is not equivalent to this worksheet.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 166,
+      "endLine": 166,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/robot-world-models.ts",
+        "src/lib/tactile-vla-evidence.ts"
+      ],
+      "reason": "Correctly describing VLA versus world-model control/conditioning paths requires reading the original experiment, not just checking fields.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 170,
+      "endLine": 176,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/instruction-contracts.mjs",
+        "tests/schema-semantics.test.mjs",
+        "tests/world-model-tracker.test.mjs"
+      ],
+      "mechanicalRules": [
+        "editorial.date",
+        "editorial.chronology",
+        "editorial.source-reference",
+        "editorial.article-reference"
+      ],
+      "reason": "Technical identity/date/reference consistency is checked. Scientific truth, matched comparisons, review actually occurring and correspondence/correction provenance are not proved. Preserve semantic requirements until supported pruning evidence exists.",
+      "residualJudgment": true,
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "startLine": 180,
+      "endLine": 180,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "README.md",
+        "src/app/editorial-policy/page.tsx"
+      ],
+      "reason": "Provenance and limits of the standard are reference metadata, not an executable source-verification rule.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "CLAUDE.md",
+      "startLine": 81,
+      "endLine": 81,
+      "classification": "mechanically_enforceable",
+      "review": "confirmed_scope_limited_enforcement",
+      "anchors": [
+        "eslint.config.mjs",
+        "src/app/sitemap.ts"
+      ],
+      "reason": "Type-only imports are now enforced by @typescript-eslint/consistent-type-imports; compiler/type checking handles the TypeScript requirement.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/seo/daily-robotics-research-protocol.md",
+      "startLine": 5,
+      "endLine": 5,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        ".github/workflows/daily-research-watch.yml",
+        "tests/daily-research-watch.test.mjs"
+      ],
+      "reason": "09:17 Asia/Shanghai is encoded as cron 17 1 * * * and protected by a workflow assertion.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/seo/daily-robotics-research-protocol.md",
+      "startLine": 6,
+      "endLine": 6,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "package.json"
+      ],
+      "reason": "research:watch already maps to the executable research watcher in package scripts.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/seo/daily-robotics-research-protocol.md",
+      "startLine": 34,
+      "endLine": 34,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        ".github/workflows/daily-research-watch.yml",
+        "scripts/daily-research-watch.mjs",
+        "tests/daily-research-watch.test.mjs"
+      ],
+      "reason": "Report files, summary publication, 30-day artifact retention and read-only publishing boundary are encoded in the workflow/script. The focused test rejects publishing permissions.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/seo/daily-robotics-research-protocol.md",
+      "startLine": 51,
+      "endLine": 58,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "scripts/daily-research-watch.mjs",
+        "tests/daily-research-watch.test.mjs"
+      ],
+      "reason": "Implementation sentences about eight queries, newest-version selection and primary-source routing duplicate tested functions. Preserve the residual distinction between topic relevance and measured search demand.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/ga4.md",
+      "startLine": 8,
+      "endLine": 10,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "src/components/GoogleAnalytics.tsx",
+        "src/components/Footer.tsx",
+        "src/app/layout.tsx",
+        "tests/google-analytics.test.mjs"
+      ],
+      "reason": "Consent gating, footer settings, withdrawal and cookie clearing are implemented directly. Behavior tests cover consent, tag omission, settings, navigation and withdrawal; independent Vercel Analytics remains in root layout.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/ga4.md",
+      "startLine": 12,
+      "endLine": 28,
+      "classification": "irreducible_judgment",
+      "review": "manual_semantic",
+      "anchors": [
+        "src/lib/google-analytics.mjs",
+        "src/components/GoogleAnalytics.tsx",
+        "tests/google-analytics.test.mjs"
+      ],
+      "reason": "Campaign allowlisting, URL sanitization and explicit page-view dispatch are tested implementation descriptions. Enhanced measurement must remain off in the external GA4 account; repository checks cannot enforce that setting.",
+      "safeToRemoveWholeBlock": false
+    },
+    {
+      "path": "docs/ga4.md",
+      "startLine": 63,
+      "endLine": 63,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "package.json",
+        "tests/google-analytics.test.mjs",
+        ".github/workflows/deploy.yml"
+      ],
+      "reason": "This duplicates the test entry point already included in npm test and the quality gate.",
+      "safeToRemoveWholeBlock": true
+    },
+    {
+      "path": "docs/ga4.md",
+      "startLine": 82,
+      "endLine": 86,
+      "classification": "restates_code",
+      "review": "confirmed_equivalence",
+      "anchors": [
+        "src/lib/research-inquiry-analytics.mjs",
+        "src/components/GoogleAnalytics.tsx",
+        "tests/google-analytics.test.mjs",
+        "tests/research-inquiry-analytics.test.mjs"
+      ],
+      "reason": "Fixed form/page properties, no private payload fields and no event persistence are enforced in the collector and mutation-style consent/scope tests.",
+      "safeToRemoveWholeBlock": true
+    }
+  ]
+}

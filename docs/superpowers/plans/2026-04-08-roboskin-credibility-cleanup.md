@@ -6,14 +6,11 @@
 
 **Architecture:** Keep the existing Next.js App Router stack and Tailwind styling, but introduce a single source of truth for site copy and contact details so the same data drives navigation, footer, metadata, and page CTAs. Update the homepage and core route pages in place, de-emphasize legacy routes in navigation, and make legal/SEO metadata consistent with the new content model.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Tailwind CSS 4
-
 ---
 
 ### Task 1: Normalize shared site data
 
 **Files:**
-- Create: `src/content/site.ts`
 - Modify: `src/app/layout.tsx`
 - Modify: `src/components/Navigation.tsx`
 - Modify: `src/components/Footer.tsx`

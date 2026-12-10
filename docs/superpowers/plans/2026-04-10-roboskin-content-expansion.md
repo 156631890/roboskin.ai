@@ -6,8 +6,6 @@
 
 **Architecture:** Keep the current Next.js App Router structure and the existing dark technical visual system. Centralize the new copy and page metadata in a structured content layer so the pages stay consistent and easy to extend. Implement the content model first, then update high-traffic pages, then add the new hub pages and finally rework the legacy content routes and navigation.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Tailwind CSS 4
-
 ---
 
 ### Task 1: Centralize the new content model
@@ -228,9 +226,6 @@ Expected: cards stack correctly and CTAs remain visible without horizontal overf
 ### Task 4: Add the new comparison, implementation, and downloads pages
 
 **Files:**
-- Create: `src/app/comparison/page.tsx`
-- Create: `src/app/implementation/page.tsx`
-- Create: `src/app/downloads/page.tsx`
 - Modify: `src/content/site.ts`
 
 - [ ] **Step 1: Create the comparison page around a single comparison table**

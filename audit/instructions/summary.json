@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "94c96e9054522e975c4d74f0db8161d873af065f",
+  "fileCount": 238,
+  "totalBytes": 1811530,
+  "markdownFileCount": 209,
+  "scopeCounts": {
+    "dedicated_agent_instruction": 1,
+    "public_project_description": 1,
+    "research_or_operational_record": 154,
+    "mixed_reference_and_guidance": 14,
+    "license_notice": 13,
+    "historical_agent_plan": 16,
+    "historical_agent_spec": 17,
+    "public_protocol_artifact": 2,
+    "published_discovery_content": 1,
+    "published_reader_documentation": 10,
+    "executable_dependency_or_integrity_data": 9
+  },
+  "treatmentCandidateFileCount": 48,
+  "treatmentCandidateBytes": 509611,
+  "claimUnitCount": 4070,
+  "classifications": {
+    "restates_code": 513,
+    "irreducible_judgment": 2677,
+    "mechanically_enforceable": 880
+  },
+  "reviewCounts": {
+    "confirmed": 16,
+    "confirmed_drift": 9,
+    "rule_assisted_triage": 3804,
+    "confirmed_scope_limited_enforcement": 2,
+    "confirmed_equivalence": 11,
+    "manual_semantic": 47,
+    "confirmed_unimplemented_contract": 4,
+    "historical_confirmed": 106,
+    "historical_confirmed_drift": 44,
+    "historical_confirmed_partial": 21,
+    "historical_confirmed_partial_drift": 6
+  },
+  "codeReferenceCount": 128,
+  "dedicatedInstructions": [
+    "CLAUDE.md"
+  ],
+  "repositorySkillFiles": [],
+  "cursorRuleFiles": [],
+  "limits": [
+    "Claim units are Markdown paragraphs, individual list/table items and complete fenced examples. Compound units can contain a mechanical component and residual semantic judgment.",
+    "Historical plans/specifications use transparent rule-assisted triage. They have not all been independently proven equivalent to current code.",
+    "File-read references identify concrete deletion dependencies, not instruction exposure. Transcripts are required to establish what a solver actually saw.",
+    "Public llms.txt, tutorial packages and licenses are website deliverables, not repository worker instructions.",
+    "An A/B/C bundle comparison cannot establish that each individual file has zero value."
+  ],
+  "classificationCoverage": "Every extracted instruction block in treatment-candidate files is assigned one of three categories. Mixed historical/source-data blocks and out-of-scope documents are counted, not falsely classified as disposable instructions."
+}

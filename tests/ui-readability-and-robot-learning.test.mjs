@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { loadKeywordIntentContract } from '../scripts/lib/keyword-intent-contract.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -36,7 +37,7 @@ test('robot learning becomes a crawlable parent route with source-backed interna
     read('public/llms.txt'),
     read('config/protected-urls.json'),
     read('scripts/verify-export.mjs'),
-    read('docs/seo/keyword-query-matrix.md'),
+    loadKeywordIntentContract(),
     read('docs/seo/search-console-monitoring.md'),
   ]);
 
@@ -51,6 +52,6 @@ test('robot learning becomes a crawlable parent route with source-backed interna
   assert.match(llms, /https:\/\/roboskin\.ai\/robot-learning/);
   assert.match(protectedUrls, /https:\/\/roboskin\.ai\/robot-learning/);
   assert.match(verifier, /\/robot-learning/);
-  assert.match(matrix, /https:\/\/roboskin\.ai\/robot-learning/);
+  assert.ok(matrix.assignments.some((entry) => entry.ownerUrl === 'https://roboskin.ai/robot-learning'));
   assert.match(monitoring, /https:\/\/roboskin\.ai\/robot-learning/);
 });

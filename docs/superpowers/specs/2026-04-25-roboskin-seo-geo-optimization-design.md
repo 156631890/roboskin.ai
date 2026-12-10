@@ -22,23 +22,18 @@ Improve RoboSkin.ai's organic discoverability by making the site easier for sear
 
 ## Architecture
 
-SEO data will live in a focused `src/lib/seo.ts` module. Pages will import helper functions from that module rather than duplicating metadata and schema logic.
-
 Structured data will be rendered through a small server component so JSON-LD can be embedded consistently in page output. The schemas will cover organization, website, web pages, breadcrumbs, products, and FAQ content where the visible page content supports it.
 
 GEO improvements will prioritize clear textual answers, definitions, comparison blocks, and factual cross-links. This follows current search guidance: crawlable links, visible text, helpful content, and structured data that matches the page.
 
 ## Files
 
-- `src/lib/seo.ts`: central page metadata and JSON-LD builders.
-- `src/components/JsonLd.tsx`: JSON-LD rendering component.
 - `src/app/layout.tsx`: global metadata cleanup and organization/website schema.
 - `src/app/sitemap.ts`: stable route list and last-modified values.
 - `src/app/robots.ts`: crawler-safe rules for static export.
 - `src/app/page.tsx`: homepage internal-link and GEO content improvements.
 - `src/app/faq/page.tsx`: make FAQ indexable and add FAQ schema.
 - Core route pages: replace ad hoc metadata with shared helper metadata.
-- `tests/seo-geo.test.mjs`: file-level regression tests for metadata, sitemap, JSON-LD, and GEO content.
 
 ## Content Strategy
 

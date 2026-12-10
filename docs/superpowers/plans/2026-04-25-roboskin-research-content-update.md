@@ -6,8 +6,6 @@
 
 **Architecture:** Keep `src/lib/blog-data.ts` as the content source. Add a static App Router detail route at `src/app/research/[id]/page.tsx`, update `/research` to be indexable, and extend shared SEO helpers with research and article JSON-LD support.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Node test runner, static export.
-
 ---
 
 ### Task 1: Regression Test
@@ -23,8 +21,6 @@ Write a Node source-inspection test that reads `src/lib/blog-data.ts`, `src/app/
 
 Run: `node --test tests/research-content.test.mjs`
 
-Expected: FAIL because the article detail page does not exist and current content contains unsupported claims.
-
 ### Task 2: Replace Research Content
 
 **Files:**
@@ -35,8 +31,6 @@ Expected: FAIL because the article detail page does not exist and current conten
 Replace speculative articles with current technical briefs. Include source links, source titles, and conservative wording.
 
 - [ ] **Step 2: Keep public helper APIs**
-
-Preserve `getBlogPostById`, `getBlogPostsByCategory`, and `getBlogSummaries` so existing pages continue to work.
 
 ### Task 3: Research SEO and Article JSON-LD
 
@@ -62,8 +56,6 @@ Return conservative Article schema with source URLs and canonical article URL.
 Use shared metadata, remove `noindex`, render page JSON-LD, and link article cards to `/research/[id]`.
 
 - [ ] **Step 2: Add static article detail route**
-
-Use `generateStaticParams`, `generateMetadata`, and Article JSON-LD. Render article content and sources.
 
 ### Task 5: Verification and Push
 

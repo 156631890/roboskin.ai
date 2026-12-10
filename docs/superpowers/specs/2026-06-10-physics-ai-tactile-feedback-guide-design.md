@@ -58,13 +58,7 @@ Proposed article:
   - `robot skin`
   - `contact-aware robotics`
 
-This is the lowest-risk implementation because the current research system already provides:
-
-- Static route generation through `generateStaticParams`.
-- Metadata through `generateMetadata`.
-- Article JSON-LD through `buildArticleJsonLd`.
-- Sitemap inclusion through `src/app/sitemap.ts`.
-- Research index inclusion through `src/app/research/page.tsx`.
+This is the lowest-risk implementation because it reuses the current research system.
 
 No new dynamic route, schema helper, or content renderer is needed.
 
@@ -147,7 +141,6 @@ Must preserve current claim discipline:
 Must avoid these patterns:
 
 - Keyword stuffing `Physics AI` in every paragraph.
-- Creating `/physical-ai`.
 - Creating multiple near-duplicate pages.
 - Treating Physical AI as only simulation, only robotics foundation models, or only physics-informed AI.
 - Rewriting unrelated research content.
@@ -197,7 +190,6 @@ Expected:
 - The new guide is discoverable from `/research`, `/physics-ai`, sitemap, and `llms.txt`.
 - The exact keyword cluster appears naturally in title, excerpt, technical focus, and body.
 - RoboSkin remains the entity frame.
-- No `/physical-ai` route is created.
 
 ## Non-Goals
 
