@@ -4996,7 +4996,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     title: "Tactile Sensor Comparison by Type and Output",
     description: "Use this tactile sensor comparison to check resolution, force range, sample rate, interface and sources. Compare optical, magnetic and soft sensor records.",
     introduction: "Tactile sensing is the conversion of physical interaction at a surface into observable signals. Geometry, force or contact state may then be inferred through device-specific calibration and processing; a recorded signal is not automatically used by a policy. This tactile sensing index covers 17 sensors across vision-based, magnetic and soft sensing systems. Compare spatial resolution, force range, sampling rate, interface and public specification sources; a missing published value is not a measured zero.",
-    h1: "Tactile sensor comparison for robot manipulation",
+    h1: "Tactile sensing for robots: sensor comparison",
     kicker: 'Source-reviewed sensor directory',
     intent: 'Technical directory for tactile sensors for robots, tactile sensor robot hand, robot gripper sensors, optical tactile sensors, and magnetic tactile skins.',
     published: '2026-08-19',
@@ -6194,7 +6194,7 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/robot-vla-models',
-    title: "VLA Robotics: Models, Inputs and Tactile Feedback",
+    title: "VLA Robotics Models: Interfaces and Touch",
     description: "Learn how VLA robotics models turn perception and instructions into actions. Compare input interfaces, tactile feedback and limits of reported results.",
     introduction: "VLA robotics refers to vision-language-action systems that use visual observations and language instructions to produce or condition robot actions. This VLA robotics guide covers 11 selected source-reviewed VLA records, including their parameters, training data, weight availability and tactile input. Source availability and reported results do not establish independent reproduction or readiness for your robot.",
     h1: "VLA Robotics Models: Architecture, Open Weights and Touch Input",
