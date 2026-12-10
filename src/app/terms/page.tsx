@@ -83,7 +83,7 @@ export default function TermsPage() {
           <div className="container-shell">
             <span className="eyebrow">Terms</span>
             <h1 className="mt-5 text-4xl font-bold md:text-6xl">Terms of Service</h1>
-            <p className="mt-5 max-w-3xl">Service terms dated October 16, 2026. Provider and billing guidance updated December 7, 2026.</p>
+            <p className="mt-5 max-w-3xl">These terms of service cover use of RoboSkin.ai, research inquiries, and paid report subscriptions. The terms are dated October 16, 2026. Provider and billing guidance was updated December 7, 2026.</p>
           </div>
         </header>
 
@@ -109,7 +109,7 @@ export default function TermsPage() {
           <div className="container-shell">
             <div className="legal-copy">
               <div>
-                <h2 className="text-2xl font-semibold">Website use</h2>
+                <h2 className="text-2xl font-semibold">Terms of service for website use</h2>
                 <p className="mt-3">
                   This site is provided for robot skin category information, contact requests, and research inquiries. You agree not to misuse the site or submit false information.
                 </p>

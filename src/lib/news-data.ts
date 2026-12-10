@@ -3348,9 +3348,9 @@ This suggested evaluation extends the [manipulation decision map](/robot-manipul
   {
     id: 'torque-observation-alignment-direct-drive-grasping',
     openingSectionHeading: "How torque alignment supports direct-drive grasping",
-    title: 'Torque-change alignment transfers a simulated grasp policy to a direct-drive hand',
+    title: 'Direct-drive grasping transfers from simulation with torque-change alignment',
     seoTitle: "Torque Alignment for Direct-Drive Grasping",
-    seoDescription: "Review 9-DoF torque-change grasping, the 62.2% versus 100% alignment ablation, 210-trial protocol and limits of current-derived contact cues.",
+    seoDescription: "Review direct-drive grasping with torque-change alignment, the 210-trial protocol and what motor current can reveal about contact.",
     excerpt: 'Sogang University researchers calibrate motor current, subtract consecutive torque readings and inject measured noise. The hand succeeds in 208 of 210 object trials without vision or tactile sensors.',
     category: 'Proprioceptive grasping',
     image: '/generated/news/torque-observation-alignment-direct-drive-grasping.png',

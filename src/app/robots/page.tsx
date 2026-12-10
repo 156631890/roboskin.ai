@@ -146,7 +146,7 @@ export default function RobotsPage() {
                 Robot platforms connected to Physical AI models
               </h1>
               <p className="mt-6 max-w-4xl text-lg leading-relaxed text-[var(--text-soft)]">
-                RoboSkin.ai connects robot foundation models, tactile models, humanoids, robot arms, and research setups without turning a paper&apos;s hardware label into an unsupported product claim.
+                Compare robot platforms used to train, evaluate, or demonstrate Physical AI models. The directory identifies the hardware configuration, the model or study it is linked to, and the source supporting that connection.
               </p>
               <p className="mt-4 max-w-4xl text-sm leading-relaxed text-[var(--text-muted)]">
                 Each relation answers a specific question: was the model trained across this platform, quantitatively evaluated on it, or only demonstrated on it? Hardware identity evidence and model relationship evidence remain separate.
@@ -181,7 +181,7 @@ export default function RobotsPage() {
         <div className="container-shell">
           <div className="signal-panel p-7 md:p-9">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#ff6b3d]">Direct answer</p>
-            <h2 className="mt-3 text-3xl font-bold text-white">A robot model name is not enough to prove a hardware relationship</h2>
+            <h2 className="mt-3 text-3xl font-bold text-white">How the directory verifies robot platforms</h2>
             <p className="mt-4 max-w-5xl text-base leading-relaxed text-[var(--text-soft)]">
               Robot AI papers mix exact products, unnamed lab platforms, dual-arm configurations, simulations, training fleets, and downstream fine-tuning targets. This directory normalizes only the identities a primary or official source can support and preserves whether the evidence is training, evaluation, or demonstration.
             </p>
