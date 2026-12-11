@@ -34,6 +34,76 @@ export type NewsSummary = Pick<
 
 export const newsPosts: NewsPost[] = [
   {
+    id: 'black-forest-labs-mimic-robotics-factory-evidence',
+    title: 'Black Forest Labs buys mimic Robotics: what the factory evidence shows',
+    seoTitle: 'Black Forest Labs and mimic Robotics: Factory Evidence',
+    seoDescription: 'What Black Forest Labs bought, what FLUX-mimic achieved on real robots, and what its simulation score and reported Audi use do not establish.',
+    excerpt: 'The acquisition joins video models with robot hands, data collection and deployment. The evidence is strongest for specific robot tasks, not unattended production across a shift.',
+    author: 'RoboSkin.ai Editorial Team',
+    date: '2026-12-11',
+    updated: '2026-12-11',
+    sourceDate: '2026-12-10',
+    readTime: '7 min read',
+    category: 'Physical AI analysis',
+    image: '/generated/pages/application-contexts.webp',
+    imageAlt: 'RoboSkin editorial illustration of robot manipulation and industrial applications.',
+    imageCaption: 'RoboSkin editorial illustration, not an Audi or BMW production cell.',
+    evidenceStatus: 'Analysis of a company announcement, a simulation leaderboard and author-reported real-robot trials. RoboSkin did not observe the Audi deployment or reproduce the experiments.',
+    sourceTitle: 'Black Forest Labs: Acquisition of mimic robotics, December 10, 2026',
+    sourceUrl: 'https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics',
+    sources: [
+      { title: 'NVIDIA RoboLab-120: policy leaderboard and observation inputs', url: 'https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html' },
+      { title: 'Video-Action Models for Data-Efficient Industrial Manipulation, arXiv v2', url: 'https://arxiv.org/html/2611.15974v2#S5' },
+      { title: 'Black Forest Labs Robotics: deployment and human intervention', url: 'https://bfl.ai/robotics' },
+    ],
+    technicalFocus: ['Black Forest Labs', 'mimic robotics', 'FLUX-mimic', 'video-action models', 'industrial manipulation', 'Physical AI'],
+    content: `# Black Forest Labs buys mimic Robotics: what the factory evidence shows
+
+Black Forest Labs’ acquisition of mimic robotics brings industrial robot hands, data collection and deployment into the same company as the FLUX video models. The best public evidence is more specific than the acquisition headline: **FLUX-mimic completed more trials than two baselines on four controlled factory-style tasks on one robot setup.** It tied a baseline on a second setup over two tasks. Neither result tells a plant manager how many good parts the system can produce without help during a shift.
+
+## What Black Forest Labs bought
+
+In its [December 10 announcement](https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics), Black Forest Labs said Zurich-based mimic would become a dedicated robotics division. It brings dexterous hands, wearable recording equipment and robot-learning software. The plan covers both complete systems for manufacturers and models for robotics builders. That is a business commitment to delivering more than model weights; it is not a published performance guarantee.
+
+One useful detail in the [mimic and BMW Group research](https://arxiv.org/html/2611.15974v2#S3) is that the teams collected two different kinds of data. Teleoperation records the robot’s actions. Camera-only wearable recordings provide videos of people doing the work, without robot action labels, for pretraining. The two streams play different roles. Seeing how a cable bends around a panel can help a model learn what to expect, but that video alone does not tell it which command to send to a gripper.
+
+## Three claims, three different tests
+
+| Evidence | What it measured | What it does not establish |
+| --- | --- | --- |
+| [NVIDIA RoboLab-120](https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html), FLUX-mimic-x | 1,638 successes in 3,000 simulated episodes, or 54.6%, over 120 tasks with 25 runs per task. | Physical throughput, unattended production or a benefit from touch. |
+| [Real-robot preprint, Table I](https://arxiv.org/html/2611.15974v2#S5.SS3), FLUX-mimic without the x | 82.8% average full-task success across four Franka tasks, versus 52.6% for a task-specific flow-matching baseline and 27.6% for fine-tuned π0.5. | A pooled factory yield or an isolated comparison of hands or sensors. |
+| [Reported Audi use](https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics) | Black Forest Labs says robots running FLUX-mimic have been tested and deployed at Audi. | How often people intervened, what the system accepted or rejected, or how it performed across full shifts. |
+
+The public RoboLab all-policy table placed FLUX-mimic-x fifth when checked. Black Forest Labs calls it first among real-time models, a narrower claim than first overall. The benchmark row lists RGB and proprioception, with 135 ms inference and 0 ms replan delay. Neither timing measures how long a factory operation takes or how quickly a physical controller responds after a part slips. The separately listed FLUX 3 Action is not the same benchmark entry or a substitute for checking which model, weights and license a team can actually use.
+
+## What the real-robot results tell us
+
+The [preprint’s evaluation protocol](https://arxiv.org/html/2611.15974v2#S5.SS2) allowed 20 rollouts per method for each of three tasks and 18 for wire-harness routing. A robot stuck at one stage for 30 seconds failed the trial. On the bimanual Franka setup with dexterous hands, fixture insertion was 85% for FLUX-mimic and 35% for the flow-matching baseline. For wire routing, the gap was smaller: 11 of 18 completed runs versus 10 of 18. Both gaps are real observations in that experiment; their size differs enough that a buyer should ask which operation resembles their own.
+
+On the bimanual Trossen setup with grippers, separately trained FLUX-mimic and π0.5 policies both averaged 60% over two tasks. Each won a different task. That makes the Franka average useful for picking what to test next, not for assuming the same ranking on a different end effector.
+
+In a [training comparison on foam-part kitting](https://arxiv.org/html/2611.15974v2#S5.SS5), two variants started from the same pretrained video backbone. The model trained with an auxiliary video-prediction objective finished 20 of 20 rollouts; the variant without that objective finished 13 of 20. This is evidence for adding visual prediction to training on that task. The authors say a full future video is not required at inference. The comparison also did not switch tactile sensing on and off. If touch is the proposed fix, the [TouchCompass analysis](/news/touchcompass-tactile-feedback-world-action-model) explains how to ask whether live contact changes the current command or the next plan.
+
+## What to ask for in a factory pilot
+
+Black Forest Labs’ [robotics page](https://bfl.ai/robotics) describes human intervention as part of keeping work moving through exceptions. That can be a useful deployment design. It also makes it important to separate accepted parts from the labor used to obtain them. Ask the vendor and the production team to agree on the pass criterion and trial boundaries before starting, then have quality staff judge the output independently of the robot’s own success flag.
+
+| Record per presented part | What it prevents |
+| --- | --- |
+| Part revision, lot, fixture and starting condition; include no-starts, stops and rejects. | Easy lots or clean restarts quietly replacing the intended trial mix. |
+| Independent first-attempt pass or fail, before automatic retries or operator help. | Recovery being counted as first-pass autonomy. |
+| Retry count, assist type, operator minutes, eventual acceptance and visible damage. | A high eventual completion rate obscuring rework or human labor. |
+| Total elapsed time, with startup, stops and rework reported under a fixed rule. | A fast motion in a video being mistaken for an accepted part’s cycle time. |
+
+Report **unassisted first-pass yield** as accepted on the first attempt without operator help divided by all parts presented under the stated protocol. Report eventual accepted yield and elapsed time per accepted part separately. Include at least one part lot or variation the team did not use to tune the system, and identify any variation the cell cannot accept. A slow cell that recovers reliably and a fast cell that requires frequent human resets pose different production decisions.
+
+See the [Physical AI evidence ladder](/physical-ai) for how to distinguish simulation, physical trials and deployment, and the [robot VLA evidence guide](/robot-vla-models) for more examples of why a policy comparison depends on the task and embodiment.
+
+*RoboSkin reviewed the public announcement, leaderboard and preprint. We did not observe an Audi shift, run either FLUX-mimic model or independently verify production yield.*
+`,
+  },
+  {
     id: 'touchcompass-tactile-feedback-world-action-model',
     title: 'TouchCompass: how live touch changes a robot’s next move',
     seoTitle: 'TouchCompass: Live Tactile Feedback for Robots',
