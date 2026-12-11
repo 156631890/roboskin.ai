@@ -245,6 +245,9 @@ export default function PhysicalAiPage() {
             <p className="mt-4 text-base leading-relaxed text-soft">
               <Link href="/news/touchcompass-tactile-feedback-world-action-model" className="font-semibold text-[#ffd5c5] underline underline-offset-4">How TouchCompass uses live tactile feedback</Link> shows why a physical task score, a hardware setup and a feedback-loop timing measurement answer different questions.
             </p>
+            <p className="mt-4 text-base leading-relaxed text-soft">
+              <Link href="/news/black-forest-labs-mimic-robotics-factory-evidence" className="font-semibold text-[#ffd5c5] underline underline-offset-4">What the Black Forest Labs and mimic factory evidence shows</Link> separates a simulation score from real-robot trials and the production metrics a buyer still needs.
+            </p>
             <ul className="mt-6 grid gap-3">{evidenceLadder.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm font-semibold text-[#ffd5c5] underline underline-offset-4">{link.label}</Link></li>)}</ul>
           </div>
         </section>
