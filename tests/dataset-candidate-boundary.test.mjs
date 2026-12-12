@@ -67,8 +67,12 @@ test('public manifest access does not grant the code license to dataset files', 
   const bench = records.tactileDatasetEntries.find(entry => entry.id === 'bench2dex');
   const graph = seo.buildTactileDatasetsJsonLd([bench]);
   const node = graph['@graph'].find(item => item['@type'] === 'Dataset');
-  assert.equal(evidence.getDatasetEvidence(bench).access, 'public-files');
-  assert.equal(evidence.getDatasetEvidence(bench).licenseStatus, 'unknown');
+  const benchEvidence = evidence.getDatasetEvidence(bench);
+  assert.equal(benchEvidence.access, 'public-files');
+  assert.equal(benchEvidence.licenseStatus, 'documented');
+  assert.match(benchEvidence.dataLicense, /Apache-2.0 in the pinned Hugging Face dataset card metadata/);
+  assert.match(benchEvidence.dataLicense, /File-level rights, simulation assets and checkpoints require separate verification/);
+  assert.match(bench.codeLicense, /^MIT at repository revision/);
   assert.equal(node.license, undefined);
   assert.deepEqual(node.creator.map(person => person.name), bench.authors);
   assert.ok(node.creator.every(person => person['@type'] === 'Person' && !person.name.includes('RoboSkin')));

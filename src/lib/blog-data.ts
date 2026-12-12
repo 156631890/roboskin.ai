@@ -1017,11 +1017,11 @@ On September 18, the official code repository and Hugging Face listings for demo
 | Resource | Verified access | License and execution boundary |
 | --- | --- | --- |
 | [GitHub code](https://github.com/Bench2Dex/Bench2Dex/tree/f96a8b2b4eb475483af66e9e03916b35bc43f1be) | Public repository, pinned revision reviewed | Repository MIT license; bundled dependencies and assets need their own review |
-| [Demonstration files](https://huggingface.co/datasets/Bench2Dex/teleopdata) | Public, ungated HDF5 file listing | No top-level dataset card or explicit dataset license found in the reviewed listing |
+| [Demonstration files](https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/513a4600d09216596e7cfd885f6b05a27d204107) | Public, ungated listing at 513a460. December 1 check found 5,901 HDF5 paths among 5,907 files. | The [pinned dataset card](https://huggingface.co/datasets/Bench2Dex/teleopdata/blob/513a4600d09216596e7cfd885f6b05a27d204107/README.md) labels the dataset Apache-2.0. The card uses a default template. The listing has no separate LICENSE or NOTICE. File-level rights remain unverified. |
 | [Simulation assets](https://huggingface.co/datasets/Bench2Dex/Assets) | Public, ungated listing | No collection-wide license confirmed; upstream asset terms may differ |
 | [Policy checkpoints](https://huggingface.co/Bench2Dex/policy_ckpt) | Public, ungated listing | Weight licensing and base-model terms require separate confirmation |
 
-The reviewed README specifies Python 3.11, Isaac Sim 5.1.0, Isaac Lab v2.3.2, PyTorch 2.7.0, and CUDA 12.8 wheels. These are the project’s stated versions, not an installation combination independently tested by RoboSkin. Consult the [official documentation](https://bench2dex.github.io/doc/) and preserve a working revision; compatibility with later Isaac Lab releases is not established here.
+The reviewed code README specifies Python 3.11, Isaac Sim 5.1.0, Isaac Lab v2.3.2, PyTorch 2.7.0, and CUDA 12.8 wheels. These are the project’s stated versions, not an installation combination independently tested by RoboSkin. Consult the [official documentation](https://bench2dex.github.io/doc/) and preserve a working revision; compatibility with later Isaac Lab releases is not established here.
 
 The roughly 1,300 demonstrations are the paper’s reported collection size. We have not independently recounted or checked every hosted episode. Public download access and permission to reuse data are separate questions; the repository’s MIT license should not automatically be assigned to the dataset, assets, or model weights.
 
@@ -1046,7 +1046,7 @@ Use the [benchmark directory](/benchmarks) to compare evaluation questions and t
     image: '/generated/authority/tactile-ai-loop.webp',
     sourceTitle: 'Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands',
     sourceUrl: 'https://arxiv.org/abs/2609.15726',
-    citationUrls: ['https://arxiv.org/abs/2609.15726', 'https://arxiv.org/html/2609.15726v1', 'https://bench2dex.github.io/', 'https://github.com/Bench2Dex/Bench2Dex/tree/f96a8b2b4eb475483af66e9e03916b35bc43f1be', 'https://huggingface.co/datasets/Bench2Dex/teleopdata'],
+    citationUrls: ['https://arxiv.org/abs/2609.15726', 'https://arxiv.org/html/2609.15726v1', 'https://bench2dex.github.io/', 'https://github.com/Bench2Dex/Bench2Dex/tree/f96a8b2b4eb475483af66e9e03916b35bc43f1be', 'https://huggingface.co/datasets/Bench2Dex/teleopdata/blob/513a4600d09216596e7cfd885f6b05a27d204107/README.md', 'https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/513a4600d09216596e7cfd885f6b05a27d204107'],
     technicalFocus: ['tactile simulation', 'bimanual manipulation', 'robot dataset validation', 'benchmark protocols'],
   },
   {
