@@ -89,6 +89,7 @@ export default async function ResearchArticlePage({ params }: ResearchArticlePag
     notFound();
   }
 
+  const annualReview = post.id === 'state-of-robot-touch-2026';
   const relatedPosts = getRelatedArticles(post, blogPosts);
   const topicLinks = getResearchTopicLinks(post);
   const relatedDatasets = tactileDatasetEntries.filter((entry) => entry.researchUrl === `/research/${post.id}` || entry.paperUrl === post.sourceUrl);
@@ -146,13 +147,13 @@ export default async function ResearchArticlePage({ params }: ResearchArticlePag
             <div className="research-cover-image">
             <FramedImage
               src={post.image}
-              alt={`Illustration for ${post.title}`}
+              alt={annualReview ? 'Eight of 27 catalog records have both a public file list and documented data terms.' : `Illustration for ${post.title}`}
               priority
               sizes="(min-width: 1280px) 1120px, 100vw"
               className="object-cover"
             />
             </div>
-            <figcaption>RoboSkin.ai explanatory illustration; not a photograph or measurement from the cited experiment.</figcaption>
+            <figcaption>{annualReview ? 'One mark per directory record. Eight met both documentation criteria on December 12, 2026.' : 'RoboSkin.ai explanatory illustration; not a photograph or measurement from the cited experiment.'}</figcaption>
           </figure>
 
           <ResearchNextSteps articleId={post.id} />
