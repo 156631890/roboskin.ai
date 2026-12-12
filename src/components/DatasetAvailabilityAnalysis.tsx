@@ -38,6 +38,7 @@ export default function DatasetAvailabilityAnalysis({ entries }: { entries: Robo
         </div>
       </section>
       <div className="mt-5 flex flex-wrap gap-5 text-sm underline">
+        <Link href="/research/state-of-robot-touch-2026">State of Robot Touch 2026 · annual data review</Link>
         <a href="/datasets.json">Download audit records and counts (JSON)</a>
         <a href={`/releases/datasets/${datasetAudit.version}.json`}>Preserved audit snapshot</a>
         <Link href="/research-index">Compare the research methods</Link>

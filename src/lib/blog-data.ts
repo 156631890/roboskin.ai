@@ -25,6 +25,102 @@ export type BlogSummary = Pick<
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "state-of-robot-touch-2026",
+    title: "State of Robot Touch 2026: An Audit of 27 Tactile Dataset Records",
+    seoTitle: "State of Robot Touch 2026: 27 Tactile Datasets",
+    seoDescription: "Compare 27 tactile dataset records by public files, data terms and evaluation splits. Get the 2026 report, evidence table and Python reproduction package.",
+    excerpt: "How far can a robotics team get with public evidence? We compare file listings, license records and evaluation splits, then test how counting rules change the shortlist.",
+    category: "Annual data review",
+    sourceTitle: "RoboSkin tactile dataset archive, December 12 edition",
+    sourceUrl: "https://roboskin.ai/releases/datasets/v2026.12.12.json",
+    citationUrls: ["https://roboskin.ai/releases/datasets/v2026.12.12.json", "https://roboskin.ai/releases/datasets/v2026.11.08.json", "https://huggingface.co/datasets/Bench2Dex/teleopdata", "https://huggingface.co/datasets/zhouzhoujy/EgoTouch/tree/main", "https://huggingface.co/datasets/zekaiwang/trex_dataset", "https://huggingface.co/datasets/byml/UniVTAC", "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale"],
+    technicalFocus: ["tactile datasets", "robot learning", "evaluation splits", "data access"],
+    author: "RoboSkin.ai Editorial Team",
+    date: "2026-12-12",
+    updated: "2026-12-12",
+    readTime: "7 min read",
+    image: "/generated/research-robot-touch-2026.png",
+    content: `# State of Robot Touch 2026: An Audit of 27 Tactile Dataset Records
+
+**Eight of 27 tactile dataset records had both a public file listing and documented data terms.** A team planning to train on those examples has one more question. Can it show which examples will be held out? Of the eight, only Bench2Dex described an evaluation protocol in the catalog. None of the eight had a listed split file in this edition.
+
+[Read the six-page report (PDF)](/releases/robot-touch-2026/report.pdf) or [download the 27 evidence rows (CSV)](/releases/robot-touch-2026/records.csv). The [reproduction package (ZIP)](/releases/robot-touch-2026/data.zip) includes two catalog snapshots, the file-check tables, a Python script and checksums. No account is needed.
+
+## What the 2026 review counts
+
+RoboSkin.ai reviewed the [December 12, 2026 archive](/releases/datasets/v2026.12.12.json) of the [tactile dataset directory](/datasets). The unit is one catalog record. We counted human, simulated and robotic collections with different purposes. The 27 records span 2022 through 2026 and include 17 tagged 2026. We excluded discovery candidates and collection hubs. This is a selected research sample, so its percentages cannot describe the entire market.
+
+| Access evidence | Data terms recorded | Terms unresolved | Total |
+| --- | --- | --- | --- |
+| Public file list | 8 | 2 | 10 |
+| Download link, files unverified | 3 | 5 | 8 |
+| Registration or approval required | 3 | 0 | 3 |
+| Announced release | 0 | 3 | 3 |
+| Unknown | 0 | 3 | 3 |
+| All records | 14 | 13 | 27 |
+
+For this review, a public listing means we could inspect file names in a release. It leaves payload integrity, coverage, action semantics and sensor timing open. A recorded license means the review found dataset-specific terms. Those terms may restrict the use a team has in mind. For example, the [TouchScale card](https://huggingface.co/datasets/2077AIDataFoundation/TouchScale) gives license information while access remains gated in the reviewed record.
+
+The reverse also happens. [EgoTouch](https://huggingface.co/datasets/zhouzhoujy/EgoTouch/tree/main) lists a split file. Our review has yet to confirm the data terms or validate the contents of that file. A team can inspect this example while it asks the provider which terms apply to the recordings.
+
+## Which eight records meet both criteria?
+
+| Record | What a first experiment should resolve |
+| --- | --- |
+| [Bench2Dex](/datasets#dataset-bench2dex) | Group byte-identical episodes before testing a new partition. |
+| [DexSuite Lift](/datasets#dataset-dexsuite-lift-scripted) | Check the meaning of the nine action values and the terminal observation convention. |
+| [FreeTacMan](/datasets#dataset-freetacman) | Identify the human or tool frame that produced each target. |
+| [SoftVTBench](/datasets#dataset-softvtbench) | State how synthetic contacts transfer to the intended sensor. |
+| [T-Rex](/datasets#dataset-t-rex) | Join episode intervals before interpreting deformation video. |
+| [TacClaw-Infinity](/datasets#dataset-tacclaw-infinity) | Check restrictions on the specific data subset. |
+| [UniVTAC pretraining](/datasets#dataset-univtac-encoder-pretraining-corpus) | Identify pretraining examples that could overlap an evaluation. |
+| [UniVTAC benchmark](/datasets#dataset-univtac-benchmark-dataset) | Keep evaluation items separate from tuning and pretraining. |
+
+The two [UniVTAC entries](https://huggingface.co/datasets/byml/UniVTAC) describe different uses of one repository. Dropping the pretraining record as a sensitivity check changes the result from **8/27 (29.6%) to 7/26 (26.9%)**. Restricting the analysis to the 2026-tagged records gives 7/17 (41.2%). Those changes show how a counting rule affects the headline. They cannot establish a year-on-year improvement.
+
+## Why a split file and a split protocol differ
+
+A file listing can point to a specific partition. A protocol tells you how a team intends to evaluate something. For the full 27 records, one listed a split file, three described a protocol and 23 had unknown split status. The protocol group includes Bench2Dex, RCT and ROMI-2K. An unknown status means we could not verify the split in the recorded evidence. Providers may have released more information since the review.
+
+Three cases from the [file-level study](/releases/datasets/v2026.12.12/file-checks.pdf) illustrate why a team should inspect the underlying records before deciding on a baseline.
+
+### Bench2Dex and file identity
+
+The [Bench2Dex release](https://huggingface.co/datasets/Bench2Dex/teleopdata) had 5,900 episode paths with 4,400 distinct file hashes in the reviewed inventory. We recomputed the fraction of test paths sharing a hash with training data for each of 100 hypothetical 80/20 splits. Assigning individual paths produced a median overlap of **39.70%** across seeds, ranging from 36.57% to 42.86%. Keeping equal hashes together produced zero exact matches in every simulated split.
+
+These [split simulations](/releases/datasets/v2026.12.12/splits.csv) test two partition rules. They do not establish leakage in the authors’ experiments. Even after grouping exact matches, a team claiming transfer to a new object should check object identity across partitions.
+
+### T-Rex and episode boundaries
+
+In one [T-Rex](https://huggingface.co/datasets/zekaiwang/trex_dataset) right-pinky deformation video, the decoded luma plane was zero in 60,249 of 78,958 frames (76.3%). Using the [63 indexed episode ranges](/releases/datasets/v2026.12.12/trex-episodes.csv), we found 35 episodes with zero luma throughout, 18 mixed episodes and 10 with no all-zero frames. The frame-level and episode-level fractions answer different questions.
+
+A team should inspect encoding conventions and independent contact evidence before labeling a zero-valued frame. Nothing in this one stream establishes contact loss, sensor health or synchronization with other fingers.
+
+### ROMA Bench and task identity
+
+In the [reviewed ROMA task release](/datasets#romi-2k-active-perception), 2,100 questions shared 1,587 distinct ID values. Keying each question by level and ID preserved 2,100 unique pairs. A dictionary keyed only by ID would silently collapse distinct questions. Checking the number of distinct keys before joining labels is a cheap way to catch that mistake.
+
+## What changed since November?
+
+We matched the same 27 record IDs to the [November 8 archive](/releases/datasets/v2026.11.08.json). Seven records met both criteria then. Bench2Dex gained a documented license label in the review, bringing the count to eight. TVL moved from an unverified link to a public listing while the data terms remained unresolved. No split category changed. These are changes in our evidence, and need not reflect changes to the underlying releases.
+
+The recorded access checks range from August 16 through December 12. Sixteen predate October. Recheck the current host before making a download or reuse decision. The [live directory](/datasets#availability-analysis) can change independently of this fixed edition.
+
+## A first pilot for a slipping grasp
+
+Suppose a gripper lifts a part cleanly and then sometimes loses it. Ask for one successful lift and one slip with the same object and gripper. Keep the original clocks, calibration, action units, validity flags and a separate observation of relative motion. Use the pair to test the loader and labeling assumptions. Two trials cannot measure the advantage of touch.
+
+Next, define the object or session holdout before training. Compare vision alone with vision plus touch on the same eligible trials. Keep execution limits and recovery rules fixed. Count failed attempts, rejected trials and false regrasp events. The [vision and touch decision guide](/guides/when-touch-is-worth-adding-to-vision) explains when this comparison is worth running. The [LeRobot validation guide](/guides/lerobot-dataset-format) covers episode and numeric checks.
+
+## Reproduce and cite the review
+
+Run **python3 recompute.py** from the extracted [data package](/releases/robot-touch-2026/data.zip). It reads the two preserved JSON snapshots and the split and episode tables, checks denominators and regenerates the record export. For the earlier file-level procedures, use the [original replication materials](/releases/datasets/v2026.12.12/replication.zip). This review adds a cross-tabulation and reanalysis of those observations. We did not train a policy or run a new robot trial.
+
+For citation, use RoboSkin.ai Editorial Team (2026). State of Robot Touch 2026. An audit of 27 tactile dataset records. December 12 edition, v2026.12.12. Cite each provider separately for the underlying measurements.
+
+If you have a dataset shortlist and one specific decision to make, [read a free sample brief](/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf) or [discuss a Research Sprint](/research-services#inquiry). Include your task, hardware and the evidence you still need.`,
+  },
+  {
     id: "noitom-itw-ego-plus-optional-touch-data-2026",
     openingSectionHeading: "What Noitom ITW-Ego Plus includes and what is optional",
     title: "Noitom ITW-Ego Plus Explained: Optional Touch and Data Acceptance",
