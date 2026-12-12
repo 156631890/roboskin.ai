@@ -87,7 +87,10 @@ export default function TactileSensorExplorer({ entries, organizationLinks = {},
               </dl>
             </article>)}
           </div>
-          <a href="/resources/tactile-sensor-evaluation-template.csv" download className="btn-secondary mt-6 inline-flex">Download task evaluation template</a>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-white/10 pt-5">
+            <a href="/resources/tactile-sensor-evaluation-template.csv" download className="btn-secondary inline-flex">Download task evaluation template</a>
+            <a href="/reports/tactile-ai-robot-skin-landscape-2026#evaluation-checklist" data-resource-entry="sensor-checklist" className="max-w-md text-sm font-semibold text-accent underline underline-offset-4">Before choosing a sensor, check 12 questions on task fit, timing and calibration</a>
+          </div>
         </section>
 
         <div className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">

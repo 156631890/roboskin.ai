@@ -68,13 +68,25 @@ export default function VlaQuickStart({ entries }: { entries: RobotAiModelEntry[
         <section id="first-vla-project" aria-labelledby="first-vla-project-title" className="mt-10 scroll-mt-28">
           <h3 id="first-vla-project-title" className="text-2xl font-semibold text-white">Which VLA robotics project can I start without a robot?</h3>
           <p className="mt-3 max-w-4xl leading-relaxed text-soft">
-            Start with one task in OpenVLA’s LIBERO simulation evaluation. For example, pair LIBERO-Spatial with the
-            OpenVLA checkpoint fine-tuned for Spatial and use the center crop specified by the authors.
-            Record the task, checkpoint, seed, number of trials and successes. A single rollout can confirm that the
-            setup runs. Estimating a success rate takes repeated trials.
+            Start with OpenVLA in LIBERO-Spatial. Follow the authors’{' '}
+            <a href="https://github.com/openvla/openvla/tree/c8f03f48af692657d3060c19588038c7220e9af9#libero-simulation-benchmark-evaluations" className="text-accent underline">environment and LIBERO setup</a>,
+            then run this shorter check from the repository root. It uses the Spatial checkpoint and the required center crop.
+          </p>
+          <pre className="mt-4 max-w-full overflow-x-auto rounded-md border border-white/10 bg-black/30 p-4 text-sm leading-relaxed text-[#d8dce4]" tabIndex={0} aria-label="OpenVLA simulation check"><code>{`python experiments/robot/libero/run_libero_eval.py \\
+  --model_family openvla \\
+  --pretrained_checkpoint openvla/openvla-7b-finetuned-libero-spatial \\
+  --task_suite_name libero_spatial \\
+  --center_crop True \\
+  --num_trials_per_task 1`}</code></pre>
+          <p className="mt-3 max-w-4xl leading-relaxed text-soft">
+            The <a href="https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/experiments/robot/libero/run_libero_eval.py" className="text-accent underline">evaluation script</a>{' '}
+            loops over every task in the suite. This command reduces its default of 50 trials to one per task.
+            Check that the simulator completes each rollout and writes a log. For a performance estimate, repeat trials and
+            record the task, checkpoint, seed, trial count and successes. This simulation cannot establish tactile feedback
+            or physical robot performance. RoboSkin checked the source and did not run the model.
           </p>
           <p className="mt-3 text-sm text-soft">
-            <a href="https://github.com/openvla/openvla#libero-simulation-benchmark-evaluations" className="text-accent underline">OpenVLA evaluation instructions and suite-specific checkpoints</a>
+            <Link href="/vla/models#openvla" className="text-accent underline">Check OpenVLA inputs, artifacts and benchmark conditions</Link>
           </p>
           <h4 className="mt-6 text-xl font-semibold text-white">How would I test whether touch changes the action?</h4>
           <p className="mt-3 max-w-4xl leading-relaxed text-soft">
@@ -86,6 +98,7 @@ export default function VlaQuickStart({ entries }: { entries: RobotAiModelEntry[
           </p>
           <p className="mt-3 text-sm text-soft">
             <a href="https://github.com/jxbi1010/VLA-Touch" className="text-accent underline">VLA-Touch architecture and released controller resources</a>
+            {' · '}<Link href="/robot-world-models#wiping-evidence" className="text-accent underline">Compare two real-robot wiping protocols</Link>
           </p>
         </section>
 

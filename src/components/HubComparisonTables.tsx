@@ -42,9 +42,14 @@ const unavailableWeights = new Set(['gemini-robotics-2', 'rt-2']);
 
 export function VlaComparisonTable() {
   const models = robotAiModelEntries.filter(entry => entry.category === 'VLA');
+  const catalogVlas = vlaCatalog.filter(entry => entry.role === 'VLA').length;
   return <section id="vla-comparison" className="container-shell pb-12" aria-labelledby="vla-comparison-heading">
     <h2 id="vla-comparison-heading" className="text-2xl font-semibold">VLA robotics model comparison</h2>
-    <p className="mt-3 text-soft">{models.length} models. Y means a documented input or released model checkpoint; N means the reviewed release explicitly lacks it. Not disclosed preserves unresolved evidence. Partial controller checkpoints do not establish a released full VLA policy. Open weights do not imply unrestricted licensing.</p>
+    <p className="mt-3 text-soft">
+      This table covers {models.length} selected VLAs. The <Link href="/vla/models" className="text-accent underline">sortable catalog</Link> covers {vlaCatalog.length} records across {catalogVlas} VLAs and {vlaCatalog.length - catalogVlas} related architectures.
+      {' '}<a href="#vla-start" className="text-accent underline">Explore VLA models and code</a>.
+    </p>
+    <p className="mt-3 text-soft">Y means a documented input or released model checkpoint. N means the reviewed release explicitly lacks it. Not disclosed preserves unresolved evidence. Partial controller checkpoints do not establish a released full VLA policy. Open weights do not imply unrestricted licensing.</p>
     <Table headers={['Model', 'Params', 'Training data', 'Tactile input (Y/N)', 'Open weights (Y/N)', 'Source']} label="Eleven VLA models, training data and artifact availability">
       {models.map(entry => {
         const catalog = vlaCatalog.find(row => row.id === (catalogAliases[entry.id] ?? entry.id));
@@ -100,6 +105,15 @@ export function DatasetIndexes({ updated }: { updated: string }) {
     <section id="datasets-by-license" className="mt-9" aria-labelledby="datasets-by-license-heading">
       <h2 id="datasets-by-license-heading" className="text-2xl font-semibold">Tactile dataset index by license</h2><p className="mt-3 text-soft">{summary}</p>
       <p className="mt-3 text-soft">Data, code and weights can have different terms. A repository license does not automatically cover a dataset. Unverified terms remain unresolved.</p>
+      <aside className="mt-5 rounded-xl border border-white/10 p-5 text-sm leading-relaxed text-soft" aria-labelledby="simulation-reuse">
+        <h3 id="simulation-reuse" className="text-lg font-semibold text-white">Can I use Bench2Dex to test a physical fingertip sensor?</h3>
+        <p className="mt-2">Its maps describe simulated contact geometry. Use the demonstrations to inspect a bimanual task or an observation pipeline. To measure drift, shear error or slip timing, collect readings from the mounted sensor against a reference.</p>
+        <p className="mt-2">For a reuse review, record the <a className="underline" href="https://huggingface.co/datasets/Bench2Dex/teleopdata/blob/513a4600d09216596e7cfd885f6b05a27d204107/README.md">Apache-2.0 dataset card at 513a460</a> separately from the <a className="underline" href="https://github.com/Bench2Dex/Bench2Dex/blob/f96a8b2b4eb475483af66e9e03916b35bc43f1be/LICENSE">MIT code license</a>. Check individual files, third-party assets and model weights before redistribution.</p>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-accent underline underline-offset-4">
+          <Link href="/research/bench2dex-visuo-tactile-bimanual-benchmark-2026">Check the simulation protocol</Link>
+          <Link href="/guides/tactile-sensor-calibration">Plan a physical calibration</Link>
+        </div>
+      </aside>
       <Table headers={['Dataset', 'Dataset license and limits', 'Download / access source', 'Source reviewed']} label="Dataset reuse terms and primary access routes">
         {[...tactileDatasetEntries].sort((a,b) => a.license.localeCompare(b.license)).map(entry => <tr key={entry.id}><Cells cells={[
           <Link key="record" href={`#dataset-${entry.id}`} className="underline">{entry.name} tactile dataset</Link>, entry.license,

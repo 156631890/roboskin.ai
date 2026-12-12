@@ -85,7 +85,9 @@ const resourceLinks = new Map([
   ['/research-services', ['research-services', 'resource_open']],
   ['/reports/tactile-ai-robot-skin-landscape-2026', ['research-sample', 'resource_open']],
   ['/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf', ['research-sample-pdf', 'resource_download']],
+  ['/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf#page=7', ['evaluation-checklist-pdf', 'resource_open']],
   ['/robot-vla-models', ['vla-models', 'resource_open']],
+  ['/robot-vla-models#first-vla-project', ['first-vla-project', 'resource_open']],
   ['/vla/models', ['vla-model-comparison', 'resource_open']],
   ['/vla/timeline', ['vla-research-timeline', 'resource_open']],
   ['/robot-foundation-models', ['robot-foundation-models', 'resource_open']],
@@ -110,6 +112,10 @@ const resourceLinks = new Map([
   ['/guides/ros2-tactile-sensing', ['ros2-guide', 'resource_open']],
   ['/guides/python-tactile-data-processing', ['python-guide', 'resource_open']],
   ['/guides/lerobot-dataset-format', ['lerobot-guide', 'resource_open']],
+  ['/guides/lerobot-dataset-format#public-episode', ['lerobot-public-episode', 'resource_open']],
+  ['/guides/lerobot-dataset-format#download', ['lerobot-download-section', 'resource_open']],
+  ['/guides/lerobot-dataset-format#run', ['lerobot-run', 'resource_open']],
+  ['/guides/lerobot-dataset-format#local-check', ['lerobot-local-check', 'resource_open']],
   ['/guides/tactile-sensor-calibration', ['calibration-guide', 'resource_open']],
   ['/guides/visuo-tactile-world-models-robot-manipulation', ['world-model-comparison', 'resource_open']],
   ['/tactile-foundation-models', ['tactile-models', 'resource_open']],
@@ -130,28 +136,69 @@ const resourceLinks = new Map([
   ['/resources/tactile-icl/v2026.10.28/citation.bib', ['tactile-icl-citation', 'resource_download']],
   ['/resources/tactile-icl/v2026.10.28/claim-ledger.csv', ['tactile-icl-claims', 'resource_download']],
   ...sensorEvaluationResources,
+  // Match published artifacts, not directory prefixes or a browser's download
+  // attribute. Reading a verification report is distinct from getting the kit.
   ['/tutorials/lerobot-validation/lerobot-numeric-validation.zip', ['lerobot-numeric-validation', 'resource_download']],
   ['/tutorials/lerobot-loader/lerobot-official-loader.zip', ['lerobot-official-loader', 'resource_download']],
   ['/tutorials/lerobot-public-sample/lerobot-public-sample.zip', ['lerobot-public-sample', 'resource_download']],
+  ['/tutorials/lerobot-public-sample/README.txt', ['lerobot-public-readme', 'resource_open']],
+  ['/tutorials/lerobot-public-sample/reference-verification.json', ['lerobot-public-verification', 'resource_open']],
+  ['/tutorials/lerobot-validation/check_dataset.py', ['lerobot-validator-code', 'resource_download']],
+  ['/tutorials/lerobot-validation/README.md', ['lerobot-validation-readme', 'resource_open']],
+  ['/tutorials/lerobot-validation/example-contract.json', ['lerobot-example-contract', 'resource_open']],
+  ['/tutorials/lerobot-validation/outputs/valid-report.json', ['lerobot-valid-report', 'resource_open']],
+  ['/tutorials/lerobot-validation/outputs/invalid-report.json', ['lerobot-invalid-report', 'resource_open']],
+  ['/tutorials/lerobot-validation/verification.json', ['lerobot-validation-verification', 'resource_open']],
+  ['/tutorials/lerobot-loader/verify_loader.py', ['lerobot-loader-code', 'resource_download']],
+  ['/tutorials/lerobot-loader/outputs/verification.json', ['lerobot-loader-verification', 'resource_open']],
+  ['/tutorials/lerobot-loader/README.md', ['lerobot-loader-readme', 'resource_open']],
+  ['/tutorials/python-tactile/python-tactile-project.zip', ['python-tactile-project', 'resource_download']],
+  ['/tutorials/python-tactile/process_tactile.py', ['python-tactile-process', 'resource_download']],
+  ['/tutorials/python-tactile/generate_sample.py', ['python-tactile-generate', 'resource_download']],
+  ['/tutorials/python-tactile/test_process_tactile.py', ['python-tactile-tests', 'resource_download']],
+  ['/tutorials/python-tactile/synthetic_tactile.csv', ['python-tactile-data', 'resource_download']],
+  ['/tutorials/python-tactile/results/processed.csv', ['python-tactile-processed', 'resource_download']],
+  ['/tutorials/python-tactile/results/contact_events.csv', ['python-tactile-events', 'resource_download']],
+  ['/tutorials/python-tactile/results/frames.csv', ['python-tactile-frames', 'resource_download']],
+  ['/tutorials/python-tactile/results/heatmap.png', ['python-tactile-heatmap', 'resource_download']],
+  ['/tutorials/python-tactile/results/timeline.png', ['python-tactile-timeline', 'resource_download']],
+  ['/tutorials/python-tactile/results/summary.json', ['python-tactile-summary', 'resource_open']],
+  ['/tutorials/python-tactile/README.md', ['python-tactile-readme', 'resource_open']],
+  ['/tutorials/python-tactile/verification-2026-11-03.json', ['python-tactile-verification', 'resource_open']],
+  ['/tutorials/ros2-tactile/verification-2026-11-03.json', ['ros2-tactile-verification', 'resource_open']],
+  ['/tutorials/tactile-calibration/calibration-record-template.csv', ['calibration-record-template', 'resource_download']],
+  ['/tutorials/tactile-calibration/validation-plan.csv', ['calibration-validation-plan', 'resource_download']],
+  ['/tutorials/tactile-calibration/README.md', ['calibration-readme', 'resource_open']],
+  ['/tutorials/tactile-selection/selection-worksheet.csv', ['tactile-selection-worksheet', 'resource_download']],
+  ['/tutorials/tactile-selection/acceptance-record.csv', ['tactile-acceptance-record', 'resource_download']],
+  ['/tutorials/tactile-selection/acceptance-record.md', ['tactile-acceptance-instructions', 'resource_open']],
 ]);
 
+const resourceEntries = new Set(['sensor-checklist', 'vla-start', 'lerobot-start']);
+
+export function publicResourceIntent(from, to, entry) {
+  if (to.origin !== from.origin) return null;
+  if (from.pathname === to.pathname && from.hash === to.hash) return null;
+  const fragment = to.hash ? resourceLinks.get(to.pathname + to.hash) : undefined;
+  // Ordinary table of contents links do not count as another resource open.
+  if (from.pathname === to.pathname && !fragment) return null;
+  const resource = fragment || resourceLinks.get(to.pathname);
+  if (!resource) return null;
+  return {
+    name: resource[1],
+    parameters: {
+      resource_id: resource[0], from_path: from.pathname, target_path: to.pathname,
+      ...(resourceEntries.has(entry) ? { resource_entry: entry } : {}),
+    },
+  };
+}
+
 // Return only public route IDs and paths; never anchor text, form fields or queries.
-export function analyticsResourceEvent(location, href) {
+export function analyticsResourceEvent(location, href, entry) {
   try {
     const from = new URL(location);
-    const to = new URL(href, from);
-    if (from.origin !== 'https://roboskin.ai' || to.origin !== from.origin) return null;
-    if (from.pathname === to.pathname && from.hash === to.hash) return null;
-    const fragmentResource = to.hash ? resourceLinks.get(to.pathname + to.hash) : undefined;
-    // A table of contents jump is not another resource open. Explicit resources
-    // such as the experiment worksheet can still be opened within their page.
-    if (from.pathname === to.pathname && !fragmentResource) return null;
-    const resource = fragmentResource || resourceLinks.get(to.pathname);
-    if (!resource) return null;
-    return {
-      name: resource[1],
-      parameters: { resource_id: resource[0], from_path: from.pathname, target_path: to.pathname },
-    };
+    if (from.origin !== 'https://roboskin.ai') return null;
+    return publicResourceIntent(from, new URL(href, from), entry);
   } catch {
     return null;
   }

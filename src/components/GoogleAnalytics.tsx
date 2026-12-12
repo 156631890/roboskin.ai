@@ -94,7 +94,7 @@ export default function GoogleAnalytics() {
     function trackResource(event: MouseEvent) {
       const anchor = (event.target as Element | null)?.closest?.('a');
       if (!anchor) return;
-      const resource = analyticsResourceEvent(window.location.href, anchor.href);
+      const resource = analyticsResourceEvent(window.location.href, anchor.href, anchor.dataset?.resourceEntry);
       if (resource) window.gtag?.('event', resource.name, resource.parameters);
     }
     document.addEventListener('click', trackResource);

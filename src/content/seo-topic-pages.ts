@@ -906,6 +906,7 @@ export const seoTopicPages: SeoTopicPage[] = [
         ],
         links: [
           { label: 'Download the blank tactile experiment worksheet (CSV)', href: '/resources/tactile-experiment-worksheet.csv', download: true },
+          { label: 'Plan a matched test of endpoint, peak-change and full-sequence touch inputs', href: `${tactileIclComparisonPage.path}#matched-reproduction-plan` },
           { label: 'Practice data-quality checks with the synthetic Python exercise', href: '/guides/python-tactile-data-processing' },
           { label: 'Compare reported experiments with their conditions attached', href: '/benchmarks#experiment-evidence' },
         ],
@@ -6205,8 +6206,8 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: 'Vision-language-action guide',
     intent: 'Definition and comparison guide for robot VLA models, vision-language-action policies, action interfaces, embodied reasoning boundaries, and tactile VLA systems.',
     published: '2026-08-20',
-    updated: "2026-12-02",
-    revisionNote: "December 2, 2026. Added a first simulation project using the authors’ OpenVLA setup and a proposed comparison for separating planning and control feedback. Individual model records retain their own review dates.",
+    updated: "2026-12-12",
+    revisionNote: "December 12, 2026. Added a source-checked OpenVLA simulation command for one rollout per task. No model or robot run was performed. Individual model records retain their review dates.",
     priority: 0.95,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -6445,6 +6446,11 @@ export const seoTopicPages: SeoTopicPage[] = [
           'Most VLA descriptions start with images and instructions. Contact-rich tasks create a second timescale: visual planning may operate relatively slowly while slip, force, or local deformation can require faster feedback. A tactile pathway can enter the main policy, a specialized contact controller, a predicted future, or a high-frequency correction layer.',
           'The reviewed tactile systems now expose six materially different integration paths. T-Rex adds multi-rate tactile refinement; ReTouch recursively refreshes predicted touch and the remaining action suffix; τ uses future visual change to supervise tactile representations during training; UniTacVLA combines semantic touch reasoning, future-touch prediction, and residual correction; ViTaR restricts touch to bounded residual modulation around a frozen VLA; and VLA-Touch separates tactile-assisted planning from action interpolation.',
           'Their source-reported results belong to different robots, datasets, trial units, scoring rules, baselines, and artifact states. The mechanism map below preserves those boundaries and deliberately publishes no cross-paper rank score.',
+        ],
+        links: [
+          { label: 'Compare tactile demonstrations, frozen models and action interfaces', href: `${tactileIclComparisonPage.path}#methods-and-interfaces` },
+          { label: 'Inspect the VLA-Touch controller and available artifacts', href: '/vla/models#vla-touch' },
+          { label: 'Compare contact prediction with live action correction in two wiping tasks', href: '/robot-world-models#wiping-evidence' },
         ],
       },
       {
@@ -8017,8 +8023,8 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: "Prediction, action and evidence",
     intent: 'Definition and evidence guide for robot world models, world models for robotics, world-action models, predictive robot models, learned dynamics, and tactile world models.',
     published: '2026-08-21',
-    updated: "2026-11-08",
-    revisionNote: "November 8, 2026: added VTAM v2 training/inference distinctions and a dated evidence record. Other model records retain their review dates; no inference or robot reproduction.",
+    updated: "2026-12-12",
+    revisionNote: "December 12, 2026. Compared TouchWorld and VLA-Touch wiping evaluations against the v2 papers. The evidence records retain their own dates. No robot experiments were reproduced.",
     priority: 0.94,
     changeFrequency: 'weekly',
     schemaType: 'DefinedTerm',
@@ -8164,6 +8170,31 @@ export const seoTopicPages: SeoTopicPage[] = [
           'Touch becomes valuable after contact begins, when cameras may be occluded and small physical changes can decide success. A tactile world model may predict a future tactile image, contact state, slip, force-related variable, or tactile subgoal conditioned on action. A visuo-tactile model predicts or fuses both visual and tactile futures.',
           'Dream-Tac, TouchWorld, ViTacWorld, FeelWorld, and HiTac-WAM are specialized 2026 preprints with different targets, horizons, sensors, robots, control roles, and baselines. They should not be compressed into a single score. The source-bounded evidence table below preserves action-conditioning class, real-robot protocol, artifact availability, and limitations for each record.',
           'TouchWorld provides a concrete evidence chain: its tactile world-model component is pretrained on EgoTouch, then fine-tuned on robot demonstrations, and evaluated under an author-defined six-task real-robot protocol. The training dataset, model, and evaluation protocol remain separate structured entities.',
+        ],
+      },
+      {
+        id: 'wiping-evidence',
+        heading: 'What does a successful wipe tell us about tactile prediction and control?',
+        body: [
+          'TouchWorld predicts a tactile goal for a selected subtask. A policy uses that goal to generate actions, then measured touch helps correct them. VLA-Touch uses tactile descriptions for planning and a controller to refine actions from the base policy. Both papers report physical wiping tasks, but the objects, hardware and success criteria differ.',
+          'A useful check is to follow the same number across tables. In VLA-Touch v2, 12/20 appears in both the manipulation test and the combined planning and manipulation test. The comparison changes between tables. Pooling those counts or comparing them directly with TouchWorld’s pot-wiping percentage would obscure what the authors measured.',
+        ],
+        table: {
+          headers: ['Question', 'Author-reported evidence', 'Limit of the claim'],
+          rows: [
+            ['Can TouchWorld predict contact?', 'Table 2 reports 52.7% contact intersection over union on held-out subgoal segments, versus 31.8% for copying the current tactile observation.', 'This measures overlap with a recorded contact target across segments. It cannot tell you how often a robot wiped a pot successfully.'],
+            ['Can the complete TouchWorld system wipe a pot?', 'Table 1 reports 70% task success in the clean setting and 57% under human perturbation with Wuji hands and a tactile glove.', 'The perturbation changes the operating condition. Neither arm removes tactile prediction to isolate its contribution.'],
+            ['Does the VLA-Touch controller use live touch?', 'Table 1 reports 12/20 completed wipes with the interpolant controller and 7/20 with its touch input removed, using a Franka Panda and GelSight Mini.', 'This comparison concerns the manipulation component on the plate-wiping task. It does not measure sponge selection.'],
+            ['Can VLA-Touch choose a sponge and wipe the plate?', 'Table 2 reports 12/20 for the full system, 5/20 without tactile planning and 5/20 without tactile control.', 'Each comparison changes a different part of the feedback path. These small trial counts do not establish performance on other surfaces or sensors.'],
+          ],
+        },
+        links: [
+          { label: 'TouchWorld v2, Table 2 — contact prediction', href: 'https://arxiv.org/html/2607.07287v2#S4.T2' },
+          { label: 'TouchWorld v2, Table 1 — physical tasks', href: 'https://arxiv.org/html/2607.07287v2#S4.T1' },
+          { label: 'VLA-Touch v2, Table 1 — controller comparison', href: 'https://arxiv.org/html/2507.17294v2#S4.T1' },
+          { label: 'VLA-Touch v2, Table 2 — interleaved planning and manipulation', href: 'https://arxiv.org/html/2507.17294v2#S4.T2' },
+          { label: 'Trace the TouchWorld subgoal, policy and sensor evidence', href: '#world-model-touchworld' },
+          { label: 'Check the VLA-Touch model record and code availability', href: '/vla/models#vla-touch' },
         ],
       },
       {

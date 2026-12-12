@@ -938,7 +938,7 @@ These are background readings, not Neuron AI papers or evidence of a NEURA partn
 | [MimicTouch](https://arxiv.org/abs/2310.16917) — first submitted October 2023; revised February 2025 | Uses human tactile demonstrations for imitation learning and online residual reinforcement learning to address the human-to-robot gap | Does adaptation change the policy, and what does it add beyond tactile observation alone? |
 | [DexTouch-WM](https://arxiv.org/abs/2609.20649) — September 2026 preprint | Studies action-conditioned tactile world models using aligned human and robot touch data | Do better predictions translate into better closed-loop robot actions? |
 
-[OpenVLA's paper](https://arxiv.org/abs/2406.09246) is useful as a disclosure reference: model, training data and adaptation procedures are concrete objects that another team can inspect. Its existence does not establish a fair performance comparison with a proprietary multisensory model; that still requires a shared protocol.
+[OpenVLA's paper](https://arxiv.org/abs/2406.09246) is useful as a disclosure reference: model, training data and adaptation procedures are concrete objects that another team can inspect. Check the [OpenVLA model record and release links](/vla/models#openvla) before selecting a baseline. A fair performance comparison with a proprietary multisensory model still requires a shared protocol.
 
 [MimicTouch](https://arxiv.org/abs/2310.16917) makes the learning distinction explicit by describing online residual reinforcement learning. That is a more specific claim than remembering observations. The relevant engineering questions include the adaptation budget, safe exploration constraints and evaluation on unseen objects.
 
@@ -5680,6 +5680,8 @@ The tests change object identity, grasp placement or internal loading. Each meth
 | Water-filled bottle, empty-container training condition | 18/20 | 11/20 | 7/20 |
 
 These results favor ZeroTouch within this protocol. They should not become a ranking of the models' complete vision-language-action capabilities: approach planning is controlled externally, and the paper's protocol does not test general instruction following.
+
+For a follow-up run, check the [OpenVLA](/vla/models#openvla) and [SmolVLA](/vla/models#smolvla) records, then note which checkpoint and action interface the comparison uses.
 
 ## Limitations, access and engineering relevance
 

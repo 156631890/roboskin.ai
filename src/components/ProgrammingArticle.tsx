@@ -9,7 +9,7 @@ import { buildSeoTopicGraph } from '@/lib/seo-topic';
 import { canonicalUrl } from '@/lib/seo';
 import './programming.css';
 
-export default function ProgrammingArticle({ page, children }: { page: ProgrammingPage; children?: ReactNode }) {
+export default function ProgrammingArticle({ page, intro, children }: { page: ProgrammingPage; intro?: ReactNode; children?: ReactNode }) {
   const breadcrumbs = [
     { href: '/', label: 'Home' },
     { href: '/resources', label: 'Resources' },
@@ -32,6 +32,7 @@ export default function ProgrammingArticle({ page, children }: { page: Programmi
           <p className="section-label">{page.kicker}</p>
           <h1>{page.h1}</h1>
           <p className="tutorial-deck">{page.description}</p>
+          {intro}
           <p className="tutorial-byline">By <Link href={site.editorial.path}>{site.editorial.name}</Link> · {page.published && <>Published <time dateTime={page.published}>{page.published}</time> · </>}Updated <time dateTime={page.updated}>{page.updated}</time></p>
           {page.revisionNote && <p className="tutorial-byline">{page.revisionNote}</p>}
           <div className="tutorial-answer">{page.quickAnswer.map(text => <p key={text}>{text}</p>)}</div>
