@@ -34,6 +34,48 @@ export type NewsSummary = Pick<
 
 export const newsPosts: NewsPost[] = [
   {
+    "id": "tact-robot-hand-adaptive-grip-force",
+    "title": "TACT: Can a robot hand tighten its grip as a cup gets heavier?",
+    "seoTitle": "TACT Robot Hand: Adaptive Grip Force on a Real Robot",
+    "seoDescription": "Sharpa and NTU’s TACT kept a cup in hand in 65 of 80 trials. Compare the baselines and see why slip, grasp preservation and response time need separate tests.",
+    "excerpt": "A touch-driven controller kept a cup in hand in 65 of 80 trials. The test tells us more about holding under changing loads than about how the fingers move or how hard they squeeze.",
+    "author": "RoboSkin.ai Editorial Team",
+    "date": "2026-12-12",
+    "updated": "2026-12-12",
+    "sourceDate": "2026-12-09",
+    "readTime": "6 min read",
+    "category": "Physical AI analysis",
+    "image": "/generated/pages/application-contexts.webp",
+    "imageAlt": "Editorial illustration of robot manipulation in physical AI applications.",
+    "imageCaption": "RoboSkin editorial illustration, not the TACT robot or cup test.",
+    "evidenceStatus": "Analysis of a December 9 preprint and its authors’ demonstrations. The real-robot endpoint, simulated contact changes and simulated latency tests are reported separately.",
+    "sourceTitle": "Li et al.: TACT preprint, version 1",
+    "sourceUrl": "https://arxiv.org/html/2612.14276v1",
+    "sources": [
+      {
+        "title": "TACT: real-robot experiments and Figure 7",
+        "url": "https://arxiv.org/html/2612.14276v1#S5.SS3"
+      },
+      {
+        "title": "TACT: simulation results and delay ablation",
+        "url": "https://arxiv.org/html/2612.14276v1#S5.SS2"
+      },
+      {
+        "title": "TACT: author project and demonstration videos",
+        "url": "https://jingliangli.com/TACT/"
+      }
+    ],
+    "technicalFocus": [
+      "TACT",
+      "robot grip force",
+      "tactile feedback",
+      "dexterous hands",
+      "flow matching",
+      "Physical AI"
+    ],
+    "content": "# TACT: Can a robot hand tighten its grip as a cup gets heavier?\n\nA robot hand does not always need a new grasp when an object gets heavier. Sometimes it needs to squeeze a little harder while its fingers stay where they are. In a [December 9 preprint](https://arxiv.org/html/2612.14276v1), researchers at Sharpa Robotics and Nanyang Technological University tested a controller called TACT on that problem. Their camera-free hand completed **65 of 80 cup trials**, compared with **41 of 80** for a policy given a fixed force condition at test time and **30 of 80** for standard flow matching. That is evidence of better cup retention on this hand. It is not physical proof that the same fingers stayed in contact, or that the controller avoided excessive squeezing.\n\n## What the hand actually did\n\nIn [Steel Ball Pouring](https://arxiv.org/html/2612.14276v1#S5.SS3), steel balls were poured into a cup the hand was already holding. The test ended when the pouring ended. In Blind Cup, the robot carried a cup to a plate without knowing whether the cup was empty or carried a 200 g or 300 g load. There were 20 trials per method in each of these four conditions. The hand had 22 degrees of freedom and a six-axis tactile sensor on each fingertip. None of the three policies received camera images.\n\n| Author-reported physical test | TACT | Flow matching with a fixed force condition | Standard flow matching |\n| --- | --- | --- | --- |\n| Cup filled during the hold | 16/20 (80%) | 9/20 (45%) | 4/20 (20%) |\n| All four conditions, including the three carry loads | 65/80 (81.25%) | 41/80 (51.25%) | 30/80 (37.5%) |\n\nThe pooled comparison is a 30-percentage-point gain over the fixed-force baseline. The heavier carry exposed a weakness hidden by the easier case: standard flow matching never completed the 300 g condition. But the protocol judged whether the cup stayed in hand until the endpoint. It did not grade slippage before recovery, changes in which fingers touched, peak squeeze or invisible damage. A cup can arrive on a plate even if one of those measures gets worse. The physical setup also did not compare TACT with a policy that simply receives tactile input, so it cannot isolate the benefit of adding sensors.\n\n## Why feed touch into a controller instead of just a policy?\n\nFlow matching generates a sequence of robot commands from an initial noise sample. The [TACT method](https://arxiv.org/html/2612.14276v1#S4) gives one direction in that noise a useful meaning: it ranks demonstrated grip force within the same grasp type and situation. The relationship is a prediction about a well-trained model and the demonstrated force range, not a universal calibration in newtons. In deployment, fingertip readings adjust the force coordinate. Holding it fixed would leave the controller unable to use this mechanism to react to a changing load.\n\nThe timing distinction matters. Each inference produces several possible command sequences for different force settings. Between inferences, the controller can blend neighboring sequences using more recent contact measurements rather than waiting for the model to generate another full command sequence. That design offers a way to update the target within the current chunk. It does not tell us the actual sensor-to-force delay on the physical hand, which also depends on the sensor, transport, controller and actuators.\n\n## Do the same fingers stay in contact?\n\nThe most direct comparison on that question was **in simulation**. The authors counted contact changes in [5,120 simulated holds](https://arxiv.org/html/2612.14276v1#S5.SS2): one for TACT versus 1,694 for a different baseline whose force condition was actively steered. That steered comparator is **not** the fixed-force comparator in the real-hand table. And a stable set of fingers does not by itself prove that each finger kept exactly the same contact point.\n\nThe delay stress test was simulated too. On the single Load Cycle task, with 200 ms added to each inference, the full controller completed 82.9% of episodes versus 67.0% with the slow path alone. This does not make 200 ms a safe hardware deadline. It does suggest a diagnostic question for a lab: if model inference stalls while contact is changing, which controller still has permission to adjust the command?\n\n## What to record in your own grip-force trial\n\n1. **Compare on the same hand and object.** Repeat the same load schedule with a fixed-force baseline, a touch-input-only policy and a feedback controller. Run steady loads and unexpected load changes separately.\n2. **Score grip and part quality separately.** Count drops, rotations and regrips, and check surface damage or deformation independently of whether the part arrived. Use an external view or fixture to verify contact changes even if the policy itself receives no images.\n3. **Measure delay from sensing to effect.** Synchronize contact data, command updates and observed force. Report upper-percentile delays and when commands saturate, not only mean model inference. Record missed deadlines and manual recoveries.\n4. **Keep the test limits explicit.** Define allowable force and rotation for the specific part before testing, then repeat with a held-out load and surface. Hard limits and stop behavior belong to the robot’s protective controls; passing this cup test does not certify them.\n\nUse the [tactile sensor validation guide](/faq/tactile-sensor-validation) to plan calibration and the [slip detection guide](/guides/slip-detection-robot-hand) to define a failure that can be scored before a drop. For the related question of whether adding touch is worth the cost at all, see [When Touch Is Worth Adding to Vision](/guides/when-touch-is-worth-adding-to-vision).\n\nThe [authors’ demonstration page](https://jingliangli.com/TACT/) shows the cup conditions; the clips are sped up and are not timing measurements. RoboSkin has not reproduced the experiment. We did not verify a public release of the code, training data or weights, or a license for any of those artifacts."
+  },
+  {
     id: 'black-forest-labs-mimic-robotics-factory-evidence',
     title: 'Black Forest Labs buys mimic Robotics: what the factory evidence shows',
     seoTitle: 'Black Forest Labs and mimic Robotics: Factory Evidence',
