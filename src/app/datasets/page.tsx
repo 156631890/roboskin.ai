@@ -28,6 +28,7 @@ export default function TactileDatasetsPage() {
       <SeoTopicArticle page={page} leadContent={
         <>
         <nav className="container-shell mb-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-accent underline underline-offset-4" aria-label="Dataset validation resources">
+          <a href="#dataset-audit-20261212">Check for duplicate files and episode boundaries ↓</a>
           <Link href="/guides/lerobot-dataset-format#download">LeRobot numeric validation ↗</Link>
           <Link href="/guides/lerobot-dataset-format#official-loader">Run the official LeRobot loader ↗</Link>
           <a href="/resources/tactile-dataset-selection-checklist.csv" download>Download selection checklist</a>

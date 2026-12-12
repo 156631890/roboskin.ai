@@ -3774,7 +3774,7 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/datasets',
-    revisionNote: "December 7, 2026: corrected the directory count to use the live catalog. November 8, 2026: added TouchScale release-scope, license and action-label evidence. Public metadata review only; no gated payload access or training.",
+    revisionNote: "On December 12, 2026 we tested file overlap in Bench2Dex, checked a T-Rex video against episode boundaries and verified the ROMA Bench task file. The earlier TouchScale review covered public metadata only.",
     title: "Tactile Datasets for Robot Learning: Index",
     description: "Compare tactile datasets by contact origin, episodes, access and reuse terms; distinguish paper scale, listed files and inspected payloads.",
     introduction: `A tactile dataset is a collection of recorded or simulated contact observations, often aligned with images, robot state or actions. This tactile dataset index contains ${tactileDatasetEntries.length} records organized by sensor type, task and license. Each record gives a source-review date and a download route. Check its access notes for file verification and reuse restrictions.`,
@@ -3782,7 +3782,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: 'Source-linked dataset directory',
     intent: 'Resource guide for tactile datasets, robot learning touch data, visuo-tactile datasets, and tactile manipulation dataset searches.',
     published: '2026-07-20',
-    updated: "2026-12-07",
+    updated: "2026-12-12",
     priority: 0.92,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -4125,7 +4125,8 @@ export const seoTopicPages: SeoTopicPage[] = [
         "body": [
           "ROMI-2K is the object-interaction dataset introduced with ROMA (arXiv:2610.06955). Paper v2 reports 1,657 handheld object–content combinations and 500 robotic tabletop scenes, spanning lift, press, collide, shake, rotate and squeeze interactions. These are different counting units; they must not be added and labeled as unique trajectories or unique objects.",
           "The handheld Pika Sense subset captures vision, audio and optical touch without a force sensor. The robotic tabletop setup adds a six-axis force/torque sensor. ROMA itself uses mean gravity force as text, so recorded force/torque trajectories and the model’s consumed input are different claims.",
-          "Access checked October 12, 2026: the official Hugging Face card still marks ROMI-2K and ROMA Bench as coming soon. Public checkpoints and one recorded demo scene do not establish a complete dataset release. A checked release item in the GitHub README conflicts with its coming-soon text. No dataset-specific reuse license was identified; a license in a model subdirectory must not be applied to the data."
+          "On December 12, 2026, we verified that ROMA Bench publishes 2,100 evaluation questions with answers. For training, the ROMI-2K card still lists Handheld and Tabletop-train as “Coming soon”. The card gives no data reuse license. We did not verify that every sensory file needed to replay the benchmark is available.",
+          "When matching predictions to answers, use (level, id) as the key. We counted 2,100 distinct question objects in this version of roma_bench_tasks.json but only 1,587 distinct id values. Pairing each id with its level kept all 2,100 rows distinct."
         ],
         "contextLinks": [
           {
@@ -4147,12 +4148,20 @@ export const seoTopicPages: SeoTopicPage[] = [
             "href": "https://arxiv.org/html/2610.06955v2"
           },
           {
-            "label": "Official ROMA dataset card: current availability and files",
-            "href": "https://huggingface.co/datasets/GeWu-Lab/ROMA"
+            "label": "ROMI-2K dataset card and training release status",
+            "href": "https://huggingface.co/datasets/GeWu-Lab/ROMA/blob/b738c7c2ca20c5e1f9b975c92749da0e51ac4e22/README.md"
           },
           {
-            "label": "Official ROMA code and release checklist",
-            "href": "https://github.com/GeWu-Lab/ROMA"
+            "label": "ROMA Bench questions and answers (JSON, 13.7 MB)",
+            "href": "https://huggingface.co/datasets/GeWu-Lab/ROMA/blob/b738c7c2ca20c5e1f9b975c92749da0e51ac4e22/roma_bench_tasks.json"
+          },
+          {
+            "label": "Dataset files at the checked revision b738c7c",
+            "href": "https://huggingface.co/datasets/GeWu-Lab/ROMA/tree/b738c7c2ca20c5e1f9b975c92749da0e51ac4e22"
+          },
+          {
+            "label": "ROMA evaluation code and release notes",
+            "href": "https://github.com/GeWu-Lab/ROMA/tree/40b2bf310f2d64ba3b2b9dce6ee00881edcac429"
           }
         ]
       },

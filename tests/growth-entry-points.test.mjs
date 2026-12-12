@@ -42,7 +42,8 @@ test('simulated tactile renderings have their own group even when named after a 
   for (const id of ['romi-2k', 'touch-and-go', 'rct']) assert.equal(group(id), 'Vision-based / optical');
   const row = doc.querySelector('#datasets-by-license a[href="#dataset-bench2dex"]').closest('tr').textContent;
   assert.match(row, /Apache-2\.0/);
-  assert.match(row, /2026-12-01/);
+  assert.match(row, /2026-12-12/);
+  assert.equal(tactileDatasetEntries.find(e => e.id === 'bench2dex').sourceReviewed, '2026-09-18');
 });
 
 test('the sensor decision route uses the existing free PDF prompts and an accessible destination', () => {
