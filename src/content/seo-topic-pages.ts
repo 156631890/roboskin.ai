@@ -4238,7 +4238,7 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/tactile-foundation-models',
-    revisionNote: "November 18, 2026: clarified the TaF-Foundation project page\u0027s conditional dataset release plan and placeholder artifact links. Preserved the November 17 adaptation and comparison review; no model execution.",
+    revisionNote: "December 12, 2026: added a source-checked comparison of recognition, slip detection and early-warning evidence, including sensor splits. Earlier TaF-Foundation access and adaptation findings are retained; no model execution.",
     title: 'Tactile Foundation Models for Robotics',
     description:
       "Compare tactile representations by preprocessing, adaptation, task heads and transfer tests; distinguish learned force fields from measurements.",
@@ -4246,7 +4246,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: 'Tactile AI model guide',
     intent: 'Comparison guide for tactile foundation models, reusable touch representations, tactile AI models, and robot learning system roles.',
     published: '2026-07-20',
-    updated: "2026-11-18",
+    updated: "2026-12-12",
     priority: 0.91,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -4258,6 +4258,38 @@ export const seoTopicPages: SeoTopicPage[] = [
       'Evaluate a model by the role touch plays, the transfer claim it tests, the robot task it changes, and the latency and hardware assumptions required at deployment.',
     ],
     sections: [
+      {
+        id: 'object-recognition-and-slip-transfer',
+        heading: 'Object recognition, slip detection and early warning',
+        body: [
+          'Start with the output you need. To recognize an object from touch, compare T3 for object identity and AnyTouch 2 for material or textile labels. To detect slip during contact, compare original Sparsh VJEPA and AnyTouch 2 on a matched detection protocol. A detector that uses recent frames does not necessarily warn before slip begins.',
+          'Use the table to separate sensors seen during pretraining from sensors or hardware held out in the relevant experiment. A new unit of a familiar sensor family is not a new sensor family. A sensor swapped only at policy test time is not necessarily unseen by the pretrained encoder.',
+        ],
+        table: {
+          headers: ['Model and sensor input', 'Recognition evidence', 'Slip detection or advance prediction', 'What was held out or adapted?'],
+          rows: [
+            ['AnyTouch 2 (ICLR 2026): optical tactile frame sequences', 'Object Bench classifies material (TAG) and textile (Cloth), not arbitrary object identity.', 'Sparsh Bench evaluates slip detection and includes a separate force-change estimate over the observed frames. Neither result is a lead-time test.', 'In §18 the authors changed between GelSight Mini and DIGIT at USB-insertion test time. The encoder was frozen and the policy had been trained on one sensor; both sensor types are in the broader training mix. This is a policy sensor swap, not an unseen-family slip test.'],
+            ['Original Sparsh VJEPA (2024): four optical tactile frames over about 80 ms', 'TacBench includes textile recognition. That is distinct from identifying an arbitrary object.', 'TacBench T2 uses a trained decoder to detect slip labelled from a friction model. The 80 ms is the observed input history, not a warning horizon.', 'DIGIT, GelSight 2017 and GelSight Mini were represented in pretraining. Downstream data used different physical sensor units in these families; task readouts still used labelled data.'],
+            ['T3 (FoTa, arXiv v3): camera-based touch, sensor-specific encoders', 'The paper evaluates six-category object classification. Zero-shot classification on two novel sensors was only slightly above chance; adaptation is a separate result.', 'The cited transfer test evaluates classification and relative pose, not advance slip prediction. Do not borrow pose results to justify a slip detector.', 'GelSight Svelte and DenseTact 2.0 were the novel sensors. Existing encoders were substituted for the zero-shot test; the paper also reports fine-tuning with 2,000 data points.'],
+          ],
+        },
+        subsections: [
+          {
+            heading: 'How to test a warning before slip onset',
+            body: [
+              'Choose the event first: local incipient motion or object motion as a whole. Label onset with a synchronized reference independent of the detector input (for example, external object tracking for gross motion). Set a prediction horizon before looking at results and feed the model only frames available before that event. Incipient slip detected after local motion starts can still precede gross motion; report which onset defines your lead time.',
+              'Split by complete grasp trial to prevent neighbouring frames from entering both sets; hold out object identities or physical sensor units when claiming transfer on those axes. Report event recall, false alarms per grasp and the distribution of lead times on detected events. Account for capture and controller delays before calling a warning actionable. These are evaluation recommendations, not experiments RoboSkin has performed.',
+            ],
+          },
+        ],
+        links: [
+          { label: 'AnyTouch 2 v1: offline benchmark, Table 1', href: 'https://arxiv.org/html/2602.09617v1#S5.SS2' },
+          { label: 'AnyTouch 2 v1: USB-insertion sensor swap, §18', href: 'https://arxiv.org/html/2602.09617v1#S18' },
+          { label: 'Original Sparsh: TacBench slip detection, §5.3', href: 'https://arxiv.org/html/2410.24090#S5.SS3' },
+          { label: 'T3 v3: held-out sensor experiments, §5.2', href: 'https://arxiv.org/html/2406.13640v3#S5.SS2' },
+          { label: 'Record sensor timing and validity before evaluation', href: '/guides/ros2-tactile-sensing' },
+        ],
+      },
       {
         id: 'taf-foundation-transfer-boundaries',
         heading: 'TaF-Foundation: what does cross-sensor transfer require?',
