@@ -21,7 +21,22 @@ export default function DatasetAvailabilityAnalysis({ entries }: { entries: Robo
           </tbody>
         </table>
       </div>
-      <p className="mt-5 text-soft">The practical constraint is the evidence gap between a paper-scale claim and a usable training package. This audit inspected {stats.manifestInspected} provider manifests without downloading dataset payloads. Start by pinning a release, reading dataset-file terms, checking the schema and units, and validating the train/test boundary before running a baseline.</p>
+      <p className="mt-5 text-soft">{stats.manifestInspected} directory records include a pinned revision. Two UniVTAC records share one repository. Start by checking the release, reuse terms, units and split boundaries for the task you plan to run.</p>
+      <section id="dataset-audit-20261212" aria-labelledby="dataset-study-heading" className="mt-8 scroll-mt-24 border-y border-white/10 py-7">
+        <p className="eyebrow">RoboSkin file checks · 12 December 2026</p>
+        <h3 id="dataset-study-heading" className="mt-3 text-2xl font-semibold">What can go wrong when you split a tactile dataset?</h3>
+        <div className="mt-4 max-w-4xl space-y-4 text-soft">
+          <p><a className="underline" href="#dataset-bench2dex">Bench2Dex</a> lists 5,900 episode paths with 4,400 distinct file hashes. Across 100 simulated 80/20 splits by path, a median of 39.70% of test paths shared a SHA-256 with a training file. Grouping by hash prevented exact matches in every run. This checks our hypothetical splits only. Similar trajectories can still have different hashes.</p>
+          <p><a className="underline" href="#dataset-t-rex">T-Rex</a> stores multiple episodes in one video. We decoded 78,958 frames from the smallest right-pinky deformation file. Its longest stretch of zero-valued luma crossed 14 episodes. Join the episode index before interpreting a run of zeros. The values alone cannot establish whether contact occurred.</p>
+          <p><a className="underline" href="#romi-2k-active-perception">ROMA Bench</a> has 2,100 questions but only 1,587 distinct <code>id</code> values in this release. Use <code>(level, id)</code> to keep all 2,100 records distinct.</p>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-accent underline underline-offset-4">
+          <a href="/releases/datasets/v2026.12.12/file-checks.pdf">Read the four-page study (PDF)</a>
+          <a href="/releases/datasets/v2026.12.12/replication.zip" download>Reproduce the checks (Python, CSV and JSON)</a>
+          <a href="/releases/datasets/v2026.12.12/splits.csv" download>Inspect all 200 split results (CSV)</a>
+          <a href="/releases/datasets/v2026.12.12/trex-episodes.csv" download>Inspect 63 episode ranges (CSV)</a>
+        </div>
+      </section>
       <div className="mt-5 flex flex-wrap gap-5 text-sm underline">
         <a href="/datasets.json">Download audit records and counts (JSON)</a>
         <a href={`/releases/datasets/${datasetAudit.version}.json`}>Preserved audit snapshot</a>
@@ -35,6 +50,7 @@ export default function DatasetAvailabilityAnalysis({ entries }: { entries: Robo
       </details>
       <div id="dataset-changelog" className="mt-8 scroll-mt-24">
         <h3 className="text-xl font-semibold">Directory change log</h3>
+        <p className="mt-3 text-sm text-soft"><time>2026-12-12</time> — Checked sample files in Bench2Dex and T-Rex, replaced an unavailable ROMA revision and separated its public evaluation questions from the pending training release. Verified that the Daimon-Infinity API listing omits files. <a className="underline" href="/releases/datasets/v2026.12.01.json">Previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-12-01</time> — Recorded the Bench2Dex card’s Apache-2.0 label and the pinned public file listing. File-level rights and payload integrity remain unverified. <a className="underline" href="/releases/datasets/v2026.11.17.json">Previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-11-15</time> — Added the upstream TVL folder-swap correction notice and a pinned TVL-revise download route. Inspected the public file manifest and card; dataset-file terms, archive contents and image-pair alignment remain unverified. <a className="underline" href="/releases/datasets/v2026.11.08.json">Previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-10-15</time> — Added intended-use and limitation guidance to comparison and exports, with format, download route and verification boundary in the three-record comparison. This edition reuses the dated source/access evidence; no new file download or research reproduction is claimed. <a className="underline" href="/releases/datasets/v2026.10.12.json">Previous audit snapshot</a>.</p>

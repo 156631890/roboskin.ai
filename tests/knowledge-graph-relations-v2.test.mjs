@@ -14,7 +14,13 @@ test('a newly checked dataset route does not refresh its older scientific eviden
   const edgeTo = (source) => graph.edges.find((edge) => edge.from === entity.id && edge.to === source.id);
   assert.equal(edgeTo(route).reviewedAt, '2026-11-04');
   assert.equal(edgeTo(paper).reviewedAt, '2026-08-22');
-  assert.equal(graph.updated, '2026-11-15');
+  const roma = graph.entities.find(item => item.id === 'dataset:romi-2k');
+  const romaRoute = graph.sources.find(item => item.url === 'https://huggingface.co/datasets/GeWu-Lab/ROMA');
+  const romaPaper = graph.sources.find(item => item.url === 'https://arxiv.org/abs/2610.06955v2');
+  assert.equal(roma.reviewedAt, '2026-10-12');
+  assert.equal(romaPaper.reviewedAt, '2026-10-12');
+  assert.equal(romaRoute.reviewedAt, '2026-12-12');
+  assert.equal(graph.updated, '2026-12-12');
   assert.deepEqual(validateKnowledgeGraph(graph), []);
 });
 

@@ -1,5 +1,5 @@
 // Access audit metadata is separate from scientific-source review dates.
-export const datasetAudit = { version: 'v2026.12.01', compiledAt: '2026-12-01', scope: 'RoboSkin tactile directory audit. This edition records the Bench2Dex dataset card label and pinned public file listing. The audit covers public documentation and listing metadata. Payload integrity, runtime behavior and file-level rights remain unverified.' };
+export const datasetAudit = { version: 'v2026.12.12', compiledAt: '2026-12-12', scope: 'RoboSkin tactile directory audit. This edition checks Bench2Dex file overlap and action masks, joins one T-Rex video to its episode index and inspects ROMA Bench task keys. These targeted checks leave full coverage, training performance, hardware behavior and file-level rights open.' };
 export const datasetAccessEvidence = {
   touchscale: {
     access: 'gated',
@@ -90,11 +90,11 @@ export const datasetAccessEvidence = {
 },
   "tacclaw-infinity": {
   "access": "public-files",
-  "accessCheckedAt": "2026-10-16",
+  "accessCheckedAt": "2026-12-12",
   "licenseStatus": "documented",
   "dataLicense": "The hosting card labels the dataset CC BY-NC-SA 4.0: attribution, noncommercial use and share-alike conditions apply. Public download visibility is not a commercial-use permission.",
   "publicFileScale": "Public directories observed: DM-DataClaw, DataDex_Datasets and TacExo. First 1,000 hours are claimed in the card; complete unique episode count and equivalence to the paper corpus remain unverified.",
-  "verificationScope": "Paper abstract, hosting card, root and subset directory listings inspected. No payload download, checksum verification, split audit, training or hardware run.",
+  "verificationScope": "The pinned API response lists 100,000 paths but omits root entries including README.md and tacV2_URDF.zip. Treat this count as a lower bound. Earlier work covered the paper abstract, card and subset listings. No payload download, checksum verification, split audit, training or hardware run.",
   "splitStatus": "unknown",
   "splitDetails": "No file-level split manifest validated. Do not infer leakage-free splits from task folder names.",
   "formatStatus": "described",
@@ -109,29 +109,32 @@ export const datasetAccessEvidence = {
 },
   'romi-2k': {
     access: 'announced',
-    accessCheckedAt: '2026-10-12',
+    accessCheckedAt: '2026-12-12',
     licenseStatus: 'unknown',
-    dataLicense: 'Unknown: no dataset-specific terms identified. The Apache-2.0 text in a model subdirectory does not license the dataset.',
-    publicFileScale: 'Complete ROMI-2K data files not confirmed. The reviewed Hugging Face manifest lists model files; the GitHub tree contains one recorded demo scene.',
-    verificationScope: 'Paper v2, official card, Hugging Face manifest and complete GitHub tree inspected. Coming-soon text conflicts with a checked README release item. No complete payload download, inference, training or hardware run.',
+    dataLicense: 'Unknown. The dataset card gives no reuse license for ROMI-2K or the ROMA Bench tasks.',
+    publicFileScale: 'ROMA Bench has 100 scene directories and 2,100 evaluation questions with answers. The 100,000-path API response omits even the task file in the repository root, so it cannot establish the total file count.',
+    verificationScope: 'We parsed roma_bench_tasks.json and matched its SHA-256 to the Git LFS value at the pinned revision. We did not verify every sensory file, run the benchmark, train a model or test hardware.',
     splitStatus: 'protocol-described',
     splitDetails: 'Paper reports 400 training and 100 test tabletop scenes, with 56 additional unseen test objects. Released file-level split membership and leakage are unverified.',
     formatStatus: 'described',
-    formatDetails: 'Visual, optical tactile and audio interactions; force/torque only in robotic tabletop collection. Full archive schema and completeness unverified.',
-    revision: '3069e802f83de142ad034964c3cd48779cd1e387',
+    formatDetails: 'ROMA Bench stores questions and answers in JSON. The paper reports vision, optical touch and audio in both collections. Only the robotic tabletop setup records force and torque. The training archive format remains unverified.',
+    revision: 'b738c7c2ca20c5e1f9b975c92749da0e51ac4e22',
     sources: [
-      'https://huggingface.co/datasets/GeWu-Lab/ROMA/tree/3069e802f83de142ad034964c3cd48779cd1e387',
-      'https://github.com/GeWu-Lab/ROMA/tree/b016abf1ab8ef782ffe37f19b8094f447965daf1',
+      'https://huggingface.co/datasets/GeWu-Lab/ROMA/tree/b738c7c2ca20c5e1f9b975c92749da0e51ac4e22',
+      'https://huggingface.co/datasets/GeWu-Lab/ROMA/blob/b738c7c2ca20c5e1f9b975c92749da0e51ac4e22/README.md',
+      'https://huggingface.co/datasets/GeWu-Lab/ROMA/blob/b738c7c2ca20c5e1f9b975c92749da0e51ac4e22/roma_bench_tasks.json',
+      'https://github.com/GeWu-Lab/ROMA/tree/40b2bf310f2d64ba3b2b9dce6ee00881edcac429',
+      'https://huggingface.co/GeWu-Lab/ROMA-7B/tree/a5d4c42ae59eedd77bf4c9ad06ef48f8427f0478',
       'https://arxiv.org/html/2610.06955v2',
     ],
   },
   "bench2dex": {
   "access": "public-files",
-  "accessCheckedAt": "2026-12-01",
+  "accessCheckedAt": "2026-12-12",
   "licenseStatus": "documented",
   "dataLicense": "Apache-2.0 in the pinned Hugging Face dataset card metadata at 513a460. The card uses a default template and the file listing has no separate LICENSE or NOTICE. File-level rights, simulation assets and checkpoints require separate verification.",
-  "publicFileScale": "5,907 listed paths: 5,901 HDF5, three JSON and three repository metadata files. Unique demonstrations, frames and bytes were not independently recounted.",
-  "verificationScope": "Pinned Hugging Face card, hosting API and file listing checked December 1. The MIT code license, v1 paper and scientific checks are separately dated. Payloads, checksums, HDF5 schema and simulation behavior remain unverified.",
+  "publicFileScale": "Of 5,907 paths, 5,901 HDF5 files map to 4,401 Git LFS SHA-256 values. Excluding one auxiliary file leaves 5,900 episode paths and 4,400 hashes. Independent demonstration count remains unknown.",
+  "verificationScope": "RoboSkin checked the pinned manifest and verified seven origin files against their SHA-256 values. Byte comparison confirmed a pair, a group of four and a distinct control. We inspected the three distinct HDF5 samples for timing, valid actions and return-to-home cutoffs. No simulation or model run.",
   "splitStatus": "protocol-described",
   "splitDetails": "Paper defines deterministic task-partitioned evaluation seeds and None / Equi. / Inv. / Full perturbation channels, with 50 rollouts per task/channel/policy. Released training/validation/test split membership and leakage remain unknown; a directory name is not a verified split.",
   "formatStatus": "described",
@@ -143,6 +146,7 @@ export const datasetAccessEvidence = {
     "https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/513a4600d09216596e7cfd885f6b05a27d204107",
     "https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/b195787c65046083e6a43776b67bdf1389dfa3eb",
     "https://github.com/Bench2Dex/Bench2Dex/blob/f96a8b2b4eb475483af66e9e03916b35bc43f1be/LICENSE",
+    "https://github.com/Bench2Dex/Bench2Dex/blob/f96a8b2b4eb475483af66e9e03916b35bc43f1be/README.md#L147",
     "https://arxiv.org/html/2609.15726v1"
   ]
 },
@@ -183,17 +187,18 @@ export const datasetAccessEvidence = {
   },
   "t-rex": {
     "access": "public-files",
-    "accessCheckedAt": "2026-09-13",
+    "accessCheckedAt": "2026-12-12",
     "licenseStatus": "documented",
     "dataLicense": "mit in the provider dataset-card metadata at the pinned revision; individual asset terms were not inspected.",
-    "publicFileScale": "7,903 paths in the provider file manifest, including metadata. Bytes, frames and episodes were not independently recounted.",
-    "verificationScope": "Official hosting API and file manifest inspected at the pinned revision. No dataset payloads downloaded; no checksums, schema validation or training run.",
+    "publicFileScale": "7,903 paths in the provider manifest. We counted 5,464 episode rows spanning 5,473,459 indexed frames. Frames across all video streams were not independently recounted.",
+    "verificationScope": "We verified the episode index and one right-pinky estimated deformation video by SHA-256. All 78,958 decoded frames map to episodes 5401–5463. In 35 of these 63 episodes the Y plane stayed zero throughout. Contact, device health and cross-stream synchronization remain unknown.",
     "splitStatus": "unknown",
     "splitDetails": "Unknown: no train/test split manifest verified in this audit.",
     "formatStatus": "described",
     "formatDetails": "LeRobotDataset v3.0 with head and bilateral wrist videos, robot state, current and target joint positions, ten fingertip tactile streams, deformation maps, 6D wrenches, and episode metadata. The official repository provides selective download, inspection, and 3D replay examples.",
     "sources": [
-      "https://huggingface.co/datasets/zekaiwang/trex_dataset/tree/bf0eb24c4b8bdd95752b553f0fc50e46a22f1cc8"
+      "https://huggingface.co/datasets/zekaiwang/trex_dataset/tree/bf0eb24c4b8bdd95752b553f0fc50e46a22f1cc8",
+      "https://huggingface.co/datasets/zekaiwang/trex_dataset/blob/bf0eb24c4b8bdd95752b553f0fc50e46a22f1cc8/README.md"
     ],
     "revision": "bf0eb24c4b8bdd95752b553f0fc50e46a22f1cc8",
     "listedFileCount": 7903,

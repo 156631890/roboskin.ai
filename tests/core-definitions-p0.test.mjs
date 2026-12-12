@@ -223,14 +223,14 @@ test('topic graph mentions resolve internal paths and preserve external URLs wit
   }
 });
 
-test('ROMI-2K announcements and model files do not become public dataset or license claims', async () => {
+test('ROMA Bench evaluation files do not imply public ROMI-2K training data or a data license', async () => {
   const { tactileDatasetEntries } = load('src/lib/tactile-datasets.ts');
   const entry = tactileDatasetEntries.find((item) => item.id === 'romi-2k');
   assert.ok(entry, 'ROMI-2K must retain a distinct dataset record');
   const evidence = datasetEvidence.getDatasetEvidence(entry);
   assert.equal(evidence.access, 'announced');
   assert.equal(evidence.licenseStatus, 'unknown');
-  assert.equal(evidence.dataLicenseUrl, undefined, 'Model-directory terms must not become a dataset license');
+  assert.equal(evidence.dataLicenseUrl, undefined, 'ROMA-7B terms must not become a dataset license');
   const summary = datasetEvidence.summarizeDatasetEvidence([entry]);
   assert.equal(summary.access['public-files'] ?? 0, 0);
   assert.equal(summary.licenseDocumented, 0);
@@ -238,8 +238,72 @@ test('ROMI-2K announcements and model files do not become public dataset or lice
   const dataset = schema['@graph'].find((node) => node['@type'] === 'Dataset');
   assert.ok(dataset);
   assert.equal(dataset.license, undefined);
-  assert.equal(dataset.distribution, undefined, 'A model manifest or demo scene is not a complete dataset download');
+  assert.equal(dataset.distribution, undefined, 'Evaluation questions do not constitute a training dataset download');
   const response = await load('src/app/datasets.json/route.ts').GET().json();
   const exported = response.entries.find((item) => item.id === entry.id);
   assert.deepEqual(exported.evidence, evidence, 'Public JSON must preserve the same access and license boundary');
+});
+
+test('ROMI-2K links the checked ROMA Bench revision and explains how to identify its tasks', () => {
+  const revision = 'b738c7c2ca20c5e1f9b975c92749da0e51ac4e22';
+  const base = 'https://huggingface.co/datasets/GeWu-Lab/ROMA';
+  const evidence = datasetEvidence.getDatasetEvidence({ id: 'romi-2k' });
+  assert.equal(evidence.revision, revision);
+  const document = renderRoute('/datasets');
+  const row = document.querySelector('#dataset-romi-2k');
+  const section = document.querySelector('#romi-2k-active-perception');
+  for (const path of [`tree/${revision}`, `blob/${revision}/README.md`, `blob/${revision}/roma_bench_tasks.json`]) {
+    const url = `${base}/${path}`;
+    assert.ok(evidence.sources.includes(url), url);
+    for (const target of [row, section]) assert.ok(target.querySelector(`a[href="${url}"]`), url);
+  }
+  for (const target of [row, section]) {
+    const text = normalize(target.textContent);
+    assert.match(text, /Handheld and Tabletop-train.{0,45}coming soon/i);
+    assert.match(text, /2,100/);
+    assert.doesNotMatch(text, /ROMI-2K and ROMA Bench as coming soon|README conflicts/i);
+    assert.equal(target.querySelectorAll('a[href*="3069e802f83de142ad034964c3cd48779cd1e387"]').length, 0);
+  }
+  assert.match(section.textContent, /1,587/);
+  assert.match(section.textContent, /\(level, id\)/);
+  assert.match(evidence.publicFileScale, /100,000.{0,60}omit/i);
+});
+
+test('the file-check study links to reproducible results and keeps simulated splits separate', () => {
+  const document = renderRoute('/datasets');
+  const id = 'dataset-audit-20261212';
+  const section = document.querySelector('#' + id);
+  assert.ok(section && document.querySelector('a[href="#' + id + '"]'));
+  assert.match(section.textContent, /hypothetical splits only/);
+  assert.match(section.textContent, /cannot establish whether contact occurred/);
+  const dir = '/releases/datasets/v2026.12.12/';
+  const assets = ['file-checks.pdf', 'replication.zip', 'splits.csv', 'trex-episodes.csv'];
+  for (const asset of assets) {
+    assert.ok(section.querySelector('a[href="' + dir + asset + '"]'));
+    assert.ok(existsSync('public' + dir + asset));
+  }
+  const data = name => readFileSync('public' + dir + name, 'utf8').trim().split(/\r?\n/).slice(1).map(line => line.split(','));
+  const splits = data('splits.csv');
+  const pathRuns = splits.filter(row => row[0] === 'path_sha256');
+  const grouped = splits.filter(row => row[0] === 'lfs_sha256');
+  assert.equal(pathRuns.length, 100);
+  assert.equal(grouped.length, 100);
+  assert.ok(grouped.every(row => Number(row[4]) === 0 && Number(row[5]) === 0));
+  const percentages = pathRuns.map(row => 100 * Number(row[5]) / Number(row[3])).sort((a,b) => a - b);
+  const median = ((percentages[49] + percentages[50]) / 2).toFixed(2);
+  assert.equal(median, '39.70');
+  assert.ok(section.textContent.includes(median + '%'));
+  const episodes = data('trex-episodes.csv');
+  assert.equal(episodes.length, 63);
+  let stop = 0;
+  for (const row of episodes) {
+    const [, start, end, frames, zero, nonzero, pairs] = row.map(Number);
+    assert.equal(start, stop);
+    assert.equal(end - start, frames);
+    assert.equal(zero + nonzero, frames);
+    assert.equal(pairs, frames - 1);
+    stop = end;
+  }
+  assert.equal(stop, 78958);
+  assert.ok(section.textContent.includes('78,958'));
 });
