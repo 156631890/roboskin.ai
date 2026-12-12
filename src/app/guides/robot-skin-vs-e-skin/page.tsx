@@ -1,25 +1,10 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import SeoTopicArticle from '@/components/SeoTopicArticle';
 import { getSeoTopicPage } from '@/content/seo-topic-pages';
-import { buildSeoTopicMetadata } from '@/lib/seo-topic';
+import { createSeoTopicRoute } from '@/lib/seo-topic-route';
 
-const page = getSeoTopicPage('/guides/robot-skin-vs-e-skin');
+const route = createSeoTopicRoute(
+  getSeoTopicPage('/guides/robot-skin-vs-e-skin'),
+  'Robot skin vs e-skin topic not found',
+);
 
-export function generateMetadata(): Metadata {
-  if (!page) {
-    return {
-      title: 'Robot skin vs e-skin topic not found',
-    };
-  }
-
-  return buildSeoTopicMetadata(page);
-}
-
-export default function RobotSkinVsESkinPage() {
-  if (!page) {
-    notFound();
-  }
-
-  return <SeoTopicArticle page={page} />;
-}
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

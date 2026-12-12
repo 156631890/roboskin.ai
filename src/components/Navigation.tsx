@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import IntentLink from '@/components/IntentLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { primaryNavigation } from '@/content/site';
@@ -52,18 +52,18 @@ export default function Navigation() {
     <nav ref={navigationRef} className="site-nav" aria-label="Primary navigation">
       <div className="container-shell">
         <div className="site-nav-inner">
-          <Link href="/" className="site-logo" aria-label="RoboSkin.ai home" onClick={() => setMobileMenuOpen(false)}>
+          <IntentLink href="/" className="site-logo" aria-label="RoboSkin.ai home" onClick={() => setMobileMenuOpen(false)}>
             <BrandMark />
             <span className="site-wordmark">
               RoboSkin<span>.ai</span>
             </span>
-          </Link>
+          </IntentLink>
 
           <div className="site-nav-links">
             {desktopNavigation.map((link) => {
               const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(`${link.href}/`));
               return (
-                <Link
+                <IntentLink
                   key={link.href}
                   href={link.href}
                   className="site-nav-link"
@@ -71,13 +71,13 @@ export default function Navigation() {
                   aria-current={active ? 'page' : undefined}
                 >
                   {link.label}
-                </Link>
+                </IntentLink>
               );
             })}
           </div>
 
           <div className="site-nav-actions">
-            <Link
+            <IntentLink
               href="/research-index#research-explorer"
               className="site-nav-search"
               aria-label="Search research index"
@@ -89,15 +89,15 @@ export default function Navigation() {
                 <path d="m16 16 4.5 4.5" />
               </svg>
               <span>Research index</span>
-            </Link>
-            <Link
+            </IntentLink>
+            <IntentLink
               href="/weekly-reports"
               className="site-nav-cta"
               aria-current={pathname === '/weekly-reports' ? 'page' : undefined}
               onClick={() => setMobileMenuOpen(false)}
             >
               Paid research reports <span aria-hidden="true">↗</span>
-            </Link>
+            </IntentLink>
             <button
               ref={menuButtonRef}
               type="button"
@@ -119,20 +119,20 @@ export default function Navigation() {
       {mobileMenuOpen ? (
         <div id="mobile-navigation" className="site-mobile-menu">
           <div className="container-shell">
-            <Link
+            <IntentLink
               href="/weekly-reports"
               onClick={() => setMobileMenuOpen(false)}
               className="site-mobile-cta"
               aria-current={pathname === '/weekly-reports' ? 'page' : undefined}
             >
               Paid research reports · US$9.90/month <span aria-hidden="true">↗</span>
-            </Link>
+            </IntentLink>
             <p className="site-mobile-label">Explore RoboSkin.ai</p>
             <div className="site-mobile-links">
               {primaryNavigation.map((link, index) => {
                 const active = pathname === link.href || (link.href !== '/' && pathname.startsWith(`${link.href}/`));
                 return (
-                  <Link
+                  <IntentLink
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
@@ -142,17 +142,17 @@ export default function Navigation() {
                   >
                     <span>{String(index + 1).padStart(2, '0')}</span>
                     {link.label}
-                  </Link>
+                  </IntentLink>
                 );
               })}
             </div>
-            <Link
+            <IntentLink
               href="/contact?requestType=research"
               onClick={() => setMobileMenuOpen(false)}
               className="site-mobile-cta"
             >
               Contribute a research source <span aria-hidden="true">↗</span>
-            </Link>
+            </IntentLink>
           </div>
         </div>
       ) : null}

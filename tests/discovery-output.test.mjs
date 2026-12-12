@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -57,8 +58,6 @@ test('Google News sitemap includes only recent news and apex URLs', async () => 
   assert.match(route, /xmlns:news="http:\/\/www\.google\.com\/schemas\/sitemap-news\/0\.9"/);
   assert.match(route, /canonicalUrl\(`\/news\/\$\{post\.id\}`\)/);
   assert.match(route, /application\/xml/);
-  assert.match(route, /recentPosts\.length === 0 && newsPosts\[0\]/);
-  assert.match(route, /fallbackEntry/);
   assert.match(crawlerRobots, /https:\/\/roboskin\.ai\/news-sitemap\.xml/);
   const vercelConfig = JSON.parse(vercel);
   assert.ok(vercelConfig.routes?.some((rule) =>
@@ -68,6 +67,44 @@ test('Google News sitemap includes only recent news and apex URLs', async () => 
   assert.match(layout, /@vercel\/analytics\/next/);
   assert.match(layout, /<Analytics \/>/);
   assert.match(packageJson, /"@vercel\/analytics"/);
+});
+
+test('the News sitemap emits complete UTC entries inside the 48-hour window and an empty urlset outside it', async (t) => {
+  const load = createTypeScriptLoader();
+  const { newsPosts } = load('src/lib/news-data.ts');
+  const { GET } = load('src/app/news-sitemap.xml/route.ts');
+  if (process.env.ROBOSKIN_RUNTIME === 'server') {
+    delete process.env.ROBOSKIN_RUNTIME;
+    t.after(() => { process.env.ROBOSKIN_RUNTIME = 'server'; });
+  }
+  const now = t.mock.method(Date, 'now', () => Date.parse('2026-12-02T00:00:00Z'));
+  // This loader owns the module cache; fixtures exercise the actual route without changing editorial data.
+  newsPosts.splice(0, newsPosts.length, ...[
+    ['today', '2026-12-02'], ['boundary', '2026-11-30'],
+    ['expired', '2026-11-29'], ['future', '2026-12-03'],
+  ].map(([id, date]) => ({ id, date, title: 'Touch & grip' })));
+
+  const response = await GET();
+  assert.equal(response.headers.get('content-type'), 'application/xml; charset=utf-8');
+  const xml = await response.text();
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  assert.equal(entries.length, 2);
+  assert.equal(xml.match(/<loc>/g).length, entries.length);
+  for (const [i, [id, date]] of [['today', '2026-12-02'], ['boundary', '2026-11-30']].entries()) {
+    assert.ok(entries[i].includes('<loc>https://roboskin.ai/news/' + id + '</loc>'));
+    assert.match(entries[i], /<news:news>\s*<news:publication>\s*<news:name>RoboSkin\.ai<\/news:name>\s*<news:language>en<\/news:language>\s*<\/news:publication>/);
+    assert.ok(entries[i].includes('<news:publication_date>' + date + 'T00:00:00Z</news:publication_date>'));
+    assert.match(entries[i], /<news:title>Touch &amp; grip<\/news:title>\s*<\/news:news>/);
+  }
+  now.mock.mockImplementation(() => Date.parse('2026-12-02T00:00:00.001Z'));
+  assert.doesNotMatch(await (await GET()).text(), /\/news\/boundary/);
+  now.mock.mockImplementation(() => Date.parse('2026-12-03T00:00:00Z'));
+  const nextDay = await (await GET()).text();
+  assert.deepEqual([...nextDay.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url), [
+    'https://roboskin.ai/news/today', 'https://roboskin.ai/news/future',
+  ]);
+  now.mock.mockImplementation(() => Date.parse('2026-12-10T00:00:00Z'));
+  assert.equal(await (await GET()).text(), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"></urlset>');
 });
 
 test('crawler robots policy overrides the conflicting static RSC path without breaking /robots navigation', async () => {
@@ -133,8 +170,7 @@ test('IndexNow requires a recent successful production verification report', asy
   assert.match(verify, /\/llms\.txt/);
   assert.match(verify, /\/llms-full\.txt/);
   assert.doesNotMatch(verify, /const expectedGraphCounts/);
-  assert.match(verify, /const normalizedLocation = actualLocation \? new URL\(actualLocation\)\.href : null/);
-  assert.match(verify, /normalizedLocation !== new URL\(pathname, canonicalOrigin\)\.href/);
+  assert.match(verify, /verifyWwwRedirect\(requestUrl, response\)/);
   assert.match(submit, /api\.indexnow\.org\/indexnow/);
   assert.match(submit, /report\.ok/);
   assert.match(submit, /report\.commitSha/);
@@ -213,4 +249,26 @@ test('deployment and measurement are gated and reproducible', async () => {
   assert.match(outreach, /19-record research index/i);
   assert.match(outreach, /No paid links, automated posting, or fabricated endorsements/);
   assert.match(gitignore, /\.artifacts\//);
+});
+
+test('news selection is exactly the closed UTC publication interval for every sampled clock', () => {
+  const load = createTypeScriptLoader();
+  const { newsPosts } = load('src/lib/news-data.ts');
+  const { getRecentNewsPosts } = load('src/lib/news-sitemap.ts');
+  const day = 86_400_000;
+  const start = Date.UTC(2026, 11, 28);
+  const fixtures = Array.from({ length: 8 }, (_, index) => ({
+    id: `day-${index}`,
+    published: start + index * day,
+    date: new Date(start + index * day).toISOString().slice(0, 10),
+    updated: '2026-12-31',
+  })).reverse();
+  newsPosts.splice(0, newsPosts.length, ...fixtures);
+  for (let index = -1; index <= 10; index++) {
+    for (const offset of [-1, 0, 1, day / 2]) {
+      const now = start + index * day + offset;
+      const expected = fixtures.filter(({ published }) => now >= published && now - published <= 2 * day);
+      assert.deepEqual(getRecentNewsPosts(now), expected, new Date(now).toISOString());
+    }
+  }
 });

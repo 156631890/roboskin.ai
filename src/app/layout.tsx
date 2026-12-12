@@ -33,6 +33,7 @@ const ibmPlexMono = localFont({
     { path: "./fonts/ibm-plex-mono-latin-600.woff2", weight: "600", style: "normal" },
   ],
   variable: "--font-ibm-plex-mono",
+  preload: false,
   display: "swap",
 });
 

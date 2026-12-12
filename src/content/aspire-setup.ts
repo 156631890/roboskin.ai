@@ -5,9 +5,9 @@ const tree = `https://github.com/NVlabs/ASPIRE/blob/${revision}`;
 export const aspireSetup: ProgrammingPage = {
   path: '/guides/aspire-libero-pro-setup',
   revisionNote: "November 4, 2026: rechecked the pinned setup and paper, and added a search-versus-evaluation record. No installation, model call or robot trial was performed.",
-  title: 'ASPIRE v1.0: LIBERO-Pro Setup and Evaluation Boundaries',
-  h1: 'ASPIRE v1.0: Check the Host and Evaluation Before Running',
-  description: 'Review ASPIRE LIBERO-Pro host requirements, gated SAM3 access, saved versus seeded evaluation, and the limits of structural checks and agent-generated code.',
+  title: "ASPIRE LIBERO-Pro Setup and Evaluation",
+  h1: "ASPIRE LIBERO-Pro setup and evaluation limits",
+  description: "Check ASPIRE LIBERO-Pro host requirements, SAM3 access and the difference between saved, seeded and structural evaluation results.",
   kicker: 'Simulation reproduction planning',
   intent: 'Plan a source-checked ASPIRE LIBERO-Pro reproduction without confusing setup validation, seed coverage or demos with measured task reliability.',
   published: '2026-10-17', updated: '2026-11-04', priority: 0.7, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',

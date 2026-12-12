@@ -16,11 +16,12 @@ RoboSkin.ai is an independent robot skin knowledge hub mapping the semantic and 
 - [RoboSkin.ai research index CSV](https://roboskin.ai/research-index.csv): Tabular export of the same structured research index.
 - [RoboSkin.ai research and news RSS](https://roboskin.ai/feed.xml): Latest source-backed research and news updates.
 - [Experimental evidence CSV](https://roboskin.ai/experiment-results.csv): Six author-reported result records with protocols, samples, comparisons, access limits, and primary-source locations. These are extracted evidence records, not independent RoboSkin experiments or underlying research datasets.
-- [RoboSkin Tactile Research Index repository](https://github.com/roboskin-ai/tactile-research-index): Versioned CC BY 4.0 CSV and JSON releases with citation and contribution metadata.
+- [RoboSkin Tactile Research Index repository](https://github.com/roboskin-ai/tactile-research-index): Versioned CC BY 4.0 CSV and JSON releases with citation and contribution metadata. [DOI for v2026.08.22](https://doi.org/10.5281/zenodo.22841939).
 - [RoboSkin ROS 2 Tactile Starter Kit](https://github.com/roboskin-ai/ros2-tactile-starter-kit): Experimental Apache-2.0 tactile-array message, deterministic synthetic publisher, contract monitor, rosbag2 QoS, and calibration metadata examples; it is not an official ROS standard or sensor benchmark.
 
 ## Important Pages
 
+- [Which RoboSkin?](https://roboskin.ai/about/name) identifies the independent publication, QiTeng’s knitted robot covers, BeBop fabric sensor, EU FP7 project 231500 and MEMS paper.
 - [AI and robotics](https://roboskin.ai/ai-robotics): Canonical answer to how AI perception, reasoning, world models, policies, robot control, embodiment, and feedback form a physical action loop.
 - [Robot skin definition](https://roboskin.ai/robot-skin): Canonical definition for robot skin, robotic skin, and tactile sensing surfaces.
 - [Tactile AI definition](https://roboskin.ai/tactile-ai): Canonical explanation of the sensing, data, model, and control stack for robot touch.
@@ -71,7 +72,7 @@ RoboSkin.ai is an independent robot skin knowledge hub mapping the semantic and 
 - [Tactile sensor validation FAQ](https://roboskin.ai/faq/tactile-sensor-validation): Force uncertainty, crosstalk, drift, scan timing and ROS 2 loss diagnostics.
 - [Contact-rich manipulation evaluation FAQ](https://roboskin.ai/faq/manipulation-evaluation): Matched ablations, trial denominators and physical outcome checks.
 - [Tactile world model evaluation FAQ](https://roboskin.ai/faq/tactile-model-validation): Forecasting evidence, real-robot outcomes, cross-sensor transfer and timing.
-- [About RoboSkin.ai](https://roboskin.ai/about): Site purpose and conservative publication posture.
+- [About RoboSkin.ai](https://roboskin.ai/about) identifies Steven Yang as the individual operator and editor, links his published work and discloses his past collaboration with QiTeng.
 - [Editorial policy and source standards](https://roboskin.ai/editorial-policy): Source boundaries, conservative claim rules, and RoboSkin.ai editorial standards.
 - [Research methodology](https://roboskin.ai/methodology): Claim tracing, artifact and license checks, model-record fields, and update policy.
 - [RoboSkin.ai contact](https://roboskin.ai/contact): Source suggestions, corrections, and editorial collaboration.

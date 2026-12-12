@@ -2,6 +2,8 @@
 
 Implementation date: 2026-10-16. This is a disabled integration until the merchant, delivery service, database and current reviewed issue are configured. It has not processed a real payment. Do not interpret unit tests as Waffo sandbox certification.
 
+> The implementation-date status above is a historical record, not a statement about current live payments. For a current read-only check, use the [research operations runbook](operations/research-operations.md). Do not infer current revenue or delivery from this document or browser events.
+
 ## Product contract
 
 - Owner-confirmed plan (2026-10-16): **US$9.90 per month**, before applicable tax, renewing monthly until canceled. **One new industry report each week.** Billing is fixed to `monthly`; a conflicting environment override or weekly Waffo product is rejected.

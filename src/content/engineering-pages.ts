@@ -15,9 +15,9 @@ const lerobotSource = 'https://github.com/huggingface/lerobot/blob/89236ea0f4f81
 export const lerobotTutorial: ProgrammingPage = {
   path: '/guides/lerobot-dataset-format',
   revisionNote: "November 4, 2026: inspected the versioned temporal reader and added an episode-boundary review. The September and October execution records below retain their original dates and scope; this addition is source review, not a new loader run. November 19, 2026: Added a provenance split audit with a worked example.",
-  title: 'LeRobot Dataset Format Explained: Episodes, Timestamps and Validation',
-  h1: 'LeRobot Dataset Format Explained: Episodes, Timestamps and Validation',
-  description: 'Read LeRobot v3 metadata and episode timing, inspect video, state and action with the official visualizer, and run a bounded Python numeric checker.',
+  title: "LeRobot Dataset Format: Episodes and Validation",
+  h1: "LeRobot dataset format and episode validation",
+  description: "Inspect the LeRobot dataset format for episode metadata, timestamps, video, state and actions. Run a Python check with stated validation limits.",
   kicker: 'Robot data tutorial', intent: 'Understand the LeRobot dataset format and run bounded robot dataset validation before training.',
   published: checked, updated: '2026-11-19', priority: 0.8, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
   keywords: ['lerobot dataset format', 'lerobot dataset v3', 'lerobot dataset visualizer', 'robot dataset validation'],
@@ -342,3 +342,67 @@ export const calibrationTutorial: ProgrammingPage = {
 };
 
 export const engineeringPages = [lerobotTutorial, calibrationTutorial];
+
+// Weekly source review 2026-12-04; historical execution evidence remains unchanged.
+lerobotTutorial.sections.push(...[
+  {
+    "id": "episode-shard-scope",
+    "heading": "Separate the selected episode from the files that contain it",
+    "body": [
+      "LeRobot v3 can store multiple episodes in shared data or video files. A file that was downloaded successfully and an episode that was checked successfully are therefore different units of evidence. Record the dataset revision, selected episodes and exact source files before interpreting a validation report. Do not assume that a filename corresponds to only one episode.",
+      "Consider a fictional numeric example with two episodes of three rows each in one six-row file. If a check selects episode 0 and examines three rows, its passing result covers those three selected rows and the conditions actually tested. It does not establish that the other three rows passed, that both episodes have correct labels, or that any accompanying video decodes. The numbers illustrate scope; they are not a new LeRobot execution or a result from the public episode linked above."
+    ],
+    "table": {
+      "headers": [
+        "Record",
+        "What to retain",
+        "What it does not prove"
+      ],
+      "rows": [
+        [
+          "Source identity",
+          "Dataset repository, revision and files actually read",
+          "That unselected files have the same quality"
+        ],
+        [
+          "Selected scope",
+          "Episode identifiers and the rows or time range examined",
+          "That the whole shared file was checked"
+        ],
+        [
+          "Check result",
+          "Checker version, settings and retained report",
+          "Physical synchronization, sensor calibration or policy readiness"
+        ],
+        [
+          "Derived output",
+          "Output files and the filtering or conversion applied",
+          "That the source report also covers the transformed data"
+        ]
+      ]
+    },
+    "links": [
+      {
+        "label": "Official LeRobotDataset v3 storage and metadata documentation",
+        "href": "https://huggingface.co/docs/lerobot/lerobot-dataset-v3"
+      }
+    ]
+  },
+  {
+    "id": "derived-data-scope",
+    "heading": "Keep a derived dataset tied to its own review",
+    "body": [
+      "When extracting episodes, filtering rows or changing features, preserve the original source and write the derived output separately. Keep a small review manifest with the source revision, selection, transformation version and output identity. This manifest is an editorial tracking suggestion, not an additional required field in the LeRobot format.",
+      "If the transformation changes row counts, episode boundaries or timestamps, state how those changes were produced and rerun the relevant checks on the resulting data. A checksum can identify file bytes; it does not establish correct units, meaningful actions or physically synchronized sensors. Likewise, a preserved source report does not automatically validate new output files.",
+      "For the historical public-sample exercise on this page, keep its pinned dataset, selected episode and reported limitations attached to the result. This addition does not rerun that exercise or expand its 445-row evidence to every episode in the shared shards. Use the actual source metadata and the chosen loader version to identify the relevant boundaries."
+    ],
+    "links": [
+      {
+        "label": "Read the retained historical public-episode report",
+        "href": "/tutorials/lerobot-public-sample/reference-verification.json"
+      }
+    ]
+  }
+]);
+lerobotTutorial.updated = '2026-12-04';
+lerobotTutorial.revisionNote += " December 4, 2026: added shared-shard versus selected-episode review and derived-output scope; no new loader run.";

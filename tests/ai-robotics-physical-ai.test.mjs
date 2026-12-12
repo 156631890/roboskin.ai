@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -15,10 +16,12 @@ test('AI and robotics is an answer-first crawlable hub with explicit model and c
   ]);
 
   assert.match(route, /getSeoTopicPage\('\/ai-robotics'\)/);
-  assert.match(route, /buildSeoTopicMetadata\(page\)/);
-  assert.match(route, /<SeoTopicArticle page=\{page\} \/>/);
+  const load = createTypeScriptLoader();
+  const hub = load('src/app/ai-robotics/page.tsx');
+  assert.equal(hub.generateMetadata().alternates.canonical, 'https://roboskin.ai/ai-robotics');
+  assert.equal(hub.default().type, load('src/components/SeoTopicArticle.tsx').default);
   assert.match(topics, /path: '\/ai-robotics'/);
-  assert.match(topics, /h1: 'How artificial intelligence works in robots'/);
+  assert.match(topics, /h1: ["']How AI in robotics connects models and physical action["']/);
   assert.match(topics, /Artificial intelligence and robotics are related but different/);
   assert.match(topics, /goal or instruction → multimodal observation → representation and state estimation → reasoning or planning → policy action → robot control → physical motion and contact → new observation/);
 

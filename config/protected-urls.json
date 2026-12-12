@@ -1,6 +1,7 @@
 [
   "https://roboskin.ai/",
   "https://roboskin.ai/about",
+  "https://roboskin.ai/about/name",
   "https://roboskin.ai/ai-robotics",
   "https://roboskin.ai/applications",
   "https://roboskin.ai/applications/humanoid-robot-skin",
@@ -39,6 +40,7 @@
   "https://roboskin.ai/guides/tactile-sensor-calibration",
   "https://roboskin.ai/guides/tactile-sensor-for-robots",
   "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation",
+  "https://roboskin.ai/guides/when-touch-is-worth-adding-to-vision",
   "https://roboskin.ai/humanoid-robot-skin",
   "https://roboskin.ai/humanoid-robots",
   "https://roboskin.ai/news",
@@ -227,5 +229,9 @@
   "https://roboskin.ai/news/touchscale-dataset-release-and-robot-learning",
   "https://roboskin.ai/news/tacinf-tactile-vla-grip-force-sim-to-real",
   "https://roboskin.ai/news/non-imaging-optical-tactile-sensor-selection",
-  "https://roboskin.ai/news/luxtac-robot-tactile-sensor-shear-calibration"
+  "https://roboskin.ai/news/luxtac-robot-tactile-sensor-shear-calibration",
+  "https://roboskin.ai/news/anthropic-robotics-security-physical-ai",
+  "https://roboskin.ai/news/niantic-spatial-vega-robot-localization",
+  "https://roboskin.ai/news/touchcompass-tactile-feedback-world-action-model",
+  "https://roboskin.ai/news/black-forest-labs-mimic-robotics-factory-evidence"
 ]

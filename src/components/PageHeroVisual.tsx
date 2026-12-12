@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import FramedImage from '@/components/FramedImage';
 import type { PageVisual } from '@/content/site';
 
 type PageHeroVisualProps = {
@@ -13,10 +13,9 @@ export default function PageHeroVisual({ visual, className = '', priority = fals
       className={`page-hero-visual signal-panel relative overflow-hidden rounded-lg ${className}`}
     >
       <div className="relative aspect-[16/9]">
-        <Image
+        <FramedImage
           src={visual.image}
           alt={visual.imageAlt}
-          fill
           priority={priority}
           sizes="(min-width: 1024px) 54vw, 100vw"
           className="object-cover grayscale saturate-[0.35] contrast-[1.04]"

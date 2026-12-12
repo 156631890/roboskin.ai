@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleBody from '@/components/ArticleBody';
 import EditorialReview from '@/components/EditorialReview';
+import FramedImage from '@/components/FramedImage';
 import JsonLd from '@/components/JsonLd';
 import { site } from '@/content/site';
 import { getNewsPostById, newsPosts } from '@/lib/news-data';
@@ -13,6 +13,7 @@ import {
   buildNewsArticleBreadcrumbJsonLd,
   buildNewsArticleJsonLd,
   buildNewsArticlePageJsonLd,
+  buildSearchTitle,
   canonicalUrl,
   socialImageUrl,
 } from '@/lib/seo';
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: NewsArticlePageProps): Promis
   const url = canonicalUrl(`/news/${post.id}`);
 
   return {
-    title: post.seoTitle ?? post.title,
+    title: buildSearchTitle(post.seoTitle ?? post.title),
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 } },
     description: post.seoDescription ?? post.excerpt,
     authors: [{ name: post.author, url: canonicalUrl(site.editorial.path) }],
@@ -150,10 +151,9 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
 
           <figure className="article-cover">
             <div className="news-cover-image">
-            <Image
+            <FramedImage
               src={post.image}
               alt={post.imageAlt ?? `Illustration for ${post.title}`}
-              fill
               priority
               sizes="(min-width: 1280px) 1120px, 100vw"
               className="object-cover"
@@ -164,7 +164,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
 
           <div className="article-grid">
             <div className="article-reading-surface">
-              <ArticleBody content={post.content} hubBacklink />
+              <ArticleBody content={post.content} hubBacklink openingSectionHeading={post.openingSectionHeading} />
             </div>
 
             <aside className="article-rail">
@@ -200,7 +200,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
               {relatedPosts.map((related) => (
                 <Link key={related.id} href={`/news/${related.id}`} className="article-related-card">
                   <span className="relative block aspect-video border-b border-white/8 bg-[#020408]">
-                    <Image src={related.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                    <FramedImage src={related.image} alt="" sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                   </span>
                   <span className="block p-5">
                     <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#8e98a8]">{related.category}</span>

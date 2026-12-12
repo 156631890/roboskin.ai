@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import FramedImage from '@/components/FramedImage';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import JsonLd from '@/components/JsonLd';
@@ -265,7 +265,7 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
                 {paperBriefs.map((post) => (
                   <Link key={post.id} href={`/research/${post.id}`} className="grid gap-5 border-b border-white/8 p-5 last:border-b-0 md:grid-cols-[176px_1fr] md:p-6">
                     <span className="relative block aspect-[16/10] overflow-hidden rounded-md border border-white/10 bg-[#020408]">
-                      <Image src={post.image} alt="" fill sizes="176px" className="object-cover" />
+                      <FramedImage src={post.image} alt="" sizes="176px" className="object-cover" />
                     </span>
                     <span>
                       <span className="block font-mono text-xs uppercase tracking-[0.12em] text-[#8e98a8]">{post.category} / {post.updated}</span>

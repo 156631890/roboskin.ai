@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -11,7 +12,8 @@ test('the EU ROBOSKIN project has a crawlable source-backed route', async () => 
   ]);
 
   assert.match(route, /getSeoTopicPage\('\/research\/eu-roboskin-project'\)/);
-  assert.match(route, /buildSeoTopicMetadata/);
+  const record = createTypeScriptLoader()('src/app/research/eu-roboskin-project/page.tsx');
+  assert.equal(record.generateMetadata().alternates.canonical, 'https://roboskin.ai/research/eu-roboskin-project');
   assert.match(topics, /path: '\/research\/eu-roboskin-project'/);
   assert.match(topics, /FP7-231500/);
   assert.match(topics, /1 May 2009 to 30 April 2012/);

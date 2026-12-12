@@ -83,11 +83,12 @@ const readingGuide = {
 
 export default function VlaModelsPage() {
   return <VlaAssetLayout path="/vla/models" eyebrow="Source-linked model matrix" title="VLA model comparison"
-    intro="Compare vision-language-action models by inputs, code access, training data and source-specific results. Start with contact feedback when your task depends on touch.">
+    intro="Use this VLA model comparison to shortlist vision-language-action systems by observations, code and weight access, training data and source-specific results. Start with contact feedback when your task depends on touch.">
+    <VlaComparisonMatrix entries={vlaCatalog} />
     <section className="pb-10">
       <div className="container-shell">
         <div className="signal-panel p-6 text-sm leading-relaxed text-[#c8d1de]">
-          <h2 className="text-xl font-semibold text-white">Methodology and scope</h2>
+          <h2 className="text-xl font-semibold text-white">How to read the VLA model comparison</h2>
           <p className="mt-3">Inclusion: published robot policies that connect visual observations and instructions to action, plus explicitly labeled related planners and policy methods needed to understand the field.
             PaLM-E is a related planner; original Diffusion Policy is a related visuomotor policy. Inclusion does not imply that every row is an end-to-end VLA.</p>
           <p className="mt-3">Sources: arXiv papers, official project pages and author-linked repositories. Each factual cell links its evidence. Year means first arXiv submission; access describes the source-review date.
@@ -99,7 +100,6 @@ export default function VlaModelsPage() {
         </div>
       </div>
     </section>
-    <VlaComparisonMatrix entries={vlaCatalog} />
     <section id={readingGuide.id} className="pb-14">
       <div className="container-shell">
         <div className="signal-panel p-6 md:p-8">

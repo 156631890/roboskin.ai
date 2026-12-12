@@ -126,7 +126,7 @@ export function htmlToMarkdown(html, pathname) {
 export async function generateAgentMarkdown(outputRoot = path.join(projectRoot, 'out'), { htmlRoot = outputRoot } = {}) {
   const htmlFiles = await listHtmlFiles(htmlRoot);
   const markdownRoot = path.resolve(outputRoot, '_agent-markdown');
-  const records = [];
+  const records = new Map();
   for (const htmlFile of htmlFiles) {
     const relativeHtml = path.relative(htmlRoot, htmlFile);
     const relativeMarkdown = markdownRelativePathForHtml(relativeHtml);
@@ -137,9 +137,12 @@ export async function generateAgentMarkdown(outputRoot = path.join(projectRoot, 
     const html = await readFile(htmlFile, 'utf8');
     const pathname = publicCanonicalPath(html, relativeHtml);
     if (!pathname) continue;
-    records.push({ outputFile, markdown: htmlToMarkdown(html, pathname) });
+    if (records.has(outputFile)) {
+      throw new Error(`Multiple public HTML files map to the same Markdown asset: ${relativeMarkdown}`);
+    }
+    records.set(outputFile, htmlToMarkdown(html, pathname));
   }
-  if (!records.length) throw new Error(`No public canonical HTML found in ${htmlRoot}; refusing to publish stale Markdown.`);
+  if (!records.size) throw new Error(`No public canonical HTML found in ${htmlRoot}; refusing to publish stale Markdown.`);
 
   // This is a build-owned directory only. Resolve and check its exact location before
   // removing old assets, so removed/noindex pages cannot survive a later build.
@@ -147,13 +150,13 @@ export async function generateAgentMarkdown(outputRoot = path.join(projectRoot, 
     throw new Error(`Refusing to clear unexpected Markdown directory: ${markdownRoot}`);
   }
   await rm(markdownRoot, { recursive: true, force: true });
-  for (const { outputFile, markdown } of records) {
+  for (const [outputFile, markdown] of records) {
     await mkdir(path.dirname(outputFile), { recursive: true });
     await writeFile(outputFile, markdown, 'utf8');
   }
   // A fixed recovery document avoids exposing an error page or member-page HTML.
   await writeFile(path.join(markdownRoot, '404.md'), 'Status: 404 Not Found\n\n# Page not found\n\n[Home](https://roboskin.ai/)\n\n[Public sitemap](https://roboskin.ai/sitemap.xml)\n\n[Machine-readable resource index](https://roboskin.ai/llms.txt)\n\n[Expanded knowledge file](https://roboskin.ai/llms-full.txt)\n\n[Research index](https://roboskin.ai/research-index)\n\n[Glossary](https://roboskin.ai/glossary)\n', 'utf8');
-  return { count: records.length, outputRoot: markdownRoot };
+  return { count: records.size, outputRoot: markdownRoot };
 }
 
 const executablePath = process.argv[1] ? pathToFileURL(realpathSync(path.resolve(process.argv[1]))).href : '';

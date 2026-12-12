@@ -1,10 +1,11 @@
+import { parseCsv } from './lib/research-index-csv.mjs';
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { getNewsletterConfig } from '../src/lib/newsletter-config.mjs';
 import { validateDatasetDistributions } from './lib/dataset-structured-data.mjs';
 import { inspectWorkingPaper } from './lib/working-paper-contract.mjs';
+import { canonicalFor, canonicalFromHtml, canonicalOrigin } from './lib/release-urls.mjs';
 
-const canonicalOrigin = 'https://roboskin.ai';
 const root = process.cwd();
 const out = path.join(root, 'out');
 const protectedUrls = JSON.parse(await readFile(path.join(root, 'config/protected-urls.json'), 'utf8'));
@@ -23,11 +24,6 @@ const candidatesFor = (pathname) => {
   const relative = pathname.replace(/^\//, '');
   return [path.join(out, `${relative}.html`), path.join(out, relative, 'index.html')];
 };
-const canonicalFor = (pathname) => pathname === '/'
-  ? canonicalOrigin
-  : new URL(pathname, canonicalOrigin).href;
-const canonicalFromHtml = (html) => html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1]
-  ?? html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i)?.[1];
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -53,36 +49,11 @@ function parseJsonLd(html, label, failures) {
   });
 }
 
-function parseCsv(csv) {
-  const rows = csv.trim().split(/\r?\n/);
-  const parseRow = (row) => {
-    const cells = [];
-    let cell = '';
-    let quoted = false;
-
-    for (let index = 0; index < row.length; index += 1) {
-      const character = row[index];
-      if (character === '"' && quoted && row[index + 1] === '"') {
-        cell += '"';
-        index += 1;
-      } else if (character === '"') {
-        quoted = !quoted;
-      } else if (character === ',' && !quoted) {
-        cells.push(cell);
-        cell = '';
-      } else {
-        cell += character;
-      }
-    }
-    cells.push(cell);
-    return cells;
-  };
-
-  const columns = parseRow(rows[0]);
-  return rows.slice(1).map((row) => Object.fromEntries(columns.map((column, index) => [column, parseRow(row)[index]])));
-}
 
 const failures = [];
+const inquiryLinkPages = new Set([
+  '/', '/datasets', '/research-index', '/research/bench2dex-visuo-tactile-bimanual-benchmark-2026',
+]);
 for (const absoluteUrl of protectedUrls) {
   const { pathname } = new URL(absoluteUrl);
   const candidates = candidatesFor(pathname);
@@ -95,6 +66,12 @@ for (const absoluteUrl of protectedUrls) {
   }
 
   const html = await readFile(outputFile, 'utf8');
+  if (/<a\b[^>]*\bhref=["'](?:https:\/\/roboskin\.ai)?\/research-services\?[^"']*["']/i.test(html)) {
+    failures.push(`${pathname}: internal inquiry links must use the canonical path`);
+  }
+  if (inquiryLinkPages.has(pathname) && !/<a\b[^>]*\bhref=["']\/research-services#inquiry["']/i.test(html)) {
+    failures.push(`${pathname}: missing the direct link to the inquiry form`);
+  }
   const expectedPath = redirects[pathname] ?? pathname;
   const expectedCanonical = canonicalFor(expectedPath);
   const canonical = canonicalFromHtml(html);
@@ -608,6 +585,21 @@ if (failures.length === 0) {
   if (!newsSitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?><urlset')) failures.push('/news-sitemap.xml: invalid XML envelope');
   if (!newsSitemap.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"')) failures.push('/news-sitemap.xml: missing news namespace');
   if (/www\.roboskin\.ai|\.vercel\.app/.test(newsSitemap)) failures.push('/news-sitemap.xml: non-apex URL found');
+  const newsEntries = [...newsSitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+  if ((newsSitemap.match(/<loc>/g) ?? []).length !== newsEntries.length) {
+    failures.push('/news-sitemap.xml: expected one loc per news entry');
+  }
+  for (const [, entry] of newsEntries) {
+    const publication = entry.match(/<news:news>([\s\S]*?)<\/news:news>/)?.[1] ?? '';
+    const publisher = publication.match(/<news:publication>([\s\S]*?)<\/news:publication>/)?.[1] ?? '';
+    if (!/<loc>https:\/\/roboskin\.ai\/news\/[^<]+<\/loc>/.test(entry)
+        || !publisher.includes('<news:name>RoboSkin.ai</news:name>')
+        || !publisher.includes('<news:language>en</news:language>')
+        || !/<news:publication_date>\d{4}-\d{2}-\d{2}T00:00:00Z<\/news:publication_date>/.test(publication)
+        || !/<news:title>[^<]*\S[^<]*<\/news:title>/.test(publication)) {
+      failures.push('/news-sitemap.xml: incomplete Google News entry');
+    }
+  }
 
   const llmsFull = await readFile(path.join(out, 'llms-full.txt'), 'utf8');
   const requiredLlmsRoutes = ['/ai-robotics', '/physical-ai', '/robot-skin', '/tactile-ai', '/physical-ai-touch', '/humanoid-robots', '/robot-learning', '/robot-vla-models', '/robot-foundation-models', '/robots', '/organizations', '/robot-manipulation', '/robot-hands', '/robot-safety', '/robotics-datasets', '/robot-world-models', '/robot-teleoperation', '/datasets', '/benchmarks', '/sensors', '/research-index'];

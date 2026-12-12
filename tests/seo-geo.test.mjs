@@ -42,7 +42,7 @@ test('SEO and GEO source files expose metadata, schema, sitemap, and internal li
   assert.doesNotMatch(sitemap, /2026-04-25/);
   assert.match(sitemap, /seoRoutes/);
   assert.match(seo, /'\/news': \{/);
-  assert.match(seo, /title: 'Robot Skin, Tactile AI and Physical AI News'/);
+  assert.match(seo, /title: ["']Tactile Robotics News: Robot Skin and Physical AI["']/);
   assert.match(news, /buildPageMetadata\('\/news'\)/);
   assert.match(news, /buildPageJsonLd\('\/news'\)/);
   assert.match(news, /buildBreadcrumbJsonLd\('\/news'\)/);
@@ -160,13 +160,13 @@ test('RoboSkin maps each search keyword cluster to one canonical page and descri
       read('src/content/seo-topic-pages.ts'),
     ]);
 
-  assert.match(seo, /title: 'Learn Tactile Sensing for Robots: 3 Practical Paths'/);
+  assert.match(seo, /title: ["']Learn Tactile Sensing for Robots["']/);
   assert.match(seo, /title: 'Tactile Robotics Research: Paper Reviews & Evidence'/);
-  assert.match(seo, /title: 'Tactile Sensing Problems: Slip, Coverage, Calibration & Data'/);
+  assert.match(seo, /title: ["']Tactile Sensing Problems: Slip, Drift and Coverage["']/);
   assert.match(seo, /title: 'Robot Skin Applications: Hands, Grippers & Body Surfaces'/);
-  assert.match(seo, /title: 'What Is Tactile Sensing\? Robotics Basics & Sensor Types'/);
+  assert.match(seo, /title: ["']What Is Tactile Sensing in Robotics\?["']/);
   assert.match(seo, /title: 'Robot Skin, Tactile AI & Robotics Research'/);
-  assert.match(seo, /title: 'E-Skin Glossary for Robot Skin and Tactile AI Terms'/);
+  assert.match(seo, /title: ["']Robot Skin Glossary: E-Skin and Tactile AI["']/);
 
   assert.match(home, /Explore humanoid robot skin use cases/);
   assert.match(content, /Read the Physical AI explainer/);
@@ -175,7 +175,7 @@ test('RoboSkin maps each search keyword cluster to one canonical page and descri
   assert.match(content, /View humanoid robot skin applications/);
 
   assert.match(products, /Learn tactile sensing for robots/);
-  assert.match(solutions, /Solve the right tactile sensing problem/);
+  assert.match(solutions, /Tactile sensing problems and how to test them/);
   assert.match(applications, /Robot skin applications: hands, grippers, and body surfaces/);
   assert.match(technology, /What is tactile sensing in robotics\?/);
   assert.match(technology, /Read robot hand tactile sensor research/);
@@ -234,7 +234,7 @@ test('static SEO routes share evidence-based lastmod dates with sitemap and WebP
   const newsDate = newestPublication(load('src/lib/news-data.ts').newsPosts);
   assert.equal(pageSeo['/research'].updated, [researchDate, '2026-11-04'].sort().at(-1));
   assert.equal(pageSeo['/news'].updated, [newsDate, '2026-11-04'].sort().at(-1));
-  assert.equal(pageSeo['/'].updated, [researchDate, newsDate, '2026-11-04'].sort().at(-1));
+  assert.equal(pageSeo['/'].updated, [researchDate, newsDate, '2026-12-07'].sort().at(-1));
 
   assert.match(seo, /dateModified: route\.updated/);
   assert.match(seo, /dateModified: pageSeo\['\/research-index'\]\.updated/);

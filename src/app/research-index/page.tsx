@@ -35,6 +35,11 @@ export default function ResearchIndexPage() {
             <p className="mt-5 max-w-4xl text-base leading-relaxed text-[#c8d1de] md:text-lg">
               The RoboSkin Tactile Research Index compares public robot-skin and tactile-AI work by sensing principle, measured modalities, form factor, data output, application direction, evidence level, and explicit limitations. Every record links to its public source and a RoboSkin.ai research brief so readers can verify context before using the taxonomy.
             </p>
+            <p className="mt-4 max-w-4xl text-sm leading-relaxed text-soft">
+              For a literature review, credit the <strong>RoboSkin.ai Editorial Team</strong> for the comparison and
+              cite edition <strong>{researchIndexRelease.version}</strong>. Cite each original paper for its measurements.
+              {' '}<a href="#research-index-citation-heading" className="text-accent underline">Get the formatted citation and BibTeX</a>.
+            </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href="#research-explorer" className="btn-primary">Explore records <span aria-hidden="true"> ↓</span></a>
               <Link href="/research-index.csv" className="btn-secondary">Open CSV data</Link>
@@ -71,7 +76,7 @@ export default function ResearchIndexPage() {
               <dd className="mt-1 text-xs uppercase text-[#8e98a8]">edition reviewed</dd>
             </div>
           </dl>
-          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#c8d1de]"><a className="underline" href="#newsletter">Weekly brief / signup status</a><Link className="underline" href="/reports/tactile-ai-robot-skin-landscape-2026">Free sample report</Link><Link className="underline" href="/research-services?source=research-index#inquiry">Discuss a research question</Link></p>
+          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#c8d1de]"><a className="underline" href="#newsletter">Weekly brief / signup status</a><Link className="underline" href="/reports/tactile-ai-robot-skin-landscape-2026">Free sample report</Link><Link className="underline" href="/research-services#inquiry">Discuss a research question</Link></p>
         </div>
       </section>
 
@@ -134,7 +139,15 @@ export default function ResearchIndexPage() {
             <p className="eyebrow">Citation</p>
             <h2 id="research-index-citation-heading" className="mt-4 text-3xl font-bold text-white">Cite the index with its reviewed version</h2>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#c8d1de]">
-              Cite the version you actually reviewed. The GitHub release preserves matching CSV and JSON files while this page remains the canonical human-readable route.
+              Cite the archived CSV and JSON using the edition DOI. Zenodo lists Steven Yang (RoboSkin.ai) as its creator.
+              To point readers to the
+              comparison, its scope and the original papers, link to the{' '}
+              <a href="https://roboskin.ai/research-index" className="text-accent underline">RoboSkin Tactile Research Index on RoboSkin.ai</a>.
+              Include the edition in either reference.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <a href={researchIndexRelease.doiUrl} className="text-accent underline">DOI {researchIndexRelease.doi}</a>
+              <a href={researchIndexRelease.releaseUrl} className="text-accent underline">GitHub release {researchIndexRelease.version}</a>
             </p>
             <blockquote className="mt-6 border-l-2 border-[#ff6b3d] bg-[#11110f] px-5 py-4 text-sm leading-relaxed text-[#f3efe5]">
               {researchIndexRelease.citation}

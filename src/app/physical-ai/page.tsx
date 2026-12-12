@@ -236,6 +236,18 @@ export default function PhysicalAiPage() {
               </table>
             </div>
             {evidenceLadder.subsections.map((section) => <div key={section.heading} className="mt-6"><h3 className="text-xl font-semibold text-white">{section.heading}</h3>{section.body.map((text) => <p key={text} className="mt-3 text-base leading-relaxed text-soft">{text}</p>)}</div>)}
+            <p className="mt-4 text-base leading-relaxed text-soft">
+              <Link href="/news/anthropic-robotics-security-physical-ai" className="font-semibold text-[#ffd5c5] underline underline-offset-4">What Anthropic’s robotics security hire reveals</Link> applies this evidence ladder to hiring claims, simulation scores and physical robot demonstrations.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-soft">
+              <Link href="/news/niantic-spatial-vega-robot-localization" className="font-semibold text-[#ffd5c5] underline underline-offset-4">What Niantic Spatial Vega can tell a robot about where it is</Link> separates reconstruction benchmarks, camera pose and actual route performance.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-soft">
+              <Link href="/news/touchcompass-tactile-feedback-world-action-model" className="font-semibold text-[#ffd5c5] underline underline-offset-4">How TouchCompass uses live tactile feedback</Link> shows why a physical task score, a hardware setup and a feedback-loop timing measurement answer different questions.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-soft">
+              <Link href="/news/black-forest-labs-mimic-robotics-factory-evidence" className="font-semibold text-[#ffd5c5] underline underline-offset-4">What the Black Forest Labs and mimic factory evidence shows</Link> separates a simulation score from real-robot trials and the production metrics a buyer still needs.
+            </p>
             <ul className="mt-6 grid gap-3">{evidenceLadder.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm font-semibold text-[#ffd5c5] underline underline-offset-4">{link.label}</Link></li>)}</ul>
           </div>
         </section>

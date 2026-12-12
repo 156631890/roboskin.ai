@@ -44,8 +44,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   })),
   '/vla/models': {
     path: '/vla/models',
-    title: 'VLA Model Index: Timeline and Weights',
-    description: "Compare VLA models by documented inputs, code access and evaluation scope; shortlist candidates without treating incompatible scores as one leaderboard.",
+    title: "VLA Model Comparison: Inputs and Weights",
+    description: "Use the VLA model comparison to filter models by tactile inputs and code access. Check weights, training data and the source behind each reported result.",
     updated: '2026-11-04',
     priority: 0.75,
     changeFrequency: 'monthly',
@@ -55,8 +55,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/vla/timeline': {
     path: '/vla/timeline',
-    title: 'VLA Model Timeline: RT-1 to Tactile Robot Policies',
-    description: "Read VLA research chronology with verified first-submission dates, paper-version boundaries and separate code, checkpoint and evaluation milestones.",
+    title: "VLA Model Timeline: From RT-1 to Tactile Policies",
+    description: "Trace the VLA model timeline using first paper submissions. Check artifact access and evaluation milestones separately when comparing research releases.",
     updated: '2026-11-04',
     priority: 0.7,
     changeFrequency: 'monthly',
@@ -66,8 +66,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/vla/concepts': {
     path: '/vla/concepts',
-    title: 'VLA vs VDA vs World Models vs HFM: Robot Model Concepts',
-    description: "Distinguish VLA interfaces, diffusion action generation, predictive world models and haptic representations by training signals and inference outputs.",
+    title: "VLA Model Concepts: VDA, World Models and HFM",
+    description: "Compare VLA model concepts with VDA, predictive world models and haptic foundation models. Check each system's inputs, outputs and role.",
     updated: '2026-11-04',
     priority: 0.7,
     changeFrequency: 'monthly',
@@ -89,8 +89,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   '/': {
     path: '/',
     title: 'Robot Skin, Tactile AI & Robotics Research',
-    description: "Explore robot skin and tactile AI through source-linked research, sensors, datasets and practical evaluation guides for robotics decisions.",
-    updated: collectionUpdated('2026-11-04', [...blogPosts, ...newsPosts]),
+    description: "Compare tactile sensors and robot learning datasets at RoboSkin.ai. Trace findings to original papers and cite the versioned RoboSkin Tactile Research Index.",
+    updated: collectionUpdated('2026-12-07', [...blogPosts, ...newsPosts]),
     priority: 1,
     changeFrequency: 'weekly',
     index: true,
@@ -98,8 +98,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/products': {
     path: '/products',
-    title: 'Learn Tactile Sensing for Robots: 3 Practical Paths',
-    description: 'Learn tactile sensing for robots with RoboSkin. Define a contact requirement, compare sensors, or build a tactile data and replay workflow.',
+    title: "Learn Tactile Sensing for Robots",
+    description: "Learn tactile sensing for robots from three starting points. Define the contact signal, compare sensor hardware or work through Python and ROS 2 data guides.",
     updated: '2026-11-04',
     priority: 0.9,
     changeFrequency: 'weekly',
@@ -108,8 +108,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/solutions': {
     path: '/solutions',
-    title: 'Tactile Sensing Problems: Slip, Coverage, Calibration & Data',
-    description: "Map slip, missing contact, calibration drift and unusable tactile data to a measurement, comparison and failure record before choosing hardware.",
+    title: "Tactile Sensing Problems: Slip, Drift and Coverage",
+    description: "Match tactile sensing problems to an evaluation. Find checks for slipped objects, missing body contact, drifting calibration and unusable touch data.",
     updated: '2026-11-04',
     priority: 0.9,
     changeFrequency: 'weekly',
@@ -128,8 +128,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/technology': {
     path: '/technology',
-    title: 'What Is Tactile Sensing? Robotics Basics & Sensor Types',
-    description: "Understand tactile sensing mechanisms, calibration and signal flow; diagnose raw-signal, estimated-force and timing failures before judging a controller.",
+    title: "What Is Tactile Sensing in Robotics?",
+    description: "Learn how tactile sensing in robotics turns physical contact into a usable signal. Compare mechanisms, calibration and the layers where a measurement can fail.",
     updated: '2026-11-04',
     priority: 0.85,
     changeFrequency: 'weekly',
@@ -149,8 +149,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/resources': {
     path: '/resources',
-    title: 'Tactile Robotics Resources: Guides, Sensors & Datasets',
-    description: "Navigate tactile robotics guides, datasets, paper reviews and runnable examples by task, evidence type and the decision you need to make.",
+    title: "Tactile Robotics Resources by Task",
+    description: "Find tactile robotics resources for sensor selection, dataset review, model comparison, Python processing and ROS 2 workflows.",
     updated: '2026-11-04',
     priority: 0.8,
     changeFrequency: 'weekly',
@@ -192,8 +192,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/faq': {
     path: '/faq',
-    title: 'Robot Skin & Tactile Sensing FAQ: 50 Answers',
-    description: '50 practical answers on robot skin, sensor selection, calibration, slip detection, ROS 2, datasets and tactile models, with links to sources and guides.',
+    title: "Robot Skin and Tactile Sensing FAQ",
+    description: "Use this tactile sensing FAQ to find guidance on sensor choice, calibration, slip detection, data acceptance, Python and ROS 2.",
     updated: tactileFaqUpdated,
     priority: 0.8,
     changeFrequency: 'weekly',
@@ -212,9 +212,9 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/research-index': {
     path: '/research-index',
-    title: 'RoboSkin Tactile Research Index: Sensors, Data, and Evidence',
-    description: "Use the 30-record tactile research taxonomy with versioned exports, source dates, evidence classes and clear limits on current artifact availability.",
-    updated: '2026-11-04',
+    title: "RoboSkin Tactile Research Index",
+    description: "Use the RoboSkin Tactile Research Index to compare contact sensing studies by signal, hardware, evidence, source and documented limitations.",
+    updated: '2026-12-02',
     priority: 0.82,
     changeFrequency: 'monthly',
     index: true,
@@ -222,8 +222,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/papers': {
     path: '/papers',
-    title: 'Embodied AI Working Papers & Research Proposals',
-    description: "Inspect RoboSkin working-paper proposals, versioned manuscripts and synthetic benchmark evidence; distinguish numerical reproduction from robot validation.",
+    title: "RoboSkin Working Papers and Research Proposals",
+    description: "Read RoboSkin working papers on embodied AI. Find versioned manuscripts, synthetic evaluation materials, citation details and evidence limits.",
     updated: '2026-11-04',
     priority: 0.72,
     changeFrequency: 'monthly',
@@ -244,8 +244,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/organizations': {
     path: '/organizations',
-    title: 'Tactile AI & Robotics Research Organizations',
-    description: "Trace robotics organizations to specific papers, datasets, hardware and models; distinguish author affiliation, artifact stewardship and product support.",
+    title: "Tactile AI and Robotics Research Organizations",
+    description: "Browse robotics research organizations linked to tactile papers, datasets and models. Check which sources establish identity and research links.",
     updated: '2026-11-04',
     priority: 0.78,
     changeFrequency: 'monthly',
@@ -254,8 +254,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/robots': {
     path: '/robots',
-    title: 'Robot Platforms for Physical AI Models and Research',
-    description: "Compare robot platform evidence by exact hardware, trained or evaluated relationship, adaptation and execution conditions before assuming compatibility.",
+    title: "Robot Platforms for Physical AI Research",
+    description: "Browse robot platforms linked to Physical AI studies. Check the exact humanoid, arm or manipulator configuration and how each relation was verified.",
     updated: '2026-11-04',
     priority: 0.8,
     changeFrequency: 'monthly',
@@ -264,8 +264,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/glossary': {
     path: '/glossary',
-    title: 'E-Skin Glossary for Robot Skin and Tactile AI Terms',
-    description: "Read tactile and robot-skin terminology with clear distinctions between resolution, precision, sensitivity, calibration and learned contact estimates.",
+    title: "Robot Skin Glossary: E-Skin and Tactile AI",
+    description: "Look up robot skin, e-skin, tactile sensing and robot data terms. Each definition links to a research route or an example of how the term is used.",
     updated: '2026-11-04',
     priority: 0.72,
     changeFrequency: 'monthly',
@@ -285,13 +285,24 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/about': {
     path: '/about',
-    title: 'About RoboSkin.ai',
-    description: "Understand RoboSkin.ai editorial authorship, public research resources, evidence limits and paid source research, with routes to inspect the work.",
-    updated: '2026-11-04',
+    title: 'About the Tactile Robotics Research Publication',
+    description: "Meet Steven Yang, the individual operator and editor of RoboSkin.ai. Find his published work, QiTeng collaboration disclosure and the RoboSkin research index.",
+    updated: '2026-12-07',
     priority: 0.7,
     changeFrequency: 'monthly',
     index: true,
     breadcrumbs: ['Home', 'About'],
+  },
+  '/about/name': {
+    path: '/about/name',
+    title: "RoboSkin Name and Research Identities",
+    description: "Learn which RoboSkin name refers to this research publication, a knitted cover, a fabric sensor, an EU project or a MEMS sensor paper.",
+    updated: '2026-12-07',
+    priority: 0.6,
+    changeFrequency: 'monthly',
+    index: true,
+    breadcrumbs: ['Home', 'About', 'Name'],
+    breadcrumbPaths: ['/', '/about', '/about/name'],
   },
   '/editorial-policy': {
     path: '/editorial-policy',
@@ -305,8 +316,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/methodology': {
     path: '/methodology',
-    title: 'Research Methodology and Evidence Standards',
-    description: "Trace robotics claims to source versions, metrics, trial denominators, artifact access and licenses; keep reported results separate from reproduction.",
+    title: "RoboSkin Research Methodology",
+    description: "Read the RoboSkin research methodology for tracing claims, recording evidence dates, comparing experiment conditions and correcting published records.",
     updated: '2026-11-04',
     priority: 0.68,
     changeFrequency: 'monthly',
@@ -326,8 +337,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/news': {
     path: '/news',
-    title: 'Robot Skin, Tactile AI and Physical AI News',
-    description: "Follow robot skin and tactile AI reports with original publication dates, source attribution, updated evidence notes and links to deeper technical reviews.",
+    title: "Tactile Robotics News: Robot Skin and Physical AI",
+    description: "Follow tactile robotics news on sensors, dexterous manipulation and Physical AI. Each brief links its primary evidence and explains what the study tested.",
     updated: collectionUpdated('2026-11-04', newsPosts),
     priority: 0.72,
     changeFrequency: 'weekly',
@@ -336,9 +347,9 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/contact': {
     path: '/contact',
-    title: 'RoboSkin.ai Research Contact',
-    description: "Send RoboSkin.ai a source, precise correction or editorial inquiry. Include the affected URL, exact claim, source version and proposed change.",
-    updated: '2026-11-04',
+    title: "RoboSkin Contact for Research and Corrections",
+    description: "Use the RoboSkin contact page for research sources, evidence reviews, corrections and citation or reuse requests. Find what to include with each inquiry.",
+    updated: '2026-12-07',
     priority: 0.85,
     changeFrequency: 'weekly',
     index: true,
@@ -348,7 +359,7 @@ export const pageSeo: Record<string, SeoRoute> = {
     path: '/research-services',
     title: 'Tactile Robotics Research Services: Research Sprint',
     description: 'Scope a RoboSkin Research Sprint for tactile sensor research, robot hands, datasets or models. Review the US$1,500 pilot fee and free sample.',
-    updated: '2026-11-04',
+    updated: '2026-12-08',
     priority: 0.86,
     changeFrequency: 'monthly',
     index: true,
@@ -366,9 +377,9 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/privacy': {
     path: '/privacy',
-    title: 'Privacy Policy',
-    description: "Understand RoboSkin.ai privacy choices for inquiries, analytics, newsletter signup and report membership, including which controls affect which service.",
-    updated: '2026-11-04',
+    title: "RoboSkin.ai Privacy Policy",
+    description: "Read the RoboSkin.ai privacy policy for inquiries, paid report memberships, optional analytics and choices about access or deletion.",
+    updated: '2026-12-07',
     priority: 0.3,
     changeFrequency: 'monthly',
     index: true,
@@ -376,9 +387,9 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/terms': {
     path: '/terms',
-    title: 'Terms of Service',
-    description: "Read RoboSkin.ai terms for public research, paid reports and scoped services. Find the distinct routes for email preferences, renewal and billing support.",
-    updated: '2026-11-04',
+    title: "RoboSkin.ai Terms of Service",
+    description: "Read the RoboSkin.ai terms of service for website use, research inquiries, paid report subscriptions, billing questions and legal contacts.",
+    updated: '2026-12-07',
     priority: 0.3,
     changeFrequency: 'monthly',
     index: true,
@@ -398,13 +409,20 @@ export function socialImageUrl(image: string) {
   return image.replace(/\.svg$/i, '-social.png');
 }
 
+export function buildSearchTitle(title: string): NonNullable<Metadata['title']> {
+  const brandedTitle = `${title} | ${site.name}`;
+  return brandedTitle.length <= 60 && !title.toLowerCase().includes(site.name.toLowerCase())
+    ? title
+    : { absolute: title };
+}
+
 export function buildPageMetadata(path: keyof typeof pageSeo | string): Metadata {
   const route = pageSeo[path];
   if (!route) throw new Error(`Missing page SEO configuration for ${path}`);
   const url = canonicalUrl(route.path);
 
   return {
-    title: route.title,
+    title: buildSearchTitle(route.title),
     description: route.description,
     alternates: {
       canonical: url,
@@ -462,7 +480,8 @@ export function buildOrganizationJsonLd() {
     email: site.contact.primaryEmail,
     description: site.description,
     disambiguatingDescription:
-      'RoboSkin.ai is an independent robot-skin, tactile-AI, and Physical-AI research intelligence platform. It is not affiliated with the former EU FP7 ROBOSKIN consortium or similarly named products unless a cited page states otherwise.',
+      'RoboSkin.ai is an independent tactile robotics publication. Other uses of the name include QiTeng’s knitted robot covers, the BeBop RoboSkin product, the EU FP7 ROBOSKIN consortium (project 231500) and the MEMS RoboSkin paper (DOI 10.1007/s00502-026-01455-0).',
+    subjectOf: canonicalUrl('/about/name'),
     identifier: {
       '@type': 'PropertyValue',
       propertyID: 'domain',
@@ -514,6 +533,7 @@ export function buildEditorialLeadJsonLd() {
     '@id': `${canonicalUrl('/about')}#steven-yang`,
     name: site.editorial.lead.name,
     jobTitle: site.editorial.lead.role,
+    description: `${site.editorial.lead.name} operates RoboSkin.ai as an individual, edits the publication and provides its custom research services.`,
     url: canonicalUrl(site.editorial.lead.path),
     worksFor: {
       '@id': `${site.url}/#organization`,
@@ -527,6 +547,7 @@ export function buildWebsiteJsonLd() {
     '@type': 'WebSite',
     '@id': `${site.url}/#website`,
     name: site.name,
+    alternateName: 'RoboSkin',
     url: site.url,
     publisher: {
       '@id': `${site.url}/#organization`,
@@ -976,8 +997,13 @@ export function buildResearchIndexJsonLd(entries: ResearchIndexEntry[]) {
         dateModified: pageSeo['/research-index'].updated,
         version: researchIndexRelease.version,
         license: researchIndexRelease.licenseUrl,
-        sameAs: [researchIndexRelease.repositoryUrl, researchIndexRelease.releaseUrl],
-        citation: researchIndexRelease.releaseUrl,
+        identifier: {
+          '@type': 'PropertyValue',
+          propertyID: 'doi',
+          value: researchIndexRelease.doi,
+        },
+        sameAs: [researchIndexRelease.repositoryUrl, researchIndexRelease.releaseUrl, researchIndexRelease.doiUrl],
+        citation: researchIndexRelease.doiUrl,
         inLanguage: 'en',
         isAccessibleForFree: true,
         distribution: [

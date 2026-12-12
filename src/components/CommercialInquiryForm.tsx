@@ -194,7 +194,7 @@ export default function CommercialInquiryForm() {
       <div className="commercial-form-feedback" role={status === 'error' ? 'alert' : 'status'} aria-live="polite">
         {feedback ? <p data-error={status === 'error' ? 'true' : undefined}>{feedback}</p> : null}
       </div>
-      <p className="text-sm text-soft"><a className="underline" href={buildMailtoHref(form)}>Prepare this inquiry in your email app</a>. Review and send it there; opening the app does not send it.</p>
+      <p className="text-sm text-soft"><a className="underline" href={buildMailtoHref(form)} onClick={() => emitResearchInquiryStage('email_draft_open')}>Prepare this inquiry in your email app</a>. Review and send it there; opening the app does not send it.</p>
     </form>
   );
 }

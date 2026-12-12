@@ -16,7 +16,7 @@ export default function AboutPage() {
         <div className="container-shell">
           <span className="eyebrow">About</span>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
-            <h1 className="text-4xl font-bold text-[var(--text)] md:text-6xl">What RoboSkin.ai is, and what it is not</h1>
+            <h1 className="text-4xl font-bold text-[var(--text)] md:text-6xl">About RoboSkin.ai and its tactile robotics research</h1>
             <Link href="/contact?requestType=research" className="text-accent text-sm font-semibold hover:text-white">
               Send a research note {'->'}
             </Link>
@@ -25,8 +25,12 @@ export default function AboutPage() {
             {researchPositioning} RoboSkin.ai is not an operating hardware vendor, product catalog, or procurement channel.
           </p>
           <p className="mt-4 max-w-3xl text-soft">
-            RoboSkin.ai is independent. The name should not be read as an affiliation claim with similarly named robot skin products,
-            companies, labs, or research projects unless a page explicitly supports that relationship.
+            <Link href={site.editorial.lead.path} className="text-accent underline">{site.editorial.lead.name}</Link> operates RoboSkin.ai as an individual and edits the publication. He is the provider for custom research commissioned through this site. For a proposal or supplier details, write to <a className="text-accent underline" href={`mailto:${site.contact.inquiryEmail}`}>{site.contact.inquiryEmail}</a>.
+          </p>
+          <p className="mt-4 max-w-3xl text-soft">
+            Looking for the earlier European ROBOSKIN project? The <a href="https://cordis.europa.eu/project/id/231500" className="text-accent underline">European Commission project record</a> covers the 2009 to 2012 research consortium.
+            {' '}RoboSkin.ai is an independent publication. Its <Link href="/research-index#research-index-citation-heading" className="text-accent underline">RoboSkin Tactile Research Index</Link> has its own editorial byline, versioned data and citation.
+            {' '}<Link href="/about/name" className="text-accent underline">Compare the uses of the RoboSkin name</Link>.
           </p>
           <PageHeroVisual visual={pageVisuals.about} className="mt-10" priority />
           <p className="mt-6 max-w-3xl text-soft">Paid work organizes public sources for a specific decision. It does not buy editorial inclusion or imply laboratory affiliation, physical testing, vendor qualification or device compatibility. <Link href="/research-services" className="text-accent underline">See scope and deliverables</Link>.</p>
@@ -56,7 +60,7 @@ export default function AboutPage() {
           <div className="grid gap-8 rounded-[24px] border border-white/8 bg-[#0b0d12] p-8 md:p-10 lg:grid-cols-[0.34fr_1fr]">
             <div>
               <p className="eyebrow">Editorial leadership</p>
-              <h2 className="mt-4 text-3xl font-bold text-white md:text-4xl">{site.editorial.lead.name}</h2>
+              <h2 id="steven-yang" className="mt-4 scroll-mt-28 text-3xl font-bold text-white md:text-4xl">{site.editorial.lead.name}</h2>
               <p className="mt-3 font-mono text-sm uppercase tracking-[0.12em] text-accent">{site.editorial.lead.role}</p>
             </div>
             <div>
@@ -65,6 +69,15 @@ export default function AboutPage() {
               </p>
               <p className="mt-4 text-sm leading-relaxed text-soft">
                 Research and news briefs retain the institutional RoboSkin.ai Editorial Team byline when they represent the site&apos;s shared research workflow. That byline does not imply authorship of the cited scientific work or affiliation with the referenced laboratory, company, or project.
+              </p>
+              <h3 className="mt-6 text-lg font-semibold text-white">Published work and citations</h3>
+              <ul className="mt-3 list-disc space-y-3 pl-5 text-sm leading-relaxed text-soft">
+                <li>Steven Yang wrote <a className="text-accent underline" href="https://roboticsandautomationnews.com/2026/09/28/opinion-what-embodied-ai-must-prove-before-it-has-its-gpt-moment/105223/">What embodied AI must prove before it has its ‘GPT moment’</a>, an opinion article published by <cite>Robotics &amp; Automation News</cite> on September 28, 2026.</li>
+                <li>On August 19, 2026, David Edwards linked to RoboSkin.ai’s coverage in <a className="text-accent underline" href="https://roboticsandautomationnews.com/2026/08/19/researchers-combine-eit-and-pneumatic-sensing-for-humanoid-robot-skin/104274/">his report on a hybrid robot skin</a>. The experiments described there are the work of the researchers who developed the sensor.</li>
+              </ul>
+              <h3 id="past-collaboration" className="mt-6 scroll-mt-28 text-lg font-semibold text-white">Past collaboration with QiTeng</h3>
+              <p className="mt-3 text-sm leading-relaxed text-soft">
+                Steven Yang discloses a past collaboration with Dongguan Qiteng Intelligent Technology Co., Ltd. (<span lang="zh-Hans">东莞市启腾智能科技有限公司</span>). The <a className="text-accent underline" href="https://www.iotesensor.cn/sz/ExhibitorView-7213">IOTE exhibitor profile</a> lists RoboSkin as QiTeng’s brand for knitted robot covers. Yang operates this research publication independently.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/editorial-policy" className="btn-secondary">
@@ -90,7 +103,7 @@ export default function AboutPage() {
               <li><Link href="/datasets#availability-analysis" className="font-semibold text-accent underline underline-offset-4">Dataset availability audit</Link><p className="mt-2 text-sm leading-relaxed text-soft">Separate provider claims from inspected public manifests, file licenses, access dates and remaining reproduction gaps.</p></li>
               <li><Link href="/benchmarks#experiment-evidence" className="font-semibold text-accent underline underline-offset-4">Experiment evidence records</Link><p className="mt-2 text-sm leading-relaxed text-soft">Trace source-reported trials, success definitions, hardware and conditions without treating different protocols as one leaderboard.</p></li>
             </ul>
-            <p className="mt-6 text-sm text-soft"><Link href="/editorial-policy#evidence-method" className="text-accent underline underline-offset-4">Read the evidence method and its limits</Link>.</p>
+            <p className="mt-6 text-sm text-soft">Browse the publication’s <a href="https://github.com/roboskin-ai" className="text-accent underline underline-offset-4">public repositories on GitHub</a> or <Link href="/editorial-policy#evidence-method" className="text-accent underline underline-offset-4">read the evidence method and its limits</Link>.</p>
           </div>
         </div>
       </section>
@@ -117,7 +130,8 @@ export default function AboutPage() {
               </Link>
             </div>
             <p className="mt-4 text-sm text-soft">
-              Direct inquiries: <a className="text-accent underline decoration-white/30 underline-offset-4 hover:text-white" href={`mailto:${site.contact.primaryEmail}`}>{site.contact.primaryEmail}</a>
+              Direct inquiries: <a className="text-accent underline decoration-white/30 underline-offset-4 hover:text-white" href={`mailto:${site.contact.primaryEmail}`}>{site.contact.primaryEmail}</a>.
+              {' '}For a purchase or a supplier onboarding request, see <Link href="/terms#service-provider" className="text-accent underline">who handles research, subscriptions and receipts</Link>.
             </p>
           </div>
         </div>

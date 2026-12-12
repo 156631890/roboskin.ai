@@ -8,8 +8,8 @@ const auditResource = '/resources/tactile-icl/v2026.10.28';
 
 export const tactileIclComparisonPage: SeoTopicPage = {
   path: '/guides/tactile-in-context-learning-tactile-eta-vs-gpt-6-astra',
-  title: 'Tactile In-Context Learning: Tactile-ETA and TacTalent',
-  description: 'Compare two Astra tactile-control setups, separate simulation from small hardware trials, and reproduce an offline audit of 24 demonstration segments.',
+  title: "Tactile In-Context Learning: Two Setups Compared",
+  description: "Compare two tactile in-context learning setups by sensor inputs, demonstration selection, robot action interface, trial counts and reported limits.",
   h1: 'Tactile In-Context Learning: Tactile-ETA and TacTalent’s GPT-6 Astra Setup',
   kicker: 'Research comparison / Context, control and evidence',
   intent: 'Compare two tactile in-context robot-control setups and design a matched test of demonstration frame selection.',

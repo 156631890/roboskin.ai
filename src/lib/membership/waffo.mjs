@@ -61,8 +61,9 @@ export function createWaffo(config, fetcher = fetch) {
 export function entitlement(order, checkout, refunds, now = new Date()) {
   if (!order || order.orderMerchantExternalId !== checkout.id || order.subscriptionProduct?.id !== checkout.product_id
     || order.billingPeriod !== checkout.billing_period || order.priceSnapshot?.currency !== 'USD'
-    || moneyCents(order.priceSnapshot?.regularPhase?.subtotal) !== 990) return false;
-  const start = new Date(order.currentPeriodStart), end = new Date(order.currentPeriodEnd);
+    || moneyCents(order.priceSnapshot?.regularPhase?.subtotal) !== 990
+    || typeof order.currentPeriodStart !== 'string' || typeof order.currentPeriodEnd !== 'string') return false;
+  const start = Date.parse(order.currentPeriodStart), end = Date.parse(order.currentPeriodEnd);
   if (!['active', 'canceling'].includes(order.status) || !(start <= now && end > now)
     || !Number.isInteger(order.currentPeriodNumber) || order.currentPeriodNumber < 1) return false;
   return order.payments?.some(payment => {

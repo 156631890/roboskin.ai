@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -28,7 +29,12 @@ test('the audited production URL inventory is protected', async () => {
   const protectedUrls = JSON.parse(await read('config/protected-urls.json'));
   const redirects = JSON.parse(await read('config/protected-redirects.json'));
 
-  assert.equal(protectedUrls.length, 229);
+  assert.equal(protectedUrls.length, 235);
+  assert.ok(protectedUrls.includes('https://roboskin.ai/news/black-forest-labs-mimic-robotics-factory-evidence'));
+  assert.ok(protectedUrls.includes('https://roboskin.ai/news/niantic-spatial-vega-robot-localization'));
+  assert.ok(protectedUrls.includes('https://roboskin.ai/news/anthropic-robotics-security-physical-ai'));
+  assert.ok(protectedUrls.includes('https://roboskin.ai/guides/when-touch-is-worth-adding-to-vision'));
+  assert.ok(protectedUrls.includes('https://roboskin.ai/about/name'));
   for (const slug of ['teleoperation-recording', 'dataset-acceptance', 'tactile-sensor-validation', 'manipulation-evaluation', 'tactile-model-validation']) {
     assert.ok(protectedUrls.includes(`https://roboskin.ai/faq/${slug}`));
   }
@@ -360,4 +366,19 @@ test('production verification accepts an honest updated-only editorial date', as
 
   assert.match(verifier, /!html\.includes\('Published '\) && !html\.includes\('Updated '\)/);
   assert.doesNotMatch(verifier, /!html\.includes\('Published '\) \|\| !html\.includes\('Updated '\)/);
+});
+
+test('the publication identifies its own profile and describes other uses of RoboSkin', () => {
+  const { buildOrganizationJsonLd, buildBreadcrumbJsonLd, pageSeo } = createTypeScriptLoader()('src/lib/seo.ts');
+  const org = buildOrganizationJsonLd();
+  assert.deepEqual(org.sameAs, ['https://github.com/roboskin-ai']);
+  assert.equal(org.subjectOf, 'https://roboskin.ai/about/name');
+  for (const term of ['QiTeng', 'BeBop RoboSkin', 'EU FP7 ROBOSKIN', '231500', '10.1007/s00502-026-01455-0']) {
+    assert.ok(org.disambiguatingDescription.includes(term));
+  }
+  assert.equal(pageSeo['/about/name'].index, true);
+  const crumbs = buildBreadcrumbJsonLd('/about/name').itemListElement;
+  assert.deepEqual(crumbs.map(({ name, item }) => [name, item]), [
+    ['Home', 'https://roboskin.ai/'], ['About', 'https://roboskin.ai/about'], ['Name', org.subjectOf],
+  ]);
 });

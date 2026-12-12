@@ -1,3 +1,4 @@
+import { parseCsv } from './lib/research-index-csv.mjs';
 import { inspectPage } from './audit-on-page-seo.mjs';
 import { entityTypes, validateSchema, vocabulary } from './lib/schema-semantics.mjs';
 import { validateResearchSchema } from './lib/research-schema-policy.mjs';
@@ -5,8 +6,8 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { inspectWorkingPaper } from './lib/working-paper-contract.mjs';
+import { canonicalFor, canonicalFromHtml, canonicalOrigin, verifyWwwRedirect } from './lib/release-urls.mjs';
 
-const canonicalOrigin = 'https://roboskin.ai';
 const base = new URL(process.argv[2] ?? canonicalOrigin);
 const reportFile = new URL('../.artifacts/production-verification.json', import.meta.url);
 const expectedCommitSha = process.env.EXPECTED_COMMIT_SHA
@@ -28,15 +29,6 @@ const knowledgeGraphContract = JSON.parse(
 );
 const expectedIndexNowKey = (await readFile(new URL('../public/indexnow-key.txt', import.meta.url), 'utf8')).trim();
 
-function canonicalFor(pathname) {
-  return pathname === '/' ? canonicalOrigin : new URL(pathname, canonicalOrigin).href;
-}
-
-function canonicalFromHtml(html) {
-  return html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1]
-    ?? html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i)?.[1];
-}
-
 function parseJsonLd(html, pathname) {
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (blocks.length === 0) throw new Error(`${pathname} is missing JSON-LD`);
@@ -49,37 +41,6 @@ function parseJsonLd(html, pathname) {
   });
 }
 
-function parseCsv(csv) {
-  const rows = csv.trim().split(/\r?\n/);
-  const parseRow = (row) => {
-    const cells = [];
-    let cell = '';
-    let quoted = false;
-
-    for (let index = 0; index < row.length; index += 1) {
-      const character = row[index];
-      if (character === '"' && quoted && row[index + 1] === '"') {
-        cell += '"';
-        index += 1;
-      } else if (character === '"') {
-        quoted = !quoted;
-      } else if (character === ',' && !quoted) {
-        cells.push(cell);
-        cell = '';
-      } else {
-        cell += character;
-      }
-    }
-    cells.push(cell);
-    return cells;
-  };
-
-  const columns = parseRow(rows[0]);
-  return rows.slice(1).map((row) => {
-    const cells = parseRow(row);
-    return Object.fromEntries(columns.map((column, index) => [column, cells[index]]));
-  });
-}
 
 function validateHtml(html, pathname, expectedPath = pathname, indexable = true) {
   const canonical = canonicalFromHtml(html);
@@ -649,15 +610,13 @@ if (deployment.commitSha !== expectedCommitSha) {
 
 if (base.origin === canonicalOrigin) {
   for (const pathname of ['/', '/research']) {
-    const response = await fetch(new URL(pathname, 'https://www.roboskin.ai'), {
+    const requestUrl = new URL(pathname, 'https://www.roboskin.ai');
+    const response = await fetch(requestUrl, {
       redirect: 'manual',
       headers: { 'user-agent': 'RoboSkin deployment verifier/1.0' },
       signal: AbortSignal.timeout(15_000),
     });
-    if (![301, 308].includes(response.status)) throw new Error(`www${pathname} returned ${response.status} instead of a permanent redirect`);
-    const actualLocation = response.headers.get('location');
-    const normalizedLocation = actualLocation ? new URL(actualLocation).href : null;
-    if (normalizedLocation !== new URL(pathname, canonicalOrigin).href) throw new Error(`www${pathname} redirects to ${actualLocation ?? 'missing location'}`);
+    verifyWwwRedirect(requestUrl, response);
   }
 }
 

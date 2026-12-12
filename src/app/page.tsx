@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import IntentLink from '@/components/IntentLink';
 import JsonLd from '@/components/JsonLd';
 import ResearchResourceActions from '@/components/ResearchResourceActions';
 import AiRobotClosedLoop from '@/components/AiRobotClosedLoop';
@@ -21,6 +22,13 @@ import {
   buildHomePhysicalAiRoutesJsonLd, buildPageJsonLd, buildPageMetadata,
   buildPhysicalAiDefinedTermJsonLd,
 } from '@/lib/seo';
+
+const heroSrcSet = [
+  '/generated/brand/roboskin-contact-cyber-v3-480.webp 480w',
+  '/generated/brand/roboskin-contact-cyber-v3-900.webp 900w',
+  '/generated/brand/roboskin-contact-cyber-v3-1200.webp 1200w',
+  `${homeBrandAssets.hero.image} 1536w`,
+].join(', ');
 
 const homeRobotSkinFaq = directAnswerBlocks.slice(0, 3).map((item) => ({
   question: item.question, answer: item.answer, href: item.href, ctaLabel: item.ctaLabel,
@@ -59,6 +67,11 @@ const readingGuide = {
     ],
     "rows": [
       [
+        "Decide whether a camera needs help during a grasp",
+        "Compare vision alone with vision plus touch on the same task",
+        "Which failures happen after contact, and which action could change the outcome?"
+      ],
+      [
         "Choose a contact measurement",
         "Sensor records and application guides",
         "Exact configuration, calibration, timing and task requirements"
@@ -85,6 +98,10 @@ const readingGuide = {
   ],
   "links": [
     {
+      "label": "When is touch worth adding to robot vision?",
+      "href": "/guides/when-touch-is-worth-adding-to-vision"
+    },
+    {
       "label": "Compare sensors and their evidence",
       "href": "/sensors"
     },
@@ -97,6 +114,14 @@ const readingGuide = {
       "href": "/research/robot-skin-papers#paper-claim-trace"
     },
     {
+      "label": "Cite the RoboSkin Tactile Research Index",
+      "href": "/research-index#research-index-citation-heading"
+    },
+    {
+      "label": "Choose a first VLA robotics project",
+      "href": "/robot-vla-models#first-vla-project"
+    },
+    {
       "label": "How we handle evidence and corrections",
       "href": "/editorial-policy"
     }
@@ -106,6 +131,8 @@ const readingGuide = {
 export default function Home() {
   return (
     <div className="robo-home">
+      <link rel="preload" as="image" imageSrcSet={heroSrcSet}
+        imageSizes="(max-width: 800px) 100vw, 1536px" fetchPriority="high" />
       <JsonLd data={buildGraphJsonLd([
         buildPageJsonLd('/'), buildBreadcrumbJsonLd('/'), buildFaqJsonLd(homeRobotSkinFaq, '/'),
         buildPhysicalAiDefinedTermJsonLd(), buildHomePhysicalAiRoutesJsonLd(),
@@ -119,8 +146,10 @@ export default function Home() {
           </div>
           <div className="contact-hero-stage">
             <div className="contact-hero-art">
-              <Image src={homeBrandAssets.hero.image} alt={homeBrandAssets.hero.imageAlt}
-                fill priority sizes="(max-width: 700px) 100vw, (min-width: 1480px) 960px, 72vw" />
+              <picture>
+                <source media="(max-width: 800px)" srcSet={heroSrcSet} sizes="100vw" />
+                <Image src={homeBrandAssets.hero.image} alt={homeBrandAssets.hero.imageAlt} fill loading="eager" fetchPriority="high" />
+              </picture>
               <span className="contact-hero-coordinate" aria-hidden="true">01 / The contact layer</span>
             </div>
             <div className="contact-hero-copy">
@@ -132,7 +161,7 @@ export default function Home() {
             </div>
             <div className="contact-hero-body">
               <p className="contact-hero-deck">The contact layer of intelligent machines.</p>
-              <p className="contact-hero-description">Explore source-backed robotics research across robot skin, tactile sensors, robot hands, and Physical AI. Find the papers. Understand the evidence.</p>
+              <p className="contact-hero-description">RoboSkin.ai publishes source-backed robotics research across robot skin, tactile sensors, robot hands and Physical AI. Compare sensors, find reusable datasets and trace findings to the original papers.</p>
               <div className="contact-hero-actions">
                 <Link href="/research-index#research-explorer" className="btn-primary">Compare research evidence <span aria-hidden="true">↗</span></Link>
                 <a href="#latest-research" className="contact-text-link">Latest research <span aria-hidden="true">↓</span></a>
@@ -143,22 +172,22 @@ export default function Home() {
           <section className="mt-8" aria-labelledby="topic-hubs-heading">
             <h2 id="topic-hubs-heading" className="quiet-label">Topic hubs</h2>
             <nav className="home-topic-rail" aria-label="Topic hubs">
-              {homeTopicHubs.map((hub) => <div key={hub.href} className="signal-panel p-4"><Link href={hub.href} data-structure-position="home_hub" className="font-semibold text-white underline underline-offset-4">{hub.label}</Link><p className="mt-2 text-sm text-soft">{hub.description}</p></div>)}
+              {homeTopicHubs.map((hub) => <div key={hub.href} className="signal-panel p-4"><IntentLink href={hub.href} data-structure-position="home_hub" className="font-semibold text-white underline underline-offset-4">{hub.label}</IntentLink><p className="mt-2 text-sm text-soft">{hub.description}</p></div>)}
             </nav>
           </section>
           <nav className="contact-database-strip" aria-label="RoboSkin research databases">
             {researchDatabases.map((item) => (
-              <Link key={item.href} href={item.href}>
+              <IntentLink key={item.href} href={item.href}>
                 <span className="contact-database-count">{String(item.count).padStart(2, '0')}</span>
                 <span><strong>{item.label}</strong><small>{item.detail}</small></span>
                 <span className="contact-arrow" aria-hidden="true">↗</span>
-              </Link>
+              </IntentLink>
             ))}
           </nav>
           <nav className="contact-utility-links mt-6" aria-label="Research tools">
-            <Link href="/vla/models">Compare VLA models ↗</Link>
-            <Link href="/guides/lerobot-dataset-format#download">LeRobot dataset validation ↗</Link>
-            <Link href="/guides/gelsight-vs-digit#evaluation-plan">GelSight vs DIGIT evaluation plan ↗</Link>
+            <IntentLink href="/vla/models">Compare VLA models ↗</IntentLink>
+            <IntentLink href="/guides/lerobot-dataset-format#download">LeRobot dataset validation ↗</IntentLink>
+            <IntentLink href="/guides/gelsight-vs-digit#evaluation-plan">GelSight vs DIGIT evaluation plan ↗</IntentLink>
           </nav>
         </div>
       </section>
@@ -190,7 +219,7 @@ export default function Home() {
     <section id={readingGuide.id} className="pb-14">
       <div className="container-shell">
         <div className="signal-panel p-6 md:p-8">
-          <p className="text-sm text-soft">Reading guide reviewed November 4, 2026. Existing research dates and service terms remain separately identified.</p>
+          <p className="text-sm text-soft">Reading guide updated December 7, 2026.</p>
           <h2 className="mt-4 text-3xl font-semibold text-white">{readingGuide.heading}</h2>
           {readingGuide.body.map((text) => <p key={text} className="mt-4 leading-relaxed text-soft">{text}</p>)}
           <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={readingGuide.heading}>
@@ -275,7 +304,7 @@ export default function Home() {
           <summary><span>05</span><h3>Short answers to common robot skin and tactile AI questions</h3><span className="contact-fold-icon" aria-hidden="true" /></summary>
           <div className="contact-fold-body"><DirectAnswerSection answers={homeRobotSkinFaq} /><Link href="/faq" className="contact-text-link">More questions & answers ↗</Link></div>
         </details>
-        <ResearchResourceActions context="home" />
+        <ResearchResourceActions />
         <div className="contact-editorial-note"><p>Independent research. Traceable sources. Clear limitations.</p><Link href="/editorial-policy">Our editorial standards ↗</Link><Link href="/contact?requestType=research">Submit research context ↗</Link></div>
       </section>
     </div>

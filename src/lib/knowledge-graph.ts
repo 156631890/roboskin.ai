@@ -159,7 +159,11 @@ type MutableSource = {
   reviewedAt: string;
 };
 
-const validDate = /^20\d{2}-\d{2}-\d{2}$/;
+function isValidDate(value: string) {
+  if (!/^20\d{2}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) && new Date(parsed).toISOString().slice(0, 10) === value;
+}
 const placeholderEntityName = /\b(?:research team listed|authors? listed|unknown|tbd|todo|lorem ipsum)\b/i;
 
 function canonicalUrl(pathname: string) {
@@ -633,18 +637,26 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
   const sourceIds = new Set(graph.sources.map((entry) => entry.id));
   const allIds = new Set([...entityIds, ...sourceIds]);
   const sourceUrls = new Set(graph.sources.map((entry) => entry.url));
-  const edgeKeys = new Set<string>();
-  const vocabularyRelations = new Set(graph.relationVocabulary?.map((entry) => entry.relation) ?? []);
+  const edgeByKey = new Map<string, KnowledgeEdge>();
+  const edgeKey = (from: string, relation: string, to: string) =>
+    `${from.length}:${from}${relation.length}:${relation}${to}`;
+  const dateValidity = new Map<string, boolean>();
+  function validReviewDate(date: string) {
+    if (!dateValidity.has(date)) dateValidity.set(date, isValidDate(date));
+    return dateValidity.get(date);
+  }
+  const vocabularyByRelation = new Map(graph.relationVocabulary?.map((entry) => [entry.relation, entry]));
 
   if (entityIds.size !== graph.entities.length) errors.push('Entity IDs must be globally unique.');
   if (sourceIds.size !== graph.sources.length) errors.push('Source IDs must be globally unique.');
   if (allIds.size !== graph.entities.length + graph.sources.length) errors.push('Entity and source IDs must not collide.');
   if (sourceUrls.size !== graph.sources.length) errors.push('Source URLs must be deduplicated.');
-  if (vocabularyRelations.size !== researchEntityRelationTypes.length) {
+  if (vocabularyByRelation.size !== researchEntityRelationTypes.length ||
+      vocabularyByRelation.size !== graph.relationVocabulary?.length) {
     errors.push('Relation vocabulary must contain each research-entity relation exactly once.');
   }
   for (const relation of researchEntityRelationTypes) {
-    if (!vocabularyRelations.has(relation)) errors.push(`Relation vocabulary is missing ${relation}.`);
+    if (!vocabularyByRelation.has(relation)) errors.push(`Relation vocabulary is missing ${relation}.`);
   }
   for (const definition of graph.relationVocabulary ?? []) {
     if (!researchEntityRelationTypes.includes(definition.relation)) errors.push(`Relation vocabulary includes unsupported relation ${definition.relation}.`);
@@ -658,7 +670,7 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
   for (const entity of graph.entities) {
     if (!allowedEntityTypes.has(entity.type)) errors.push(`${entity.id} uses an unsupported entity type.`);
     if (!entity.id.startsWith(`${entity.type}:`)) errors.push(`${entity.id} does not match its type prefix.`);
-    if (!validDate.test(entity.reviewedAt)) errors.push(`${entity.id} has an invalid reviewedAt date.`);
+    if (!validReviewDate(entity.reviewedAt)) errors.push(`${entity.id} has an invalid reviewedAt date.`);
     if (placeholderEntityName.test(entity.name)) errors.push(`${entity.id} uses a placeholder entity name.`);
     if (entity.primarySourceIds.length === 0) errors.push(`${entity.id} has no primary source.`);
     if (new Set(entity.primarySourceIds).size !== entity.primarySourceIds.length) errors.push(`${entity.id} repeats a source ID.`);
@@ -669,7 +681,7 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
 
   for (const source of graph.sources) {
     if (!source.id.startsWith('source:')) errors.push(`${source.id} does not use the source prefix.`);
-    if (!validDate.test(source.reviewedAt)) errors.push(`${source.id} has an invalid reviewedAt date.`);
+    if (!validReviewDate(source.reviewedAt)) errors.push(`${source.id} has an invalid reviewedAt date.`);
     if (source.labels.length === 0 || source.kinds.length === 0) errors.push(`${source.id} lacks source metadata.`);
     try {
       if (new URL(source.url).protocol !== 'https:') errors.push(`${source.id} must use HTTPS.`);
@@ -678,13 +690,16 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
     }
   }
 
+  const relationCounts = new Map<KnowledgeEdge['relation'], number>();
   for (const edge of graph.edges) {
+    relationCounts.set(edge.relation, (relationCounts.get(edge.relation) ?? 0) + 1);
     const key = `${edge.from}|${edge.relation}|${edge.to}`;
-    if (edgeKeys.has(key)) errors.push(`Duplicate edge ${key}.`);
-    edgeKeys.add(key);
+    const identity = edgeKey(edge.from, edge.relation, edge.to);
+    if (edgeByKey.has(identity)) errors.push(`Duplicate edge ${key}.`);
+    else edgeByKey.set(identity, edge);
     if (!entityIds.has(edge.from)) errors.push(`Edge starts at missing entity ${edge.from}.`);
     if (!allIds.has(edge.to)) errors.push(`Edge ends at missing node ${edge.to}.`);
-    if (!validDate.test(edge.reviewedAt)) errors.push(`Edge ${key} has an invalid reviewedAt date.`);
+    if (!validReviewDate(edge.reviewedAt)) errors.push(`Edge ${key} has an invalid reviewedAt date.`);
     if (!allowedRelations.has(edge.relation)) errors.push(`Edge ${key} uses an unsupported relation.`);
     if (edge.relation === 'supportedBy' && !sourceIds.has(edge.to as KnowledgeSource['id'])) {
       errors.push(`supportedBy edge ${key} must end at a source.`);
@@ -759,7 +774,7 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
       errors.push(`EvaluatedBy edge ${key} must connect a model to a benchmark.`);
     }
     if (researchRelation) {
-      const definition = graph.relationVocabulary.find((entry) => entry.relation === edge.relation);
+      const definition = vocabularyByRelation.get(edge.relation as ResearchEntityRelationType);
       if (!definition || !fromEntity || !toEntity
         || !definition.fromTypes.some((type) => type === fromEntity.type)
         || !definition.toTypes.some((type) => type === toEntity.type)) {
@@ -826,7 +841,7 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
 
   for (const entity of graph.entities) {
     for (const source of entity.primarySourceIds) {
-      if (!edgeKeys.has(`${entity.id}|supportedBy|${source}`)) {
+      if (!edgeByKey.has(edgeKey(entity.id, 'supportedBy', source))) {
         errors.push(`${entity.id} is missing supportedBy edge to ${source}.`);
       }
     }
@@ -834,12 +849,8 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
 
   for (const relation of robotAiOrganizationRelations) {
     const key = `model:${relation.modelId}|${relation.relation}|organization:${relation.organizationId}`;
-    const edge = graph.edges.find((candidate) => (
-      candidate.from === `model:${relation.modelId}`
-      && candidate.relation === relation.relation
-      && candidate.to === `organization:${relation.organizationId}`
-    ));
-    if (!edgeKeys.has(key) || !edge) {
+    const edge = edgeByKey.get(edgeKey(`model:${relation.modelId}`, relation.relation, `organization:${relation.organizationId}`));
+    if (!edge) {
       errors.push(`Missing verified organization relation ${key}.`);
       continue;
     }
@@ -852,12 +863,8 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
   }
   for (const relation of robotAiRobotRelations) {
     const key = `model:${relation.modelId}|${relation.relation}|robot:${relation.robotId}`;
-    const edge = graph.edges.find((candidate) => (
-      candidate.from === `model:${relation.modelId}`
-      && candidate.relation === relation.relation
-      && candidate.to === `robot:${relation.robotId}`
-    ));
-    if (!edgeKeys.has(key) || !edge) {
+    const edge = edgeByKey.get(edgeKey(`model:${relation.modelId}`, relation.relation, `robot:${relation.robotId}`));
+    if (!edge) {
       errors.push(`Missing verified robot relation ${key}.`);
       continue;
     }
@@ -872,12 +879,8 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
     const from = `${relation.fromType}:${relation.fromId}`;
     const to = `${relation.toType}:${relation.toId}`;
     const key = `${from}|${relation.relation}|${to}`;
-    const edge = graph.edges.find((candidate) => (
-      candidate.from === from
-      && candidate.relation === relation.relation
-      && candidate.to === to
-    ));
-    if (!edgeKeys.has(key) || !edge) {
+    const edge = edgeByKey.get(edgeKey(from, relation.relation, to));
+    if (!edge) {
       errors.push(`Missing research provenance relation ${key}.`);
       continue;
     }
@@ -908,33 +911,33 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph) {
   }
   if (graph.counts.sourceDocuments !== graph.sources.length) errors.push('sourceDocuments count is inconsistent.');
   if (graph.counts.edges !== graph.edges.length) errors.push('Edge count is inconsistent.');
-  if (graph.counts.supportedByEdges !== graph.edges.filter((edge) => edge.relation === 'supportedBy').length) errors.push('supportedBy edge count is inconsistent.');
-  if (graph.counts.benchmarkedByEdges !== graph.edges.filter((edge) => edge.relation === 'benchmarkedBy').length) errors.push('benchmarkedBy edge count is inconsistent.');
-  if (graph.counts.organizationRelationEdges !== graph.edges.filter((edge) => organizationModelRelationTypes.includes(edge.relation as OrganizationModelRelationType)).length) errors.push('organization relation edge count is inconsistent.');
-  if (graph.counts.developedByEdges !== graph.edges.filter((edge) => edge.relation === 'developedBy').length) errors.push('developedBy edge count is inconsistent.');
-  if (graph.counts.coDevelopedByEdges !== graph.edges.filter((edge) => edge.relation === 'coDevelopedBy').length) errors.push('coDevelopedBy edge count is inconsistent.');
-  if (graph.counts.contributedByEdges !== graph.edges.filter((edge) => edge.relation === 'contributedBy').length) errors.push('contributedBy edge count is inconsistent.');
+  if (graph.counts.supportedByEdges !== (relationCounts.get('supportedBy') ?? 0)) errors.push('supportedBy edge count is inconsistent.');
+  if (graph.counts.benchmarkedByEdges !== (relationCounts.get('benchmarkedBy') ?? 0)) errors.push('benchmarkedBy edge count is inconsistent.');
+  if (graph.counts.organizationRelationEdges !== organizationModelRelationTypes.reduce((sum, relation) => sum + (relationCounts.get(relation) ?? 0), 0)) errors.push('organization relation edge count is inconsistent.');
+  if (graph.counts.developedByEdges !== (relationCounts.get('developedBy') ?? 0)) errors.push('developedBy edge count is inconsistent.');
+  if (graph.counts.coDevelopedByEdges !== (relationCounts.get('coDevelopedBy') ?? 0)) errors.push('coDevelopedBy edge count is inconsistent.');
+  if (graph.counts.contributedByEdges !== (relationCounts.get('contributedBy') ?? 0)) errors.push('contributedBy edge count is inconsistent.');
   if (graph.counts.organizationRelationEdges !== graph.counts.developedByEdges + graph.counts.coDevelopedByEdges + graph.counts.contributedByEdges) errors.push('organization relation subtotal is inconsistent.');
-  if (graph.counts.robotRelationEdges !== graph.edges.filter((edge) => robotModelRelationTypes.includes(edge.relation as RobotModelRelationType)).length) errors.push('robot relation edge count is inconsistent.');
-  if (graph.counts.evaluatedOnEdges !== graph.edges.filter((edge) => edge.relation === 'evaluatedOn').length) errors.push('evaluatedOn edge count is inconsistent.');
-  if (graph.counts.trainedAcrossEdges !== graph.edges.filter((edge) => edge.relation === 'trainedAcross').length) errors.push('trainedAcross edge count is inconsistent.');
-  if (graph.counts.demonstratedOnEdges !== graph.edges.filter((edge) => edge.relation === 'demonstratedOn').length) errors.push('demonstratedOn edge count is inconsistent.');
+  if (graph.counts.robotRelationEdges !== robotModelRelationTypes.reduce((sum, relation) => sum + (relationCounts.get(relation) ?? 0), 0)) errors.push('robot relation edge count is inconsistent.');
+  if (graph.counts.evaluatedOnEdges !== (relationCounts.get('evaluatedOn') ?? 0)) errors.push('evaluatedOn edge count is inconsistent.');
+  if (graph.counts.trainedAcrossEdges !== (relationCounts.get('trainedAcross') ?? 0)) errors.push('trainedAcross edge count is inconsistent.');
+  if (graph.counts.demonstratedOnEdges !== (relationCounts.get('demonstratedOn') ?? 0)) errors.push('demonstratedOn edge count is inconsistent.');
   if (graph.counts.robotRelationEdges !== graph.counts.evaluatedOnEdges + graph.counts.trainedAcrossEdges + graph.counts.demonstratedOnEdges) errors.push('robot relation subtotal is inconsistent.');
-  if (graph.counts.researchRelationEdges !== graph.edges.filter((edge) => researchEntityRelationTypes.includes(edge.relation as ResearchEntityRelationType)).length) errors.push('research relation edge count is inconsistent.');
-  if (graph.counts.researchProvenanceEdges !== graph.edges.filter((edge) => researchProvenanceRelationTypes.includes(edge.relation as (typeof researchProvenanceRelationTypes)[number])).length) errors.push('research provenance edge count is inconsistent.');
-  if (graph.counts.researchSemanticEdges !== graph.edges.filter((edge) => researchSemanticRelationTypes.includes(edge.relation as (typeof researchSemanticRelationTypes)[number])).length) errors.push('research semantic edge count is inconsistent.');
-  if (graph.counts.sourceAffiliationEdges !== graph.edges.filter((edge) => edge.relation === 'sourceAffiliation').length) errors.push('sourceAffiliation edge count is inconsistent.');
-  if (graph.counts.organizationHierarchyEdges !== graph.edges.filter((edge) => edge.relation === 'partOf').length) errors.push('organization hierarchy edge count is inconsistent.');
-  if (graph.counts.manufacturedByEdges !== graph.edges.filter((edge) => edge.relation === 'manufacturedBy').length) errors.push('manufacturedBy edge count is inconsistent.');
-  if (graph.counts.usesSensorEdges !== graph.edges.filter((edge) => edge.relation === 'usesSensor').length) errors.push('usesSensor edge count is inconsistent.');
-  if (graph.counts.usesRobotEdges !== graph.edges.filter((edge) => edge.relation === 'usesRobot').length) errors.push('usesRobot edge count is inconsistent.');
+  if (graph.counts.researchRelationEdges !== researchEntityRelationTypes.reduce((sum, relation) => sum + (relationCounts.get(relation) ?? 0), 0)) errors.push('research relation edge count is inconsistent.');
+  if (graph.counts.researchProvenanceEdges !== researchProvenanceRelationTypes.reduce((sum, relation) => sum + (relationCounts.get(relation) ?? 0), 0)) errors.push('research provenance edge count is inconsistent.');
+  if (graph.counts.researchSemanticEdges !== researchSemanticRelationTypes.reduce((sum, relation) => sum + (relationCounts.get(relation) ?? 0), 0)) errors.push('research semantic edge count is inconsistent.');
+  if (graph.counts.sourceAffiliationEdges !== (relationCounts.get('sourceAffiliation') ?? 0)) errors.push('sourceAffiliation edge count is inconsistent.');
+  if (graph.counts.organizationHierarchyEdges !== (relationCounts.get('partOf') ?? 0)) errors.push('organization hierarchy edge count is inconsistent.');
+  if (graph.counts.manufacturedByEdges !== (relationCounts.get('manufacturedBy') ?? 0)) errors.push('manufacturedBy edge count is inconsistent.');
+  if (graph.counts.usesSensorEdges !== (relationCounts.get('usesSensor') ?? 0)) errors.push('usesSensor edge count is inconsistent.');
+  if (graph.counts.usesRobotEdges !== (relationCounts.get('usesRobot') ?? 0)) errors.push('usesRobot edge count is inconsistent.');
   if (graph.counts.datasetUsageEdges !== graph.edges.filter((edge) => edge.from.startsWith('dataset:') && (edge.relation === 'usesSensor' || edge.relation === 'usesRobot')).length) errors.push('dataset usage relation subtotal is inconsistent.');
   if (graph.counts.paperSensorUsageEdges !== graph.edges.filter((edge) => edge.from.startsWith('paper:') && edge.relation === 'usesSensor').length) errors.push('paper sensor usage relation count is inconsistent.');
-  if (graph.counts.introducesEdges !== graph.edges.filter((edge) => edge.relation === 'introduces').length) errors.push('introduces edge count is inconsistent.');
-  if (graph.counts.describesDatasetEdges !== graph.edges.filter((edge) => edge.relation === 'describesDataset').length) errors.push('describesDataset edge count is inconsistent.');
-  if (graph.counts.usesDatasetEdges !== graph.edges.filter((edge) => edge.relation === 'usesDataset').length) errors.push('usesDataset edge count is inconsistent.');
-  if (graph.counts.trainedOnEdges !== graph.edges.filter((edge) => edge.relation === 'trainedOn').length) errors.push('trainedOn edge count is inconsistent.');
-  if (graph.counts.evaluatedByEdges !== graph.edges.filter((edge) => edge.relation === 'evaluatedBy').length) errors.push('evaluatedBy edge count is inconsistent.');
+  if (graph.counts.introducesEdges !== (relationCounts.get('introduces') ?? 0)) errors.push('introduces edge count is inconsistent.');
+  if (graph.counts.describesDatasetEdges !== (relationCounts.get('describesDataset') ?? 0)) errors.push('describesDataset edge count is inconsistent.');
+  if (graph.counts.usesDatasetEdges !== (relationCounts.get('usesDataset') ?? 0)) errors.push('usesDataset edge count is inconsistent.');
+  if (graph.counts.trainedOnEdges !== (relationCounts.get('trainedOn') ?? 0)) errors.push('trainedOn edge count is inconsistent.');
+  if (graph.counts.evaluatedByEdges !== (relationCounts.get('evaluatedBy') ?? 0)) errors.push('evaluatedBy edge count is inconsistent.');
   if (graph.counts.sourceAffiliationEdges !== researchSourceAffiliationRelations.length) errors.push('source affiliation relation inventory is incomplete.');
   if (graph.counts.organizationHierarchyEdges !== researchOrganizationPartOfRelations.length) errors.push('organization hierarchy relation inventory is incomplete.');
   if (graph.counts.manufacturedByEdges !== researchManufacturingRelations.length) errors.push('manufacturing relation inventory is incomplete.');

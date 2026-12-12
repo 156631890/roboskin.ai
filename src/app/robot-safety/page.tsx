@@ -1,17 +1,10 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import SeoTopicArticle from '@/components/SeoTopicArticle';
 import { getSeoTopicPage } from '@/content/seo-topic-pages';
-import { buildSeoTopicMetadata } from '@/lib/seo-topic';
+import { createSeoTopicRoute } from '@/lib/seo-topic-route';
 
-const page = getSeoTopicPage('/robot-safety');
+const route = createSeoTopicRoute(
+  getSeoTopicPage('/robot-safety'),
+  'Robot safety topic not found',
+);
 
-export function generateMetadata(): Metadata {
-  if (!page) return { title: 'Robot safety topic not found' };
-  return buildSeoTopicMetadata(page);
-}
-
-export default function RobotSafetyPage() {
-  if (!page) notFound();
-  return <SeoTopicArticle page={page} />;
-}
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

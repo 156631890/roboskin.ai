@@ -44,6 +44,7 @@ export default function VlaQuickStart({ entries }: { entries: RobotAiModelEntry[
               <Link href="/vla/timeline" className="underline underline-offset-4 hover:text-white">Model timeline</Link>
               <Link href="/vla/concepts" className="underline underline-offset-4 hover:text-white">VLA, VDA, world models and HFM</Link>
               <a href="#vla-research-update" className="underline underline-offset-4 hover:text-white">Recent papers and visual explanations</a>
+              <a href="#first-vla-project" className="underline underline-offset-4 hover:text-white">Choose a first project</a>
               <a href="#vla-starting-points" className="underline underline-offset-4 hover:text-white">Model and code starting points</a>
               <a href="#vla-model-index" className="underline underline-offset-4 hover:text-white">Compare all {entries.length} models</a>
               <a href="#tactile-vla-integration-index" className="underline underline-offset-4 hover:text-white">Compare tactile mechanisms</a>
@@ -63,6 +64,30 @@ export default function VlaQuickStart({ entries }: { entries: RobotAiModelEntry[
             </li>
           ))}
         </ol>
+
+        <section id="first-vla-project" aria-labelledby="first-vla-project-title" className="mt-10 scroll-mt-28">
+          <h3 id="first-vla-project-title" className="text-2xl font-semibold text-white">Which VLA robotics project can I start without a robot?</h3>
+          <p className="mt-3 max-w-4xl leading-relaxed text-soft">
+            Start with one task in OpenVLA’s LIBERO simulation evaluation. For example, pair LIBERO-Spatial with the
+            OpenVLA checkpoint fine-tuned for Spatial and use the center crop specified by the authors.
+            Record the task, checkpoint, seed, number of trials and successes. A single rollout can confirm that the
+            setup runs. Estimating a success rate takes repeated trials.
+          </p>
+          <p className="mt-3 text-sm text-soft">
+            <a href="https://github.com/openvla/openvla#libero-simulation-benchmark-evaluations" className="text-accent underline">OpenVLA evaluation instructions and suite-specific checkpoints</a>
+          </p>
+          <h4 className="mt-6 text-xl font-semibold text-white">How would I test whether touch changes the action?</h4>
+          <p className="mt-3 max-w-4xl leading-relaxed text-soft">
+            VLA-Touch offers a concrete comparison. The authors feed tactile descriptions to the planner and use a
+            separate controller to refine the base policy’s actions. Pick one contact task, such as wiping. Keep the
+            object, starting pose, instruction and success criterion fixed. Compare the base policy, planner feedback
+            only, controller feedback only and both together. Log task completions and where contact was lost.
+            This four-way comparison is a proposed experiment. The OpenVLA simulation exercise above measures a different task.
+          </p>
+          <p className="mt-3 text-sm text-soft">
+            <a href="https://github.com/jxbi1010/VLA-Touch" className="text-accent underline">VLA-Touch architecture and released controller resources</a>
+          </p>
+        </section>
 
         <div id="vla-starting-points" className="mt-10 scroll-mt-28">
           <h3 className="text-2xl font-semibold text-white">Model and code starting points</h3>

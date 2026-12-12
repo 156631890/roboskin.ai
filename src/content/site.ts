@@ -247,6 +247,7 @@ export const footerNavigation = [
       { href: '/research-services', label: 'Research services' },
       { href: '/reports/tactile-ai-robot-skin-landscape-2026', label: 'Free sample report' },
       { href: '/about', label: 'About' },
+      { href: '/about/name', label: 'Which RoboSkin?' },
       { href: '/contact', label: 'Contact' },
       { href: '/editorial-policy', label: 'Editorial policy' },
       { href: '/methodology', label: 'Methodology' },
@@ -1378,9 +1379,9 @@ export const topicFaqEntries = [
   },
   {
     slug: 'dataset-acceptance',
-    title: 'Robot Learning Dataset Acceptance FAQ',
+    title: "Robot Learning Dataset Acceptance FAQ",
     label: 'Audit a robot learning dataset',
-    description: 'Decide whether a dataset is usable before purchase or training. Verify access, reuse rights, action labels, modality coverage, splits and conversion.',
+    description: "Check a robot learning dataset before training. Verify file access, reuse rights, observation coverage, action labels, episode splits and conversion.",
     entryPoint: '/robotics-datasets',
   },
   {
@@ -1392,9 +1393,9 @@ export const topicFaqEntries = [
   },
   {
     slug: 'manipulation-evaluation',
-    title: 'Contact-Rich Manipulation Evaluation FAQ',
+    title: "Robot Manipulation Evaluation FAQ",
     label: 'Design a manipulation benchmark',
-    description: 'Design repeatable grasp, insertion and handoff evaluations. Define matched baselines, task success, retries, physical limits and useful measurements.',
+    description: "Plan robot manipulation evaluation for grasping, insertion and handoff. Define success, baselines, retries and physical limits before running trials.",
     entryPoint: '/tactile-manipulation',
   },
   {
