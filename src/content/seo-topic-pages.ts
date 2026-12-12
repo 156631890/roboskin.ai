@@ -4631,7 +4631,7 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/guides/visuo-tactile-world-models-robot-manipulation',
-    revisionNote: "November 4, 2026: revisited the cited full papers, corrected the Dream-Tac gain description and added execution-interface questions. Original publication date and the September DexTouch-WM update remain; no models were run.",
+    revisionNote: "November 4, 2026: revisited the cited full papers, corrected the Dream-Tac gain description and added execution-interface questions. December 12, 2026: aligned the ViTacWorld row and source link with v3. The September DexTouch-WM update remains. No models were run.",
     title: "Visuo-Tactile World Models for Robot Manipulation",
     description:
       "Compare visuo-tactile world models by predictions, control role, evaluation and limits. Follow the original sources for five robot learning systems.",
@@ -4639,7 +4639,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: '2026 world-model guide',
     intent: 'Technical comparison for visuo-tactile world models, tactile world models, robot world models, and contact-rich manipulation searches.',
     published: '2026-08-15',
-    updated: '2026-11-04',
+    updated: '2026-12-12',
     priority: 0.87,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -4670,7 +4670,7 @@ export const seoTopicPages: SeoTopicPage[] = [
         id: 'world-model-comparison',
         heading: '2026 visuo-tactile world model comparison',
         body: [
-          'The rows below distinguish the measured quantity, trial protocol and controller role. The November 4 review uses the cited full-paper versions; abstract percentages are not automatically relative improvements. All results are author-reported, not RoboSkin.ai measurements.',
+          'The rows below distinguish the measured quantity, trial protocol and controller role. Use the cited full-paper versions, including ViTacWorld v3. Abstract percentages are not automatically relative improvements. All results are author-reported, not RoboSkin.ai measurements.',
         ],
         table: {
           headers: ['System', 'World-model role', 'Source-reported evidence', 'What it does not establish'],
@@ -4678,7 +4678,7 @@ export const seoTopicPages: SeoTopicPage[] = [
             ['VT-WM', 'Learns multi-task visual and tactile contact dynamics for imagination and planning.', 'The paper reports roughly 33% and 29% relative reductions in normalized trajectory error for moving and nominally static objects. Real-robot open-loop planning is evaluated separately over five initial conditions per task.', 'Trajectory-error reductions are not success-rate gains. The abstract also states up to 35% higher planning success; inspect the task scoring before treating that wording as a transferable effect size.'],
             ['Dream-Tac', 'Jointly models robot actions, future visual observations, and tactile dynamics with contact-gated fusion.', 'Section 4 reports 83.3% mean success versus 51.7% for Cosmos Policy: about 31.6 percentage points using the displayed rounded values. Each method has 20 trials per task across six tasks, using its best-performing checkpoint under the stated selection rule.', 'The abstract calls the gain 31.7%; it is not a 31.7% relative improvement. Its 2.9x training and 1.8x inference speedups concern specified compute configurations, not end-to-end control or safety.'],
             ['TouchWorld', 'Combines predicted tactile subgoals with visuo-tactile action generation and fast tactile residual correction.', 'Across six tasks, the preprint reports 65.0% clean success and 53.7% under perturbations, 15.7 and 18.5 percentage points above its strongest reported baseline.', 'It is a hierarchical predictive-and-reactive system, not a common-score comparison with the other rows.'],
-            ['ViTacWorld', 'Generates aligned visual-tactile-action rollouts for data augmentation and action-conditioned policy evaluation.', 'Table 1 evaluates four robot tasks with 10 trials per task and policy condition. Adding generated rollouts to real demonstrations improves the reported averages, with results depending on the policy.', 'Generated successful trajectories are still partly selected by manual inspection. A useful rollout generator is not automatically a calibrated predictor of real policy success.'],
+            ['ViTacWorld', 'Generates aligned visual-tactile-action rollouts for data augmentation and action-conditioned policy evaluation.', 'Table I in v3 reports four tasks on one Franka setup, 50 physical trials per task for each policy and training stage. With expert data, then one and two rounds of generated rollouts, tactile π0.5 averaged 43.0%, 67.5% and 79.5%; vision-only π0.5 averaged 30.5%, 51.0% and 65.0%.', 'Generated training data were screened by a human. The offline scores ranked the three tactile checkpoints in the same order within each task, but differed from the real scores by 12.33 percentage points on average in absolute terms across 12 checkpoint–task comparisons. Neither the results nor the score establish an isolated tactile effect or deployment threshold.'],
             ['FeelWorld', 'Predicts contact state, a force-related 3D tactile latent, slip, and visual futures for contact-aware planning.', 'The preprint reports 10-step LPIPS from 0.084 to 0.058, 61% lower LPIPS than the visual baseline after 80 steps, and 81.7% average zero-shot planning success.', 'The planning comparison uses 40 trials per method on each of three tasks. LPIPS is not force accuracy; the CEM planner searches a six-step horizon and executes two actions before replanning.'],
           ],
         },
@@ -4767,7 +4767,7 @@ export const seoTopicPages: SeoTopicPage[] = [
       {
         heading: 'Claim boundary for the 2026 evidence',
         body: [
-          'This comparison was first published on August 15, 2026. On November 4 we rechecked the cited arXiv full-paper versions and their evaluation protocols. This does not assert their latest publication or artifact-release status. The authors’ results are not independent validation, certification, production benchmarks or proof that one model is best across robots.',
+          'This comparison was first published on August 15, 2026. We rechecked the cited evaluation protocols on November 4 and updated ViTacWorld to v3 on December 12. A versioned source documents the reported result, not an artifact-release guarantee. The authors’ results are not independent validation, certification, production benchmarks or proof that one model is best across robots.',
           'Do not compare isolated percentages across rows. Each paper uses different prediction targets, horizons, tasks, policies, sensors, baselines, and success definitions. Open the primary source, confirm the current version and released assets, then reproduce the relevant task and hardware contract before making an engineering decision.',
         ],
       },
@@ -4830,7 +4830,7 @@ export const seoTopicPages: SeoTopicPage[] = [
       { label: 'Dream-Tac tactile world-action model preprint', href: 'https://arxiv.org/abs/2606.08737' },
       { label: 'TouchWorld predictive-and-reactive tactile model preprint', href: 'https://arxiv.org/abs/2607.07287' },
       { label: 'EgoTouch and TouchAnything preprint', href: 'https://arxiv.org/abs/2605.13083' },
-      { label: 'ViTacWorld scalable visuo-tactile world model preprint', href: 'https://arxiv.org/abs/2607.22530' },
+      { label: 'ViTacWorld v3: physical evaluation and offline scores', href: 'https://arxiv.org/html/2607.22530v3#S4' },
       { label: 'FeelWorld hierarchical contact prediction preprint', href: 'https://arxiv.org/abs/2607.24267' },
     ],
     paperBriefIds: ['feelworld-visuo-tactile-world-model-2026', 'dream-tac-tactile-world-action-model-2026'],
@@ -8379,7 +8379,7 @@ export const seoTopicPages: SeoTopicPage[] = [
       { label: 'Dream-Tac tactile world-action model preprint', href: 'https://arxiv.org/abs/2606.08737' },
       { label: 'TouchWorld tactile world model preprint', href: 'https://arxiv.org/abs/2607.07287' },
       { label: 'EgoTouch and TouchAnything preprint', href: 'https://arxiv.org/abs/2605.13083' },
-      { label: 'ViTacWorld visuo-tactile world model preprint', href: 'https://arxiv.org/abs/2607.22530' },
+      { label: 'ViTacWorld v3: physical evaluation and offline scores', href: 'https://arxiv.org/html/2607.22530v3#S4' },
       { label: 'FeelWorld hierarchical contact prediction preprint', href: 'https://arxiv.org/abs/2607.24267' },
       { label: 'HiTac-WAM hierarchical tactile world-action model preprint', href: 'https://arxiv.org/abs/2608.19574' },
     ],
