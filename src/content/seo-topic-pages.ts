@@ -5102,7 +5102,7 @@ export const seoTopicPages: SeoTopicPage[] = [
           ['Time alignment', 'Capture timestamps, missing samples and clock offsets', 'Do contact, image and action observations describe the same event?'],
           ['Robot transfer', 'Embodiment mapping and matched robot evaluation', 'Does the signal improve the target robot task under a controlled comparison?'],
         ] },
-        links: [{ label: 'Tactus original manuscript, Tables III and IV', href: 'https://arxiv.org/html/2610.39076v1' }, { label: 'Tactus data-collection evidence and evaluation plan', href: '/news/tactus-tactile-glove-data-collection' }],
+        links: [{ label: 'Tactus original manuscript, Tables III and IV', href: 'https://arxiv.org/html/2610.39076v1' }, { label: 'Tactus data-collection evidence and evaluation plan', href: '/news/tactus-tactile-glove-data-collection' }, { label: 'Check 12 questions before collecting demonstrations', href: '/reports/tactile-ai-robot-skin-landscape-2026#evaluation-checklist' }],
       },
 {
       "id": "optical-comparison",

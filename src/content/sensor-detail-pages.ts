@@ -339,6 +339,14 @@ export const sensorDetailPages: SeoTopicPage[] = [
   },
   {
     path: '/sensors/gelsight-mini',
+    startHere: {
+      heading: 'Plan a GelSight Mini evaluation',
+      links: [
+        { label: 'Check camera specifications', href: '#section-manufacturer-specifications-with-operating-conditions', description: 'Read the field of view and camera frame rate with their source conditions.' },
+        { label: 'Trace image capture to 3D reconstruction', href: '#section-start-with-image-capture-then-inspect-the-3d-pipeline', description: 'Distinguish capture resolution from the images processed by the example software.' },
+        { label: 'Prepare a calibration record', href: '#section-prepare-a-calibration-record-before-interpreting-contact', description: 'Choose a reference geometry and decide when to repeat the check.' },
+      ],
+    },
     revisionNote: "November 4, 2026: rechecked the manufacturer datasheet and added a capture-to-reconstruction acceptance record. The pinned software documentation remains a dated review; no hardware or reconstruction experiment was run. November 19, 2026: Added an integration decision for surface geometry and independent force validation.",
     title: 'GelSight Mini Tactile Sensor: Specs & 3D Reconstruction',
     description: 'Review GelSight Mini specifications and its optical sensor workflow. Follow RGB capture, 3D reconstruction, gel replacement and calibration evidence.',

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { tactileSensorEntries } from '@/lib/tactile-sensors';
 import { tactileDatasetEntries } from '@/lib/tactile-datasets';
+import { getDatasetEvidence } from '@/lib/dataset-evidence.mjs';
 import { tactileBenchmarkEntries } from '@/lib/tactile-benchmarks';
 import { robotAiModelEntries } from '@/lib/robot-ai-models';
 import { vlaCatalog } from '@/lib/vla-catalog';
@@ -86,12 +87,21 @@ export function BenchmarkComparisonTable() {
 
 export function DatasetIndexes({ updated }: { updated: string }) {
   const summary = `This page indexes ${tactileDatasetEntries.length} records. Last updated: ${updated}. Individual source-review dates are retained.`;
-  const sensorGroup = (sensors: string[]) => /gelsight|digit|vision|optical|tactip|gelslim|vitai|gf225/i.test(sensors.join(' ')) ? 'Vision-based / optical' : /magnetic|hall|reskin|uskin|anyskin/i.test(sensors.join(' ')) ? 'Magnetic' : 'Other, mixed or simulated';
-  const groups = ['Vision-based / optical', 'Magnetic', 'Other, mixed or simulated'];
+  const sensorGroup = (entry: (typeof tactileDatasetEntries)[number]) => {
+    const text = entry.sensor.join(' ');
+    // A renderer may carry the physical product name. Check origin before brand.
+    if (entry.dataOrigin === 'mixed') return 'Mixed observations';
+    if (entry.dataOrigin === 'simulation' || /\bsimulat(?:ed|ion)\b/i.test(text)) return 'Simulated contact or tactile rendering';
+    if (/gelsight|\bdigit\b|vision-based|optical|image-based tactile|visuo-?tactile|tactip|gelslim|vitai|gf225/i.test(text)) return 'Vision-based / optical';
+    if (/magnetic|\bhall\b|reskin|uskin|anyskin/i.test(text)) return 'Magnetic';
+    return 'Other or unspecified sensing';
+  };
+  const groups = [...new Set(tactileDatasetEntries.map(sensorGroup))].sort();
   return <div className="container-shell pb-12">
     <section id="datasets-by-sensor" aria-labelledby="datasets-by-sensor-heading">
       <h2 id="datasets-by-sensor-heading" className="text-2xl font-semibold">Tactile dataset index by sensor type</h2><p className="mt-3 text-soft">{summary}</p>
-      {groups.map(group => <div key={group} className="mt-6"><h3 className="text-xl font-semibold">{group}</h3><ul className="mt-3 space-y-3">{tactileDatasetEntries.filter(entry => sensorGroup(entry.sensor) === group).map(entry => <li key={entry.id}><Link href={`#dataset-${entry.id}`} className="underline">{entry.name} tactile dataset</Link>: {entry.sensor.join('; ')}. Source reviewed {entry.sourceReviewed}.</li>)}</ul></div>)}
+      <p className="mt-3 text-soft">Simulated observations are grouped separately, even when a renderer uses a physical sensor’s name. Check each record for the signals available in your task and episode.</p>
+      {groups.map(group => <div key={group} className="mt-6"><h3 className="text-xl font-semibold">{group}</h3><ul className="mt-3 space-y-3">{tactileDatasetEntries.filter(entry => sensorGroup(entry) === group).map(entry => <li key={entry.id}><Link href={`#dataset-${entry.id}`} className="underline">{entry.name} tactile dataset</Link>: {entry.sensor.join('; ')}. Source reviewed {entry.sourceReviewed}.</li>)}</ul></div>)}
     </section>
     <section id="datasets-by-task" className="mt-9" aria-labelledby="datasets-by-task-heading">
       <h2 id="datasets-by-task-heading" className="text-2xl font-semibold">Tactile dataset index by task</h2><p className="mt-3 text-soft">{summary}</p>
@@ -114,10 +124,10 @@ export function DatasetIndexes({ updated }: { updated: string }) {
           <Link href="/guides/tactile-sensor-calibration">Plan a physical calibration</Link>
         </div>
       </aside>
-      <Table headers={['Dataset', 'Dataset license and limits', 'Download / access source', 'Source reviewed']} label="Dataset reuse terms and primary access routes">
+      <Table headers={['Dataset', 'Dataset license and limits', 'Download / access source', 'Access checked']} label="Dataset reuse terms and primary access routes">
         {[...tactileDatasetEntries].sort((a,b) => a.license.localeCompare(b.license)).map(entry => <tr key={entry.id}><Cells cells={[
           <Link key="record" href={`#dataset-${entry.id}`} className="underline">{entry.name} tactile dataset</Link>, entry.license,
-          <a key="source" href={entry.datasetUrl ?? entry.projectUrl ?? entry.paperUrl} className="underline">{entry.name} access source</a>, entry.sourceReviewed,
+          <a key="source" href={entry.datasetUrl ?? entry.projectUrl ?? entry.paperUrl} className="underline">{entry.name} access source</a>, getDatasetEvidence(entry).accessCheckedAt,
         ]} /></tr>)}
       </Table>
     </section>

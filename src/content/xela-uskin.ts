@@ -2,6 +2,14 @@ import type { SeoTopicPage } from '@/content/seo-topic-pages';
 
 export const xelaUskin: SeoTopicPage = {
   "path": "/sensors/xela-uskin",
+  startHere: {
+    heading: 'Plan a uSkin hand integration',
+    links: [
+      { label: 'Match the hand and fingertip', href: '#section-identify-the-fingertip-before-choosing-a-hand-kit', description: 'Identify the exact module and mounting location before comparing coverage.' },
+      { label: 'Check positions and channels', href: '#section-hand-configurations-positions-versus-measurement-items', description: 'Separate physical sensing locations from the number of reported measurements.' },
+      { label: 'Prepare a timing test', href: '#section-timing-and-acceptance-checks-for-the-assembled-hand', description: 'Record the assembled hand configuration, controller timing and calibration conditions.' },
+    ],
+  },
   "title": "XELA uSkin Tactile Sensors for Allegro & Tesollo Hands",
   "description": "Compare XELA uSkin robot hand tactile sensor configurations by fingertip, phalanx and palm coverage, sensing rates and local force axes.",
   "h1": "XELA uSkin tactile sensors for Allegro and Tesollo hands",
