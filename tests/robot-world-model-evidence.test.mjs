@@ -139,3 +139,26 @@ test('llms-full publishes the same world-model evidence records and boundaries',
     assert.match(verifier, /GitHub Coming Soon/);
   }
 });
+
+test('ViTacWorld v3 guide and card agree on physical and offline evidence', async () => {
+  const entry = robotWorldModelEvidenceEntries.find((item) => item.id === 'vitacworld');
+  assert.ok(entry);
+  const topics = await read('src/content/seo-topic-pages.ts');
+  const start = topics.indexOf("path: '/guides/visuo-tactile-world-models-robot-manipulation'");
+  assert.notEqual(start, -1);
+  const end = topics.indexOf("\n  {\n    path: ", start);
+  assert.ok(end > start);
+  const guide = topics.slice(start, end);
+  const row = guide.split('\n').find((line) => line.includes("['ViTacWorld',"));
+  assert.ok(row);
+  for (const text of [row, entry.realRobotEvidence]) {
+    assert.match(text, /50 physical trials/);
+    assert.match(text, /43\.0%, 67\.5% and 79\.5%/);
+    assert.match(text, /30\.5%, 51\.0% and 65\.0%/);
+    assert.doesNotMatch(text, /10 trials|42\.5%/);
+  }
+  for (const text of [row, entry.limitations]) assert.match(text, /12\.33 percentage points/);
+  const citation = 'https://arxiv.org/html/2607.22530v3#S4';
+  assert.ok(guide.includes(citation));
+  assert.equal(entry.primarySources.find((source) => source.type === 'paper')?.url, citation);
+});
