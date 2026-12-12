@@ -161,7 +161,7 @@ export default function Home() {
             </div>
             <div className="contact-hero-body">
               <p className="contact-hero-deck">The contact layer of intelligent machines.</p>
-              <p className="contact-hero-description">RoboSkin.ai publishes source-backed robotics research across robot skin, tactile sensors, robot hands and Physical AI. Compare sensors, find reusable datasets and trace findings to the original papers.</p>
+              <p className="contact-hero-description">RoboSkin.ai is an independent publication covering source-backed robotics research across robot skin, tactile sensors, robot hands and Physical AI. <Link className="underline underline-offset-4" href="/sensors#task-selector">Compare sensors by task</Link>, <Link className="underline underline-offset-4" href="/datasets#datasets-by-license">check dataset licenses</Link> or <Link className="underline underline-offset-4" href="/guides/lerobot-dataset-format#public-episode">inspect a real LeRobot episode</Link>.</p>
               <div className="contact-hero-actions">
                 <Link href="/research-index#research-explorer" className="btn-primary">Compare research evidence <span aria-hidden="true">↗</span></Link>
                 <a href="#latest-research" className="contact-text-link">Latest research <span aria-hidden="true">↓</span></a>

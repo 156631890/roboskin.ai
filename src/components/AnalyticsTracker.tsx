@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { evidenceBatch, growthBatchForPath, resourceGrowthBatch } from '@/lib/growth-batches.mjs';
 import { referralLandingSource } from '@/lib/referral-attribution.mjs';
-import { robotDataResource, sensorEvaluationResource } from '@/lib/google-analytics.mjs';
+import { publicResourceIntent, robotDataResource, sensorEvaluationResource } from '@/lib/google-analytics.mjs';
 
 function cleanLabel(value: string) {
   return value.replace(/\s+/g, ' ').trim().slice(0, 80);
@@ -100,9 +100,24 @@ export default function AnalyticsTracker() {
         track('Search Route Open', { ...properties, section: url.hash, batch: '2026-09-20-search-entry-routes' });
       }
 
-      if (url.origin === window.location.origin && ['/tutorials/python-tactile/', '/tutorials/lerobot-validation/', '/tutorials/lerobot-loader/', '/tutorials/tactile-calibration/'].some(prefix => url.pathname.startsWith(prefix))) {
-        track('Tutorial Example Download', { ...properties, batch: 'programming-2026-09-16' });
-        return;
+      const resource = publicResourceIntent(new URL(window.location.href), url, anchor.dataset?.resourceEntry);
+      if (resource) {
+        const { resource_id, resource_entry } = resource.parameters;
+        const intent = { from: pathname, target: url.pathname, resource_id, ...(resource_entry && { resource_entry }) };
+        if (url.pathname.startsWith('/tutorials/')) {
+          const name = resource.name === 'resource_open' ? 'Tutorial Resource Open'
+            : url.pathname.endsWith('.zip') ? 'Tutorial Example Download' : 'Tutorial File Download';
+          track(name, { ...intent, batch: 'programming-2026-09-16' });
+          return;
+        }
+        if (url.pathname.startsWith('/reports/')) {
+          track(resource.name === 'resource_download' ? 'Sample Report Download' : 'Sample Report Open', intent);
+          return;
+        }
+        if (resource_id === 'first-vla-project' || (resource_id.startsWith('lerobot-') && resource_id !== 'lerobot-guide')) {
+          track('Guide Entry Open', intent);
+          return;
+        }
       }
 
       if (url.origin === window.location.origin && ['/robotics-programming', '/guides/ros2-tactile-sensing', '/guides/python-tactile-data-processing', '/guides/lerobot-dataset-format', '/guides/tactile-sensor-calibration'].includes(url.pathname) && url.pathname !== pathname) {
@@ -161,11 +176,6 @@ export default function AnalyticsTracker() {
 
       if (url.pathname === '/research-index.csv' || url.pathname === '/research-index.json' || url.pathname === '/downloads/univtac-release-inventory-2026-09-19.csv') {
         track('Research Data Open', { ...properties, format: url.pathname.endsWith('.csv') ? 'CSV' : 'JSON' });
-        return;
-      }
-
-      if (url.pathname.startsWith('/reports/') && url.pathname.endsWith('.pdf')) {
-        track('Sample Report Download', properties);
         return;
       }
 

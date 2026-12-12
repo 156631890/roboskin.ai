@@ -11,6 +11,22 @@ const reportPath = '/reports/tactile-ai-robot-skin-landscape-2026';
 const pdfPath = '/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf';
 const previewDatasets = tactileDatasets.slice(0, 4);
 
+// Keep the prompts in step with the fixed sample PDF, page 7.
+const evaluationChecklist = [
+  ['Task', 'What contact event changes the decision or robot action?'],
+  ['Embodiment', 'Fingertip, full hand, gripper, forearm, or whole-body surface?'],
+  ['Modality', 'Normal force, shear, slip, vibration, temperature, proximity, image, audio, or damage?'],
+  ['Coverage', 'What surface area, blind spots, seams, and wiring routes matter?'],
+  ['Dynamics', 'What sampling rate, latency, bandwidth, and control deadline are required?'],
+  ['Calibration', 'How are drift, hysteresis, wear, replacement, and cross-unit variation handled?'],
+  ['Data fit', 'Does the training data match the target sensor, robot, objects, and contact distribution?'],
+  ['Labels', 'Which actions, poses, forces, contact states, and task phases are synchronized?'],
+  ['License', 'Can the data, code, weights, and derived outputs be used commercially?'],
+  ['Benchmark', 'Are metrics comparable under the same robot, sensor, split, baseline, and precision?'],
+  ['Integration', 'How will timestamps, transforms, logging, health checks, and failure states enter the stack?'],
+  ['Evidence', 'Which claims are peer-reviewed, preprint, vendor-reported, demonstrated, or still unknown?'],
+] as const;
+
 export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata(reportPath);
 
@@ -123,6 +139,7 @@ export default function TactileAiRobotSkinSampleReportPage() {
             <p>Preview the research questions and evaluation structure below, then download the fixed {sampleReport.edition} PDF edition with its source register.</p>
             <div className="report-hero-actions">
               <a href={pdfPath} download className="btn-primary">Download the PDF</a>
+              <a href="#evaluation-checklist">Use the 12-question checklist</a>
               <Link href="#weekly-preview">Preview the weekly report</Link>
               <Link href="/research-services">Explore Research Sprint {'->'}</Link>
             </div>
@@ -137,6 +154,27 @@ export default function TactileAiRobotSkinSampleReportPage() {
               className="object-cover"
             />
           </figure>
+        </div>
+      </section>
+
+      <section id="evaluation-checklist" aria-labelledby="checklist-title" className="container-shell scroll-mt-24 py-12">
+        <p className="section-label">Free sample · Page 7</p>
+        <h2 id="checklist-title" className="mt-3 text-2xl font-semibold text-white md:text-3xl">12 questions before choosing a tactile sensor or dataset</h2>
+        <p className="mt-4 max-w-3xl text-soft">Check a question when you can point to evidence for your setup. Bring unanswered questions to your next review. Your selections stay on this page and are not submitted.</p>
+        <ol className="mt-6 grid gap-3 md:grid-cols-2">
+          {evaluationChecklist.map(([topic, question], index) => (
+            <li key={topic} className="rounded-xl border border-white/10">
+              <label className="flex h-full cursor-pointer items-start gap-3 p-4 text-sm leading-relaxed text-soft">
+                <input type="checkbox" className="mt-1 size-5 shrink-0 accent-teal-300" />
+                <span><strong className="mb-1 block text-white">{String(index + 1).padStart(2, '0')} / {topic}</strong>{question}</span>
+              </label>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-6 flex flex-wrap items-center gap-5">
+          <a className="btn-secondary" href={`${pdfPath}#page=7`} data-resource-entry="sensor-checklist">Open page 7 in the free PDF</a>
+          <Link className="text-accent underline underline-offset-4" href="/sensors#task-selector">Compare sensors by task</Link>
+          <Link className="text-accent underline underline-offset-4" href="/research-services#inquiry">Discuss an unresolved research question</Link>
         </div>
       </section>
 

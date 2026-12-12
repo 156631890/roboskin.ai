@@ -169,6 +169,25 @@ videos/observation.images.front/chunk-000/file-000.mp4` }], table: { headers: ['
 .venv/bin/python -B -m unittest -v test_validator` },
       { label: 'Actual local output — first line of each run', language: 'text', value: 'PASS (numeric subset): 8 frames, 2 episodes, 0 errors, 1 unknown tactile values\nFAIL (numeric subset): 8 frames, 2 episodes, 17 errors, 1 unknown tactile values' },
     ], links: [{ label: 'Inspect the actual passing JSON report', href: `${lr}/outputs/valid-report.json`, download: true }, { label: 'Inspect the actual failing JSON report', href: `${lr}/outputs/invalid-report.json`, download: true }, { label: 'Environment and test evidence', href: `${lr}/verification.json`, download: true }] },
+    { id: 'local-check', heading: 'Check a local numeric snapshot and trace the first failure', body: [
+      'After running the two fixtures, point the same script at a small, complete v3.0 numeric export. Replace local-snapshot below with the folder containing meta/info.json, meta/episodes/ and data/. Indices must start at zero. The checker reads all rows into memory and rejects video or image features. Use the separate public-episode workflow for the two-camera example.',
+      'The script runs locally and reads the input without uploading it. Choose a fresh report path outside the input folder because the script replaces an existing report. Keep reports private if they contain local paths or field names.',
+    ], code: [
+      { label: 'PowerShell · use the environment from the numeric exercise', language: 'powershell', value: String.raw`.\.venv\Scripts\python.exe -B check_dataset.py "local-snapshot" --report "results/local-report.json"` },
+      { label: 'Reproduce the two validity cases with temporary synthetic data', language: 'powershell', value: String.raw`.\.venv\Scripts\python.exe -B -m unittest -v test_validator.ValidationTests.test_valid_and_episode_clock_reset test_validator.ValidationTests.test_missing_valid_measurement` },
+    ], subsections: [
+      { heading: 'Why can a missing tactile value pass?', body: [
+        'In our custom fixture, row 2 has a null at observation.tactile[1]. Its matching observation.tactile_valid[1] is false. The checker counts one unknown and leaves the value untouched. Changing only that flag to true produced exactly one error in a copy of the passing fixture on December 12, 2026. Both unit tests above should pass because the second test expects the checker to reject the modified input.',
+        'The two tactile fields are optional as a pair in this exercise. If the export includes them, their lengths must match. A passing report cannot tell you whether a downstream loader or policy handles missing values safely.',
+      ] },
+      { heading: 'How four edits produce 17 diagnostics', body: [
+        'Start with the missing action column. It also triggers one action shape error for each of the eight rows. Then check row 1, where observation.state has two entries instead of three. In episode 0, frame 2 repeats 0.1 s instead of advancing to 0.2 s at 10 Hz.',
+        'Finally check the exclusive end of episode 0. The invalid fixture sets dataset_to_index to 5 instead of 4, so row 4 also appears in the first episode’s timing checks. Restore the boundary from the original episode log before changing any timestamps. Rerun the checker on a copy after each correction.',
+      ] },
+    ], links: [
+      { label: 'Download the fixture generator to inspect the four edits (Python)', href: `${lr}/generate_fixtures.py`, download: true },
+      { label: 'Download the two validity cases and the other tests (Python)', href: `${lr}/test_validator.py`, download: true },
+    ] },
     { id: 'checks', heading: 'What the checks catch, and what a pass leaves open', body: [
       'The valid fixture has eight frames across two episodes in one data shard. One tactile value is explicitly unknown and is not replaced with zero. The invalid fixture removes action, shortens one state vector, repeats a timestamp and corrupts an episode endpoint. Some faults cause several diagnostics, so the error count is not a count of independent defects.',
       'The default time tolerance is 0.0001 seconds against frame_index/fps. This is an exercise consistency tolerance, not a synchronization guarantee for real sensors. The checker loads all rows into memory, expects a complete contiguous snapshot starting at index and episode zero, and accepts one-dimensional numeric/boolean features only. It is not a streaming validator for a large production corpus.',
@@ -404,5 +423,6 @@ lerobotTutorial.sections.push(...[
     ]
   }
 ]);
-lerobotTutorial.updated = '2026-12-04';
+lerobotTutorial.updated = '2026-12-12';
 lerobotTutorial.revisionNote += " December 4, 2026: added shared-shard versus selected-episode review and derived-output scope; no new loader run.";
+lerobotTutorial.revisionNote += ' December 12, 2026: reran both synthetic fixtures and 16 numeric tests, isolated a validity-mask error and added local checks. The public episode retains its October verification.';

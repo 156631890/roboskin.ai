@@ -19,9 +19,10 @@ type SeoTopicArticleProps = {
   leadContent?: ReactNode;
   leadHref?: string;
   leadLabel?: string;
+  leadResourceEntry?: string;
 };
 
-export default function SeoTopicArticle({ page, children, leadContent, leadHref, leadLabel }: SeoTopicArticleProps) {
+export default function SeoTopicArticle({ page, children, leadContent, leadHref, leadLabel, leadResourceEntry }: SeoTopicArticleProps) {
   const visual = pageVisuals[page.visualKey];
   const relatedQuestions = topicFaqs.find((topic) => topic.entryPoint === page.path);
   const sectionIds = buildSectionIds(page.sections);
@@ -75,7 +76,7 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
               ) : null}
               {page.revisionNote ? <p className="mt-3 text-sm leading-relaxed text-[#8e98a8]">{page.revisionNote}</p> : null}
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link href={leadHref ?? (leadContent ? '#dataset-explorer' : '#quick-answer')} className="btn-primary w-full sm:w-auto">
+                <Link href={leadHref ?? (leadContent ? '#dataset-explorer' : '#quick-answer')} data-resource-entry={leadResourceEntry} className="btn-primary w-full sm:w-auto">
                   {leadLabel ?? (leadContent ? 'Find and compare datasets' : 'Read the short answer')}
                 </Link>
                 <Link href="/research" className="btn-secondary w-full sm:w-auto">

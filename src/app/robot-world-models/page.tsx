@@ -43,7 +43,7 @@ export default function RobotWorldModelsPage() {
         </section>
       </>}>
         <aside className="container-shell pb-6" aria-label="Full world model tracker">
-          <p className="text-sm text-soft">For the complete, updated list, visit the <Link href={trackerPath} className="text-accent underline underline-offset-4">tactile world model tracker (review preview)</Link>. The five-model evidence table below retains its original source-review dates and paper versions.</p>
+          <p className="text-sm text-soft">For the complete, updated list, visit the <Link href={trackerPath} className="text-accent underline underline-offset-4">tactile world model tracker (review preview)</Link>. The {robotWorldModelEvidenceEntries.length} records below retain their original source-review dates and paper versions.</p>
         </aside>
         <RobotWorldModelEvidenceTable entries={robotWorldModelEvidenceEntries} />
       </SeoTopicArticle>

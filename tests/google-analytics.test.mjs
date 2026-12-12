@@ -70,7 +70,7 @@ function mount({ saved = null, hostname = 'roboskin.ai', id = 'G-TEST123', stora
     click(label) { nodes(tree).find(n => n.type === 'button' && n.props.children === label).props.onClick(); render(); },
     settings() { listeners.get('roboskin:analytics-settings')?.(); render(); },
     inquiry(stage) { listeners.get(inquiries.researchInquirySignal)?.({ detail: stage }); },
-    clickLink(href) { documentListeners.get('click')?.({ target: { closest: () => ({ href }) } }); },
+    clickLink(href, resourceEntry) { documentListeners.get('click')?.({ target: { closest: () => ({ href, dataset: { resourceEntry } }) } }); },
     navigate(path) { window.location.href = `https://${hostname}${path}`; document.title = new URL(window.location.href).pathname; render(); },
     commands() { return Array.from(window.dataLayer ?? [], args => Array.from(args)); },
   };
@@ -135,6 +135,37 @@ test('sample and research service links complete the fixed resource funnel', () 
   for (const [path] of paths) app.clickLink(path);
   assert.equal(events().length, 3);
   assert.ok(!JSON.stringify(app.commands()).includes('private'));
+});
+
+test('guide and sample entry attribution is consent gated and restricted to public identifiers', () => {
+  const app = mount({ path: '/sensors?private=discard' });
+  const events = () => app.commands().filter(args => args[0] === 'event' && args[1].startsWith('resource_'));
+  const sample = '/reports/tactile-ai-robot-skin-landscape-2026';
+  app.render();
+  app.clickLink(sample, 'sensor-checklist');
+  assert.equal(events().length, 0);
+  app.click('Allow analytics');
+  app.clickLink(sample + '#evaluation-checklist', 'sensor-checklist');
+  assert.deepEqual(events().at(-1), ['event', 'resource_open', {
+    resource_id: 'research-sample', from_path: '/sensors', target_path: sample, resource_entry: 'sensor-checklist',
+  }]);
+  const pdf = '/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf';
+  app.navigate(sample);
+  app.clickLink(pdf + '#page=7', 'sensor-checklist');
+  assert.deepEqual(events().at(-1), ['event', 'resource_open', {
+    resource_id: 'evaluation-checklist-pdf', from_path: sample, target_path: pdf, resource_entry: 'sensor-checklist',
+  }]);
+  app.navigate('/guides/lerobot-dataset-format');
+  app.clickLink('#local-check', 'lerobot-start');
+  assert.equal(events().at(-1)[2].resource_entry, 'lerobot-start');
+  app.clickLink('/tutorials/lerobot-validation/outputs/valid-report.json', 'discard');
+  assert.equal(events().at(-1)[1], 'resource_open');
+  assert.equal(events().at(-1)[2].resource_entry, undefined);
+  app.settings(); app.click('Decline');
+  app.clickLink('#download', 'lerobot-start');
+  app.clickLink('/tutorials/lerobot-public-sample/lerobot-public-sample.zip');
+  assert.equal(events().length, 4);
+  assert.ok(!JSON.stringify(app.commands()).includes('discard'));
 });
 
 test('only approved campaign combinations survive; private and duplicate values are discarded', () => {

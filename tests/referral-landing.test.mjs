@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
@@ -44,8 +44,8 @@ function mountTracker(referrer) {
   });
   return {
     events,
-    clickLink(href, textContent = 'Download resource') {
-      documentListeners.get('click')?.({ target: { closest: () => ({ href, textContent, hasAttribute: () => false }) } });
+    clickLink(href, textContent = 'Download resource', resourceEntry) {
+      documentListeners.get('click')?.({ target: { closest: () => ({ href, textContent, dataset: { resourceEntry }, hasAttribute: () => false }) } });
     },
     render(path) {
       window.location.href = new URL(path, 'https://roboskin.ai').href;
@@ -164,6 +164,69 @@ test('resource downloads retain tutorial tracking and add the same-origin sensor
   tracker.clickLink('https://other.example/resources/tactile-sensor-evaluation-template.csv');
   assert.equal(tracker.events.filter(event => event.event === 'Sensor Evaluation Template Download').length, 1);
   assert.equal(tracker.events.at(-1).event, 'Source Open');
+});
+
+test('tutorial packages, report views and guide entries match GA4 resource identities without URL or label data', () => {
+  const tracker = mountTracker('');
+  const cases = [
+    ['/guides/lerobot-dataset-format', 'lerobot-start', [
+      ['#run', 'lerobot-run', 'Guide Entry Open'],
+      ['#local-check', 'lerobot-local-check', 'Guide Entry Open'],
+      ['#public-episode', 'lerobot-public-episode', 'Guide Entry Open'],
+      ['#download', 'lerobot-download-section', 'Guide Entry Open'],
+      ['/tutorials/lerobot-public-sample/lerobot-public-sample.zip', 'lerobot-public-sample', 'Tutorial Example Download'],
+      ['/tutorials/lerobot-validation/lerobot-numeric-validation.zip', 'lerobot-numeric-validation', 'Tutorial Example Download'],
+      ['/tutorials/lerobot-loader/lerobot-official-loader.zip', 'lerobot-official-loader', 'Tutorial Example Download'],
+      ['/tutorials/lerobot-validation/outputs/valid-report.json', 'lerobot-valid-report', 'Tutorial Resource Open'],
+      ['/tutorials/lerobot-validation/outputs/invalid-report.json', 'lerobot-invalid-report', 'Tutorial Resource Open'],
+      ['/tutorials/lerobot-public-sample/reference-verification.json', 'lerobot-public-verification', 'Tutorial Resource Open'],
+      ['/tutorials/lerobot-validation/README.md', 'lerobot-validation-readme', 'Tutorial Resource Open'],
+      ['/tutorials/lerobot-validation/check_dataset.py', 'lerobot-validator-code', 'Tutorial File Download'],
+    ]],
+    ['/robot-vla-models', 'vla-start', [['#first-vla-project', 'first-vla-project', 'Guide Entry Open']]],
+    ['/sensors', 'sensor-checklist', [
+      ['/reports/tactile-ai-robot-skin-landscape-2026#evaluation-checklist', 'research-sample', 'Sample Report Open'],
+      ['/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf#page=7', 'evaluation-checklist-pdf', 'Sample Report Open'],
+      ['/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf', 'research-sample-pdf', 'Sample Report Download'],
+    ]],
+  ];
+  for (const [from, entry, links] of cases) {
+    const location = 'https://roboskin.ai' + from + '?private=discard';
+    tracker.render(from + '?private=discard');
+    for (const [href, id, name] of links) {
+      const url = new URL(href, location);
+      url.search = '?q=discard';
+      if (url.pathname.startsWith('/tutorials/')) assert.ok(existsSync('public' + url.pathname), url.pathname);
+      const before = tracker.events.length;
+      tracker.clickLink(url.href, 'discard', entry);
+      assert.equal(tracker.events.length, before + 1, href);
+      const event = tracker.events.at(-1);
+      assert.equal(event.event, name);
+      assert.equal(event.resource_id, id);
+      assert.equal(event.resource_entry, entry);
+      const ga = analytics.analyticsResourceEvent(location, url.href, entry);
+      assert.equal(ga.name, name.endsWith('Download') ? 'resource_download' : 'resource_open');
+      assert.deepEqual(ga.parameters, { from_path: from, target_path: url.pathname, resource_id: id, resource_entry: entry });
+    }
+  }
+  assert.ok(!JSON.stringify(tracker.events).includes('discard'));
+});
+
+test('unlisted files, offsite paths and repeated fragments do not count as resource clicks', () => {
+  const tracker = mountTracker('');
+  tracker.render('/robot-vla-models#first-vla-project');
+  for (const path of ['#first-vla-project', '#ordinary', '/tutorials/lerobot-public-sample/unlisted.zip', '/reports/unlisted.pdf']) {
+    tracker.clickLink(path);
+  }
+  assert.deepEqual(tracker.events, []);
+  tracker.clickLink('https://other.example/tutorials/lerobot-public-sample/lerobot-public-sample.zip');
+  tracker.clickLink('https://other.example/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf');
+  assert.deepEqual(tracker.events.map(e => e.event), ['Source Open', 'Source Open']);
+  const href = '/tutorials/python-tactile/python-tactile-project.zip';
+  tracker.clickLink(href, 'discard', 'discard');
+  assert.equal(tracker.events.at(-1).resource_id, 'python-tactile-project');
+  assert.ok(!JSON.stringify(tracker.events).includes('discard'));
+  assert.equal(analytics.analyticsResourceEvent('https://roboskin.ai/sensors', href, 'discard').parameters.resource_entry, undefined);
 });
 
 test('sensor comparison resource events contain only fixed IDs and public paths', () => {

@@ -30,8 +30,9 @@ export default function RobotVlaModelsPage() {
       <SeoTopicArticle
         page={page}
         leadContent={<><VlaComparisonTable /><p className="container-shell my-6"><Link className="underline" href="/reports/tactile-ai-robot-skin-landscape-2026#weekly-preview">Preview the weekly tactile robotics report</Link></p><VlaQuickStart entries={vlaModelEntries} /><ResearchReadingGuide update={vlaResearchUpdate} /></>}
-        leadHref="#vla-start"
-        leadLabel="Explore VLA models and code"
+        leadHref="#first-vla-project"
+        leadLabel="Start OpenVLA in simulation"
+        leadResourceEntry="vla-start"
       >
         <VlaModelIndex entries={vlaModelEntries} tactileEvidence={tactileVlaEvidenceEntries} />
       </SeoTopicArticle>
