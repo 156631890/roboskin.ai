@@ -5,6 +5,7 @@ import IntentLink from '@/components/IntentLink';
 import JsonLd from '@/components/JsonLd';
 import ResearchResourceActions from '@/components/ResearchResourceActions';
 import AiRobotClosedLoop from '@/components/AiRobotClosedLoop';
+import HomeBrandFilm from '@/components/HomeBrandFilm';
 import { AuthorityIndex, DirectAnswerSection } from '@/components/IndustryVisuals';
 import {
   authorityLinkGroups, directAnswerBlocks, homeBrandAssets, homeAiRobotLoop,
@@ -215,6 +216,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HomeBrandFilm />
 
     <section id={readingGuide.id} className="pb-14">
       <div className="container-shell">

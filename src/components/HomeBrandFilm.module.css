@@ -1,0 +1,91 @@
+.film {
+  padding: clamp(2.25rem, 6vw, 5rem) 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 19rem);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  border-top: 1px solid #29414b;
+  border-bottom: 1px solid #29414b;
+  background: radial-gradient(ellipse at 80% 50%, #142731, #0a111a 68%);
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+.copy h2 {
+  margin-top: .55rem;
+  color: #f1f7f7;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -.05em;
+}
+
+.copy p:not(:first-child) {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: #c4d8df;
+  line-height: 1.55;
+}
+
+.copy .note {
+  color: #a8c0c7;
+  font-size: .85rem;
+}
+
+.copy a {
+  color: #b7edeb;
+  text-decoration: underline;
+}
+
+.stage {
+  width: 100%;
+  max-width: 19rem;
+  justify-self: center;
+  aspect-ratio: 9 / 16;
+  border: 1px solid #38505a;
+  background: #0a111a;
+}
+
+.play,
+.player {
+  width: 100%;
+  height: 100%;
+}
+
+.play {
+  display: grid;
+  place-items: end center;
+  padding: 1rem;
+  cursor: pointer;
+  background:
+    linear-gradient(180deg, transparent 46%, #070c13 100%),
+    url('/generated/brand/roboskin-contact-cyber-v3-480.webp') 61% 50% / cover no-repeat;
+}
+
+.playLabel {
+  width: 100%;
+  border: 1px solid #76b9bd;
+  background: #0b1920;
+  color: #def3f3;
+  padding: .7rem .8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.play:hover .playLabel {
+  background: #203b42;
+}
+
+.play:focus-visible,
+.player:focus-visible {
+  outline: 2px solid #a8efeb;
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
