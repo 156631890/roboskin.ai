@@ -28,6 +28,10 @@ const pps = {
   label: 'PPS: RoboTact development kit and RoboTouch capacitive sensing',
   href: 'https://pressureprofile.com/sensors/robotact',
 };
+const roboTactBrochure = {
+  label: 'PPS RoboTact brochure, technical specifications (PDF page 5)',
+  href: 'https://share.pressureprofile.com/robotact-brochure#page=5',
+};
 
 const microchipAnnouncement = {
   label: 'Microchip ATFCD52 announcement, November 10, 2026: array readout and development tools',
@@ -179,13 +183,13 @@ export const opticalTactileGuides: SeoTopicPage[] = [
   {
     path: '/guides/optical-vs-capacitive-tactile-sensors',
     title: 'Optical vs Capacitive Tactile Sensors: Comparison',
-    description: 'Compare optical and capacitive tactile sensors by signal, spatial detail, force calibration, maintenance, packaging and application-level cost.',
+    description: 'Compare GelSight Mini and PPS RoboTact for a robot gripper. Check sensing area, camera and array rates, signal units and the sample to request before buying.',
     h1: "Optical vs Capacitive Tactile Sensors: An Engineer's Comparison",
     kicker: 'Sensor selection / Optical and capacitive touch',
     intent: 'Help engineers choose a sensing principle using documented outputs and application requirements rather than unmatched specifications.',
     published: '2026-10-17',
-    updated: '2026-11-11',
-    revisionNote: "November 11, 2026: added a Microchip ATFCD52 readout example and integration checks from public vendor sources. No hardware or calibration test. November 3: added a common-quantity comparison with a labeled arithmetic example.",
+    updated: '2026-12-14',
+    revisionNote: 'December 14, 2026: compared the GelSight Mini product sheet with the PPS RoboTact technical specifications. November 11: added the Microchip ATFCD52 readout example. November 3: added a worked pressure calculation. The device specifications come from the manufacturers.',
     priority: 0.75,
     changeFrequency: 'monthly',
     schemaType: 'TechArticle',
@@ -193,9 +197,28 @@ export const opticalTactileGuides: SeoTopicPage[] = [
     keywords: ['optical vs capacitive tactile sensor', 'optical tactile sensors', 'capacitive tactile sensors', 'robot skin sensor comparison'],
     quickAnswer: [
       'An optical tactile fingertip uses an internal camera to observe a deforming contact surface. A capacitive tactile array measures electrical capacitance changes at sensing elements. Decide first whether the task needs detailed contact images, distributed pressure, or a validated force estimate.',
-      'Neither principle alone establishes force range, service life, latency or installed cost. This is a source-based selection guide, not a matched hardware benchmark. The recommendations below are engineering interpretations of the cited designs.',
+      'For a gripper that must see a fine edge, start with a contact image from GelSight Mini. For a gripper that needs a pressure pattern across its pad, ask for a channel trace from PPS RoboTact. To choose between them for slip control, compare time to first detection on the same object at the same grip force. This guide compares published specifications.',
     ],
     sections: [
+      {
+        id: 'commercial-fingertip-comparison',
+        heading: 'GelSight Mini or PPS RoboTact for a gripper?',
+        body: [
+          'The Mini product sheet describes an optical fingertip and its camera. The RoboTact brochure gives typical system specifications for a capacitive array. Use the figures below to decide which sample to request.',
+        ],
+        table: {
+          headers: ['What the buyer needs', 'GelSight Mini', 'PPS RoboTact'],
+          rows: [
+            ['Contact coverage', 'The camera sees a field 18.6 mm wide by 14.3 mm high.', 'The array has 12 elements. PPS lists two element sizes, 3.2 × 3.2 mm and 4 × 4 mm. Ask for the layout and spacing of the quoted pad.'],
+            ['Timing', 'The product sheet lists 25 camera frames per second. Measure the elapsed time from contact to the processed result used by the controller.', 'PPS lists a typical scan rate of 100 Hz. Ask for host timestamps and missing scans with the quoted interface.'],
+            ['Evidence to request', 'For edge alignment, request a recording of the target edge at several positions across the gel, with the camera settings and a known edge location.', 'For a pressure threshold, request a channel map, units and readings under known loads at the centre of an element and near its boundary.'],
+          ],
+        },
+        links: [miniSheet, roboTactBrochure],
+        contextLinks: [
+          { before: 'If you are offered marker coordinates as evidence for shear or slip, inspect ', label: 'what the GelSight example actually saves', href: '/sensors/gelsight-mini#marker-export-check', after: ' before choosing the calibration or timing test.' },
+        ],
+      },
       {
         heading: 'How Optical Tactile Sensors Work',
         body: [
@@ -330,6 +353,6 @@ export const opticalTactileGuides: SeoTopicPage[] = [
       { label: 'Tactile sensing principles', href: '/technology', description: 'Place optical and capacitive designs alongside other transducers.' },
       { label: 'Optical tactile sensor maintenance', href: '/guides/optical-tactile-sensor-maintenance', description: 'Review documented gel replacement and cleaning boundaries.' },
     ],
-    sources: [miniSheet, digitPaper, capacitivePaper, pps, miniFaq, miniGel, microchipAnnouncement, microchipPortfolio],
+    sources: [miniSheet, digitPaper, capacitivePaper, pps, roboTactBrochure, miniFaq, miniGel, microchipAnnouncement, microchipPortfolio],
   },
 ];
