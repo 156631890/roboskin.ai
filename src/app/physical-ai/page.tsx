@@ -251,6 +251,9 @@ export default function PhysicalAiPage() {
             <p className="mt-4 text-base leading-relaxed text-soft">
               <Link href="/news/tact-robot-hand-adaptive-grip-force" className="font-semibold text-[#ffd5c5] underline underline-offset-4">How TACT adjusts a robot hand’s grip force</Link> separates cup retention on a real hand from tests of contact changes and inference delay in simulation.
             </p>
+            <p className="mt-4 text-base leading-relaxed text-soft">
+              <Link href="/news/impedancemimic-humanoid-force-vs-motion" className="font-semibold text-[#ffd5c5] underline underline-offset-4">What ImpedanceMimic measures about humanoid contact forces</Link> distinguishes a measured human reference from an estimated force target in simulation.
+            </p>
             <ul className="mt-6 grid gap-3">{evidenceLadder.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm font-semibold text-[#ffd5c5] underline underline-offset-4">{link.label}</Link></li>)}</ul>
           </div>
         </section>

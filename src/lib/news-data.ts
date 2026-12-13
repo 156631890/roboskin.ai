@@ -34,6 +34,47 @@ export type NewsSummary = Pick<
 
 export const newsPosts: NewsPost[] = [
   {
+    "id": "impedancemimic-humanoid-force-vs-motion",
+    "title": "ImpedanceMimic: matching a robot’s motion does not prove it matches the force",
+    "seoTitle": "ImpedanceMimic: Humanoid Motion vs. Ground Force",
+    "seoDescription": "Read ImpedanceMimic’s human force-plate and simulated Unitree G1 results, and learn what to measure before trusting a robot’s contact forces.",
+    "excerpt": "The NeurIPS workshop award spotlights a simple problem: the same pose can hide different loads. We separate measured human forces from simulated G1 results.",
+    "author": "RoboSkin.ai Editorial Team",
+    "date": "2026-12-13",
+    "updated": "2026-12-13",
+    "sourceDate": "2026-12-13",
+    "readTime": "6 min read",
+    "category": "Physical AI analysis",
+    "image": "/generated/news/impedancemimic-force-vs-motion.webp",
+    "imageAlt": "Editorial diagram separating a simulated humanoid from human motion and force plate recordings.",
+    "imageCaption": "RoboSkin editorial diagram. It is not a screenshot of the simulator or a hardware test.",
+    "evidenceStatus": "Workshop award listing and November 14 preprint, version 1. Real human force references, simulated controllers and a simulated G1 are reported separately.",
+    "sourceTitle": "PhysWorldAI: NeurIPS 2026 workshop program and award listing",
+    "sourceUrl": "https://physworld-org.github.io/physworld.github.io/",
+    "sources": [
+      {
+        "title": "ImpedanceMimic preprint v1: method and results",
+        "url": "https://arxiv.org/html/2611.19153v1"
+      },
+      {
+        "title": "ImpedanceMimic: author project and artifact status",
+        "url": "https://impedancemimic.github.io/ImpedanceMimic/"
+      },
+      {
+        "title": "ImpedanceMimic: public project repository",
+        "url": "https://github.com/ImpedanceMimic/ImpedanceMimic"
+      }
+    ],
+    "technicalFocus": [
+      "ImpedanceMimic",
+      "humanoid robot control",
+      "ground reaction force",
+      "sim-to-real evidence",
+      "Physical AI"
+    ],
+    "content": "# ImpedanceMimic: matching a robot’s motion does not prove it matches the force\n\nTwo feet can hold the same pose while carrying very different shares of the load. That is the useful lesson from ImpedanceMimic, a motion-imitation study listed for a Best Paper Award at the [December 13 NeurIPS 2026 Physical World AI workshop](https://physworld-org.github.io/physworld.github.io/#awards). The November 14 preprint shows that a simulated controller can improve pose tracking and match some measured human foot forces more closely than fixed-gain control. The Unitree G1 comparison also looks promising, but it uses a **simulated G1 and estimated reference forces**. It does not establish how the learned controller behaves on a physical humanoid.\n\n## What the controller learns\n\nA conventional proportional–derivative controller turns the difference between the target and current joint states into a torque command. Its stiffness and damping determine how strongly it corrects that difference. In the fixed-gain comparison, the learned policy can choose a new joint target but cannot change those gains within the motion. ImpedanceMimic learns the joint target, stiffness and damping together. Under double support, that gives the policy another way to shift the load without using a large pose error just to produce torque.\n\nIn the [authors’ method](https://arxiv.org/html/2611.19153v1#S3.SS2), each simulated human body follows a recorded movement. Force plates provided measured ground reaction forces and center of pressure for supervision. The controller does not receive live force-plate measurements when it runs. It still sees the simulator’s joint and contact state and uses a frozen force estimate computed from reference movement, including future motion. The authors note that the estimator and reference features together can draw on up to 400 ms of lookahead. Treat that as offline reference information, not as a measured response delay or a promise that a physical robot can anticipate an unexpected shove.\n\n## Read the human and G1 results separately\n\nThe curated corpus spans 129 people and six activities, including walking, running and jumping. In the unseen-person split, the authors trained on 107 people and evaluated on clips from 22 others. The rows below compare the same three action spaces **within** each test. Human values are the activity means from [Table 1](https://arxiv.org/html/2611.19153v1#S4.SS1); G1 values are from [Table 13 and its protocol](https://arxiv.org/html/2611.19153v1#A1.SS3.SSS3), with variability across five training seeds.\n\n| Test and metric | ImpedanceMimic | Fixed-gain PD | Direct torque |\n| --- | --- | --- | --- |\n| Held-out humans: episode survival | 98.1% | 91.5% | 79.2% |\n| Held-out humans: joint angle error, RMSE | 2.45° | 3.13° | 5.01° |\n| Held-out humans: vertical force, Pearson r | 0.76 | 0.70 | 0.79 |\n| Simulated G1: episode survival | 82.1% ± 4.3 | 56.9% ± 3.6 | 44.0% ± 2.4 |\n\nTwo details are easy to miss. First, direct torque actually has the highest vertical-force correlation among these controllers on the unseen-human split. Choosing ImpedanceMimic means favoring its combination of tracking and survival, not assuming it wins on every measure. Correlation measures similarity in how two signals vary; it cannot establish that the peak load or timing is acceptable. Second, survival is the authors’ episode-termination metric, not an uptime, safety or physical task-success rate. To test the G1, the authors mapped the held-out human motion onto a MuJoCo robot model and used reference forces estimated from the retargeted motion. The robot produced no independent force-plate measurements.\n\nThe fixed-gain result also depends on how control is integrated into the simulator. In [Table 14](https://arxiv.org/html/2611.19153v1#A1.SS3.SSS3), with nominal gains and stable PD, G1 survival is 75.9% for the learned controller and 74.5% for fixed PD, much closer than the two explicit-PD means above. The value of making gains learnable is worth testing. A specific headline gap is not transferable unless the baseline and integration method travel with it.\n\n## What would make this useful in a hardware evaluation?\n\nIf a motion looks right but foot loading matters, agree on a force criterion separately from the pose criterion. Three checks help keep the evaluation interpretable:\n\n1. **Keep a reference independent of the policy.** Record synchronized force-plate measurements alongside robot state in a supervised hardware trial. If the target comes from a model, label it as an estimate and analyze those trials separately.\n2. **Track each foot through contact and transfer.** Alongside pose error, measure peak load, onset and release timing, and the left–right load split during two-foot support. Keep early terminations in a separate count rather than showing only the best complete traces.\n3. **Match the control baseline.** Use the same physical robot, reference motion, logging and trial criteria for fixed and learned gains. Report the actuator limits, timing and failures; do not treat a simulated survival threshold as permission to run an unproven controller on hardware.\n\nThis is a different question from [TACT’s cup tests](/news/tact-robot-hand-adaptive-grip-force), where a physical hand received live fingertip signals and the result was cup retention. Use RoboSkin’s [benchmark directory](/benchmarks) to review what an evaluation actually measured and its [Physical AI evidence guide](/physical-ai) to compare simulation claims with hardware results.\n\nThe [paper](https://arxiv.org/html/2611.19153v1#S5) describes public code, but the [linked repository](https://github.com/ImpedanceMimic/ImpedanceMimic) showed the project-site files and said the implementation was still forthcoming when checked. The project page also marked checkpoints as forthcoming. RoboSkin did not reproduce the results or verify a public implementation, weights or license for those artifacts."
+  },
+  {
     "id": "tact-robot-hand-adaptive-grip-force",
     "title": "TACT: Can a robot hand tighten its grip as a cup gets heavier?",
     "seoTitle": "TACT Robot Hand: Adaptive Grip Force on a Real Robot",
