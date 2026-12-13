@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-08",
+  "edition": "2026-12-14",
   "title": "Tactile robotics buyer decision questions",
   "fixedQuestionEdition": "2026-11-25",
   "decisions": [
@@ -25,9 +25,9 @@
       "buyer": "Gripper integration engineer",
       "stage": "Shortlist",
       "question": "Which optical, capacitive or magnetic fingertip sensor should we shortlist for this gripper?",
-      "check": "Start with pad geometry, load direction and the signal your controller consumes. Compare documented outputs, readout electronics and calibration assumptions for each candidate.",
+      "check": "Start with pad geometry, load direction and the signal your controller consumes. Ask each supplier for a dimensioned contact layout and a timestamped trace from the quoted configuration. For slip control, mark contact and slip onset independently on the same object and grip force.",
       "limit": "An optical image, an estimated force and a slip label have different meanings. A shortlist still needs a common fixture trial.",
-      "path": "/guides/optical-vs-capacitive-tactile-sensors",
+      "path": "/guides/optical-vs-capacitive-tactile-sensors#commercial-fingertip-comparison",
       "source": {
         "label": "GelSight Mini specifications",
         "url": "https://www.gelsight.com/wp-content/uploads/productsheet/Mini/GelSight_Datasheet_GSMini.pdf"
@@ -50,7 +50,7 @@
           "question": "What role does mounting geometry play when selecting a tactile sensor for edge contacts?"
         }
       ],
-      "guideLabel": "Optical vs Capacitive Tactile Sensors: An Engineer's Comparison"
+      "guideLabel": "Compare GelSight Mini and PPS RoboTact for a gripper"
     },
     {
       "id": "B03",
