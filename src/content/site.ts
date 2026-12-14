@@ -1365,7 +1365,7 @@ export const aboutSections: AboutSection[] = [
   },
 ];
 
-export const tactileFaqUpdated = '2026-11-28';
+export const tactileFaqUpdated = '2026-12-14';
 
 export const topicFaqUpdated = '2026-11-28';
 

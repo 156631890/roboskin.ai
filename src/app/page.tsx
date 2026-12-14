@@ -161,8 +161,8 @@ export default function Home() {
               </h1>
             </div>
             <div className="contact-hero-body">
-              <p className="contact-hero-deck">The contact layer of intelligent machines.</p>
-              <p className="contact-hero-description">RoboSkin.ai is an independent publication covering source-backed robotics research across robot skin, tactile sensors, robot hands and Physical AI. <Link className="underline underline-offset-4" href="/sensors#task-selector">Compare sensors by task</Link>, <Link className="underline underline-offset-4" href="/datasets#datasets-by-license">check dataset licenses</Link> or <Link className="underline underline-offset-4" href="/guides/lerobot-dataset-format#public-episode">inspect a real LeRobot episode</Link>.</p>
+              <p className="contact-hero-deck">Independent research from RoboSkin.ai</p>
+              <p className="contact-hero-description">We publish source-backed robotics research across robot skin, tactile sensors, robot hands and Physical AI. <Link className="underline underline-offset-4" href="/sensors#task-selector">Compare sensors by task</Link>, <Link className="underline underline-offset-4" href="/datasets#datasets-by-license">check dataset licenses</Link> or <Link className="underline underline-offset-4" href="/guides/lerobot-dataset-format#public-episode">inspect a real LeRobot episode</Link>.</p>
               <div className="contact-hero-actions">
                 <Link href="/research-index#research-explorer" className="btn-primary">Compare research evidence <span aria-hidden="true">↗</span></Link>
                 <a href="#latest-research" className="contact-text-link">Latest research <span aria-hidden="true">↓</span></a>
@@ -170,6 +170,12 @@ export default function Home() {
             </div>
             <p className="contact-hero-caption">Touch study 01 <span>AI-generated concept · not an experimental image</span></p>
           </div>
+          <nav aria-label="RoboSkin resources" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-soft underline underline-offset-4">
+            <Link href="/about/name">Which RoboSkin? EU project and products</Link>
+            <Link href="/faq">Robot skin FAQ</Link>
+            <Link href="/research-services">Commission a tactile robotics brief</Link>
+            <Link href="/zh" hrefLang="zh-Hans" lang="zh-Hans">中文指南 · 机器人触觉选型与数据</Link>
+          </nav>
           <section className="mt-8" aria-labelledby="topic-hubs-heading">
             <h2 id="topic-hubs-heading" className="quiet-label">Topic hubs</h2>
             <nav className="home-topic-rail" aria-label="Topic hubs">

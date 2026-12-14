@@ -9,8 +9,8 @@ const robotiq = { label: 'Robotiq adaptive gripper specifications', href: 'https
 
 export const structureNewPages: SeoTopicPage[] = [
   {
-    ...shared, path: '/robot-grippers', title: 'Robot Grippers: Types, Selection Guide (2026)',
-    updated: '2026-11-04',
+    ...shared, path: '/robot-grippers', title: 'Robot Grippers: 5 Types by Task and Payload',
+    updated: '2026-12-14',
     revisionNote: 'November 4, 2026: reviewed the full guide and four manufacturer model sources; added contact-evidence distinctions and a receiving-test record linked to six source-reviewed studies. No hardware tests are claimed.',
     h1: 'Robot Grippers: Types, Selection Guide and Vendors',
     description: "Choose robot grippers by contact geometry, payload conditions, sensing and control evidence; compare models and define pickup-to-release acceptance.",
@@ -18,6 +18,15 @@ export const structureNewPages: SeoTopicPage[] = [
     kicker: 'End-effector selection', intent: 'Compare robot gripper types and select a sourced model for an actual contact task.', keywords: ['robot gripper', 'robot gripper types', 'gripper selection', 'tactile sensing'],
     quickAnswer: ['Choose the contact method from object geometry, surface leakage, fragility and the required placement accuracy.', 'Check the exact payload conditions, available grip force, tool mass and controller interface together. A form-fit payload is not a friction-grip guarantee.', 'Tactile sensor data can support contact detection or slip feedback, but the controller must actually consume it at the required latency.'],
     sections: [
+      {
+        heading: 'Which gripper should I try first?',
+        body: ['For a rigid connector, start with parallel jaws if two faces are accessible. Check alignment under load and label early jams separately from a fully seated part. For soft fruit, compare compliant fingers with a cup only if the surface seals. Test across ripeness and moisture levels and inspect for bruising after the same delay. A successful lift can still damage the product.'],
+        links: [
+          { label: 'Review a robot insertion experiment', href: '/research/adept-visuo-tactile-dexterity-rl-2026' },
+          { label: 'Check Robotiq TSF-85 fingertip compatibility', href: '/sensors/robotiq-tsf-85' },
+          { label: 'Measure slip and grasp recovery', href: '/guides/slip-detection-robot-hand' },
+        ],
+      },
       { heading: 'Robot gripper types and contact tradeoffs', body: ['The type comparison is an engineering selection framework. Numerical limits belong to individual products in the model table, not to the whole category.'], table: { headers: ['Type', 'Contact method', 'Useful object conditions', 'Main constraint', 'Tactile integration'], rows: [
         ['Parallel or adaptive fingers', 'Two opposing contact regions; adaptive links can wrap', 'Rigid parts and repeatable insertion geometry', 'Reach, friction, finger stiffness and jaw travel', 'Fingertip sensors or instrumented fingers'],
         ['Vacuum', 'Pressure difference across a sealed cup', 'Flat or sealable surfaces with accessible pickup area', 'Leakage, porosity, cup placement and loss of vacuum', 'Vacuum monitoring is not a spatial tactile map'],

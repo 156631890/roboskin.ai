@@ -5,18 +5,19 @@ export const xelaUskin: SeoTopicPage = {
   startHere: {
     heading: 'Plan a uSkin hand integration',
     links: [
+      { label: 'Test a slip alert', href: '/guides/slip-detection-robot-hand', description: 'Check shear changes against motion and count false alarms during stable lifts.' },
       { label: 'Match the hand and fingertip', href: '#section-identify-the-fingertip-before-choosing-a-hand-kit', description: 'Identify the exact module and mounting location before comparing coverage.' },
       { label: 'Check positions and channels', href: '#section-hand-configurations-positions-versus-measurement-items', description: 'Separate physical sensing locations from the number of reported measurements.' },
       { label: 'Prepare a timing test', href: '#section-timing-and-acceptance-checks-for-the-assembled-hand', description: 'Record the assembled hand configuration, controller timing and calibration conditions.' },
     ],
   },
-  "title": "XELA uSkin Tactile Sensors for Allegro & Tesollo Hands",
-  "description": "Compare XELA uSkin robot hand tactile sensor configurations by fingertip, phalanx and palm coverage, sensing rates and local force axes.",
+  "title": "XELA uSkin: 3-Axis Touch, Allegro and Tesollo Specs",
+  "description": "Compare 30-position ALHA and 12-position TEHA fingertips, hand coverage, shear signals and sampling rates. See how to test for slip.",
   "h1": "XELA uSkin tactile sensors for Allegro and Tesollo hands",
   "kicker": "Source-reviewed engineering guide",
   "intent": "Help integration teams choose the correct uSkin configuration and identify the information still needed for acceptance, without claiming hardware testing.",
   "published": "2026-10-24",
-  "updated": "2026-11-19",
+  "updated": "2026-12-14",
   "revisionNote": "November 4, 2026: rechecked model and technology documents and added a local-signal-to-resultant acceptance decision. Hardware, uAi and controller performance remain untested by RoboSkin.ai. November 19, 2026: Added an integration request checklist tied to the exact hand and modules.",
   "priority": 0.75,
   "changeFrequency": "monthly",
@@ -24,6 +25,7 @@ export const xelaUskin: SeoTopicPage = {
   "visualKey": "technology",
   "keywords": ["XELA uSkin", "XELA uSkin tactile sensor for Allegro hand", "robot hand tactile sensor", "uSkin Allegro Tesollo", "uSkin taxel count", "uSkin calibration"],
   "quickAnswer": [
+    "Can uSkin detect slip? Its two shear axes and normal channel can inform a detector. A change in shear during lifting can also reflect load transfer while the object stays put. Check against video of relative motion before setting an alarm threshold.",
     "uSkin is XELA Robotics' family of magnetic tactile modules. Select the hand and module revision before comparing sensing positions, channels, rate or coverage.",
     "This official-documentation profile was first reviewed on October 24 and its model and integration evidence rechecked on November 4, 2026. It is not an independent hardware test. RoboSkin.ai has not installed the sensors, run uAi or measured their accuracy, latency or service life.",
     "A three-axis sensing location is one spatial position, not three taxels. Internal temperature adds a measurement used for compensation; it does not establish object-temperature or thermal-texture sensing."

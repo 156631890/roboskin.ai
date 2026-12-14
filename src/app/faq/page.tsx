@@ -84,6 +84,12 @@ export default function FAQPage() {
             {' · Updated '}<time dateTime={tactileFaqUpdated}>{tactileFaqUpdated}</time>
             {' · Source-based answers, not new hardware tests'}
           </p>
+          <p className="mt-5 max-w-3xl leading-relaxed text-soft">
+            If a gripper drops a part, first check whether the sensor recorded motion or only a change in load.
+            Use the <Link href="/guides/slip-detection-robot-hand" className="text-accent underline">slip detection guide</Link> to label the failure.
+            Then compare the <Link href="/sensors/robotiq-tsf-85" className="text-accent underline">TSF-85 pressure and vibration streams</Link> with
+            the <Link href="/sensors/xela-uskin" className="text-accent underline">uSkin shear signals</Link> available on a robot hand.
+          </p>
           <nav aria-label="Question topics" className="mt-7">
             <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {tactileFaqGroups.map((group) => (

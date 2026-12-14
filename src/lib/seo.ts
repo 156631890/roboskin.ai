@@ -27,6 +27,27 @@ export type SeoRoute = {
 };
 
 export const pageSeo: Record<string, SeoRoute> = {
+  '/guides/tacex-vs-tacto': {
+    path: '/guides/tacex-vs-tacto',
+    title: 'TacEx vs TACTO: Isaac Sim or PyBullet for Touch?',
+    description: 'Choose between TacEx for GelSight Mini in Isaac Sim and TACTO for DIGIT in PyBullet. Find paper and code links and a matched-contact validation plan.',
+    updated: '2026-12-14', priority: 0.8, changeFrequency: 'monthly', index: true,
+    breadcrumbs: ['Home', 'TacEx vs TACTO'],
+  },
+  '/zh/guides/tacex-vs-tacto': {
+    path: '/zh/guides/tacex-vs-tacto',
+    title: 'TacEx 与 TACTO 对比：Isaac Sim 和 PyBullet 触觉仿真怎么选？',
+    description: '比较 TacEx 与 TACTO 的传感器模型、仿真环境和验证方法。找到 GelSight Mini、DIGIT 的论文与代码，区分同名的 TacEx 触觉探索算法。',
+    updated: '2026-12-14', priority: 0.8, changeFrequency: 'monthly', index: true,
+    breadcrumbs: ['首页', '机器人触觉指南', 'TacEx 与 TACTO'], breadcrumbPaths: ['/', '/zh', '/zh/guides/tacex-vs-tacto'],
+  },
+  '/zh': {
+    path: '/zh',
+    title: '机器人触觉指南：电子皮肤选型、滑移检测与触觉数据集',
+    description: 'RoboSkin.ai 中文研究指南。从夹爪滑移、连接器插装和软果抓取出发，比较触觉传感器、VLA 推理输入和数据集授权，查阅论文、代码与原始资料。',
+    updated: '2026-12-14', priority: 0.8, changeFrequency: 'monthly', index: true,
+    breadcrumbs: ['首页', '机器人触觉指南'],
+  },
   ...Object.fromEntries(topicFaqEntries.map(({ slug, title, description }) => {
     const path = topicFaqPath(slug);
     const route: SeoRoute = {
@@ -88,8 +109,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/': {
     path: '/',
-    title: 'Robot Skin, Tactile AI & Robotics Research',
-    description: "Compare tactile sensors and robot learning datasets at RoboSkin.ai. Trace findings to original papers and cite the versioned RoboSkin Tactile Research Index.",
+    title: 'RoboSkin.ai | Robot Skin, Tactile AI & Robotics Research',
+    description: "RoboSkin.ai is an independent robotics publication. Compare tactile sensors, check dataset licenses and trace robot skin research to papers and code.",
     updated: collectionUpdated('2026-12-07', [...blogPosts, ...newsPosts]),
     priority: 1,
     changeFrequency: 'weekly',
@@ -192,8 +213,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/faq': {
     path: '/faq',
-    title: "Robot Skin and Tactile Sensing FAQ",
-    description: "Use this tactile sensing FAQ to find guidance on sensor choice, calibration, slip detection, data acceptance, Python and ROS 2.",
+    title: "Robot Skin FAQ: Sensors, Slip Detection and Data",
+    description: "Find answers to 50 robot skin and tactile sensing questions. Choose a sensor, label slip, check dataset timing and plan a Python or ROS 2 integration.",
     updated: tactileFaqUpdated,
     priority: 0.8,
     changeFrequency: 'weekly',
@@ -285,7 +306,7 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/about': {
     path: '/about',
-    title: 'About the Tactile Robotics Research Publication',
+    title: 'About RoboSkin.ai and Its Editorial Team',
     description: "Meet Steven Yang, the individual operator and editor of RoboSkin.ai. Find his published work, QiTeng collaboration disclosure and the RoboSkin research index.",
     updated: '2026-12-07',
     priority: 0.7,
@@ -295,7 +316,7 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/about/name': {
     path: '/about/name',
-    title: "RoboSkin Name and Research Identities",
+    title: "Which RoboSkin? The EU Project, Products and RoboSkin.ai",
     description: "Learn which RoboSkin name refers to this research publication, a knitted cover, a fabric sensor, an EU project or a MEMS sensor paper.",
     updated: '2026-12-07',
     priority: 0.6,
@@ -357,8 +378,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   },
   '/research-services': {
     path: '/research-services',
-    title: 'Tactile Robotics Research Services: Research Sprint',
-    description: 'Scope a RoboSkin Research Sprint for tactile sensor research, robot hands, datasets or models. Review the US$1,500 pilot fee and free sample.',
+    title: 'Tactile Robotics Research Services | RoboSkin.ai',
+    description: 'Get a source-based brief on tactile sensors, robot hands or dataset licensing in five business days after kickoff. See the US$1,500 pilot scope and sample.',
     updated: '2026-12-14',
     priority: 0.86,
     changeFrequency: 'monthly',
@@ -416,22 +437,35 @@ export function buildSearchTitle(title: string): NonNullable<Metadata['title']> 
     : { absolute: title };
 }
 
+function isChineseRoute(path: string) {
+  return path === '/zh' || path.startsWith('/zh/');
+}
+
 export function buildPageMetadata(path: keyof typeof pageSeo | string): Metadata {
   const route = pageSeo[path];
   if (!route) throw new Error(`Missing page SEO configuration for ${path}`);
   const url = canonicalUrl(route.path);
+  const simulatorPage = route.path === '/guides/tacex-vs-tacto' || route.path === '/zh/guides/tacex-vs-tacto';
+  const socialTitle = route.title.includes(site.name) ? route.title : `${route.title} | ${site.name}`;
 
   return {
     title: buildSearchTitle(route.title),
     description: route.description,
     alternates: {
       canonical: url,
+      ...(simulatorPage && {
+        languages: {
+          en: canonicalUrl('/guides/tacex-vs-tacto'),
+          'zh-Hans': canonicalUrl('/zh/guides/tacex-vs-tacto'),
+          'x-default': canonicalUrl('/guides/tacex-vs-tacto'),
+        },
+      }),
     },
     openGraph: {
       type: 'website',
-      locale: 'en_US',
+      locale: isChineseRoute(route.path) ? 'zh_CN' : 'en_US',
       url,
-      title: `${route.title} | ${site.name}`,
+      title: socialTitle,
       description: route.description,
       siteName: site.name,
       images: [
@@ -446,7 +480,7 @@ export function buildPageMetadata(path: keyof typeof pageSeo | string): Metadata
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${route.title} | ${site.name}`,
+      title: socialTitle,
       description: route.description,
       images: [{ url: '/og-image.png', alt: `${site.name} robot skin and tactile AI` }],
     },
@@ -475,6 +509,7 @@ export function buildOrganizationJsonLd() {
     '@type': 'Organization',
     '@id': `${site.url}/#organization`,
     name: site.name,
+    alternateName: 'RoboSkin',
     url: site.url,
     sameAs: site.verifiedProfiles,
     email: site.contact.primaryEmail,
@@ -552,7 +587,7 @@ export function buildWebsiteJsonLd() {
     publisher: {
       '@id': `${site.url}/#organization`,
     },
-    inLanguage: 'en',
+    inLanguage: ['en', 'zh-Hans'],
     description: pageSeo['/'].description,
   };
 }
@@ -574,7 +609,7 @@ export function buildPageJsonLd(path: keyof typeof pageSeo | string) {
       '@id': `${site.url}/#organization`,
     },
     dateModified: route.updated,
-    inLanguage: 'en',
+    inLanguage: isChineseRoute(route.path) ? 'zh-Hans' : 'en',
   };
 }
 

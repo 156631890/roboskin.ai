@@ -205,8 +205,8 @@ Ask for a versioned sample specification and the missing acceptance evidence bef
   {
     id: "reflexarc-tactile-reflex-latency-humanoid-control-2026",
     title: "ReflexArc Explained: Tactile Reflex Latency and Humanoid Controller Conflicts",
-    seoTitle: "ReflexArc: Tactile Reflex Latency & Control Conflicts",
-    seoDescription: "Read ReflexArc’s timing boundaries, controlled collision comparison and policy conflicts, with a practical record for evaluating humanoid tactile reflexes.",
+    seoTitle: "ReflexArc: What the 10 ms Tactile Reflex Measures",
+    seoDescription: "Trace the ReflexArc timing from tactile input to motor command. See why motion, contact force and recovery need separate measurements.",
     excerpt: "Why a fast tactile withdrawal can be cancelled by the next learned command, and which timing, coverage and recovery evidence an integration team should request.",
     category: "Robot control",
     sourceTitle: "ReflexArc: Bottom-Up Integration of Instantaneous Tactile Reflexes into Whole-Body Humanoid Control",
@@ -215,7 +215,7 @@ Ask for a versioned sample specification and the missing acceptance evidence bef
     technicalFocus: ["tactile-to-motor latency", "controller interference", "humanoid reflex integration", "evidence boundaries"],
     author: "RoboSkin.ai Editorial Team",
     date: "2026-11-04",
-    updated: "2026-11-04",
+    updated: "2026-12-14",
     readTime: "7 min read",
     image: "/generated/research-reflexarc-interfaces-2026.svg",
     content: `# ReflexArc Explained: Tactile Reflex Latency and Humanoid Controller Conflicts
@@ -223,6 +223,10 @@ Ask for a versioned sample specification and the missing acceptance evidence bef
 ReflexArc asks a practical question: after a robot detects unexpected contact, can it withdraw quickly without its learned controller immediately steering it back? A fast sensor is only one part of that problem. The reflex and the ongoing movement policy must agree about who controls the same joints, including after the first withdrawal.
 
 This research interpretation was published on **November 4, 2026**, reviewing the **November 3 arXiv v1 preprint** by Mingyu Wang and colleagues. Results below are the authors' reports, not RoboSkin.ai experiments or evidence of safety certification. We reviewed the [paper](https://arxiv.org/abs/2611.04424), [full text](https://arxiv.org/html/2611.04424v1) and [official project](https://minusmodulo.github.io/reflexarc-website/). This page serves teams evaluating control interfaces; the broader [robot-safety guide](/robot-safety) covers evidence boundaries.
+
+## Does 10 ms describe the whole withdrawal?
+
+The authors time the path to a motor command. To measure physical withdrawal, also record the first joint motion and when contact ends. A subsequent policy command may reverse the response. Keep those timestamps in the same trial, as in a [slip detection and recovery test](/guides/slip-detection-robot-hand).
 
 ## The contribution is cooperation between two control paths
 
@@ -389,12 +393,12 @@ PanoTac is most useful as evidence for matching contact geometry and load-relate
     id: "opentac-custom-tactile-skins-readout-limits-2026",
     openingSectionHeading: "What OpenTac measures in normal and shear contact",
     title: "OpenTac Explained: Custom Tactile Skins, Shear Feedback and Partial-Readout Limits",
-    seoTitle: "OpenTac: Custom Tactile Skin and Readout",
-    seoDescription: "Check OpenTac array and board compatibility, partial-readout limits, shear-cover calibration and separate code, hardware and asset licenses.",
+    seoTitle: "OpenTac: Build a 3D Tactile Skin for Normal and Shear Force",
+    seoDescription: "Find OpenTac design files and code. Check how the flex PCB, cover geometry and readout board affect normal force, shear calibration and coverage.",
     excerpt: "A source-reviewed guide to OpenTac fabrication, normal/shear sensing and adaptive acquisition, separating reported robot results from the work still needed for integration.",
     author: "RoboSkin.ai Editorial Team",
     date: "2026-10-24",
-    updated: "2026-11-04",
+    updated: "2026-12-14",
     readTime: "9 min read",
     category: "Tactile sensing",
     image: "/generated/research-scalable-manufacturing-2025.svg",
@@ -409,6 +413,10 @@ OpenTac is a research toolkit for designing and fabricating tactile skins that f
 This RoboSkin.ai interpretation was published on October 24, 2026. It reviews Ariel Slepyan and colleagues' **October 22, 2026 arXiv v1 preprint**, not a newly published October 24 paper or a verified peer-reviewed result. Experiments below are author-reported. We read the paper, project and public repository, but did not install OpenTac, fabricate a skin, run its tests or reproduce a robot experiment. [Paper record](https://arxiv.org/abs/2610.31661) · [Official project](https://opentac.github.io/).
 
 The decision for an integration team is whether customizable coverage and shear-sensitive contact measurements justify the manufacturing, calibration and maintenance work. The [e-skin overview](/e-skin) introduces surface sensing; the [sensor selection guide](/guides/how-to-choose-a-tactile-sensor) helps turn requirements into an acceptance trial.
+
+## Which OpenTac files should I start with?
+
+Start with the [OpenTac design and assembly resources](https://opentac.github.io/). Match the surface drawing, board and cover revision before ordering parts. A different bump shape changes how lateral load reaches the array. Save one calibration record per assembled stack. For a hand with fixed module options, compare the [XELA uSkin hand configurations](/sensors/xela-uskin).
 
 ## What measures normal and shear contact
 
@@ -1025,8 +1033,8 @@ No official code, model-weight, or dataset download was found in the paper and a
     id: 'bench2dex-visuo-tactile-bimanual-benchmark-2026',
     openingSectionHeading: "How Bench2Dex converts teleoperation into observations",
     title: 'Bench2Dex benchmarks bimanual robots with simulated touch',
-    seoTitle: "Bench2Dex Visuo-Tactile Bimanual Benchmark",
-    seoDescription: "Bench2Dex evaluates bimanual manipulation with simulated touch. Check available code, training data and evaluation inputs before using its results.",
+    seoTitle: "Bench2Dex Dataset, Code and Bimanual Benchmark",
+    seoDescription: "Find Bench2Dex teleoperation data, code and evaluation protocols for 12 hand embodiments. Check simulated touch and duplicate episodes before training.",
     excerpt:
       'Bench2Dex connects teleoperation, replay, tactile maps, and evaluation across 12 hand embodiments. We examine the data contract and distinguish simulation access from physical sensor validation.',
     content: `# Bench2Dex benchmarks bimanual robots with simulated touch
@@ -1038,6 +1046,10 @@ Bench2Dex is a simulation benchmark for long-horizon, two-handed robot manipulat
 These demonstrations are collected in simulation. They are not recordings from 12 physical robot hands. The tactile maps describe local contact geometry and do not reproduce the optical response of a particular DIGIT or GelSight sensor. That makes Bench2Dex useful for studying data interfaces and simulated manipulation, with a clear boundary around claims about physical touch.
 
 For data access and reuse limits, open the [Bench2Dex simulation dataset record](/datasets#dataset-bench2dex). For success metrics and test conditions, use the [Bench2Dex evaluation protocol record](/benchmarks#benchmark-bench2dex).
+
+## How should I split the public episodes?
+
+In our [December file review](/research/state-of-robot-touch-2026), 5,900 episode paths in the [teleoperation release](https://huggingface.co/datasets/Bench2Dex/teleopdata) mapped to 4,400 distinct file hashes. Group identical hashes before assigning train and test partitions. Then check whether related demonstrations still cross partitions. This check concerns a proposed split and says nothing about how the authors assigned their experiments.
 
 ## From teleoperation to offline observations
 
@@ -1136,7 +1148,7 @@ Use the [benchmark directory](/benchmarks) to compare evaluation questions and t
 `,
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-09-18',
-    updated: '2026-11-04',
+    updated: "2026-12-14",
     readTime: '8 min read',
     category: 'Robot learning',
     image: '/generated/authority/tactile-ai-loop.webp',
@@ -1788,9 +1800,8 @@ The HTML header lists Great Bay University, Tsinghua University, The University 
     id: 'adept-visuo-tactile-dexterity-rl-2026',
     openingSectionHeading: "Which robot configurations ADEPT evaluates",
     title: 'ADEPT reports a 3/10 to 8/10 tactile ablation on dexterous insertion',
-    seoTitle: "ADEPT: Visuo-Tactile Learning for Robot Insertion",
-    seoDescription:
-      "Separate ADEPT training-seed stability, task-specific sim-to-real deployment and the ten-trial tactile comparison, with current source and availability limits.",
+    seoTitle: "ADEPT Robot Insertion: Vision vs Touch in 10 Trials Each",
+    seoDescription: "Read the ADEPT Flexiv and Sharpa insertion results. Compare 3/10 vision-only with 8/10 using touch, then check test conditions and training seeds.",
     excerpt:
       'ADEPT reports 3/10 vision-only versus 8/10 visuo-tactile final success in one matched Flexiv-Sharpa insertion condition, with ten physical trials per condition.',
     content: `# ADEPT reports a 3/10 to 8/10 tactile ablation on dexterous insertion
@@ -1829,6 +1840,10 @@ The source reports cumulative stage completion. A trial counted at a later stage
 | KUKA-Allegro, vision, dish placement | 10/10 | 10/10 | 8/10 | 7/10 | 6/10 | 6/10 |
 
 The matched tactile comparison is only the third and fourth rows. It supports the claim that touch changed outcomes in this one Flexiv-Sharpa condition. It does not isolate tactile sensing across the KUKA configuration, other objects, another hand, a mobile robot, or a humanoid.
+
+## Can the insertion result transfer to a different connector?
+
+The ten trials per condition describe a specific setup. For a new connector, record insertion depth, contact location and final seating independently. A force rise can accompany both a jam and a seated part. Count partial insertion separately and keep the same initial offsets in both conditions. Use the [touch versus vision guide](/guides/when-touch-is-worth-adding-to-vision) to plan the comparison.
 
 ## How ADEPT turns touch into a policy input
 
@@ -1886,7 +1901,7 @@ The arXiv article is distributed under CC BY 4.0. That article license does not 
 `,
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-08-22',
-    updated: "2026-11-04",
+    updated: "2026-12-14",
     readTime: "6 min read",
     category: 'Robot learning',
     image: '/generated/authority/tactile-ai-loop.webp',
@@ -2580,8 +2595,8 @@ The phrase millisecond synchronization is an author claim about the collection s
     id: 'tactidex-tactile-guided-dexterous-benchmark-2026',
     openingSectionHeading: "What the TactiDex benchmark aligns",
     title: 'TactiDex benchmarks contact-level human-to-robot dexterity',
-    seoTitle: "TactiDex Tactile-Guided Dexterity Benchmark",
-    seoDescription: 'Understand TactiDex human tactile data, simulation success metrics and open-loop robot deployment before using its contact-guided transfer results.',
+    seoTitle: "TactiDex Dataset and TactiSkill Benchmark Results",
+    seoDescription: "Explore 757 human sequences and 49 objects. See how TactiSkill scored on 73 simulated sequences and what physical replay can establish.",
     excerpt:
       'TactiDex aligns whole-hand tactile signals with kinematic and object states to evaluate physically grounded human-to-robot dexterous transfer.',
     content: `# TactiDex benchmarks contact-level human-to-robot dexterity
@@ -2591,6 +2606,10 @@ The phrase millisecond synchronization is an author claim about the collection s
 TactiDex is a July 2026 arXiv preprint that frames human-to-robot dexterous transfer as a contact problem, not only a kinematic imitation problem. The benchmark aligns whole-hand tactile signals with hand kinematics, wrist pose, and object state. The paper also introduces TactiSkill, a tactile-guided transfer framework evaluated on single-hand and bimanual tasks.
 
 The full paper provides quantitative simulation metrics, but these are not directly comparable with success rates from other task suites. The source-specific comparison below separates those scores from the hardware demonstrations.
+
+## How much of TactiDex was evaluated?
+
+The [TactiDex project](https://tactidex.github.io/) describes the capture pipeline. The paper reports 757 human sequences, then selects 73 for its simulation comparison. TactiSkill scores 81.95% on the kinematic criterion and 64.64% when contact requirements are included. Use the latter for questions about contact fidelity. Neither percentage measures physical grasp success. For touch as a training reward, see [DexTaG](/news/dextag-tactile-guided-dexterous-retargeting).
 
 ## What the benchmark aligns
 
@@ -2663,7 +2682,7 @@ The official project page reviewed on November 4 links the paper and demonstrati
 `,
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-08-21',
-    updated: '2026-11-04',
+    updated: "2026-12-14",
     readTime: '5 min read',
     category: 'Tactile benchmarks',
     image: '/generated/authority/roboskin-index-cover.webp',
@@ -3452,16 +3471,21 @@ RoboSkin.ai reviewed the cited paper; we did not build the device, collect demon
     id: 'humanoid-visual-tactile-action-dataset-2025',
     openingSectionHeading: "What the GIST dataset samples contain",
     title: 'GIST humanoid visual-tactile-action dataset maps 101.9K soft-object samples',
-    seoTitle: "GIST Humanoid Visual-Tactile-Action Dataset",
-    seoDescription:
-      'GIST reports 101.9K samples across four towel and sponge pressure conditions, 2,124 hand tactile units, dual camera views, and ACT baselines.',
+    seoTitle: "GIST Humanoid Tactile Dataset: 101.9K Samples and Access",
+    seoDescription: "What is in the GIST towel and sponge dataset? Check camera views, 2,124 tactile units, sample counts and the limits of the published download information.",
     excerpt:
       'The GIST preprint reports 101.9K visual-tactile-action samples for towel and sponge manipulation, with dense hand touch, two camera views, and explicit access limits.',
     content: `# GIST humanoid visual-tactile-action dataset maps 101.9K soft-object samples
 
-**Updated technical brief - November 3, 2026**
+**Updated technical brief - December 14, 2026**
+
+This update adds training and split checks. The original November evidence review and dated access findings are retained.
 
 The GIST v2 preprint reports 101.9K visual-tactile-action samples collected by three experimenters across four towel and sponge pressure conditions. Its two Inspire RH56-DFX hands provide 2,124 tactile sensing units in total. The source is useful as a documented soft-object collection and ACT baseline study, but this review does not establish a downloadable dataset or a cross-humanoid benchmark.
+
+## Can I use the 101.9K samples for training?
+
+The count describes samples. To plan a held-out test you also need episode boundaries, demonstrator IDs and the release terms. The access check below is dated. If you need files today, compare [dataset records with documented licenses](/datasets#datasets-by-license) and check the exact release before allocating training time.
 
 ## Source findings
 
@@ -3554,7 +3578,7 @@ The ACT study also does not show that dense touch always outperforms a 42-locati
 `,
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-06-18',
-    updated: '2026-11-03',
+    updated: "2026-12-14",
     readTime: '6 min read',
     category: 'Tactile Data',
     image: '/generated/authority/humanoid-stack-map-cover.webp',

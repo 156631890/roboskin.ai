@@ -88,8 +88,8 @@ export default function ResearchPage() {
               and which primary sources to consult before attempting a reproduction.
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#8e98a8]">
-              Public notes use conservative language. Application-specific performance, durability, and integration claims still need
-              source-backed, application-specific evidence.
+              To compare contact responses, check <Link href="/research/reflexarc-tactile-reflex-latency-humanoid-control-2026" className="text-accent underline">ReflexArc command timing</Link> and
+              the <Link href="/research/adept-visuo-tactile-dexterity-rl-2026" className="text-accent underline">ADEPT insertion trials</Link>. One measures latency, the other counts completed insertions.
             </p>
             <div className="research-library-actions mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="#research-notes" className="btn-primary w-full sm:w-auto">

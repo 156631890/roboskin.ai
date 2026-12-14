@@ -165,7 +165,7 @@ test('RoboSkin maps each search keyword cluster to one canonical page and descri
   assert.match(seo, /title: ["']Tactile Sensing Problems: Slip, Drift and Coverage["']/);
   assert.match(seo, /title: 'Robot Skin Applications: Hands, Grippers & Body Surfaces'/);
   assert.match(seo, /title: ["']What Is Tactile Sensing in Robotics\?["']/);
-  assert.match(seo, /title: 'Robot Skin, Tactile AI & Robotics Research'/);
+  assert.match(seo, /title: 'RoboSkin\.ai \| Robot Skin, Tactile AI & Robotics Research'/);
   assert.match(seo, /title: ["']Robot Skin Glossary: E-Skin and Tactile AI["']/);
 
   assert.match(home, /Explore humanoid robot skin use cases/);
