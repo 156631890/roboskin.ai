@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   alternates: undefined,
   robots: undefined,
   title: {
-    default: `${pageSeo['/'].title} | ${site.name}`,
+    default: pageSeo['/'].title,
     template: '%s | RoboSkin.ai',
   },
   authors: [{ name: site.name }],

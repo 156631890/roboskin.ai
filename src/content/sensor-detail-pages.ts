@@ -12,12 +12,12 @@ export const sensorDetailPages: SeoTopicPage[] = [
     path: '/sensors/robotiq-tsf-85',
     revisionNote: "November 4, 2026: rechecked the user guide and manufacturer pages; added calibration-stage and replacement acceptance decisions. The SDK revision remains the dated October 14 source, not an executed test. November 19, 2026: Added a check for model revision and independent pressure updates.",
     title: "Robotiq TSF-85 Tactile Fingertips: 2F Compatibility & SDK",
-    description: "Robotiq TSF-85 tactile sensor fingertips: check the 2F gripper revision, pressure and dynamic update rates, and the C++ SDK and Python tools.",
+    description: "Check Robotiq TSF-85 gripper compatibility, SDK and data rates. Learn why a 1 kHz USB stream carries only 60 pressure array updates per second.",
     h1: "Robotiq TSF-85 tactile sensor fingertips",
     kicker: 'Sensor evidence / Multimodal capacitive fingertips',
     intent: 'Help robot builders review TSF-85 documentation and distinguish raw sensing, software acquisition and validated grasp control.',
     published: '2026-10-17',
-    updated: '2026-11-19',
+    updated: '2026-12-14',
     priority: 0.75,
     changeFrequency: 'monthly',
     schemaType: 'TechArticle',
@@ -29,6 +29,11 @@ export const sensorDetailPages: SeoTopicPage[] = [
       'Start with the official acquisition tools, verify compatibility for the exact gripper revision, and evaluate the measured signals before designing feedback control. RoboSkin.ai has not connected or bench-tested this hardware.',
     ],
     sections: [
+      {
+        heading: 'Why do adjacent pressure readings repeat?',
+        body: ['At nominal rates, 1,000 USB messages per second divided by 60 pressure updates gives about 16.7 messages per pressure update. For timing analysis, identify a fresh pressure frame from the acquisition clock or frame counter where available. Equal values alone can also occur under constant load.'],
+        links: [{ label: 'Check slip labels and detection delay', href: '/guides/slip-detection-robot-hand' }],
+      },
     {
       heading: "What to confirm before specifying TSF-85 fingertips",
       body: ["Request a configuration with the exact 2F gripper revision, fingertips and readout path listed. Keep an unloaded acquisition trace and a trace during contact. For a pressure-triggered decision, count fresh pressure updates instead of counting every 1 kHz USB transmission."],

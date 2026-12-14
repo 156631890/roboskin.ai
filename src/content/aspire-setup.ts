@@ -5,16 +5,23 @@ const tree = `https://github.com/NVlabs/ASPIRE/blob/${revision}`;
 export const aspireSetup: ProgrammingPage = {
   path: '/guides/aspire-libero-pro-setup',
   revisionNote: "November 4, 2026: rechecked the pinned setup and paper, and added a search-versus-evaluation record. No installation, model call or robot trial was performed.",
-  title: "ASPIRE LIBERO-Pro Setup and Evaluation",
+  title: "ASPIRE LIBERO-Pro Setup: GPU, SAM3 and Evaluation",
   h1: "ASPIRE LIBERO-Pro setup and evaluation limits",
   description: "Check ASPIRE LIBERO-Pro host requirements, SAM3 access and the difference between saved, seeded and structural evaluation results.",
   kicker: 'Simulation reproduction planning',
   intent: 'Plan a source-checked ASPIRE LIBERO-Pro reproduction without confusing setup validation, seed coverage or demos with measured task reliability.',
-  published: '2026-10-17', updated: '2026-11-04', priority: 0.7, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
+  published: '2026-10-17', updated: '2026-12-14', priority: 0.7, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
   keywords: ['ASPIRE LIBERO Pro setup requirements', 'ASPIRE saved vs seeded evaluation', 'ASPIRE Codex Claude Code robot skills'],
   verification: 'Documentation inspection at commit fa00f0ef2bc1d91d594b9aa502c22133c9f538f7. RoboSkin.ai did not install or run ASPIRE, download gated weights, call a model API, accept dataset terms, or operate a robot. Proposed review steps are not completed experiments.',
   quickAnswer: ['ASPIRE v1.0 packages workflows for coding agents, but a usable skill file is only one part of a reproduction. Confirm the host, model access, simulator and evaluation state policy before authorizing a run. Treat author-reported success, structural validation and physical demonstrations as different kinds of evidence.'],
   sections: [
+    {id: 'setup-checks', heading: 'Why can setup pass while evaluation fails?', body: [
+      'A completed installation tells you that the environment was created. Check the first failed stage in the log before reinstalling packages or interpreting an empty run as a failed policy.'
+    ], table: { headers: ['Symptom', 'Check first', 'Evidence to keep'], rows: [
+      ['SAM3 returns 401', 'Check weight access approval and the account used by the loader.', 'Model identifier and redacted status'],
+      ['No rendered observation', 'Check the simulator runtime and rendering backend before changing the policy.', 'Runtime version and first valid frame'],
+      ['A saved state works once', 'Repeat from declared seeds and log the starting state.', 'Attempt count, seeds and failures'],
+    ]}, links: [{ label: 'How to compare evaluation protocols', href: '/benchmarks' }] },
     {id: 'release', heading: 'A version update, not a first release or new paper', body: [
       'The ASPIRE v1.0 commit has a committer timestamp of October 16, 2026 at 03:57:48 UTC and an author timestamp on October 15. The original paper was submitted to arXiv on June 30, 2026. Use the fixed commit below when comparing setup instructions; do not describe this update as ASPIRE first becoming public.',
       'The versioned README packages iterative-debugging and evosearch skills for Codex and Claude Code, alongside simulation and real-robot recipes and demonstrations. Its 99% claim is author-reported benchmark evidence, not a RoboSkin experiment or a hardware reliability rate. Added demo material does not establish that a new independent physical validation occurred.'

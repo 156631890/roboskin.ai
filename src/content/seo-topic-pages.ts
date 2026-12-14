@@ -591,13 +591,13 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     revisionNote: "November 4, 2026: reviewed system definitions and added an installation evidence record. Source-specific research and original anchors retained; no new hardware test.",
     path: '/robot-skin',
-    title: "Robot Skin: Materials, Sensors, Vendors",
+    title: "What Is Robot Skin? Sensors and Materials",
     description: "Understand robot skin as an installed sensing system: coverage, readout, calibration, replacement and supplier evidence, with research examples.",
     introduction: "Robot skin is the engineered, sensor-bearing covering on a physical humanoid or robotic arm, not a game cosmetic. Robot skin combines compliant materials, embedded sensing, signal processing and a connection to robot control. Compare surface coverage, measurable contact signals, mounting requirements and vendor documentation before selecting a system.",
     h1: "Robot Skin for Humanoid Robots: Materials, Sensing and Vendors",
     kicker: 'Core concept',
     intent: 'Definition and category overview for readers searching robot skin, robotic skin, or what is robot skin.',
-    updated: "2026-11-04",
+    updated: "2026-12-14",
     priority: 0.88,
     changeFrequency: 'weekly',
     schemaType: 'DefinedTerm',
@@ -617,6 +617,15 @@ export const seoTopicPages: SeoTopicPage[] = [
       'The term overlaps with e-skin and tactile sensors, but robot skin is usually discussed in the context of robots that need distributed contact awareness.',
     ],
     sections: [
+      {
+        heading: 'Does the robot need skin, a fingertip sensor or a protective cover?',
+        body: ['For contact anywhere along a forearm, map the exposed area and the gaps between patches. For slip at a known grasp point, compare fingertip sensors and record the delay to the first useful signal. If the job is abrasion protection, a cover may meet the requirement without adding sensing electronics.'],
+        links: [
+          { label: 'OpenTac custom skin fabrication and shear readout', href: '/research/opentac-custom-tactile-skins-readout-limits-2026' },
+          { label: 'ReflexArc timing from contact to motor command', href: '/research/reflexarc-tactile-reflex-latency-humanoid-control-2026' },
+          { label: 'Robot skin questions by task', href: '/faq' },
+        ],
+      },
       {
         "id": "installed-skin-record",
         "heading": "Specify the installed skin, not just the sensing material",
@@ -827,7 +836,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     h1: "Tactile AI Explained: From Sensor Signal to Learned Policy",
     kicker: "Sensing, inference and evidence",
     intent: 'Definition and system map for tactile AI, touch data, Physical AI tactile feedback, and robot control queries.',
-    updated: "2026-11-04",
+    updated: "2026-12-14",
     priority: 0.95,
     changeFrequency: 'weekly',
     schemaType: 'DefinedTerm',
@@ -847,6 +856,15 @@ export const seoTopicPages: SeoTopicPage[] = [
       'The phrase is broader than a single tactile sensor. It describes the full stack from contact surface to model, controller, benchmark, and feedback loop.',
     ],
     sections: [
+      {
+        heading: 'Does the robot need touch at inference time?',
+        body: ['Read the deployed input list before choosing a sensor. In DexTaG, glove signals guide training and the student can run without them. In the ADEPT insertion comparison, the researchers test the effect of adding touch to the deployed policy. A useful reproduction log lists which signals the robot actually receives at every control step.'],
+        links: [
+          { label: 'DexTaG glove rewards and student inputs', href: '/news/dextag-tactile-guided-dexterous-retargeting' },
+          { label: 'ADEPT insertion with and without touch', href: '/research/adept-visuo-tactile-dexterity-rl-2026' },
+          { label: 'Compare TacEx and TACTO for simulated inputs', href: '/guides/tacex-vs-tacto' },
+        ],
+      },
 {
   "heading": "Choose the integration point before comparing models",
   "body": [
@@ -2788,7 +2806,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     h1: 'Slip detection for robot hands',
     kicker: 'Evaluation guide',
     intent: 'Manipulation page for slip detection robot hand, gripper slip detection, tactile slip sensing, and grasp stability searches.',
-    updated: '2026-11-03',
+    updated: '2026-12-14',
     priority: 0.78,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -2800,6 +2818,19 @@ export const seoTopicPages: SeoTopicPage[] = [
       'Credible slip evaluation separates sensing demonstrations from closed-loop robot behavior under realistic grasp conditions.',
     ],
     sections: [
+      {
+        heading: 'How do you separate slip from a change in load?',
+        body: ['Run one lift in which the object stays fixed relative to the fingers and one with visible motion. Track a mark on the object relative to a fingertip, then align the video with sensor and command timestamps. An alert on the stable lift is a false alarm for a sliding detector. Keep it in the results.'],
+        table: { headers: ['Observed event', 'Independent check', 'Record separately'], rows: [
+          ['Shear rises during lift', 'Did the mark move relative to the finger?', 'Load change or confirmed motion'],
+          ['A vibration burst appears', 'Was there a tap, a motor start or relative motion?', 'Trigger time and label uncertainty'],
+          ['The grip tightens', 'Did sliding stop before release, without damaging the object?', 'Command delay, retention and damage'],
+        ] },
+        links: [
+          { label: 'uSkin shear axes and calibration', href: '/sensors/xela-uskin' },
+          { label: 'TSF-85 pressure and vibration timing', href: '/sensors/robotiq-tsf-85' },
+        ],
+      },
       {
         heading: 'What slip detection measures',
         body: [

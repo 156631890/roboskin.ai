@@ -2114,8 +2114,8 @@ Per-motion baselines stop after success while failed runs consume their budgets.
   {
     id: 'tacex-tactile-curiosity-robot-exploration',
     title: 'TacEx makes tactile uncertainty a target for robot exploration',
-    seoTitle: 'TacEx Uses Tactile Curiosity for Robot Exploration',
-    seoDescription: "Separate TacEx’s reward-free collection, offline learning and rewarded VLA steering; check current code access, evaluation windows and physical-safety limits.",
+    seoTitle: "TacEx Tactile Curiosity: Paper, Code and VLA Results",
+    seoDescription: "Find the TacEx exploration paper and code, see how tactile uncertainty guides learning, or switch to the separate TacEx simulator for Isaac Sim.",
     excerpt: 'TacEx decomposes model uncertainty by sensing modality and rewards uncertainty in touch, steering robot learning toward contact-rich experience.',
     category: 'Tactile robot learning',
     image: '/generated/news/tacex-tactile-curiosity-robot-exploration.png',
@@ -2134,9 +2134,11 @@ Per-motion baselines stop after success while failed runs consume their budgets.
     evidenceStatus: "CoRL 2026 according to author sources · arXiv v3 reviewed · simulation-only · public code documentation inspected, not executed",
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-10-01',
-    updated: "2026-11-04",
+    updated: "2026-12-14",
     readTime: "6 min read",
     content: `# TacEx makes tactile uncertainty a target for robot exploration
+
+Looking for the **TacEx simulator**? [Compare TacEx for Isaac Sim with TACTO for PyBullet](/guides/tacex-vs-tacto). For the exploration method covered here, start with the [paper](https://arxiv.org/abs/2609.40134) and [author code](https://github.com/klemensiten/tacex).
 
 Researchers from ETH Zurich and the University of California, Berkeley submitted TacEx on September 30, 2026. This update reviews the October 13 v3 and the current author-linked implementation; the authors identify the work as accepted at CoRL 2026. The framework separates a learned dynamics model's uncertainty into visual, tactile and latent-state components, then lets a robot prioritize uncertainty in touch. The reported experiments show more contact-rich reward-free exploration and more sample-efficient post-training of a frozen vision-language-action policy, but all tests are in simulation. [Paper and version record](https://arxiv.org/abs/2609.40134).
 
@@ -3066,8 +3068,8 @@ This is a proposed evaluation checklist. Surface friction, compliance, policy tr
     id: 'dextag-tactile-guided-dexterous-retargeting',
     openingSectionHeading: "What DexTaG transfers from human touch",
     title: 'DexTaG uses human touch to guide dexterous policy retargeting',
-    seoTitle: "DexTaG: Touch-Guided Dexterous Retargeting",
-    seoDescription: "Separate DexTaG human-touch rewards, simulated actor observations and tactile-free hardware control; review retry denominators and artifact-specific access.",
+    seoTitle: "DexTaG: Paper, Code and Tactile-Free Robot Control",
+    seoDescription: "How does DexTaG use a tactile glove in training and run without touch at deployment? Find the paper, GitHub code, examples and limits of the robot trials.",
     excerpt: 'DexTaG records full-hand tactile maps during human tool use, rewards simulated robot contact patterns during retargeting and distills a vision-proprioception controller.',
     category: 'Dexterous policy learning',
     image: '/generated/news/dextag-tactile-guided-dexterous-retargeting.png',
@@ -3086,9 +3088,11 @@ This is a proposed evaluation checklist. Surface friction, compliance, policy tr
     evidenceStatus: "Preprint · v1 · root code MIT · data/checkpoint links documented · payloads, third-party terms and runtime unverified",
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-09-29',
-    updated: "2026-11-04",
+    updated: "2026-12-14",
     readTime: "6 min read",
     content: `# DexTaG uses human touch to guide dexterous policy retargeting
+
+Does DexTaG require a tactile glove at deployment? The human demonstrator wears it during collection. Its signals shape the training reward. The student controller uses vision and proprioception when it runs. See the [project demonstrations](https://dextag.github.io/) and [DexTaG code](https://github.com/UMass-Embodied-AGI/DexTaG). For a benchmark that scores contact agreement, compare [TactiDex](/research/tactidex-tactile-guided-dexterous-benchmark-2026).
 
 Researchers from the University of Massachusetts Amherst and Genesis AI released DexTaG on September 27, 2026. DexTaG records human hand motion and a 24-by-32 tactile glove map, uses those contact patterns to shape reinforcement-learning retargeting in simulation, and then distills the result into a controller that runs on a real xArm7 and WUJI hand without tactile sensing. [Paper and version record](https://arxiv.org/abs/2609.33882).
 

@@ -90,6 +90,7 @@ export default function ResearchServicesPage() {
         <div className="container-shell">
           <div className="services-section-heading">
             <h2 id="questions-heading">Questions the Sprint can resolve</h2>
+            <p>For example, a team choosing a dataset for a commercial prototype can start with our <Link href="/research/state-of-robot-touch-2026" className="underline underline-offset-4">public review of 27 tactile datasets</Link>. Eight records had both a public file listing and documented data terms in that review. For a paid brief, specify the exact release, intended use and whether you plan to redistribute any files. The brief can identify missing permissions and questions for the rights holder. It cannot grant permission.</p>
             <p>If you are considering a tactile sensor, the <Link href="/guides/when-touch-is-worth-adding-to-vision" className="underline underline-offset-4">touch-versus-vision decision guide</Link> can help you describe the contact event your camera misses.</p>
           </div>
           <div className="services-question-list">
