@@ -348,6 +348,35 @@ test('verified exercise and evaluation downloads use fixed IDs and respect conse
   assert.ok(!JSON.stringify(app.commands()).includes('private'));
 });
 
+test('the dataset study counts a PDF open separately from its kit and CSV requests', () => {
+  const root = '/releases/datasets/v2026.12.12/';
+  const files = [
+    ['file-checks.pdf', 'dataset-file-checks', 'resource_open'],
+    ['replication.zip', 'dataset-replication-kit', 'resource_download'],
+    ['splits.csv', 'bench2dex-splits', 'resource_download'],
+    ['trex-episodes.csv', 'trex-episodes', 'resource_download'],
+  ];
+  const app = mount({ path: '/datasets?private=x' });
+  const events = () => app.commands().filter(args => args[0] === 'event' && ['resource_open', 'resource_download'].includes(args[1]));
+  app.render();
+  for (const [file] of files) app.clickLink(root + file);
+  assert.equal(events().length, 0);
+  app.click('Allow analytics');
+  for (const [file, id, event] of files) {
+    const path = root + file;
+    assert.deepEqual(analytics.robotDataResource(path), { id, event });
+    app.clickLink(path + '?resource_id=private#private');
+    assert.equal(events().at(-1)[1], event);
+    assert.deepEqual(events().at(-1)[2], { resource_id: id, from_path: '/datasets', target_path: path });
+    app.clickLink('https://other.example' + path);
+  }
+  app.clickLink('#dataset-audit-20261212');
+  app.clickLink(root + 'unlisted.zip');
+  app.settings(); app.click('Decline');
+  for (const [file] of files) app.clickLink(root + file);
+  assert.equal(events().length, files.length);
+});
+
 test('sensor comparison files use fixed IDs, distinguish instructions, and preserve consent and privacy', () => {
   const paths = [
     ['/resources/gelsight-digit-comparison-protocol.csv', 'gelsight-digit-protocol', 'resource_download'],
