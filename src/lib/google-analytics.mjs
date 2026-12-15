@@ -72,6 +72,10 @@ const robotDataResources = new Map([
   ['/resources/robot-data/v2026.10.28/action-contract.csv', ['robot-action-contract', 'resource_download']],
   ['/resources/robot-data/v2026.10.28/decision-record.csv', ['robot-data-decision-record', 'resource_download']],
   ['/resources/robot-data/v2026.10.28/README.txt', ['robot-data-instructions', 'resource_open']],
+  ['/releases/datasets/v2026.12.12/file-checks.pdf', ['dataset-file-checks', 'resource_open']],
+  ['/releases/datasets/v2026.12.12/replication.zip', ['dataset-replication-kit', 'resource_download']],
+  ['/releases/datasets/v2026.12.12/splits.csv', ['bench2dex-splits', 'resource_download']],
+  ['/releases/datasets/v2026.12.12/trex-episodes.csv', ['trex-episodes', 'resource_download']],
 ]);
 
 export function robotDataResource(pathname) {
