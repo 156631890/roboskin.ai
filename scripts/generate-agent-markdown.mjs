@@ -73,6 +73,12 @@ function absoluteHref(href, pathname) {
   }
 }
 
+// A blank line ends a link label, and any newline ends a GFM table row.
+// Keep inline Markdown from the children, dropping block heading markers.
+function inlineMarkdown(content) {
+  return content.trim().replace(/^#{1,6}[ \t]+/gm, '').replace(/[ \t]*\r?\n\s*/g, ' ');
+}
+
 export function htmlToMarkdown(html, pathname) {
   const canonicalUrl = new URL(pathname, canonicalOrigin).href;
   const contentHtml = extractMainHtml(html)
@@ -88,16 +94,35 @@ export function htmlToMarkdown(html, pathname) {
     headingStyle: 'atx',
     strongDelimiter: '**',
   });
+  // Literal path placeholders like <task> would become HTML tags in Markdown.
+  // Escape text nodes only, leaving code spans and link destinations intact.
+  const escapeText = turndown.escape.bind(turndown);
+  turndown.escape = (text) => escapeText(text).replace(/<(?=\/?[a-z][a-z0-9-]*>)/gi, '\\<');
   turndown.use(gfm);
+  turndown.addRule('singleLineTableCell', {
+    filter: ['th', 'td'],
+    replacement: (content, node) => {
+      const prefix = node === node.parentNode.firstElementChild ? '| ' : ' ';
+      return prefix + inlineMarkdown(content).replaceAll('|', '\\|') + ' |';
+    },
+  });
   turndown.addRule('semanticSpanSpacing', {
     filter: 'span',
-    replacement: (content) => content.trim() ? ` ${content.trim()} ` : '',
+    replacement: (content, node) => {
+      const label = content.trim();
+      if (!label) return '';
+      // Leading padding changes the list indent and turns continued links into code.
+      const parent = node.parentNode;
+      const startsItem = !node.previousSibling && (parent.nodeName === 'LI' ||
+        (parent.isBlock && !parent.previousSibling && parent.parentNode?.nodeName === 'LI'));
+      return startsItem ? `${label} ` : ` ${label} `;
+    },
   });
   turndown.addRule('canonicalLinks', {
     filter: (node) => node.nodeName === 'A' && Boolean(node.getAttribute('href')),
     replacement: (content, node) => {
       const href = absoluteHref(node.getAttribute('href'), pathname);
-      const label = content.trim() || node.textContent?.trim() || href || '';
+      const label = inlineMarkdown(content || node.textContent || '') || href || '';
       const separator = node.nextSibling?.nodeName === 'A' ? '\n' : '';
       return href ? `[${label}](${href})${separator}` : label;
     },

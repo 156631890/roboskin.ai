@@ -35,6 +35,65 @@ test('exported HTML is converted into a canonical, compact Markdown representati
   assert.doesNotMatch(markdown, /ignore this block|<script|__next_f/);
 });
 
+test('card links stay clickable without splitting labels into Markdown blocks', () => {
+  const markdown = htmlToMarkdown(
+    '<main id="main-content"><a href="/datasets"><span>Data</span><h3>Compare [robot] datasets</h3>' +
+    '<p>Check <strong>licenses</strong> and <code>episode id</code>.</p></a>' +
+    '<a href="/sensors"><h4>Sensor choices</h4><p>Compare hardware.</p></a>' +
+    '<p>Read <a href="https://example.org/doc?a=1&amp;b=2">the <em>source</em></a> first.</p></main>',
+    '/resources',
+  );
+
+  assert.ok(markdown.includes(
+    '[Data Compare \\[robot\\] datasets Check **licenses** and `episode id`.](https://roboskin.ai/datasets)\n' +
+    '[Sensor choices Compare hardware.](https://roboskin.ai/sensors)',
+  ));
+  assert.ok(markdown.includes('Read [the *source*](https://example.org/doc?a=1&b=2) first.'));
+});
+
+test('table cells preserve inline links, empty fields and absolute-value bars on one row', () => {
+  const markdown = htmlToMarkdown(
+    '<main id="main-content"><table><thead><tr><th>Check</th><th>Value | limit</th><th>Evidence</th></tr></thead>' +
+    '<tbody><tr><td>Pair skew</td><td>|107 − 100| = 7 ms<br>Limit: <strong>10 ms</strong></td>' +
+    '<td><a href="#clock">Clock</a><a href="https://example.org">Source</a></td></tr>' +
+    '<tr><td>Channels</td><td></td><td><p>Raw <code>a|b</code></p><p>Aligned</p></td></tr></tbody></table></main>',
+    '/guides/ros2-tactile-sensing',
+  );
+
+  assert.deepEqual(markdown.trimEnd().split('\n').slice(2), [
+    '| Check | Value \\| limit | Evidence |',
+    '| --- | --- | --- |',
+    '| Pair skew | \\|107 − 100\\| = 7 ms Limit: **10 ms** | [Clock](https://roboskin.ai/guides/ros2-tactile-sensing#clock) [Source](https://example.org/) |',
+    '| Channels |  | Raw `a\\|b` Aligned |',
+  ]);
+});
+
+test('dataset file placeholders remain visible as literal text without changing inline code', () => {
+  const markdown = htmlToMarkdown(
+    '<main id="main-content"><table><thead><tr><th>Path</th></tr></thead><tbody>' +
+    '<tr><td>contact/&lt;shape&gt;/hdf5/ and <code>isaac45/&lt;task&gt;/hdf5/</code></td></tr>' +
+    '</tbody></table></main>',
+    '/datasets',
+  );
+
+  assert.ok(markdown.includes('| contact/\\<shape>/hdf5/ and `isaac45/<task>/hdf5/` |'));
+});
+
+test('a leading badge keeps the source link inside its list item at the same indent', () => {
+  const markdown = htmlToMarkdown(
+    '<main id="main-content"><ul><li><div><span>Dataset</span><a href="/datasets">Index</a></div>' +
+    '<p>Source<span>wording</span>follows</p><p><a href="https://example.org/study">Paper</a></p>' +
+    '</li></ul></main>',
+    '/organizations',
+  );
+
+  assert.deepEqual(markdown.split('\n').slice(2).filter(line => line.trim()).map(line => line.trimEnd()), [
+    '-   Dataset [Index](https://roboskin.ai/datasets)',
+    '    Source wording follows',
+    '    [Paper](https://example.org/study)',
+  ]);
+});
+
 test('HTML output paths map to stable private Markdown asset paths', () => {
   assert.equal(markdownRelativePathForHtml('index.html'), 'index.md');
   assert.equal(markdownRelativePathForHtml('robot-skin.html'), 'robot-skin.md');
