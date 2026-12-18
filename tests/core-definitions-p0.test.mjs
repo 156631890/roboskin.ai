@@ -269,6 +269,29 @@ test('ROMI-2K links the checked ROMA Bench revision and explains how to identify
   assert.match(evidence.publicFileScale, /100,000.{0,60}omit/i);
 });
 
+test('CLAMP separates the release license and checked archives from the paper and full device count', async () => {
+  const doc = renderRoute('/datasets');
+  const check = doc.querySelector('#clamp-file-check');
+  const row = doc.querySelector('#dataset-clamp');
+  const manifest = 'https://dataverse.harvard.edu/api/datasets/13302005/versions/1.0';
+  for (const element of [row, check]) {
+    assert.ok(element.querySelector(`a[href="${manifest}"]`));
+    assert.match(element.textContent, /CC BY 4\.0/);
+    assert.match(element.textContent, /10, 13, 16, 18 and 19/);
+    assert.match(element.textContent, /\(126, 9, 491\)/);
+  }
+  const script = check.querySelector('a[download]').getAttribute('href');
+  assert.ok(existsSync('public' + script));
+  const data = await load('src/app/datasets.json/route.ts').GET().json();
+  const entry = data.entries.find(record => record.id === 'clamp');
+  assert.equal(entry.evidence.access, 'public-files');
+  assert.equal(entry.evidence.listedFileCount, 30);
+  assert.equal(entry.evidence.splitStatus, 'unknown');
+  assert.equal(entry.evidence.dataLicenseUrl, 'https://creativecommons.org/licenses/by/4.0/');
+  assert.equal(entry.datasetUrlReviewed, entry.evidence.accessCheckedAt);
+  assert.equal(entry.sourceReviewed, '2026-10-27');
+});
+
 test('the file-check study links to reproducible results and keeps simulated splits separate', () => {
   const document = renderRoute('/datasets');
   const id = 'dataset-audit-20261212';

@@ -229,6 +229,30 @@ test('unlisted files, offsite paths and repeated fragments do not count as resou
   assert.equal(analytics.analyticsResourceEvent('https://roboskin.ai/sensors', href, 'discard').parameters.resource_entry, undefined);
 });
 
+test('reproducible checks and guide jumps keep stable IDs and discard query values', () => {
+  const tracker = mountTracker('');
+  tracker.render('/datasets');
+  const links = [
+    ['#clamp-file-check', 'clamp-file-check', 'Guide Entry Open'],
+    ['/robot-vla-models#openvla-action-decoder', 'openvla-action-decoder', 'Guide Entry Open'],
+    ['/resources/check-clamp-release.py', 'clamp-release-check', 'Robot Data Resource Download'],
+    ['/tutorials/openvla/decode_spatial.py', 'openvla-decoder', 'Robot Data Resource Download'],
+    ['/tutorials/openvla/trace.json', 'openvla-trace', 'Robot Data Resource Open'],
+  ];
+  for (const [href, id, event] of links) {
+    const url = new URL(href, 'https://roboskin.ai/datasets');
+    url.search = '?token=discard';
+    tracker.clickLink(url.href, 'discard');
+    assert.equal(tracker.events.at(-1).event, event);
+    assert.equal(tracker.events.at(-1).resource_id, id);
+    const ga = analytics.analyticsResourceEvent('https://roboskin.ai/datasets', url.href);
+    assert.equal(ga.parameters.resource_id, id);
+    assert.equal(ga.name, event.endsWith('Download') ? 'resource_download' : 'resource_open');
+  }
+  assert.equal(tracker.events.length, links.length);
+  assert.ok(!JSON.stringify(tracker.events).includes('discard'));
+});
+
 test('sensor comparison resource events contain only fixed IDs and public paths', () => {
   const tracker = mountTracker('');
   const from = '/guides/gelsight-vs-digit';

@@ -1,5 +1,5 @@
 // Access audit metadata is separate from scientific-source review dates.
-export const datasetAudit = { version: 'v2026.12.12', compiledAt: '2026-12-12', scope: 'RoboSkin tactile directory audit. This edition checks Bench2Dex file overlap and action masks, joins one T-Rex video to its episode index and inspects ROMA Bench task keys. These targeted checks leave full coverage, training performance, hardware behavior and file-level rights open.' };
+export const datasetAudit = { version: 'v2026.12.19', compiledAt: '2026-12-19', scope: 'RoboSkin tactile directory audit. This edition checks the CLAMP v1.0 manifest, dataset license, five device archives and one NPZ header set. Other records retain their previous checks. Full coverage, training performance, hardware behavior and file-level rights remain open.' };
 export const datasetAccessEvidence = {
   touchscale: {
     access: 'gated',
@@ -35,17 +35,23 @@ export const datasetAccessEvidence = {
     ],
   },
 "clamp": {
-  "access": "linked-unverified",
-  "accessCheckedAt": "2026-10-27",
-  "licenseStatus": "unknown",
-  "dataLicense": "Dataset license unverified: the official Dataverse route could not be inspected. The code license does not grant data reuse rights.",
-  "publicFileScale": "No object manifest or payload independently inspected; counts are source-reported.",
-  "verificationScope": "Official documentation review only; no access request, agreement acceptance, dataset download or reproduction.",
+  "access": "public-files",
+  "accessCheckedAt": "2026-12-19",
+  "licenseStatus": "documented",
+  "dataLicense": "Harvard Dataverse labels CLAMP v1.0 CC BY 4.0. Credit the creators, link the license and identify changes. Check third-party rights separately.",
+  "dataLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "publicFileScale": "30 files listed, including 20 device ZIPs. Each of the five 182-byte ZIPs (devices 10, 13, 16, 18 and 19) contains only a directory. The other 15 device ZIPs were not opened.",
+  "verificationScope": "Checked the release manifest and README. All five small ZIPs and franka_hand_filtered.npz matched the listed byte sizes and MD5 values. No object arrays were deserialized. Device coverage, split membership and model performance remain unverified.",
+  "revision": "Harvard Dataverse v1.0 (10.7910/DVN/HNS2Z4)",
+  "listedFileCount": 30,
   "splitStatus": "unknown",
   "splitDetails": "Released file-level splits and leakage not verified.",
   "formatStatus": "described",
-  "formatDetails": "The repository describes raw data and a filtered NPZ with precomputed visual predictions. The paper uses processed sensor features; its force input is an uncalibrated signal, not a verified Newton-valued release. File schema and payload completeness remain unverified.",
+  "formatDetails": "In franka_hand_filtered.npz all 11 NPY headers declare object dtype. The dataset.npy shape is (126, 9, 491). These dimensions alone do not define the axes. The paper describes an uncalibrated force signal, so do not assume newtons.",
   "sources": [
+    "https://dataverse.harvard.edu/api/datasets/13302005/versions/1.0",
+    "https://dataverse.harvard.edu/api/access/datafile/13302008",
+    "https://creativecommons.org/licenses/by/4.0/",
     "https://arxiv.org/html/2505.21495v1",
     "https://emprise.cs.cornell.edu/clamp/",
     "https://doi.org/10.7910/DVN/HNS2Z4",
@@ -480,6 +486,11 @@ export function getDatasetEvidence(entry) {
     splitStatus: 'unknown', splitDetails: 'Unknown: split files not verified.',
     formatStatus: 'described', formatDetails: entry.dataFormat, sources: [entry.paperUrl],
   };
+}
+
+export function hasManifestAndTerms(entry) {
+  const evidence = getDatasetEvidence(entry);
+  return evidence.access === 'public-files' && evidence.licenseStatus === 'documented';
 }
 
 export function summarizeDatasetEvidence(entries) {

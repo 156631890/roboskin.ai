@@ -1,11 +1,64 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
 
 const routeSource = await readFile(new URL('../src/app/llms-full.txt/route.ts', import.meta.url), 'utf8');
 const generatorSource = await readFile(new URL('../src/lib/llms-full.ts', import.meta.url), 'utf8');
 const llmsSource = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8');
 const layoutSource = await readFile(new URL('../src/app/layout.tsx', import.meta.url), 'utf8');
+
+test('the aggregate uses page-local evidence anchors and omits editorial search fields', () => {
+  const load = createTypeScriptLoader();
+  const text = load('src/lib/llms-full.ts').buildLlmsFullText();
+  assert.equal(text.match(/^- (?:Search intent|Keywords): .*$/m)?.[0], undefined);
+  for (const target of [
+    '/robot-vla-models#fr-vla-force-admission',
+    '/robot-learning#dexoak-object-aware-retargeting',
+    '/robot-world-models#world-model-touchworld',
+    '/robot-teleoperation#section-umi-and-gello-collect-different-kinds-of-demonstrations',
+    '/releases/robot-touch-2026/records.csv',
+  ]) {
+    assert.ok(text.includes(`](https://roboskin.ai${target})`), target);
+  }
+  const { tactileDatasetEntries } = load('src/lib/tactile-datasets.ts');
+  const { getDatasetEvidence } = load('src/lib/dataset-evidence.mjs');
+  const dataset = tactileDatasetEntries.find((entry) => entry.id === 'bench2dex');
+  const evidence = getDatasetEvidence(dataset);
+  const record = text.split('- Record ID: bench2dex\n')[1].split('\n### ')[0];
+  for (const snippet of [
+    'https://roboskin.ai/datasets#dataset-bench2dex',
+    `Source reviewed: ${dataset.sourceReviewed}`, `Access checked: ${evidence.accessCheckedAt}`,
+    evidence.publicFileScale, `License evidence: ${dataset.license}`, `Code license: ${dataset.codeLicense}`,
+  ]) assert.ok(record.includes(snippet), snippet);
+  assert.ok(text.includes('https://roboskin.ai/releases/datasets/v2026.11.08.json'));
+});
+
+test('article links resolve from their original URL and preserve source, image and code syntax', () => {
+  // The loader keeps this fixture out of the actual editorial data.
+  const load = createTypeScriptLoader();
+  const { newsPosts } = load('src/lib/news-data.ts');
+  const primary = 'https://example.org/paper';
+  const table = { title: 'Study results', url: 'https://example.org/paper#table' };
+  const example = '```md\n## Example\n[Example](/literal)\n```';
+  newsPosts.splice(0, newsPosts.length, {
+    ...newsPosts[0], id: 'link-fixture', sourceUrl: primary,
+    sources: [table, { title: 'Paper', url: primary }, table],
+    content: [
+      '# Fixture', '## Results', '[Results](#results)', '[Sibling](./other)',
+      '![Image](/photo.png "Photo")', '[Offsite](https://example.org/p%2Fa?x=1&y=2#chart)',
+      '`[Literal](#example)`', example,
+    ].join('\n\n'),
+  });
+  const section = load('src/lib/llms-full.ts').buildLlmsFullText().split('## Research News Briefs')[1];
+  assert.equal(section.split(`](${primary})`).length - 1, 1);
+  assert.equal(section.split(`](${table.url})`).length - 1, 1);
+  for (const snippet of [
+    '#### Results', '[Results](https://roboskin.ai/news/link-fixture#results)',
+    '[Sibling](https://roboskin.ai/news/other)', '![Image](https://roboskin.ai/photo.png "Photo")',
+    '[Offsite](https://example.org/p%2Fa?x=1&y=2#chart)', '`[Literal](#example)`', example,
+  ]) assert.ok(section.includes(snippet), snippet);
+});
 
 test('llms-full route is statically generated as UTF-8 plain text', () => {
   assert.match(routeSource, /dynamic\s*=\s*['"]force-static['"]/);

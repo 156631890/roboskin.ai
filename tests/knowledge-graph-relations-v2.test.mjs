@@ -20,7 +20,11 @@ test('a newly checked dataset route does not refresh its older scientific eviden
   assert.equal(roma.reviewedAt, '2026-10-12');
   assert.equal(romaPaper.reviewedAt, '2026-10-12');
   assert.equal(romaRoute.reviewedAt, '2026-12-12');
-  assert.equal(graph.updated, '2026-12-12');
+  const clampRoute = graph.sources.find(item => item.url === 'https://doi.org/10.7910/DVN/HNS2Z4');
+  const clampPaper = graph.sources.find(item => item.url === 'https://arxiv.org/html/2505.21495v1');
+  assert.equal(clampRoute.reviewedAt, '2026-12-19');
+  assert.equal(clampPaper.reviewedAt, '2026-10-27');
+  assert.equal(graph.updated, '2026-12-19');
   assert.deepEqual(validateKnowledgeGraph(graph), []);
 });
 

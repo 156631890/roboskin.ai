@@ -22,6 +22,15 @@ export default function DatasetAvailabilityAnalysis({ entries }: { entries: Robo
         </table>
       </div>
       <p className="mt-5 text-soft">{stats.manifestInspected} directory records include a pinned revision. Two UniVTAC records share one repository. Start by checking the release, reuse terms, units and split boundaries for the task you plan to run.</p>
+      <section id="clamp-file-check" aria-labelledby="clamp-check-heading" className="mt-8 scroll-mt-24 border-t border-white/10 pt-7">
+        <p className="eyebrow">RoboSkin file checks · 19 December 2026</p>
+        <h3 id="clamp-check-heading" className="mt-3 text-2xl font-semibold">Do all 20 CLAMP device ZIPs contain recordings?</h3>
+        <div className="mt-4 max-w-4xl space-y-4 text-soft">
+          <p>No. Five archives contain only an empty directory each. The <a className="underline" href="https://dataverse.harvard.edu/api/datasets/13302005/versions/1.0">Harvard Dataverse v1.0 manifest</a> lists 30 files under CC BY 4.0, including 20 device ZIPs. We opened the five smallest, each 182 bytes, for devices 10, 13, 16, 18 and 19. We did not open the other 15. Check for actual recordings before counting devices or planning a split by device.</p>
+          <p>We also inspected the headers in <code>franka_hand_filtered.npz</code>. All 11 arrays declare object dtype. The shape of <code>dataset.npy</code> is (126, 9, 491). You can read these headers without enabling pickle or loading the values. All six downloads matched the provider’s sizes and MD5 checksums.</p>
+          <p><a className="underline" href="/resources/check-clamp-release.py" download>Download the CLAMP check (Python)</a> and run <code className="break-words">python check-clamp-release.py</code> with Python 3.10+ and NumPy. The script fetches about 5 MB from Harvard Dataverse. See the <a className="underline" href="#dataset-clamp">CLAMP record and original sources</a> for paper totals and license details.</p>
+        </div>
+      </section>
       <section id="dataset-audit-20261212" aria-labelledby="dataset-study-heading" className="mt-8 scroll-mt-24 border-y border-white/10 py-7">
         <p className="eyebrow">RoboSkin file checks · 12 December 2026</p>
         <h3 id="dataset-study-heading" className="mt-3 text-2xl font-semibold">What can go wrong when you split a tactile dataset?</h3>
@@ -51,6 +60,7 @@ export default function DatasetAvailabilityAnalysis({ entries }: { entries: Robo
       </details>
       <div id="dataset-changelog" className="mt-8 scroll-mt-24">
         <h3 className="text-xl font-semibold">Directory change log</h3>
+        <p className="mt-3 text-sm text-soft"><time>2026-12-19</time> — Verified the CLAMP release license and file listing. <a className="underline" href="#clamp-file-check">Inspect the five empty device archives and NPZ headers</a> or see the <a className="underline" href="/releases/datasets/v2026.12.12.json">previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-12-12</time> — Checked sample files in Bench2Dex and T-Rex, replaced an unavailable ROMA revision and separated its public evaluation questions from the pending training release. Verified that the Daimon-Infinity API listing omits files. <a className="underline" href="/releases/datasets/v2026.12.01.json">Previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-12-01</time> — Recorded the Bench2Dex card’s Apache-2.0 label and the pinned public file listing. File-level rights and payload integrity remain unverified. <a className="underline" href="/releases/datasets/v2026.11.17.json">Previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-11-15</time> — Added the upstream TVL folder-swap correction notice and a pinned TVL-revise download route. Inspected the public file manifest and card; dataset-file terms, archive contents and image-pair alignment remain unverified. <a className="underline" href="/releases/datasets/v2026.11.08.json">Previous audit snapshot</a>.</p>

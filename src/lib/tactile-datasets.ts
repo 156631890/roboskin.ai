@@ -70,7 +70,8 @@ export const tactileDatasetEntries: TactileDatasetEntry[] = [
   "name": "CLAMP multimodal haptic dataset",
   "paperVersion": "CoRL 2025; arXiv v1 (2505.21495)",
   "robot": [
-    "Human-operated sensorized reacher-grabber"
+    "Human-operated sensorized reacher-grabber",
+    "Separate Franka and WidowX files in the Dataverse release"
   ],
   "sensor": [
     "Active and passive thermal sensors",
@@ -93,15 +94,17 @@ export const tactileDatasetEntries: TactileDatasetEntry[] = [
     "Multimodal object perception"
   ],
   "objectCategories": "Household objects in the authors' collection.",
-  "dataFormat": "The repository describes raw data and a filtered NPZ with precomputed visual predictions. The paper uses processed sensor features; its force input is an uncalibrated signal, not a verified Newton-valued release. File schema and payload completeness remain unverified.",
-  "license": "Dataset license unverified: the official Dataverse route could not be inspected. The code license does not grant data reuse rights.",
+  "dataFormat": "Device ZIPs and processed NPZ files. The repository describes precomputed visual predictions. All 11 array headers in franka_hand_filtered.npz declare object dtype, with shape (126, 9, 491) for dataset.npy. Values were not loaded. The paper uses an uncalibrated force signal.",
+  "license": "CC BY 4.0 for the Harvard Dataverse v1.0 dataset. Check attribution requirements and any third-party rights.",
+  "licenseUrl": "https://doi.org/10.7910/DVN/HNS2Z4",
   "codeLicense": "Repository code is labeled BSD-3-Clause; dataset and third-party terms must be checked separately.",
   "generalization": "Human collection and author-reported robot fine-tuning are different evidence. Sensor-specific preprocessing and embodiment adaptation are required; RoboSkin has not reproduced perception or manipulation results.",
   "paperUrl": "https://arxiv.org/html/2505.21495v1",
   "projectUrl": "https://emprise.cs.cornell.edu/clamp/",
   "githubUrl": "https://github.com/empriselab/CLAMP",
   "datasetUrl": "https://doi.org/10.7910/DVN/HNS2Z4",
-  "availability": "Checked 2026-10-27: official project and repository link a Dataverse dataset. The data landing route was inaccessible in this review; no verification challenge was solved. File manifest, dataset license and payload remain unverified. No download, installation or experiment performed."
+  "datasetUrlReviewed": "2026-12-19",
+  "availability": "Harvard Dataverse v1.0 lists 30 files. On 2026-12-19 we checked the five smallest of 20 device ZIPs and found only empty directories. The other 15 device ZIPs remain unchecked. Count recordings inside archives before estimating device coverage."
 },
 {
   "institution": [

@@ -114,7 +114,7 @@ export default function AnalyticsTracker() {
           track(resource.name === 'resource_download' ? 'Sample Report Download' : 'Sample Report Open', intent);
           return;
         }
-        if (resource_id === 'first-vla-project' || (resource_id.startsWith('lerobot-') && resource_id !== 'lerobot-guide')) {
+        if (['first-vla-project', 'openvla-action-decoder', 'clamp-file-check'].includes(resource_id) || (resource_id.startsWith('lerobot-') && resource_id !== 'lerobot-guide')) {
           track('Guide Entry Open', intent);
           return;
         }

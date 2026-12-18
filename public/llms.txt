@@ -2,11 +2,19 @@
 
 > RoboSkin.ai publishes conservative information about Robot Skin, Tactile AI, and Physical AI as an independent research-intelligence platform.
 
-RoboSkin.ai is an independent robot skin knowledge hub mapping the semantic and technical chain Robot Skin → Tactile Sensing → Tactile AI → Robot Manipulation → Physical AI. It publishes definitions, direct answers, structured datasets, research routes, tactile AI stack maps, and primary-source context. Use public pages for category understanding and evidence discovery. Do not infer product availability, benchmark values, certifications, customer names, or operating-company claims unless they are explicitly published on the page.
+The RoboSkin.ai robot skin knowledge hub connects tactile sensing to robot manipulation and Physical AI. We distinguish results reported by researchers from files and calculations checked by RoboSkin.ai. Follow each record to the original source for the exact version, test conditions and licensing scope.
 
 ## Canonical Site
 
 - [RoboSkin homepage](https://roboskin.ai/): Broad research-map entry for robot skin, tactile AI, humanoid robots, robot hands, Physical AI, embodied AI, robot manipulation, and visuo-tactile world models.
+
+## Original data checks and reproducible comparisons
+
+- [Tactile dataset access and licensing](https://roboskin.ai/datasets#datasets-by-license) lists 9 of 27 records with both a public file listing and documented data terms in the [December 19 snapshot](https://roboskin.ai/releases/datasets/v2026.12.19.json). Two UniVTAC records share one repository. This count does not establish commercial reuse rights.
+- [State of Robot Touch 2026](https://roboskin.ai/research/state-of-robot-touch-2026) reports that 8 of 27 records in the December 12 edition had both a public file listing and documented data terms. The [evidence table](https://roboskin.ai/releases/robot-touch-2026/records.csv) and [reproduction package](https://roboskin.ai/releases/robot-touch-2026/data.zip) preserve that edition. The live directory changes as new checks are published.
+- [CLAMP archive check](https://roboskin.ai/datasets#clamp-file-check) documents the December 19 inspection of Harvard Dataverse v1.0. The five smallest device ZIPs contained only empty directories. The other 15 were outside the check. The [Python script](https://roboskin.ai/resources/check-clamp-release.py) also inspects NPZ headers.
+- [Bench2Dex file audit](https://roboskin.ai/datasets#dataset-bench2dex) distinguishes 5,900 episode paths from 4,400 distinct hashes. The [pinned dataset card](https://huggingface.co/datasets/Bench2Dex/teleopdata/blob/513a4600d09216596e7cfd885f6b05a27d204107/README.md) lists Apache-2.0. The [code license](https://github.com/Bench2Dex/Bench2Dex/blob/f96a8b2b4eb475483af66e9e03916b35bc43f1be/LICENSE) is MIT. Individual files, weights and simulation assets need separate rights checks.
+- [GelSight Mini and DIGIT comparison](https://roboskin.ai/guides/gelsight-vs-digit#evaluation-plan) provides a matched evaluation plan and blank recording sheets. The [GelSight Mini marker check](https://roboskin.ai/sensors/gelsight-mini#marker-export-check) uses synthetic coordinates to show which frames the logger keeps.
 
 ## Machine-Readable Knowledge
 
@@ -14,6 +22,7 @@ RoboSkin.ai is an independent robot skin knowledge hub mapping the semantic and 
 - [RoboSkin.ai knowledge graph JSON](https://roboskin.ai/knowledge-graph.json): Deterministic machine-readable graph containing 203 source-reviewed knowledge entities: 29 papers, 1 documentation record, 30 datasets, 13 benchmarks, 17 sensors, 20 robot AI models, 69 verified organizations, and 24 normalized robot-platform records. It keeps 291 deduplicated primary and official source records separate from the entities and exposes a strict relationship vocabulary. Current evidence-backed edges include 50 model-organization relations, 44 model-robot relations, 110 research-provenance relations, and 35 semantic entity relations. Provenance includes 13 official-source-bounded sensor-or-robot manufacturer/provider relations; the graph also retains 11 narrowly bounded model-to-dataset training relations. Every edge keeps its evidence URL, source wording, review date, and evidence boundary.
 - [RoboSkin.ai research index JSON](https://roboskin.ai/research-index.json): Structured research records for software and answer-engine retrieval.
 - [RoboSkin.ai research index CSV](https://roboskin.ai/research-index.csv): Tabular export of the same structured research index.
+- [Current tactile dataset audit](https://roboskin.ai/datasets.json) lists access checks, licensing evidence and source dates. Use count and compiledAt for the current edition. The STAR candidate is excluded from the catalog count and Dataset schema.
 - [RoboSkin.ai research and news RSS](https://roboskin.ai/feed.xml): Latest source-backed research and news updates.
 - [Experimental evidence CSV](https://roboskin.ai/experiment-results.csv): Six author-reported result records with protocols, samples, comparisons, access limits, and primary-source locations. These are extracted evidence records, not independent RoboSkin experiments or underlying research datasets.
 - [RoboSkin Tactile Research Index repository](https://github.com/roboskin-ai/tactile-research-index): Versioned CC BY 4.0 CSV and JSON releases with citation and contribution metadata. [DOI for v2026.08.22](https://doi.org/10.5281/zenodo.22841939).
@@ -29,6 +38,8 @@ RoboSkin.ai is an independent robot skin knowledge hub mapping the semantic and 
 - [Blank tactile experiment worksheet CSV](https://roboskin.ai/resources/tactile-experiment-worksheet.csv): Download the existing planning template without signup; completed records stay on the reader's device.
 - [Humanoid robots](https://roboskin.ai/humanoid-robots): Broad research map for humanoid embodiment, whole-body control, hands, manipulation, safety, and tactile sensing.
 - [Robot VLA models](https://roboskin.ai/robot-vla-models): Canonical map for vision-language-action inputs, action interfaces, embodiments, evaluation, and six source-reviewed tactile VLA integration mechanisms without a cross-paper leaderboard.
+- [OpenVLA action decoding](https://roboskin.ai/robot-vla-models#openvla-action-decoder) includes [Python](https://roboskin.ai/tutorials/openvla/decode_spatial.py) and [two synthetic traces](https://roboskin.ai/tutorials/openvla/trace.json) based on the published LIBERO-Spatial metadata. The example isolates gripper conversion without running the model.
+- [Spark-0 action format](https://roboskin.ai/vla/models#spark-release) explains the 54 stored values and 58 model values using the released code and checkpoint configuration.
 - [VLA model comparison](https://roboskin.ai/vla/models): Filterable, source-linked comparison of model inputs, code access, parameters, training data, and source-specific results. Related planners and policies are labeled separately; reported benchmark scores are not a shared leaderboard.
 - [VLA research timeline](https://roboskin.ai/vla/timeline): Source-linked chronology using first arXiv submission dates, not code-release dates; the selection is curated rather than exhaustive.
 - [Robot foundation models](https://roboskin.ai/robot-foundation-models): Source-reviewed model-role guide and directory covering VLMs, embodied reasoning, VLA policies, world models, tactile models, access, and evidence limits.
@@ -83,18 +94,18 @@ RoboSkin.ai is an independent robot skin knowledge hub mapping the semantic and 
 
 - [UniVTAC tactile simulation, representation encoder, and benchmark](https://roboskin.ai/research/univtac-platform-encoder-benchmark-2026): Evidence-bounded audit of a 205,826-sample encoder-pretraining corpus, 400 paper policy-training trajectories, a separate pinned 800-episode public HDF5 release, 450 physical demonstrations, and simulated and physical rollout protocols. UniVTAC Encoder is a 512-dimensional ResNet-18 tactile representation model, not a VLA or a demonstrated general-purpose tactile foundation model; hosted checkpoint logs do not reproduce the paper's Table I averages exactly.
 - [Vision-based tactile intelligence for robotics](https://roboskin.ai/research/vision-based-tactile-intelligence-robotics-survey-2026): Preprint-bounded map of four typical hardware components, four optical readout families, three information levels, tactile learning, simulation, datasets, and open robot-skin and VTLA challenges; it is a review rather than a new sensor, model, dataset, or benchmark release.
-- [ADEPT visuo-tactile dexterous reinforcement learning](https://roboskin.ai/research/adept-visuo-tactile-dexterity-rl-2026): Preprint-bounded review of two embodiment-specific workbench systems and one matched Flexiv-Sharpa tactile ablation reporting 3/10 vision-only versus 8/10 visuo-tactile final success across ten trials per modality, with code and weights still unavailable.
-- [PRISM contact-rich industrial skill dataset](https://roboskin.ai/research/prism-contact-rich-industrial-skill-dataset-2026): Source-bounded review of 5,000+ robot trajectories and an equal number of paired human demonstrations across 25+ tasks, while separating the combined visual-plus-visuotactile image count from tactile-only coverage and marking the dataset download and dataset-file license as pending.
+- [ADEPT visuo-tactile dexterous reinforcement learning](https://roboskin.ai/research/adept-visuo-tactile-dexterity-rl-2026) reports 3/10 vision-only and 8/10 visuo-tactile successes in one matched Flexiv-Sharpa insertion condition. The November 4 review could not verify an implementation link on the project page.
+- [PRISM industrial skill dataset](https://roboskin.ai/research/prism-contact-rich-industrial-skill-dataset-2026) covers 5,000+ robot trajectories across 25+ tasks. The paper combines visual and visuotactile image counts. The official project links to ModelScope, where the November 4 review could not verify the files or their reuse terms.
 - [The Missing Touch spatial tactile feedback study](https://roboskin.ai/research/missing-touch-spatial-tactile-feedback-teleoperation-2026): Preprint-bounded analysis of a GelSight Mini, 32-DoF fingertip display, two separate participant groups, task-specific trajectory results, and the absence of autonomous-policy training or evaluation.
 - [SoftVTBench deformation-aware visuo-tactile dataset and benchmark](https://roboskin.ai/research/softvtbench-deformation-aware-visuo-tactile-dataset-2026): Source-bounded review of the 4,000 simulated demonstrations documented by the paper and current Hugging Face card, while disclosing the older GitHub README's conflicting 1,628-demo release description.
 - [HiTac-WAM hierarchical tactile world action model](https://roboskin.ai/research/hitac-wam-hierarchical-tactile-world-action-model-2026): Preprint-bounded analysis of contact, 3D deformation, slip forecasts, candidate action selection, and discrepancy-triggered replanning.
-- [T-Rex tactile-reactive dexterous manipulation](https://roboskin.ai/research/t-rex-tactile-reactive-dexterous-manipulation-2026): Analysis of a paper-reported 100-hour tactile-rich collection and a currently public 5,464-episode, approximately 50-hour LeRobot v3.0 subset, plus the author-reported 65% versus 35% result across 12 tasks with 16 rollouts per task.
+- [T-Rex tactile-reactive dexterous manipulation](https://roboskin.ai/research/t-rex-tactile-reactive-dexterous-manipulation-2026) distinguishes the reported 100-hour collection from the public 5,464-episode subset of roughly 50 hours. The authors scored T-Rex at 65% and EgoScale at 35% across 12 tasks with 16 rollouts each. The scoring rules award partial credit, so the scores cannot establish the proportion of fully completed tasks.
 - [GIST humanoid visual-tactile-action dataset](https://roboskin.ai/research/humanoid-visual-tactile-action-dataset-2025): Source-bounded brief on 101.9K samples across four towel and sponge pressure conditions, two Inspire RH56-DFX hands with 2,124 tactile units, dense-versus-sparse ACT baselines, and the unverified public dataset-access status.
 - [RoboTacDex humanoid visual-tactile-action dataset](https://roboskin.ai/research/robotacdex-humanoid-visual-tactile-action-dataset-2026): Structured brief on 6,000 Unitree G1 trajectories across 19 tasks, 23 skills, and 22 objects, with current access status kept explicit.
 - [TactiDex tactile-guided dexterous benchmark](https://roboskin.ai/research/tactidex-tactile-guided-dexterous-benchmark-2026): Research brief on aligned whole-hand touch, kinematic and object state, standardized evaluation, and single- and bimanual tasks.
 - [Tac4Loco plantar tactile sensing for humanoid locomotion](https://roboskin.ai/research/tac4loco-plantar-tactile-humanoid-locomotion-2026): Source-bounded analysis of 60-element pressure insoles per foot, spatiotemporal support representations, Unitree G1 simulation and physical evidence, and zero-shot limits.
 - [FeelWorld visuo-tactile world model for robot planning](https://roboskin.ai/research/feelworld-visuo-tactile-world-model-2026): Research brief on predicted contact, force-related tactile state, slip, visual futures, and source-reported planning evidence.
-- [HT-Bench full-hand tactile benchmark for robot manipulation](https://roboskin.ai/research/ht-bench-full-hand-tactile-representations-2026): Source-bounded v2 brief on 10M RGB frames, 7.8M full-hand tactile frames, Table 2 test-versus-OOD metrics, four 15-trial real-robot tasks, and the still-pending data, protocol, weights, and scripts release.
+- [HT-Bench full-hand tactile benchmark for robot manipulation](https://roboskin.ai/research/ht-bench-full-hand-tactile-representations-2026) compares standard and out-of-distribution metrics in Table 2 of v2 and reviews four 15-trial robot tasks. The August 22 review could not verify a download for the data, protocols, weights or scripts.
 - [Graphene liquid-metal 3D force sensing](https://roboskin.ai/research/graphene-liquid-metal-3d-force-2026): Research brief for tactile force and slip-relevant sensing.
 - [Single-material soft robotic skin for multimodal e-skin sensing](https://roboskin.ai/research/single-material-soft-robotic-skin-2025): Peer-reviewed Science Robotics brief distinguishing 863,040 EIT electrode configurations from 1,726,080 amplitude-and-phase channels, with scan-rate and real-world validation limits.
 - [Full-hand tactile sensing](https://roboskin.ai/research/full-hand-tactile-sensing-2025): Research route for full-hand robot tactile sensing.
@@ -111,7 +122,7 @@ RoboSkin.ai is an independent robot skin knowledge hub mapping the semantic and 
 
 ## News Briefs
 
-- [Tactus tactile glove: touch and pose evidence](https://roboskin.ai/news/tactus-tactile-glove-data-collection): October 29 preprint review, measurement qualifiers and a proposed human-demonstration evaluation workflow; no hardware reproduction.
+- [Meta Tactus tactile glove](https://roboskin.ai/news/tactus-tactile-glove-data-collection) compares detection thresholds and force estimation errors for Tactus, JQ and PPS. [Table III of the v4 preprint](https://arxiv.org/html/2610.39076v4#S5.T3) reports fingertip tests with three participants. RoboSkin has not tested the hardware.
 - [DexSuite tactile simulation and LeRobot data](https://roboskin.ai/news/dexsuite-tactile-simulation-lerobot-data): October 27 preprint and pinned public subset metadata inspection; simulation origin, action layout, licensing and untested payload boundaries.
 
 - [Gemini Robotics 2 whole-body VLA and dexterity](https://roboskin.ai/news/gemini-robotics-2-whole-body-vla-dexterity-2026): Source-bounded summary of Google DeepMind's official July 2026 announcement, named model roles, embodiments, task results, availability, and announcement-level evidence limits.
@@ -134,45 +145,10 @@ Use RoboSkin public pages for category definitions, research route discovery, te
 
 ## Keyword Routes
 
-- [Broad robotics research map](https://roboskin.ai/): Homepage route connecting robot skin and touch to humanoid robots, Physical AI, embodied AI, robot manipulation, VLA context, and world models.
-- [AI and robotics](https://roboskin.ai/ai-robotics): AI in robotics, artificial intelligence and robotics, robot AI, embodied action, model-role, control, and feedback parent cluster.
-- [Humanoid robots](https://roboskin.ai/humanoid-robots): Humanoid robotics, whole-body control, robot hands, safety, Physical AI, and tactile-sensing parent cluster.
-- [Robot VLA models](https://roboskin.ai/robot-vla-models): Vision-language-action interfaces, robot actions, embodiments, evaluation, and tactile VLA parent cluster.
-- [Robot foundation models](https://roboskin.ai/robot-foundation-models): Robot foundation model, generalist robot model, multi-embodiment transfer, model access, and evidence parent cluster.
-- [Robot platforms and embodiments](https://roboskin.ai/robots): Robot platforms used for Physical AI training, robot evaluation embodiments, humanoid model demonstrations, and hardware evidence boundaries.
-- [Robot learning](https://roboskin.ai/robot-learning): Robot learning, imitation learning, reinforcement learning, robot datasets, sim-to-real, and tactile learning parent cluster.
-- [Tactile in-context learning: Tactile-ETA and GPT-6 Astra](https://roboskin.ai/guides/tactile-in-context-learning-tactile-eta-vs-gpt-6-astra): Compare demonstrations in context, model roles, robot execution feedback and the limits of the reported evidence.
-- [Robot hands](https://roboskin.ai/robot-hands): Robot hands, robotic hands, dexterous hands, hand-versus-gripper, actuation, sensing, and manipulation parent cluster.
-- [Robot safety](https://roboskin.ai/robot-safety): Robot safety, industrial robot safety, humanoid safety, collision response, safety sensors, and standards-scope parent cluster.
-- [Robotics datasets](https://roboskin.ai/robotics-datasets): Robotics datasets and robot-learning datasets parent cluster; tactile-only dataset queries remain assigned to `/datasets`.
-- [Robot world models](https://roboskin.ai/robot-world-models): Robot world-model definition, predictive-state, world-action, planning, uncertainty, and evaluation parent cluster.
-- [Robot teleoperation](https://roboskin.ai/robot-teleoperation): Robot teleoperation, demonstration collection, synchronization, data quality, and policy-training parent cluster.
-- [Robot manipulation](https://roboskin.ai/robot-manipulation): Robotic manipulation, dexterous manipulation, grasping, insertion, learning, control, and touch parent cluster.
-- [RoboSkin and RoboSkin.ai](https://roboskin.ai/): Brand and site entity route.
-- [Robot skin and robotic skin](https://roboskin.ai/robot-skin): Primary definition and category route.
-- [Robot skin guides and tactile AI learning routes](https://roboskin.ai/products): Guide-route keyword cluster.
-- [Robotic grippers and robot hand tactile sensing](https://roboskin.ai/solutions): Use-case keyword cluster.
-- [Humanoid robot skin and contact-aware robotics](https://roboskin.ai/applications): Application-intent keyword cluster.
-- [Tactile AI](https://roboskin.ai/tactile-ai): Primary tactile AI definition and system-stack route.
-- [Flexible tactile sensor technology](https://roboskin.ai/technology): Technology overview route.
-- [Physical AI](https://roboskin.ai/physical-ai): Broad Physical AI, physical-world AI, multimodal perception, policy, control, embodiment, and feedback cluster.
-- [Tactile feedback for Physical AI](https://roboskin.ai/guides/tactile-feedback-for-physical-ai): Physical AI contact-feedback keyword cluster.
-- [Robot hand tactile sensor](https://roboskin.ai/applications/robot-hand-tactile-sensor): Hand-level sensing and grasping route.
-- [Slip detection for robot hands](https://roboskin.ai/guides/slip-detection-robot-hand): Slip-sensing and closed-loop response route.
-- [Tactile sensor benchmark and robot manipulation sensor comparison](https://roboskin.ai/guides/tactile-sensor-benchmark-robot-manipulation): Task-based tactile sensor comparison cluster.
-- [Tactile datasets](https://roboskin.ai/datasets): Tactile dataset and robot-learning resource cluster.
-- [Tactile benchmarks](https://roboskin.ai/benchmarks): Shared evaluation tasks, split protocols, metrics, baselines, and evidence-boundary cluster.
-- [Tactile sensors for robots](https://roboskin.ai/sensors): Optical, magnetic, distributed, and multimodal robot tactile sensor cluster.
-- [Tactile manipulation](https://roboskin.ai/tactile-manipulation): Contact-rich control, grasp stabilization, insertion, dexterity, and recovery cluster.
-- [Visuo-tactile robotics](https://roboskin.ai/visuo-tactile): Vision-touch fusion, alignment, representation, policy, and manipulation cluster.
-- [Physical AI and touch](https://roboskin.ai/physical-ai-touch): Contact-event, synchronization, logging, world-model, and embodied-AI route.
-- [Tactile foundation models](https://roboskin.ai/tactile-foundation-models): Reusable representation, policy-role, and tactile AI model-comparison cluster.
-- [Visuo-tactile and tactile world models](https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation): Action-conditioned visual-tactile prediction, contact-aware planning, rollout, and evaluation cluster.
-- [RoboSkin Tactile Research Index](https://roboskin.ai/research-index): Source-backed tactile sensing records organized by sensing principle, modality, output, evidence, and limitations.
-- [RoboSkin.ai Research and News RSS](https://roboskin.ai/feed.xml): Canonical feed for source-backed robot skin, tactile AI, and electronic skin updates.
-- [Robot skin vs tactile sensor](https://roboskin.ai/guides/robot-skin-vs-tactile-sensor): Comparison-intent keyword cluster.
-- [E-skin and electronic skin](https://roboskin.ai/e-skin): Primary e-skin definition route.
-- [Robot skin glossary](https://roboskin.ai/glossary): Supporting terminology index.
+- [Robot skin vs tactile sensor](https://roboskin.ai/guides/robot-skin-vs-tactile-sensor) explains when a sensing element becomes part of an integrated contact surface.
+- [Slip detection for robot hands](https://roboskin.ai/guides/slip-detection-robot-hand) traces the chain from a sensor event to grip adjustment and recovery.
+- [Tactile in-context learning](https://roboskin.ai/guides/tactile-in-context-learning-tactile-eta-vs-gpt-6-astra) compares the demonstrations, inputs and execution feedback used by Tactile-ETA and GPT-6 Astra.
+- [RoboSkin Tactile Research Index](https://roboskin.ai/research-index) compares sensing principles, modalities and outputs. Its citation and BibTeX identify the fixed edition.
 
 ## Canonical Answers
 
@@ -256,4 +232,3 @@ Homepage Physical AI routes:
 ## Sensing-to-action evidence update
 
 - [From Tactile Sensing to Robot Action](https://roboskin.ai/guides/tactile-feedback-for-physical-ai): Six versioned studies distinguish perception, latency and control outcomes; author-reported results are not RoboSkin experiments.
-- [Tactile dataset audit](https://roboskin.ai/datasets.json): Current tactile catalog records, access and license evidence, review dates, and a separately identified STAR data candidate. Read the count and compiledAt fields for the current catalog edition; STAR is excluded from Dataset schema and catalog counts. Bench2Dex has a public simulation-data manifest, with dataset, model and asset licensing unverified.

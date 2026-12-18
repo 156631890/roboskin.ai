@@ -43,6 +43,13 @@ test('simulated tactile renderings have their own group even when named after a 
   const row = doc.querySelector('#datasets-by-license a[href="#dataset-bench2dex"]').closest('tr').textContent;
   assert.match(row, /Apache-2\.0/);
   assert.match(row, /2026-12-12/);
+  const licenseRows = Array.from(doc.querySelectorAll('#dataset-license-table tbody tr'));
+  const { entries } = JSON.parse(readFileSync('public/releases/datasets/v2026.12.19.json', 'utf8'));
+  const listed = entries.filter(({ evidence }) => evidence.access === 'public-files' && evidence.licenseStatus === 'documented');
+  assert.equal(licenseRows.length, entries.length);
+  assert.deepEqual(licenseRows.slice(0, listed.length).map(tr => tr.querySelector('a').getAttribute('href')).sort(),
+    listed.map(entry => '#dataset-' + entry.id).sort());
+  assert.ok(doc.getElementById('datasets-by-license').textContent.includes(listed.length + ' of ' + entries.length));
   assert.equal(tactileDatasetEntries.find(e => e.id === 'bench2dex').sourceReviewed, '2026-09-18');
 });
 

@@ -16,6 +16,7 @@ import { newsPosts } from '@/lib/news-data';
 import { researchIndexEntries } from '@/lib/research-index';
 import { tactileBenchmarkEntries } from '@/lib/tactile-benchmarks';
 import { tactileDatasetEntries } from '@/lib/tactile-datasets';
+import { datasetAudit, hasManifestAndTerms } from '@/lib/dataset-evidence.mjs';
 import { tactileSensorEntries } from '@/lib/tactile-sensors';
 import { homeTopicHubs } from '@/lib/structure-links';
 import {
@@ -51,6 +52,7 @@ const researchDatabases = [
   { label: 'Sensors', count: tactileSensorEntries.length, detail: 'Tactile sensing systems', href: '/sensors' },
   { label: 'Benchmarks', count: tactileBenchmarkEntries.length, detail: 'Evaluation suites', href: '/benchmarks' },
 ];
+const documentedDatasets = tactileDatasetEntries.filter(hasManifestAndTerms).length;
 
 export const metadata: Metadata = buildPageMetadata('/');
 
@@ -193,6 +195,7 @@ export default function Home() {
           </nav>
           <nav className="contact-utility-links mt-6" aria-label="Research tools">
             <IntentLink href="/vla/models">Compare VLA models ↗</IntentLink>
+            <IntentLink href="/robot-vla-models#openvla-action-decoder">Decode an OpenVLA action ↗</IntentLink>
             <IntentLink href="/guides/lerobot-dataset-format#download">LeRobot dataset validation ↗</IntentLink>
             <IntentLink href="/guides/gelsight-vs-digit#evaluation-plan">GelSight vs DIGIT evaluation plan ↗</IntentLink>
           </nav>
@@ -202,9 +205,16 @@ export default function Home() {
       <section id="latest-research" className="contact-section contact-dispatch-section" aria-labelledby="latest-heading">
         <div className="container-shell">
           <div className="contact-section-heading">
-            <div><p className="quiet-label">01 / Research dispatch</p><h2 id="latest-heading">At the edge of touch.</h2></div>
+            <div><p className="quiet-label">01 / Research dispatch</p><h2 id="latest-heading">New research on robot touch</h2></div>
             <div className="contact-section-aside"><p>Newest robotics research briefs</p><Link href="/news">All news <span aria-hidden="true">↗</span></Link><Link href="/research">Browse research briefs <span aria-hidden="true">↗</span></Link></div>
           </div>
+          <aside className="mb-8 max-w-4xl border-l-2 border-[#ff7744] pl-5 leading-relaxed text-soft" aria-label="Tactile dataset audit">
+            <p className="mb-2 text-sm">RoboSkin dataset review · <time dateTime={datasetAudit.compiledAt}>{datasetAudit.compiledAt}</time></p>
+            <p>
+              <Link className="font-semibold text-white underline underline-offset-4" href="/datasets#datasets-by-license">{documentedDatasets} of {tactileDatasetEntries.length} tactile dataset records</Link> have both a public file listing and documented data terms.
+              A listing alone can overstate what you get. We opened <Link className="underline underline-offset-4" href="/datasets#clamp-file-check">the five smallest CLAMP device archives</Link> and found only empty folders.
+            </p>
+          </aside>
           <div className="contact-dispatches">
             {latestResearchSignals.map((signal, index) => (
               <article key={signal.href} className="contact-dispatch" data-lead={index === 0 ? 'true' : undefined}>

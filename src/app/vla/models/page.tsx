@@ -3,16 +3,17 @@ import Link from 'next/link';
 import VlaAssetLayout from '@/components/VlaAssetLayout';
 import VlaComparisonMatrix from '@/components/VlaComparisonMatrix';
 import { buildPageMetadata } from '@/lib/seo';
-import { vlaCatalog } from '@/lib/vla-catalog';
+import { sparkCode, vlaCatalog } from '@/lib/vla-catalog';
 
 export const metadata: Metadata = buildPageMetadata('/vla/models');
+const sparkRelease = '0cd36312f9c8f153a5bfcd9fa50082ff09987225/pretrain_spark_0';
 
 const readingGuide = {
   "id": "vla-shortlist-record",
   "heading": "Shortlist an executable configuration, not a headline score",
   "body": [
     "Use the filters to find candidates, then read the configuration behind each row. A tactile match may refer to a force/torque adaptation or a modular feedback path rather than the base checkpoint. A parameter count may cover a backbone, action head or complete policy. Neither field establishes that the system fits your sensor, compute or action interface.",
-    "The dated catalog records remain distinct from this November 4, 2026 reading-guide update. First-submission metadata for all 19 papers was checked against arXiv. Artifact checks were narrower: the official ForceVLA2 and Vela pages still advertised forthcoming code, and VLA-Touch’s README still described its modified RDT inference script as forthcoming. Spark-0 and ViTaR project-page reads were unavailable in this pass; their earlier dated observations are not newly verified availability claims."
+    "On November 4, 2026 we checked first-submission dates for all 19 papers against arXiv. At that time, ForceVLA2 and Vela advertised forthcoming code, VLA-Touch described its modified RDT inference script as forthcoming and the ViTaR page was unavailable. The December 19 release check covers Spark-0 alone."
   ],
   "table": {
     "headers": [
@@ -53,7 +54,7 @@ const readingGuide = {
       "heading": "Read one score before comparing two",
       "body": [
         "The Diffusion Policy abstract reports an average improvement over comparison methods, while other rows show task success or a mean over benchmark suites. An improvement is not itself a success rate. Likewise, the OpenVLA reference result in the OFT paper is a later LIBERO evaluation, not the original real-robot aggregate. Keep the cited experiment attached to the number.",
-        "For a proposed shortlist, record one supported configuration and one unresolved dependency per candidate before ranking suitability. Unknown does not mean unavailable forever, and a public link does not establish reproduction. No installation, weight download, API call or model run was performed for this review."
+        "For each candidate, record one supported configuration and one unresolved dependency before ranking suitability. We reviewed documentation and release metadata without installing the models, downloading weights or running inference."
       ]
     }
   ],
@@ -97,7 +98,17 @@ export default function VlaModelsPage() {
             “not found” records an unresolved field, not a zero value. A tactile checkmark includes documented contact-force sensing and identifies variant-only or modular integration in the row.</p>
           <p className="mt-3">Benchmark scores are examples from different tasks, robots, datasets and metrics, not a shared leaderboard. Parameter counts also differ in whether backbones or whole systems are counted.
             Follow the source before comparing numbers, and use the <Link href="/robot-vla-models#tactile-vla-integration-index" className="text-[#ffd5c5] underline underline-offset-4">existing tactile integration evidence map</Link> for deeper mechanism-level context.</p>
+          <p className="mt-3"><Link href="/robot-vla-models#openvla-action-decoder" className="text-[#ffd5c5] underline underline-offset-4">Trace an OpenVLA action without a GPU</Link>. This Python example uses synthetic tokens and a published configuration to show how decoding works.</p>
         </div>
+      </div>
+    </section>
+    <section id="spark-release" className="container-shell scroll-mt-24 pb-10" aria-labelledby="spark-release-heading">
+      <div className="signal-panel p-6 md:p-8">
+        <p className="text-sm text-soft">Spark-0 release check · December 19, 2026</p>
+        <h2 id="spark-release-heading" className="mt-3 text-2xl font-semibold text-white">Why does Spark-0 store 54 values for a 58-dimensional action?</h2>
+        <p className="mt-4 leading-relaxed text-soft">The <a className="underline" href={sparkCode}>standalone implementation</a> stores 7 pose values and 20 hand joints per side. Two sides give 2 × (7 + 20) = 54. In the <a className="underline" href={`https://huggingface.co/TianxingChen/Spark-0/blob/${sparkRelease}/config.full.yaml`}>checkpoint configuration</a>, each pose switches from three coordinates and a four-value quaternion to three coordinates and a six-value rotation. The model uses 2 × (9 + 20) = 58 values.</p>
+        <p className="mt-4 leading-relaxed text-soft">Check the frame and units before passing an action to a controller. The configuration uses absolute camera-frame poses for state and pose deltas for actions. Its 50-step prediction horizon does not tell you how many steps the controller executes before replanning.</p>
+        <p className="mt-4 leading-relaxed text-soft">We followed the <a href="https://xsparkai.com/Spark-0/" className="underline">project page</a> to the code and verified a <a className="underline" href={`https://huggingface.co/TianxingChen/Spark-0/tree/${sparkRelease}/checkpoints`}>step-400000 checkpoint listing</a>. We did not download the weights or run a robot. Check weight and MANO asset terms separately from the repository license.</p>
       </div>
     </section>
     <section id={readingGuide.id} className="pb-14">

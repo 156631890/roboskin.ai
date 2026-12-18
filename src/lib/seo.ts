@@ -67,7 +67,7 @@ export const pageSeo: Record<string, SeoRoute> = {
     path: '/vla/models',
     title: "VLA Model Comparison: Inputs and Weights",
     description: "Use the VLA model comparison to filter models by tactile inputs and code access. Check weights, training data and the source behind each reported result.",
-    updated: '2026-11-04',
+    updated: '2026-12-19',
     priority: 0.75,
     changeFrequency: 'monthly',
     index: true,

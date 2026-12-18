@@ -751,42 +751,45 @@ For format preparation, use the [LeRobot dataset guide](/guides/lerobot-dataset-
   {
     id: 'tactus-tactile-glove-data-collection',
     openingSectionHeading: "Tactus glove measurements and test conditions",
-    title: 'Tactus tactile glove: reading the evidence before collecting robot learning data',
-    seoTitle: "Tactus Glove: Touch and Pose Data",
-    seoDescription: "The Tactus glove records tactile data and hand pose for robot learning. Review the reported measurements, calibration conditions and collection limits.",
-    excerpt: 'A new sensing-glove preprint raises a practical question: what must a human demonstration record preserve before it can support contact-aware robot learning?',
+    title: 'How Meta’s Tactus glove records touch and hand pose for robot learning',
+    seoTitle: 'Meta Tactus Glove: Force and Hand Pose Tests',
+    seoDescription: 'Meta’s Tactus glove records touch and pose for robot learning. Compare its 0.59 N detection threshold with JQ and PPS and check real-time tracking errors.',
+    excerpt: 'Meta’s Tactus glove detected lighter touches than JQ and PPS in a fingertip test. JQ estimated force slightly more accurately. Which matters for your task?',
     author: 'RoboSkin.ai Editorial Team',
-    date: '2026-10-31', updated: '2026-11-04', sourceDate: '2026-10-29',
+    date: '2026-10-31', updated: '2026-12-19', sourceDate: '2026-12-09',
     readTime: '7 min read', category: 'Tactile data collection',
     image: '/generated/news/tactus-data-evidence.png',
     imageAlt: 'RoboSkin evaluation diagram separating contact measurement, hand pose, calibration and a later robot transfer test.',
     imageCaption: 'Original editorial evaluation framework. This is not a Tactus product image, disclosed architecture or experimental result.',
-    evidenceStatus: 'Preprint and measurement-method review; no glove test, dataset download or robot-policy reproduction by RoboSkin.',
-    sourceTitle: 'Tactus: Tactile & Pose Sensing Glove for Natural Dexterity Data Collection',
-    sourceUrl: 'https://arxiv.org/abs/2610.39076v1',
+    evidenceStatus: 'Preprint v4. RoboSkin reviewed the reported measurements without testing a glove, downloading a dataset or reproducing a robot policy.',
+    sourceTitle: 'Tactus: Tactile & Pose Sensing Glove for Natural Dexterity Data Collection (v4)',
+    sourceUrl: 'https://arxiv.org/abs/2610.39076v4',
     sources: [
+      { title: 'Meta Reality Labs Research, Tactus v4, December 9, 2026', url: 'https://arxiv.org/html/2610.39076v4' },
       { title: 'Tactus v1: original manuscript, October 29, 2026', url: 'https://arxiv.org/html/2610.39076v1' },
       { title: 'NIST: measurement process characterization', url: 'https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc1.htm' },
       { title: 'LeRobotDataset v3.0: schema and episode metadata', url: 'https://huggingface.co/docs/lerobot/lerobot-dataset-v3' },
     ],
     technicalFocus: ['tactile glove', 'capacitive tactile sensing', 'hand pose tracking', 'session calibration', 'robot learning data'],
-    content: `# Tactus tactile glove: reading the evidence before collecting robot learning data
+    content: `# How Meta’s Tactus glove records touch and hand pose for robot learning
 
-Tactus is a sensing-glove preprint from Meta Reality Labs Research, submitted on October 29, 2026. It combines capacitive touch sensing with inertial-assisted hand tracking. The useful question for robot learning is how to qualify a demonstration stream: contact measurements, hand geometry and an eventual robot action each need their own evidence.
+**Tactus is a research glove from Meta Reality Labs Research** that records how people grasp and move objects. [Capacitive sensors at 47 locations](https://arxiv.org/html/2610.39076v4#S3.SS1) measure pressure. The system combines first-person video with [motion sensors on the glove](https://arxiv.org/html/2610.39076v4#S3.SS2) to estimate hand pose, even when an object hides part of a finger. For robot learning, the two signals help reconstruct when a finger made contact and how the grasp changed.
 
-This article separates a short source review from RoboSkin's proposed evaluation workflow. We have not used the glove or reproduced its experiments. A public dataset release, reusable implementation and commercial availability were not established by the manuscript review; a paper link should not be treated as a download or purchase route.
+Meta [first submitted the preprint on October 29, 2026](https://arxiv.org/abs/2610.39076v1). We checked the measurements below against the [December 9 revision](https://arxiv.org/html/2610.39076v4). The paper describes a research system. We could not verify a public dataset, reusable implementation or purchase option from the paper.
 
 ## The measurements that need their qualifiers
 
-The [original manuscript](https://arxiv.org/html/2610.39076v1) reports the following. Preserve the measurement definition when comparing another system.
+How light a touch can the glove detect? How accurately can it estimate the applied force? The answers point to different gloves. In [Table III](https://arxiv.org/html/2610.39076v4#S5.T3), three participants pressed their fingertips against a Nano-17 force and torque sensor in different hand poses. The authors trained a separate model for each glove to estimate normal force, the component perpendicular to the surface, and used five-fold validation.
 
-| Reported item | Condition that belongs beside it |
-| --- | --- |
-| 0.59 N minimum detectable force | 95% confidence; the fingertip force comparison used three participants |
-| 11.0 mm fingertip relative error | Offline trajectory optimization with wrist translation alignment; not online absolute position accuracy |
-| Session calibration | Supplements factory calibration to account for wearer and session variation |
+| Fingertip test | Tactus | JQ | PPS |
+| --- | --- | --- | --- |
+| Minimum detectable force at 95% confidence | 0.59 N | 0.94 N | 1.58 N |
+| Fingertip force estimation error | 0.20 N | 0.18 N | 0.23 N |
+| Cross-participant consistency | 0.87 | 0.86 | 0.77 |
 
-Detection threshold, regression error and pose error answer different questions. A low detectable force does not establish equally low error across the working range. A relative hand-pose score does not establish where the hand is in a robot's world frame. These distinctions should govern the experiment before any headline number enters a procurement comparison.
+If you need to label the first light touch, Tactus had the lowest detection threshold in this test. If you need to reproduce a squeeze, JQ had the smallest reported force error, by 0.02 N compared with Tactus. With just three participants, check whether that small difference holds for your wearers, objects and force range.
+
+Can Tactus measure shear? The glove measures pressure. In the [slip experiment](https://arxiv.org/html/2610.39076v4#S6.SS2), a model inferred slip from changing pressure patterns across fingertip sensors. The team trained on five sessions and tested on two in a single split. The same pressure pattern can arise under different tangential loads, so a slip label cannot tell you how much shear force the finger applied.
 
 ## Start from the decision a recording must support
 
@@ -808,15 +811,23 @@ For a small pilot, we would reserve a reference interaction at the beginning and
 
 ### Why two force-error tables cannot be merged
 
-The paper uses two different calibration and comparison procedures. Section IV-A estimates pressure across the glove from per-sensor transfer functions and then applies a session correction. Section V-B compares learned, multi-channel fingertip normal-force regressors against a Nano-17 reference in lighter-force pressing trials. Their error values do not describe the same estimator, contact region or loading range. [Calibration and tactile protocols](https://arxiv.org/html/2610.39076v1).
+In [Table I](https://arxiv.org/html/2610.39076v4#S4.T1), the authors report median full-glove force root mean square error of **2.50–5.22 N with factory calibration** and **1.46–1.82 N after per-session calibration**. The factory procedure fits a pressure curve at each of the 47 locations. At the start of a session, the wearer presses a reference sensor to fit a scale factor for that session.
 
-The comparison also does not show one glove winning every metric: the authors report a slightly lower fingertip point error for JQ, while Tactus has the lower minimum detectable force. A selection decision should identify which error matters to the intended recording, rather than combine the best number from each table into a synthetic specification.
+The [authors explain the difference](https://arxiv.org/html/2610.39076v4#S5.SS2) between this result and the 0.20 N in Table III. The full-glove calibration covers the full pressure range. The fingertip test uses lighter forces and a separate model that combines readings from several channels. Applying the 0.20 N figure to palm contacts would misstate what the team tested.
 
 For a proposed procurement record, keep the estimator, loaded region, force range, reference, session correction and held-out grouping beside each metric. Request residuals under the intended conditions before adopting a headline threshold. The [tactile calibration guide](/guides/tactile-sensor-calibration) provides the broader distinction between a fitted mapping, repeatability and an independently checked measurement.
 
 ## Keep causal and offline pose streams separate
 
-Offline processing can use observations that arrive after the instant being estimated. That can be appropriate for curating a demonstration, while an online controller must act using information available at its decision time. Both outputs may be useful, but they belong in separate columns with separate descriptions.
+In the [hand pose study](https://arxiv.org/html/2610.39076v4#S5.SS3), five participants each performed 16 object manipulation tasks. The team compared estimated hand positions with OptiTrack motion capture. [Table IV](https://arxiv.org/html/2610.39076v4#S5.T4) reports two versions of the mean fingertip position error.
+
+| Tracking method | Before wrist alignment | After matching wrist position |
+| --- | --- | --- |
+| Bare hand, vision only | 19.8 mm | 17.1 mm |
+| Tactus, real-time AVI-HT | 13.3 mm | 12.8 mm |
+| Tactus, offline AVI-HT | 12.1 mm | 11.0 mm |
+
+The **11.0 mm** result uses the entire recorded sequence and shifts the estimated wrist to match the reference wrist. That helps assess finger geometry when curating a demonstration. If a robot needs to locate the fingertips as the movement happens, the real-time AVI-HT result before alignment, **13.3 mm**, is the closer comparison. Neither figure measures the error of a robot reaching for the object.
 
 For a robot-control experiment, our recommendation is to retain the causal estimate, its timestamp and its availability time. If an offline trajectory is used as a training label, identify it as a reconstructed target. Otherwise, a model can appear to work with a signal that the deployed controller could never receive at the same moment.
 
@@ -846,7 +857,7 @@ Keep the robot, objects, training budget and success definition fixed in that la
 For practical planning, the next useful artifact is a small, inspectable episode with its calibration and timing record. Use our [sensor task-selection guide](/sensors#human-demonstration-gloves) to define the measurement requirements, then the [tactile dataset index](/datasets) to compare available records. The companion [DexSuite data review](/news/dexsuite-tactile-simulation-lerobot-data) examines a different evidence stage: inspecting a public simulated tactile dataset before treating it as training-ready.
 
 
-Evidence and editorial review: November 4, 2026. Original publication date retained.
+Updated December 19, 2026 to compare the calibration, fingertip and hand pose tests in version 4 of the paper.
 `,
   },
   {
