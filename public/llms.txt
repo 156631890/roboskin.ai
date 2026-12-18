@@ -2,7 +2,7 @@
 
 > RoboSkin.ai publishes conservative information about Robot Skin, Tactile AI, and Physical AI as an independent research-intelligence platform.
 
-Our guides connect robot skin and tactile AI to manipulation and Physical AI. We distinguish results reported by researchers from files and calculations checked by RoboSkin.ai. Follow each record to the original source for the exact version, test conditions and licensing scope.
+The RoboSkin.ai robot skin knowledge hub connects tactile sensing to robot manipulation and Physical AI. We distinguish results reported by researchers from files and calculations checked by RoboSkin.ai. Follow each record to the original source for the exact version, test conditions and licensing scope.
 
 ## Canonical Site
 
