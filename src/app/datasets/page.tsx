@@ -28,6 +28,7 @@ export default function TactileDatasetsPage() {
       <SeoTopicArticle page={page} leadContent={
         <>
         <nav className="container-shell mb-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-accent underline underline-offset-4" aria-label="Dataset validation resources">
+          <a href="#clamp-file-check">CLAMP download and empty ZIP check ↓</a>
           <a href="#dataset-audit-20261212">Check for duplicate files and episode boundaries ↓</a>
           <Link href="/guides/lerobot-dataset-format#download">LeRobot numeric validation ↗</Link>
           <Link href="/guides/lerobot-dataset-format#official-loader">Run the official LeRobot loader ↗</Link>
@@ -36,7 +37,7 @@ export default function TactileDatasetsPage() {
         <DatasetIndexes updated={page.updated} />
         <TactileDatasetExplorer entries={tactileDatasetEntries} useCases={[
           { label: 'Active perception', ids: ['romi-2k'] },
-          { label: 'Materials & representations', ids: ['rct', 'tvl', 'touch-and-go', 'objectfolder-real', 'objectfolder-2', 'tacverse', 'univtac-encoder-pretraining-corpus'] },
+          { label: 'Materials & representations', ids: ['clamp', 'rct', 'tvl', 'touch-and-go', 'objectfolder-real', 'objectfolder-2', 'tacverse', 'univtac-encoder-pretraining-corpus'] },
           { label: 'Robot manipulation', ids: ['bench2dex', 't-rex', 'robotacdex', 'prism-industrial-skill', 'softvtbench', 'univtac-benchmark-dataset'] },
           { label: 'Full-hand touch', ids: ['ht-bench', 'humanoid-vta', 'tactidex'] },
           { label: 'Human demonstrations', ids: ['tacclaw-infinity', 'egotouch', 'freetacman', 'vtdexmanip', 'touch-and-go', 'tactidex'] },

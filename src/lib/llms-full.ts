@@ -19,6 +19,7 @@ import {
 import { robotAiModelEntries } from '@/lib/robot-ai-models';
 import { robotWorldModelEvidenceEntries } from '@/lib/robot-world-models';
 import { roboticsDatasetEntries } from '@/lib/robotics-datasets';
+import { datasetAudit, getDatasetEvidence } from '@/lib/dataset-evidence.mjs';
 import { researchOrganizationEntries, robotAiOrganizationRelations } from '@/lib/research-organizations';
 import { researchRobotEntries, robotAiRobotRelations } from '@/lib/research-robots';
 import { tactileBenchmarkEntries } from '@/lib/tactile-benchmarks';
@@ -30,17 +31,43 @@ import { tactileVlaEvidenceEntries } from '@/lib/tactile-vla-evidence';
 const canonicalUrl = (pathname: string) => new URL(pathname, site.url).href;
 const compact = (value: string) => value.replace(/\s+/g, ' ').trim();
 const list = (values: string[]) => values.map(compact).join('; ');
-const markdownLink = (label: string, href: string) => `[${compact(label)}](${href})`;
+const resolveHref = (href: string, pageUrl: string) =>
+  /^[a-z][a-z0-9+.-]*:/i.test(href) ? href : new URL(href, pageUrl).href;
+const markdownLink = (label: string, href: string, pageUrl: string = site.url) =>
+  `[${compact(label)}](${resolveHref(href, pageUrl)})`;
 
 function appendOptionalLink(lines: string[], label: string, href?: string) {
   if (href) lines.push(`- ${label}: ${href}`);
 }
 
-function nestedMarkdown(content: string) {
-  return content
-    .trim()
-    .replace(/^#\s+[^\n]+\n+/, '')
-    .replace(/^(#{1,4})\s+/gm, (_, hashes: string) => `${'#'.repeat(Math.min(hashes.length + 2, 6))} `);
+function appendAdditionalSources(lines: string[], primary: string, sources: { url: string; title?: string }[]) {
+  const additional = new Map(sources.map(({ url, title }) => [url, title]));
+  additional.delete(primary);
+  if (!additional.size) return;
+  lines.push('- Additional sources:');
+  for (const [url, title] of additional) lines.push(`  - ${title ? markdownLink(title, url) : url}`);
+}
+
+// The combined file has no article-local anchors. Resolve inline destinations
+// against the article, leaving literal Markdown examples and code untouched.
+function nestedMarkdown(content: string, pageUrl: string) {
+  let fence = '';
+  return content.trim().replace(/^#\s+[^\n]+\n+/, '').split('\n').map((line) => {
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})/)?.[1];
+    if (fence) {
+      if (marker?.startsWith(fence) && line.trim() === marker) fence = '';
+      return line;
+    }
+    if (marker) {
+      fence = marker;
+      return line;
+    }
+    if (/^(?: {4}|\t)/.test(line)) return line;
+    return line
+      .replace(/^(#{1,4})\s+/, (_, hashes: string) => `${'#'.repeat(hashes.length + 2)} `)
+      .replace(/(`+).*?\1|(\[[^\]]*\]\()([^\s)]+)(?=[\s)])/g, (match, code, label, href) =>
+        code ? match : label + resolveHref(href, pageUrl));
+  }).join('\n');
 }
 
 function latestReviewedDate() {
@@ -51,6 +78,7 @@ function latestReviewedDate() {
     ...blogPosts.flatMap((post) => [post.date, post.updated]),
     ...newsPosts.flatMap((post) => [post.date, post.updated]),
     ...roboticsDatasetEntries.map((entry) => entry.sourceReviewed),
+    datasetAudit.compiledAt,
     ...tactileDatasetEntries.map((entry) => entry.sourceReviewed),
     ...tactileBenchmarkEntries.map((entry) => entry.sourceReviewed),
     ...tactileSensorEntries.map((entry) => entry.sourceReviewed),
@@ -193,13 +221,13 @@ export function buildLlmsFullText() {
   ];
 
   for (const page of seoTopicPages) {
+    const pageUrl = canonicalUrl(page.path);
+    const pageLink = (link: { label: string; href: string }) => markdownLink(link.label, link.href, pageUrl);
     lines.push(
       `### ${page.title}`,
       '',
-      `- Canonical URL: ${canonicalUrl(page.path)}`,
+      `- Canonical URL: ${pageUrl}`,
       `- Updated: ${page.updated}`,
-      `- Search intent: ${compact(page.intent)}`,
-      `- Keywords: ${list(page.keywords)}`,
       '',
       compact(page.description),
       '',
@@ -212,7 +240,7 @@ export function buildLlmsFullText() {
     for (const section of page.sections) {
       lines.push(`#### ${section.heading}`, '', ...section.body.map(compact), '');
       for (const link of section.contextLinks ?? []) {
-        lines.push(`${link.before}${markdownLink(link.label, link.href)}${link.after}`, '');
+        lines.push(`${link.before}${pageLink(link)}${link.after}`, '');
       }
       if (section.bullets?.length) lines.push(...section.bullets.map((item) => `- ${compact(item)}`), '');
       if (section.table) {
@@ -225,9 +253,9 @@ export function buildLlmsFullText() {
       }
       for (const subsection of section.subsections ?? []) {
         lines.push(`##### ${subsection.heading}`, '', ...subsection.body.map(compact), '');
-        if (subsection.links?.length) lines.push(...subsection.links.map((link) => `- ${markdownLink(link.label, link.href)}`), '');
+        if (subsection.links?.length) lines.push(...subsection.links.map((link) => `- ${pageLink(link)}`), '');
       }
-      if (section.links?.length) lines.push(...section.links.map((link) => `- ${markdownLink(link.label, link.href)}`), '');
+      if (section.links?.length) lines.push(...section.links.map((link) => `- ${pageLink(link)}`), '');
     }
 
     if (page.faqs.length) {
@@ -237,14 +265,14 @@ export function buildLlmsFullText() {
     }
 
     if (page.sources?.length) {
-      lines.push('#### Primary and official sources', '', ...page.sources.map((source) => `- ${markdownLink(source.label, source.href)}`), '');
+      lines.push('#### Primary and official sources', '', ...page.sources.map((source) => `- ${pageLink(source)}`), '');
     }
 
     if (page.relatedLinks.length) {
       lines.push(
         '#### Related RoboSkin.ai pages',
         '',
-        ...page.relatedLinks.map((link) => `- ${markdownLink(link.label, canonicalUrl(link.href))}: ${compact(link.description)}`),
+        ...page.relatedLinks.map((link) => `- ${pageLink(link)}: ${compact(link.description)}`),
         '',
       );
     }
@@ -263,12 +291,19 @@ export function buildLlmsFullText() {
     );
   }
 
-  lines.push('## Tactile Robotics Datasets', '', `Directory: ${canonicalUrl('/datasets')}`, '');
+  lines.push(
+    '## Tactile Robotics Datasets', '',
+    `Directory: ${canonicalUrl('/datasets')}`,
+    `Audit snapshot: ${canonicalUrl(`/releases/datasets/${datasetAudit.version}.json`)}`,
+    datasetAudit.scope, '',
+  );
   for (const entry of tactileDatasetEntries) {
+    const evidence = getDatasetEvidence(entry);
     lines.push(
       `### ${entry.name}`,
       '',
       `- Record ID: ${entry.id}`,
+      `- Canonical evidence record: ${canonicalUrl(`/datasets#dataset-${entry.id}`)}`,
       `- Institution: ${list(entry.institution)}`,
       `- Release year: ${entry.year}`,
       `- Robot or embodiment: ${list(entry.robot)}`,
@@ -286,7 +321,23 @@ export function buildLlmsFullText() {
     appendOptionalLink(lines, 'Project URL', entry.projectUrl);
     appendOptionalLink(lines, 'GitHub URL', entry.githubUrl);
     appendOptionalLink(lines, 'Dataset URL', entry.datasetUrl);
-    lines.push(`- Source reviewed: ${entry.sourceReviewed}`, '');
+    if (entry.codeLicense) lines.push(`- Code license: ${compact(entry.codeLicense)}`);
+    if (entry.assetLicense) lines.push(`- Asset license: ${compact(entry.assetLicense)}`);
+    if (entry.modelLicense) lines.push(`- Model license: ${compact(entry.modelLicense)}`);
+    if (entry.researchUrl) lines.push(`- Research brief: ${canonicalUrl(entry.researchUrl)}`);
+    lines.push(`- Source reviewed: ${entry.sourceReviewed}`, `- Access checked: ${evidence.accessCheckedAt}`);
+    if (evidence.revision) {
+      lines.push(
+        `- Public files: ${compact(evidence.publicFileScale)}`,
+        `- Verification scope: ${compact(evidence.verificationScope)}`,
+        `- Evaluation splits: ${compact(evidence.splitDetails)}`,
+      );
+      const linked = new Set([entry.paperUrl, entry.licenseUrl, entry.projectUrl, entry.githubUrl, entry.datasetUrl]);
+      for (const url of new Set<string>(evidence.sources)) {
+        if (!linked.has(url)) lines.push(`- Access evidence: ${url}`);
+      }
+    }
+    lines.push('');
   }
 
   lines.push('## General Robot Learning Datasets', '', `Directory: ${canonicalUrl('/robotics-datasets')}`, '');
@@ -295,6 +346,7 @@ export function buildLlmsFullText() {
       `### ${entry.name}`,
       '',
       `- Record ID: ${entry.id}`,
+      `- Canonical evidence record: ${canonicalUrl(`/robotics-datasets#dataset-${entry.id}`)}`,
       `- Institution or collaboration: ${list(entry.institution)}`,
       `- Release year: ${entry.year}`,
       `- Robot or embodiment: ${list(entry.robot)}`,
@@ -321,6 +373,7 @@ export function buildLlmsFullText() {
       `### ${entry.name}`,
       '',
       `- Record ID: ${entry.id}`,
+      `- Canonical evidence record: ${canonicalUrl(`/benchmarks#benchmark-${entry.id}`)}`,
       `- Release year: ${entry.year}`,
       `- Benchmark type: ${compact(entry.benchmarkType)}`,
       `- Institutions: ${list(entry.institutions)}`,
@@ -376,6 +429,7 @@ export function buildLlmsFullText() {
       `### ${entry.name}`,
       '',
       `- Record ID: ${entry.id}`,
+      `- Canonical evidence record: ${canonicalUrl(`/sensors#sensor-${entry.id}`)}`,
       `- Organization: ${compact(entry.organization)}`,
       `- Sensing principle: ${compact(entry.principle)}`,
       `- Form factor: ${compact(entry.formFactor)}`,
@@ -580,7 +634,7 @@ export function buildLlmsFullText() {
     '',
     `Topical index: ${canonicalUrl('/robot-vla-models#vla-model-index')}`,
     '',
-    'This index owns the vision-language-action comparison intent. Canonical model entities and complete evidence records remain in the Robot AI Model Directory; the topical index references those entities instead of creating duplicates.',
+    'Compare vision-language-action models by their action output and tactile input. Follow each model link for its training data, evaluation and licensing evidence.',
     '',
   );
   for (const entry of vlaModelEntries) {
@@ -629,6 +683,7 @@ export function buildLlmsFullText() {
       `### ${entry.name}`,
       '',
       `- Record ID: ${entry.id}`,
+      `- Canonical evidence record: ${canonicalUrl(`/robot-vla-models#model-${entry.id}`)}`,
       `- Organization label: ${compact(entry.organization)}`,
       `- Source-listed organizations: ${list(entry.creatorOrganizations) || 'No verified organization entity is published for this record'}`,
       `- Release date: ${entry.releaseDate}`,
@@ -689,28 +744,31 @@ export function buildLlmsFullText() {
 
   lines.push('## Research Briefs', '', `Index: ${canonicalUrl('/research')}`, '');
   for (const post of blogPosts) {
+    const pageUrl = canonicalUrl(`/research/${post.id}`);
     lines.push(
       `### ${post.title}`,
       '',
-      `- Canonical URL: ${canonicalUrl(`/research/${post.id}`)}`,
+      `- Canonical URL: ${pageUrl}`,
       `- Published: ${post.date}`,
       `- Updated: ${post.updated}`,
       `- Author: ${compact(post.author)}`,
       `- Category: ${compact(post.category)}`,
       `- Technical focus: ${list(post.technicalFocus)}`,
       `- Primary source: ${markdownLink(post.sourceTitle, post.sourceUrl)}`,
-      '',
-      nestedMarkdown(post.content),
-      '',
     );
+    const body = nestedMarkdown(post.content, pageUrl);
+    const citations = (post.citationUrls ?? []).filter((url) => !body.includes(`](${url})`));
+    appendAdditionalSources(lines, post.sourceUrl, citations.map((url) => ({ url })));
+    lines.push('', body, '');
   }
 
   lines.push('## Research News Briefs', '', `Index: ${canonicalUrl('/news')}`, '');
   for (const post of newsPosts) {
+    const pageUrl = canonicalUrl(`/news/${post.id}`);
     lines.push(
       `### ${post.title}`,
       '',
-      `- Canonical URL: ${canonicalUrl(`/news/${post.id}`)}`,
+      `- Canonical URL: ${pageUrl}`,
       `- Published: ${post.date}`,
       `- Updated: ${post.updated}`,
       `- Author: ${compact(post.author)}`,
@@ -718,10 +776,8 @@ export function buildLlmsFullText() {
       `- Technical focus: ${list(post.technicalFocus)}`,
       `- Primary source: ${markdownLink(post.sourceTitle, post.sourceUrl)}`,
     );
-    if (post.sources.length > 1) {
-      lines.push('- Additional sources:', ...post.sources.slice(1).map((source) => `  - ${markdownLink(source.title, source.url)}`));
-    }
-    lines.push('', nestedMarkdown(post.content), '');
+    appendAdditionalSources(lines, post.sourceUrl, post.sources);
+    lines.push('', nestedMarkdown(post.content, pageUrl), '');
   }
 
   lines.push(

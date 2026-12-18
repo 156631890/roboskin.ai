@@ -1,0 +1,80 @@
+{
+  "scope": "Synthetic tokens, no inference or rollout",
+  "source": "https://huggingface.co/openvla/openvla-7b-finetuned-libero-spatial/resolve/962318cec55ac10993ff0f5f43eda9a270b4c873/",
+  "sha256": {
+    "config.json": "a2de1404c39c5608cc11917904ec610bf55a35b670b02db2ad71efb04a80b39e",
+    "dataset_statistics.json": "7636449e2a70f48b42713237c57031bb95a6df1dfd81ef913d756d7d2626b1df"
+  },
+  "suite": "libero_spatial",
+  "vocabulary": 32000,
+  "bin_edges": 256,
+  "action_mask": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "examples": [
+    {
+      "tokens": [
+        31872,
+        31872,
+        31872,
+        31872,
+        31872,
+        31872,
+        31809
+      ],
+      "decoded": [
+        0.096013,
+        0.107143,
+        -0.002679,
+        -0.001607,
+        -0.015,
+        -0.019286,
+        0.494118
+      ],
+      "libero_action": [
+        0.096013,
+        0.107143,
+        -0.002679,
+        -0.001607,
+        -0.015,
+        -0.019286,
+        1
+      ]
+    },
+    {
+      "tokens": [
+        31872,
+        31872,
+        31872,
+        31872,
+        31872,
+        31872,
+        31808
+      ],
+      "decoded": [
+        0.096013,
+        0.107143,
+        -0.002679,
+        -0.001607,
+        -0.015,
+        -0.019286,
+        0.501961
+      ],
+      "libero_action": [
+        0.096013,
+        0.107143,
+        -0.002679,
+        -0.001607,
+        -0.015,
+        -0.019286,
+        -1
+      ]
+    }
+  ]
+}

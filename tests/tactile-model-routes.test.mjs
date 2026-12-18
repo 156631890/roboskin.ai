@@ -26,6 +26,25 @@ function renderRoute(path) {
 const vla = renderRoute('/robot-vla-models');
 const world = renderRoute('/robot-world-models');
 
+test('the OpenVLA example matches both Python traces across the gripper threshold', () => {
+  const { decodeSpatialGripper } = load('src/components/OpenVlaDecoder.tsx');
+  const trace = require('../public/tutorials/openvla/trace.json');
+  const project = vla.getElementById('openvla-action-decoder');
+  assert.ok(project.querySelector('a[download][href="/tutorials/openvla/decode_spatial.py"]'));
+  assert.ok(project.querySelector('a[href="/tutorials/openvla/trace.json"]'));
+  assert.deepEqual(trace.action_mask, [true, true, true, true, true, true, false]);
+  assert.deepEqual(trace.examples.map(row => row.libero_action[6]), [1, -1]);
+  for (const row of trace.examples) {
+    const { decoded, command } = decodeSpatialGripper(row.tokens[6]);
+    assert.equal(Number(decoded.toFixed(6)), row.decoded[6]);
+    assert.equal(command, row.libero_action[6]);
+    assert.deepEqual(row.decoded.slice(0, 6), row.libero_action.slice(0, 6));
+  }
+  const slider = project.querySelector('input[type="range"]');
+  assert.equal(decodeSpatialGripper(Number(slider.min)).command, -1);
+  assert.equal(decodeSpatialGripper(Number(slider.max)).command, 1);
+});
+
 test('the VLA entry reaches a short simulation check before the comparison table', () => {
   const lead = vla.querySelector('a[data-resource-entry="vla-start"]');
   assert.equal(lead.getAttribute('href'), '#first-vla-project');

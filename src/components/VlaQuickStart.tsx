@@ -1,5 +1,9 @@
 import Link from 'next/link';
+import OpenVlaDecoder from './OpenVlaDecoder';
+import trace from '../../public/tutorials/openvla/trace.json';
 import type { RobotAiModelEntry } from '@/lib/robot-ai-models';
+
+const openVlaSource = 'https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9';
 
 const startingPoints = [
   {
@@ -40,6 +44,7 @@ export default function VlaQuickStart({ entries }: { entries: RobotAiModelEntry[
               and produces or conditions actions. The robot executes those actions and observes the result, closing the feedback loop.
             </p>
             <nav aria-label="VLA guide sections" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#ffd5c5]">
+              <a href="#openvla-action-decoder" className="underline underline-offset-4 hover:text-white">Decode an action without a GPU</a>
               <Link href="/vla/models" className="underline underline-offset-4 hover:text-white">Sortable model comparison</Link>
               <Link href="/vla/timeline" className="underline underline-offset-4 hover:text-white">Model timeline</Link>
               <Link href="/vla/concepts" className="underline underline-offset-4 hover:text-white">VLA, VDA, world models and HFM</Link>
@@ -68,6 +73,11 @@ export default function VlaQuickStart({ entries }: { entries: RobotAiModelEntry[
         <section id="first-vla-project" aria-labelledby="first-vla-project-title" className="mt-10 scroll-mt-28">
           <h3 id="first-vla-project-title" className="text-2xl font-semibold text-white">Which VLA robotics project can I start without a robot?</h3>
           <p className="mt-3 max-w-4xl leading-relaxed text-soft">
+            With a laptop, <a className="text-accent underline" href="#openvla-action-decoder">decode seven example tokens in your browser</a>.
+            To run the policy itself, use the simulation setup below.
+          </p>
+          <h4 className="mt-6 text-xl font-semibold text-white">Run OpenVLA in simulation</h4>
+          <p className="mt-3 max-w-4xl leading-relaxed text-soft">
             Start with OpenVLA in LIBERO-Spatial. Follow the authors’{' '}
             <a href="https://github.com/openvla/openvla/tree/c8f03f48af692657d3060c19588038c7220e9af9#libero-simulation-benchmark-evaluations" className="text-accent underline">environment and LIBERO setup</a>,
             then run this shorter check from the repository root. It uses the Spatial checkpoint and the required center crop.
@@ -88,6 +98,27 @@ export default function VlaQuickStart({ entries }: { entries: RobotAiModelEntry[
           <p className="mt-3 text-sm text-soft">
             <Link href="/vla/models#openvla" className="text-accent underline">Check OpenVLA inputs, artifacts and benchmark conditions</Link>
           </p>
+          <section id="openvla-action-decoder" aria-labelledby="decoder-heading" className="mt-9 max-w-4xl scroll-mt-28">
+            <h4 id="decoder-heading" className="text-xl font-semibold text-white">How does OpenVLA turn a token into a gripper command?</h4>
+            <p className="mt-3 leading-relaxed text-soft">
+              In LIBERO-Spatial, changing the last token from 31809 to 31808 flips the simulator input from +1 to −1.
+              The decoded values, 0.4941 and 0.5020, fall on opposite sides of 0.5. This example uses synthetic tokens and the published
+              checkpoint settings. It runs without a GPU, model weights or a robot.
+            </p>
+            <OpenVlaDecoder />
+            <p className="leading-relaxed text-soft">
+              Hold the first six tokens at 31872. The <a href={openVlaSource + '/prismatic/extern/hf/modeling_prismatic.py#L496-L536'} className="text-accent underline">OpenVLA decoder</a> uses
+              256 bin edges to define 255 centers. It rescales the first six values with each dimension’s 1st and 99th percentiles.
+              The seventh skips that step. The <a href={openVlaSource + '/experiments/robot/libero/run_libero_eval.py#L219-L225'} className="text-accent underline">LIBERO evaluation loop</a> then
+              applies <a href={openVlaSource + '/experiments/robot/robot_utils.py#L74-L105'} className="text-accent underline">two gripper conversions</a> to produce −sign(2g − 1), where g is the decoded value.
+              A different controller can use a different sign convention.
+            </p>
+            <p className="mt-3 leading-relaxed text-soft">
+              <a href="/tutorials/openvla/decode_spatial.py" download className="text-accent underline">Download the Python example</a> and run <code className="break-words">python decode_spatial.py</code> with Python 3.9 or later.
+              It downloads only the <a href={trace.source + 'config.json'} className="text-accent underline">configuration</a> and <a href={trace.source + 'dataset_statistics.json'} className="text-accent underline">dataset statistics</a>,
+              verifies both files and prints both actions. Compare your output with <a href="/tutorials/openvla/trace.json" className="text-accent underline">RoboSkin’s seven-value traces and file hashes</a>.
+            </p>
+          </section>
           <h4 className="mt-6 text-xl font-semibold text-white">How would I test whether touch changes the action?</h4>
           <p className="mt-3 max-w-4xl leading-relaxed text-soft">
             VLA-Touch offers a concrete comparison. The authors feed tactile descriptions to the planner and use a
@@ -106,7 +137,7 @@ export default function VlaQuickStart({ entries }: { entries: RobotAiModelEntry[
           <h3 className="text-2xl font-semibold text-white">Model and code starting points</h3>
           <p className="mt-3 max-w-4xl text-sm leading-relaxed text-[#aeb8c7]">
             Choose by the work you want to do. These three examples cover a general VLA baseline and two tactile approaches;
-            they are not a performance ranking. Linked project pages and repository release statements checked September 15, 2026.
+            they are not a performance ranking. UniTacVLA and VLA-Touch repositories rechecked December 19, 2026.
             Checkpoints were not downloaded or run. Detailed evidence retains its own review dates below.
           </p>
           <div className="mt-5 grid gap-4 lg:grid-cols-3">

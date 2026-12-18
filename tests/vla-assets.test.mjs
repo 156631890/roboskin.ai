@@ -40,6 +40,16 @@ test('tactile, year and access filters intersect and reset without changing sour
   assert.equal(JSON.stringify(vlaCatalog), before);
 });
 
+test('the Spark-0 code release is discoverable without changing its original submission date', () => {
+  const filters = { ...all, year: '2026', query: 'Spark-0', tactileOnly: true };
+  const find = access => selectVlaModels(vlaCatalog, { ...filters, access }, 'date', 'asc');
+  const [spark] = find('open');
+  assert.equal(spark.date, '2026-10-15');
+  assert.match(spark.code, /^https:\/\/github\.com\/XsparkAI\/Spark-0\/tree\/[a-f0-9]{40}$/);
+  assert.equal(spark.detail, '/vla/models#spark-release');
+  assert.equal(find('not-found').length, 0);
+});
+
 test('sorts are stable, chronological and keep unknown parameter totals last in both directions', () => {
   for (const sort of ['name', 'organization', 'date', 'parameters']) {
     for (const direction of ['asc', 'desc']) {

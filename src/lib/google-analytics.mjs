@@ -66,6 +66,9 @@ export function sensorEvaluationResource(pathname) {
 }
 
 const robotDataResources = new Map([
+  ['/resources/check-clamp-release.py', ['clamp-release-check', 'resource_download']],
+  ['/tutorials/openvla/decode_spatial.py', ['openvla-decoder', 'resource_download']],
+  ['/tutorials/openvla/trace.json', ['openvla-trace', 'resource_open']],
   ['/resources/robot-data/v2026.10.28/robot-data-decision-kit.zip', ['robot-data-decision-kit', 'resource_download']],
   ['/resources/robot-data/v2026.10.28/selection-matrix.csv', ['robot-data-matrix', 'resource_download']],
   ['/resources/robot-data/v2026.10.28/selection-matrix.json', ['robot-data-matrix', 'resource_open']],
@@ -92,6 +95,8 @@ const resourceLinks = new Map([
   ['/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf#page=7', ['evaluation-checklist-pdf', 'resource_open']],
   ['/robot-vla-models', ['vla-models', 'resource_open']],
   ['/robot-vla-models#first-vla-project', ['first-vla-project', 'resource_open']],
+  ['/robot-vla-models#openvla-action-decoder', ['openvla-action-decoder', 'resource_open']],
+  ['/datasets#clamp-file-check', ['clamp-file-check', 'resource_open']],
   ['/vla/models', ['vla-model-comparison', 'resource_open']],
   ['/vla/timeline', ['vla-research-timeline', 'resource_open']],
   ['/robot-foundation-models', ['robot-foundation-models', 'resource_open']],

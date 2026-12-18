@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { tactileSensorEntries } from '@/lib/tactile-sensors';
 import { tactileDatasetEntries } from '@/lib/tactile-datasets';
-import { getDatasetEvidence } from '@/lib/dataset-evidence.mjs';
+import { accessLabels, datasetAudit, getDatasetEvidence, hasManifestAndTerms } from '@/lib/dataset-evidence.mjs';
 import { tactileBenchmarkEntries } from '@/lib/tactile-benchmarks';
 import { robotAiModelEntries } from '@/lib/robot-ai-models';
 import { vlaCatalog } from '@/lib/vla-catalog';
@@ -86,6 +86,9 @@ export function BenchmarkComparisonTable() {
 }
 
 export function DatasetIndexes({ updated }: { updated: string }) {
+  const licenseRows = [...tactileDatasetEntries].sort((a, b) =>
+    Number(hasManifestAndTerms(b)) - Number(hasManifestAndTerms(a)) || a.license.localeCompare(b.license, 'en'));
+  const withTerms = licenseRows.filter(hasManifestAndTerms).length;
   const summary = `This page indexes ${tactileDatasetEntries.length} records. Last updated: ${updated}. Individual source-review dates are retained.`;
   const sensorGroup = (entry: (typeof tactileDatasetEntries)[number]) => {
     const text = entry.sensor.join(' ');
@@ -114,6 +117,13 @@ export function DatasetIndexes({ updated }: { updated: string }) {
     </section>
     <section id="datasets-by-license" className="mt-9" aria-labelledby="datasets-by-license-heading">
       <h2 id="datasets-by-license-heading" className="text-2xl font-semibold">Tactile dataset index by license</h2><p className="mt-3 text-soft">{summary}</p>
+      <p className="mt-3 max-w-4xl text-soft">
+        <strong className="text-white">{withTerms} of {licenseRows.length} records have both a public file listing and documented data terms.</strong>{' '}
+        These appear first in the <a className="underline" href="#dataset-license-table">comparison table</a>.
+        Two UniVTAC records share a repository. Check the terms for your intended use, including commercial work.
+        You can reproduce this count from the <a className="underline" href={`/releases/datasets/${datasetAudit.version}.json`}>dated JSON snapshot</a> by selecting
+        records with <code>access = public-files</code> and <code>licenseStatus = documented</code> under <code>evidence</code>.
+      </p>
       <p className="mt-3 text-soft">Data, code and weights can have different terms. A repository license does not automatically cover a dataset. Unverified terms remain unresolved.</p>
       <aside className="mt-5 rounded-xl border border-white/10 p-5 text-sm leading-relaxed text-soft" aria-labelledby="simulation-reuse">
         <h3 id="simulation-reuse" className="text-lg font-semibold text-white">Can I use Bench2Dex to test a physical fingertip sensor?</h3>
@@ -124,12 +134,17 @@ export function DatasetIndexes({ updated }: { updated: string }) {
           <Link href="/guides/tactile-sensor-calibration">Plan a physical calibration</Link>
         </div>
       </aside>
-      <Table headers={['Dataset', 'Dataset license and limits', 'Download / access source', 'Access checked']} label="Dataset reuse terms and primary access routes">
-        {[...tactileDatasetEntries].sort((a,b) => a.license.localeCompare(b.license)).map(entry => <tr key={entry.id}><Cells cells={[
-          <Link key="record" href={`#dataset-${entry.id}`} className="underline">{entry.name} tactile dataset</Link>, entry.license,
-          <a key="source" href={entry.datasetUrl ?? entry.projectUrl ?? entry.paperUrl} className="underline">{entry.name} access source</a>, getDatasetEvidence(entry).accessCheckedAt,
-        ]} /></tr>)}
-      </Table>
+      <div id="dataset-license-table" className="scroll-mt-28">
+        <Table headers={['Dataset', 'Dataset license and limits', 'Download / access source', 'Access checked']} label="Dataset reuse terms and primary access routes">
+          {licenseRows.map(entry => {
+            const evidence = getDatasetEvidence(entry);
+            return <tr key={entry.id}><Cells cells={[
+              <Link key="record" href={`#dataset-${entry.id}`} className="underline">{entry.name} tactile dataset</Link>, entry.license,
+              <span key="source">{accessLabels[evidence.access]}. <a href={entry.datasetUrl ?? entry.projectUrl ?? entry.paperUrl} className="underline">{entry.name} access source</a></span>, evidence.accessCheckedAt,
+            ]} /></tr>;
+          })}
+        </Table>
+      </div>
     </section>
   </div>;
 }
