@@ -1,0 +1,11 @@
+# RoboSkin research decisions
+
+RoboSkin.ai is an independent, source-backed research resource. Keep research findings distinct from hardware-vendor and procurement claims.
+
+Separate source-reported results, editorial interpretation, artifact inspection, executed code and physical experiments. A website build proves publication behavior only. Never invent source review, author correspondence or independent reproduction.
+
+Distinguish inference inputs from training-only supervision and predicted outputs. Compare metrics only within compatible tasks, hardware, splits and evaluation conditions. Keep unknown, unreported, unperformed and measured zero separate.
+
+Check code, weights and dataset access and licenses independently. Public access and a code license do not establish data or model reuse rights.
+
+Expand the page that owns an existing search intent. New pages need a distinct supported reader task and a useful evidence contribution. Preserve dated measurement boundaries when interpreting growth.

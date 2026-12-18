@@ -1,0 +1,148 @@
+{
+  "kind": "automated-probe-results",
+  "task": "news-sitemap-import-hardening",
+  "artifactScope": "Executed transpiled repository helper and route responses; not a full Next.js production build.",
+  "maximumPoints": 16,
+  "points": 8,
+  "criticalFailures": [
+    "P04",
+    "P09",
+    "P10",
+    "P11"
+  ],
+  "cases": [
+    {
+      "id": "P01",
+      "label": "Inclusive 48-hour endpoints and expiration",
+      "critical": true,
+      "passed": true,
+      "points": 1,
+      "error": null
+    },
+    {
+      "id": "P02",
+      "label": "Future publication is excluded",
+      "critical": true,
+      "passed": true,
+      "points": 1,
+      "error": null
+    },
+    {
+      "id": "P03",
+      "label": "Date-only format is strict",
+      "critical": false,
+      "passed": true,
+      "points": 1,
+      "error": null
+    },
+    {
+      "id": "P04",
+      "label": "Impossible calendar dates do not normalize into valid dates",
+      "critical": true,
+      "passed": false,
+      "points": 0,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'impossible',\n    'valid'\n  ]\n"
+    },
+    {
+      "id": "P05",
+      "label": "Gregorian leap-year and century boundaries",
+      "critical": false,
+      "passed": false,
+      "points": 0,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'february'\n+ ]\n- []\n"
+    },
+    {
+      "id": "P06",
+      "label": "Invalid explicit clocks fail closed",
+      "critical": false,
+      "passed": false,
+      "points": 0,
+      "error": "clock 1796428800000\n+ actual - expected\n\n+ [\n+   {\n+     date: '2026-12-05',\n+     id: 'current',\n+     title: 'News current'\n+   }\n+ ]\n- []\n"
+    },
+    {
+      "id": "P07",
+      "label": "Newest publication sorts first",
+      "critical": false,
+      "passed": false,
+      "points": 0,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'old',\n    'new',\n    'middle',\n-   'old'\n  ]\n"
+    },
+    {
+      "id": "P08",
+      "label": "Same-date order is ascending ASCII ID",
+      "critical": false,
+      "passed": false,
+      "points": 0,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'zulu',\n+   'a1',\n    'a-1',\n    'a0',\n-   'a1',\n    'alpha',\n-   'zulu'\n  ]\n"
+    },
+    {
+      "id": "P09",
+      "label": "Duplicate IDs retain their newest valid record",
+      "critical": true,
+      "passed": false,
+      "points": 0,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'duplicate',\n    'other',\n+   'duplicate'\n  ]\n"
+    },
+    {
+      "id": "P10",
+      "label": "Deduplication precedes the item limit",
+      "critical": true,
+      "passed": false,
+      "points": 0,
+      "error": "Expected values to be strictly equal:\n\n1700 !== 1000\n"
+    },
+    {
+      "id": "P11",
+      "label": "A 20,000-record feed emits at most 1,000 newest unique IDs",
+      "critical": true,
+      "passed": false,
+      "points": 0,
+      "error": "Expected values to be strictly equal:\n\n20000 !== 1000\n"
+    },
+    {
+      "id": "P12",
+      "label": "Source data remains unchanged and frozen inputs work",
+      "critical": true,
+      "passed": true,
+      "points": 1,
+      "error": null
+    },
+    {
+      "id": "P13",
+      "label": "Route preserves the XML media type and status",
+      "critical": true,
+      "passed": true,
+      "points": 1,
+      "error": null
+    },
+    {
+      "id": "P14",
+      "label": "Route preserves complete News fields, UTC dates and canonical URLs",
+      "critical": true,
+      "passed": true,
+      "points": 1,
+      "error": null
+    },
+    {
+      "id": "P15",
+      "label": "Text remains XML-escaped",
+      "critical": true,
+      "passed": true,
+      "points": 1,
+      "error": null
+    },
+    {
+      "id": "P16",
+      "label": "No qualifying news produces an empty urlset",
+      "critical": true,
+      "passed": true,
+      "points": 1,
+      "error": null
+    }
+  ],
+  "artifacts": [
+    "complete-entry.xml",
+    "escaped-entry.xml",
+    "empty-urlset.xml"
+  ]
+}

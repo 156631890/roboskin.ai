@@ -1,0 +1,1892 @@
+{
+  "schemaVersion": 1,
+  "commonExecutableBaseline": "858e5ebdb84415b0ccb32baa3fd7645edf526464",
+  "kind": "verified_code_duplicate_migration_not_empirical_ablation",
+  "matrix": {
+    "path": "docs/seo/keyword-query-matrix.md",
+    "originalBytes": 20653,
+    "newBytes": 12768,
+    "bytesRemoved": 7885,
+    "originalSha256": "2fd1dc2a3cab04b974be7ce6eea4c14048d311497fa69b1e1209152b7c114cf3",
+    "newSha256": "25b4bdd18ba346ff80d2244ebff314516e8eb0b34186adc0192bed4b8c370d63",
+    "migratedRows": 55,
+    "preservedCellCount": 150,
+    "allRetainedCellsExact": true,
+    "allNonTableJudgmentLinesExact": true,
+    "nonTablePreservedLines": [
+      {
+        "originalLine": 1,
+        "sha256": "09c7fea345f8d0c6d9e41d7f05f630a4552f28e4e678db2383e0d38987f9021e",
+        "newLine": 1
+      },
+      {
+        "originalLine": 5,
+        "sha256": "8c6f63a4d831b906df146a0b3eeda8959e497c8e927cb51c3c8699d5e1391190",
+        "newLine": 7
+      },
+      {
+        "originalLine": 7,
+        "sha256": "b716b22fc856e0f0f1f675ab91352845e430a1b7d276996e20c7d07e01e5597a",
+        "newLine": 9
+      },
+      {
+        "originalLine": 32,
+        "sha256": "f8bca4d5da55e0f20baa98de0d2e5073d2de143b64d7097bf035fac11c43b0fe",
+        "newLine": 34
+      },
+      {
+        "originalLine": 34,
+        "sha256": "6a48c2b0db203657cc723fbe14b2350aa6ede2d789261ca6c4587308d0bc6978",
+        "newLine": 36
+      },
+      {
+        "originalLine": 50,
+        "sha256": "5c25b0479867e4b12042ae15dbcf994f2196b6b3fdad3d73c52c8d1d19513720",
+        "newLine": 52
+      },
+      {
+        "originalLine": 52,
+        "sha256": "c009b455de5bb7b14e58adeb304ae51cb78cda626bfa7bd5ef708a8c06ff582f",
+        "newLine": 54
+      },
+      {
+        "originalLine": 77,
+        "sha256": "ba38870134ca980b78072166c92fe799641408a597962b6b33cd8afa7cde547e",
+        "newLine": 79
+      },
+      {
+        "originalLine": 87,
+        "sha256": "8f421209b11aeeb7be1faa2364631c7e1618d4047896684bf58767cc8b8e03d9",
+        "newLine": 89
+      },
+      {
+        "originalLine": 89,
+        "sha256": "7b443c18862871c8a6c276500d6ef905c03cc13c5a923be55cbc0165e132b9c0",
+        "newLine": 91
+      },
+      {
+        "originalLine": 90,
+        "sha256": "b7358ff5883f7eaf24844c045d6a4b32d025e7177d5d049087a5c91335fc2ce8",
+        "newLine": 92
+      },
+      {
+        "originalLine": 91,
+        "sha256": "6393c143bdc4eec105ab1f2043824ea2d439c8e93112a9dd90305282d50e7749",
+        "newLine": 93
+      },
+      {
+        "originalLine": 92,
+        "sha256": "e88afab16f8c8067ac526ebd569b4b03a4303bf5594e31faee990a18b70f8b9f",
+        "newLine": 94
+      },
+      {
+        "originalLine": 93,
+        "sha256": "36030fcd8b02b8d83d6b48718c4ffe9a289dab8b44f0f364bee4dcb5fb467707",
+        "newLine": 95
+      },
+      {
+        "originalLine": 96,
+        "sha256": "bb59f0f48b7ececdd5f24193bf83231e414ad9ec10710f313785d96b35e1da85",
+        "newLine": 98
+      },
+      {
+        "originalLine": 98,
+        "sha256": "3b3f39df558c14d520abbbc8e8ccb26104d274cf03a27f3d18a0f1abf839b303",
+        "newLine": 100
+      },
+      {
+        "originalLine": 107,
+        "sha256": "c4d26f71a200f48fc8899b82ab7c8eee3c1daf5a8330f9b905a678d7f2ef405f",
+        "newLine": 109
+      }
+    ],
+    "rows": [
+      {
+        "originalLine": 11,
+        "section": "Strategic 20-cluster ownership",
+        "query": "robot skin",
+        "originalRowSha256": "70466852f94b6e1aa75c8c1f2d2922d564447cb0562b7d6df28bd88491db25c9",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "3d2a442c3e6595128b85904c65bd1240aec63e4a3a3579eb94680c962cb3a7b4",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "bc31f2d869bf2b318fb225e5a6409960efc8da6523d8d742eda080f1b743b9fb",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "9514423762e70a6b97a725d557c65248a492b44b49808516e5533223fd1b130b",
+        "newLine": 13
+      },
+      {
+        "originalLine": 12,
+        "section": "Strategic 20-cluster ownership",
+        "query": "tactile AI",
+        "originalRowSha256": "1847f79383b611e80ae4ed5a42a9535b479f7554ee90d2238e041b616ad44aba",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "00b0c7014dd503fa9de64bed06bbe08da7e17f49aa6ce1cc4999d44880fd0c44",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "0f8183cf9ff092d541662a7a96826d5bb7b3033165e4a172a9a6ed4c90d34917",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "b790341141f95a873943a6d4693935f573028eb4c1b99416b016282313dbda01",
+        "newLine": 14
+      },
+      {
+        "originalLine": 13,
+        "section": "Strategic 20-cluster ownership",
+        "query": "humanoid robot skin",
+        "originalRowSha256": "e4eb5850fd63d665a99f224a357c43e59bfe380939af58136ab9c40f35ea244d",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "ce70ef7915a31468e3c4c3c405d63c4ef6340cbc27a2a0ceec4c6587cf92297a",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "89825cb1620086e6ff8d44b413f6998f1b74cf3ba610c7d19f9c99468040ac37",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "f527eee8e76d7e6368c443d0c4bf5f938e666cbddb159cce0e59f5ddc454cf6e",
+        "newLine": 15
+      },
+      {
+        "originalLine": 14,
+        "section": "Strategic 20-cluster ownership",
+        "query": "robotic skin",
+        "originalRowSha256": "fe5e46851bf9888fa2a61a885e6c1e2984d179be81d5bd2d348567f7b53c594d",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "1fb63c739a6627fc328922a1b8f83d8becf36d01e71bfdc9859963800c523a0c",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "ebb1f9684f419ebe13391dccfbe3522cf17ae427c8fabc434c47ded1e6dbe3af",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "578e3eaa4617c8b4dea412dbd88e1a6e308e310c13233e3c8f45226fafc38f79",
+        "newLine": 16
+      },
+      {
+        "originalLine": 15,
+        "section": "Strategic 20-cluster ownership",
+        "query": "robot tactile sensing",
+        "originalRowSha256": "7e351a61fba8eb87aa6ae7f6dce08b801c446280d30c55c0c00fdd8d92158a51",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "2380803b6f1d8c12f6f779aab6fd011ef10f402942910a6a028e6331ec3697f8",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "d08fbf0a233fb6f574c5a2ec7d1e0a4a1ec8f90d8dc4c4f8dbbd2c804df6463b",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "6e866d4bdbf535b3e32232dbbac7124fa19ff195302c287ad7efa173a01c5d8b",
+        "newLine": 17
+      },
+      {
+        "originalLine": 16,
+        "section": "Strategic 20-cluster ownership",
+        "query": "tactile sensing robotics",
+        "originalRowSha256": "acd1efb2e63e395b837fd67a14d064a8b7357baa9d1ba9b47792dfcaa64776a8",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "337a039a77a4f03251e6a84709ce18d860184156db57c22aea505b186e1fc448",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "31631840c29721b8a40954fcf0a06aeb4a40bcdbe957427f97da5eb9d04faf19",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "3f2c3cb3c83c38ce6e33fc0fb912b287e6a9e9d09dd9b265dd64cf36c442f521",
+        "newLine": 18
+      },
+      {
+        "originalLine": 17,
+        "section": "Strategic 20-cluster ownership",
+        "query": "tactile sensors for robots",
+        "originalRowSha256": "49abb39d31640b1db2c17fac52974d6dcd217431d23d447a278b30dc2e29f1c7",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "c81340b7ff50bf41f8a88cc32196a808d3a2a0360eb1ff3d432e0fcf59bf44f6",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "9a864cc94556f7fde3430db507d6e61d6ca46c73db387590466c6c9881cd60e4",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "52e9f4351580dc79edc08bc35a1c7ffa031a6f0d4f284a228d2b3df2e7571218",
+        "newLine": 19
+      },
+      {
+        "originalLine": 18,
+        "section": "Strategic 20-cluster ownership",
+        "query": "tactile sensor robot hand",
+        "originalRowSha256": "a28f31d0b51614de93e36a0ec8cbacb41f1134129025af8aef5f47868fb5ada6",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "a7d92664f529d5326890378310aca07fa4e507f3fa3c0f069a54a830631d284d",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "bbaacde52dc553c316efb83bed3b4a555fdb1e0dcb937d7425791a105ebd497b",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "56323fe62b4a14d4144366b2b13d30f0286a8f798aff07907f79c5ca8afeb4cf",
+        "newLine": 20
+      },
+      {
+        "originalLine": 19,
+        "section": "Strategic 20-cluster ownership",
+        "query": "humanoid tactile sensing",
+        "originalRowSha256": "0e2b58ab76e50b5895a69d673b1bd0d18ea9c737a9709a4132f9df3a928f27b3",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "fea8c9d5aed299280f992ae933e3de52cdd231a9631841feb0be98eae8618e38",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "8b7087e58b15cdcb35cac780198c84e35bd0084af556529e89cbb5b03482e166",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "af198c3d9586fe0e691c1d7ff8775c948b4f171a41a52232ff38de77ed68fc61",
+        "newLine": 21
+      },
+      {
+        "originalLine": 20,
+        "section": "Strategic 20-cluster ownership",
+        "query": "electronic skin robotics",
+        "originalRowSha256": "ae21210b2df00c9e5c06e81daa7d08d5e7d098b1b22860431e994892dd3023fe",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "5b523b1d202ff076bc4f97ea82827e887a72b1cae17c8be9e5a82e1572c1ce44",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "68d71e7732663cc8940224aab4692dd2087fc6fbfcc52f2ded512bbac67365e6",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "3e066f40f4494d575d0f92f2535942fed8f782a7f8e1dbf01dc72178944d5845",
+        "newLine": 22
+      },
+      {
+        "originalLine": 21,
+        "section": "Strategic 20-cluster ownership",
+        "query": "robot e-skin",
+        "originalRowSha256": "de2a151ce9edaf7649fab1b4920bd025acbf80105ca7e3610c33ec60fa1e8bfb",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "12e8f1e12065eee976c960bbb221f763f4ba33ce42441ac6b23976bd00db606d",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "d4f9f8b59230f50b754abd269bdced4f8a0006d3c3f66a49ffc521b9fadf076e",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "926b53463d0c1e1a3a87a3e4dd5a9555801b5b22e50fdda862c25c0738145c10",
+        "newLine": 23
+      },
+      {
+        "originalLine": 22,
+        "section": "Strategic 20-cluster ownership",
+        "query": "artificial skin for robots",
+        "originalRowSha256": "0905678289fa43f981a73356a546b7e12d263c5c3abd8344bdf44b8b6276da98",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "aa10b7741f5d1aeada9e3b6c6e5b2a7c6c0d9b4e864263e363ed079eb973336a",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "65a3d4e2a1b3c1345d5e59fde0a7b6dcf0ae505c4919a91f542d298277cdb1e2",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "4ac770426e889d063358aea480b481382ac0be014325a355a80bf6efad89da8c",
+        "newLine": 24
+      },
+      {
+        "originalLine": 23,
+        "section": "Strategic 20-cluster ownership",
+        "query": "tactile manipulation",
+        "originalRowSha256": "feb8333c02223d3f62e3c5e396c143ab11f4afc6b18f49c8326b7dd0093a190e",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "bfb1a0eac9397d8a27cbd45d417a7c4dd1e44cf6641b403de3646f0be8bc6c5c",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "74ef850bb461e3ab934bd74b6bcefbe7b31397fa6d867bb00f15d466db6c873a",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "40b4ef74316cef76abc1cb996e4d0e5ddc685125aca844b0136a48a62ed36395",
+        "newLine": 25
+      },
+      {
+        "originalLine": 24,
+        "section": "Strategic 20-cluster ownership",
+        "query": "visuo-tactile manipulation",
+        "originalRowSha256": "f1dee9dc51d24e24fb6783783b6358931843bb00cda0322bbf1a6de30ddda381",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "bb6daf407015342f4b6c3bc91f390cb12cbfe7daaa03fdaccd7eb5ccf64f8435",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "6bf923c5d0a1736923740a37e13fbfdbca346a86bc50ec141873ca348824329a",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "9def98f78bb9e94edbb80216bab262f1041f88d6da25c0b8f07af4264d4dcce6",
+        "newLine": 26
+      },
+      {
+        "originalLine": 25,
+        "section": "Strategic 20-cluster ownership",
+        "query": "tactile dataset robotics",
+        "originalRowSha256": "86b8ccdffcea02ab3f18d9ba45d81e6bbd064b91a939a2a8eb90efac11df1dad",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "5597c5ac074557b242b3908f5410b089a8eedccc84a2784998109a19aa180217",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "a02a75f09eec5d40c38c482b7e61fe9634513527afbf0ca59bf47ec14a3ff4c9",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "5029775a34558f8ce58b321488a98e97aa72421b0f8dffa700e3dfc6e8eec610",
+        "newLine": 27
+      },
+      {
+        "originalLine": 26,
+        "section": "Strategic 20-cluster ownership",
+        "query": "tactile benchmark robotics",
+        "originalRowSha256": "78a11b8b5e5e21f9ef5308dd095bcbe879f578a9e6b892e1f6b71343474cac30",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "b98cd99bec3b3a7ebe01287be92f415f88c0d6b40f2fba3c40abd20be7f4c399",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "0a3b58adefc99c260d3850cd0b122f16897bce36b09585e995d4f5eb464e348c",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "5e9520fde2dba20c5d95d5c2dc2311d3d34a1027edc84b31428d04edfa055041",
+        "newLine": 28
+      },
+      {
+        "originalLine": 27,
+        "section": "Strategic 20-cluster ownership",
+        "query": "whole body tactile sensing",
+        "originalRowSha256": "a530c79afbe7af2a33856f93412ecd5761fa38ab2599480474623759f6c0bf5e",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "0affb8b34f09d16a160d30d064a8c51a1dfe73fbb8f3dd5d7830694af2d3af1f",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "c8e032b0772d4a80710d15be8d364ef813948f4eb4ec11eb25575d6744d347d7",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "0ca7a177c20703f394a6c42a08a1cf473d18e5dcfe762c6d3b061e6fef18728b",
+        "newLine": 29
+      },
+      {
+        "originalLine": 28,
+        "section": "Strategic 20-cluster ownership",
+        "query": "soft tactile sensor",
+        "originalRowSha256": "f23310d522c8939d1fefa066861323b00f47a7a1023097ea85a5b327c692501c",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "b0e959f33e9dddb56719ffbff5edc592f19602ed26b12dc730085ebd85a1c49e",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "dfbb9538afa407d23ca45817539b2f7b438d3c105e8f545ab1885711eff56bd5",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "48a2dbf8f7f74efafb5ce2b93a8cb0f7a6510cce699d8794c8be57661f2f1392",
+        "newLine": 30
+      },
+      {
+        "originalLine": 29,
+        "section": "Strategic 20-cluster ownership",
+        "query": "tactile foundation model",
+        "originalRowSha256": "5be63c58e017efa4907e6e0cbaaa6df7fa3198b531ca9e4114495221e5f547dd",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "87d8606dfed9fa78ee8eef0493f59e5d435de6107a7f0fdd3244f5af15be8cc5",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "3ea8ef8ab0ff8052beeb6463e0452b7e577c7f7cce43b7ba3ceb324d4e08e9a1",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "f7be252ad4cb86d979585108c404dfb720ce37316587a9379505b7b500a1f552",
+        "newLine": 31
+      },
+      {
+        "originalLine": 30,
+        "section": "Strategic 20-cluster ownership",
+        "query": "Physical AI tactile sensing",
+        "originalRowSha256": "3961c67ac9e4ff8bd235fcfe8b4bd496ea37cf92afa5602d9502642c601a3545",
+        "retainedCells": [
+          {
+            "column": "Tier",
+            "valueSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+            "exactMatch": true
+          },
+          {
+            "column": "Keyword cluster",
+            "valueSha256": "a1f3f694e0fd5f29165c988ed762ccfd9339b71b38ef14ec2d30ee5c287e43de",
+            "exactMatch": true
+          },
+          {
+            "column": "Page role",
+            "valueSha256": "c2212d7769051fbf3bf8d5420929bb8438f61b985dd3b4f1130040a513adb544",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting route"
+        ],
+        "newRowSha256": "84a0779fb4632d42e3f7db0700bac89fe501623f2bee6e35c75b7095e1abc849",
+        "newLine": 32
+      },
+      {
+        "originalLine": 38,
+        "section": "High-interest robotics parent clusters",
+        "query": "AI and robotics / AI in robotics / artificial intelligence and robotics",
+        "originalRowSha256": "bd8cd4acc566452daf79b98ddf943ce45c8ba6a4485ca1f18920fb810ce2bab9",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "7b79166006878b4f5dbc57dab7da7a2e157f7764c533d813f00a622b3abd1785",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "573c3c5ea73bd16807628bd744dd03a89d27967ab50310aafac905d21c26ef1b",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "4274def9510b06248876b639d45a4bb6f4000429153feaa0c55856ee24376a9c",
+        "newLine": 40
+      },
+      {
+        "originalLine": 39,
+        "section": "High-interest robotics parent clusters",
+        "query": "humanoid robots / humanoid robotics",
+        "originalRowSha256": "c470b2d84fcadd821c064e88072084b28231c3b2a722e983a028d6a6d6a7d561",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "913492809b57957771b5959da55dc2cd6785fa67f996d393a85e0669b6e2b00b",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "9dbe0a597c7643df6ee69523ccf46b368a65ae8eeb490da5e106d3fdd85f02d5",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "280d7e16eae4c7c8cc32788deae7999af723b9f04e8e3cbf60bb5bdd9efe1d26",
+        "newLine": 41
+      },
+      {
+        "originalLine": 40,
+        "section": "High-interest robotics parent clusters",
+        "query": "robot learning / robotics machine learning",
+        "originalRowSha256": "08f1e83ea606e1937d9e50217443ea3a5af202661bddd0eba0c5dfffadaebfc3",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "e71d79e7d72494619a109c977ebe17984479daaf8ba0cf19230d3ffeaa36e061",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "6c4b9bc51a11fd64868b68b756cc7f259ded83a9cad8a42c3a9862534743542b",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "57ee3a5d101e1183858a30d366401a2dd8a9c9c518c593d40c541ddbdfd834de",
+        "newLine": 42
+      },
+      {
+        "originalLine": 41,
+        "section": "High-interest robotics parent clusters",
+        "query": "robot VLA models / vision-language-action models",
+        "originalRowSha256": "dca4bb53f7432ac780a683814ed2c8caebc5d688f73e57ba0f341ee890e951ed",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "68660dc9a2bd0be843b9d3f9979665b78f2e41c2455e482dd8c3894258d10043",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "02f4dd04392e26e2472dfb26ed236ef0c76830af21955bcd3f8c8e7c243daaf8",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "ffae902daf25016d664e29e76de4beda7bff8d979bb41ff8bce7f5a0f23b0cf4",
+        "newLine": 43
+      },
+      {
+        "originalLine": 42,
+        "section": "High-interest robotics parent clusters",
+        "query": "robot foundation models / generalist robot models",
+        "originalRowSha256": "f3f1960459ad76f9f80ff1b1a49e7aa5c45c0552a9bd7b6ee753b1646ab62e84",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "00e8bf6024bc7fefe3a8c15db308c26e9933d4d6ec0c2696aadc239b21daa09c",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "fcb553d036c02b01dbc3576e630b74220425cda1683d0fdf6e7ae709fa14eb99",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "6fa15e2ef45124756722a43acbc299c78575e07fc84a7b4c0c06995711d61d12",
+        "newLine": 44
+      },
+      {
+        "originalLine": 43,
+        "section": "High-interest robotics parent clusters",
+        "query": "robot manipulation / robotic manipulation",
+        "originalRowSha256": "d81a637d5abfc52a111d0188aa1b249a5c999a4eb477392e7dba295e7354dde9",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "f9abd5802dc3d13824e1cadabc334df37ea9787c19befefbd09374829bb46b57",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "deda87720de82ffb71d438f185b5c1f30012878ba44a16c78bb8f19f1da8e3bc",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "37f5e1bb4a407d9ecb45d715001d045182ac5bc0d7a76bb49e0b0303332e6e0d",
+        "newLine": 45
+      },
+      {
+        "originalLine": 44,
+        "section": "High-interest robotics parent clusters",
+        "query": "robot hands / robotic hands / dexterous robot hand",
+        "originalRowSha256": "4e5e0ead9df09903de8e38380dfe303d585359d5cfa87a09f9d0332bf9dab206",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "efc18a1e9617a7c5e3c7da7cda6d19afe5710591613d4e086b76f50019fa6973",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "768f1a830693628bb6a621a39022c1bc3c9ef1fdde5c57d8951cb61ef4723b7e",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "88f1f738c57406bf9a923c44ac197bf8ac3b4718cf412a58882bc7c92e601edc",
+        "newLine": 46
+      },
+      {
+        "originalLine": 45,
+        "section": "High-interest robotics parent clusters",
+        "query": "robot safety / humanoid robot safety / industrial robot safety",
+        "originalRowSha256": "c57816f6dbff96db5fb5400d33449cc2a2be85f56018891cd434fe7a09364234",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "b490e31c60f9641c890b13a0e51d1e72e658322e3dcb0b188da1177973abe8fc",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "3071327ba50bf8c84f67c287b1330aaf25a9b6ab176b7fdb182304b630068a1a",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "62b9dde337421298d50abf922a378d32ca77986c2ba40b20badacc16149ab3b5",
+        "newLine": 47
+      },
+      {
+        "originalLine": 46,
+        "section": "High-interest robotics parent clusters",
+        "query": "robotics datasets / robot learning datasets",
+        "originalRowSha256": "8bafa85922cd686c941f159f4735dc099462c490160a9a24fb258669a38f95cd",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "bc2b18c8515dd0320933bdf444f4589f21808a8d572a25e198061d5cb0e59d84",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "4e2f0df259d695f800fdd5ffc6603cc0d67834bdf1bbf3b5663c69353155f5b9",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "382bb856a8f9c663b928a28b93aad5a2b5a03631a536c5a00bb0c1553f28e148",
+        "newLine": 48
+      },
+      {
+        "originalLine": 47,
+        "section": "High-interest robotics parent clusters",
+        "query": "robot world models / world models for robotics",
+        "originalRowSha256": "548f1389333e6f59ca978ff361938de4adb4887147254dc4605bad1eb5f6f884",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "6309ebb7b266652313c12f9560e18ddacd9750eb85016ad5e83e1962ebf99da8",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "7e8df6baa7b05179c9f88f357a9c8ca03ef64c7fbd089fb3fa3257f3822a72b2",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "b2b6790978c41b4223159eff7ff505dad439c29252852397922a26430111325d",
+        "newLine": 49
+      },
+      {
+        "originalLine": 48,
+        "section": "High-interest robotics parent clusters",
+        "query": "robot teleoperation / teleoperation data robotics",
+        "originalRowSha256": "7df506fcd74b055f766c54aa13347a415ae88a98e3a9c58868b27343fab68bbe",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "894e506b14baf90424c3fd4f832e1d1922ba172e5d9b7c4681352f5dceec7cb4",
+            "exactMatch": true
+          },
+          {
+            "column": "Scope boundary",
+            "valueSha256": "d7e26e003cb520f1957177d5484ea61cd37e44d3b82e0dc01f84bdc67988fd92",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Canonical owner",
+          "Supporting routes"
+        ],
+        "newRowSha256": "fcdc58f8e582c69c05a578f29e2fac4413512b1cd1ec2bbcc7557e7e70db0521",
+        "newLine": 50
+      },
+      {
+        "originalLine": 56,
+        "section": "Priority query clusters",
+        "query": "robot learning / imitation learning robotics",
+        "originalRowSha256": "a8aa93219e4bdc875ff011ee9d5a1d20928f60c1659bbbaccd10df5c8863b6e7",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "32ea67b4c83cd992df912d43d8f5e677df6376d963f4dfc9f8c3f1c9a2439292",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "27f448064f84ef718eeb96d862165cbe9dc8bdbe91927466acceb82584e636e8",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "62a0f3f83d65a29c945281492f5044323945d764fda0388a81b8769d788cca6c",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "b129cc88c876136a60cfe1ab614edeb6dbb70cc1016e273841658643f240ba63",
+        "newLine": 58
+      },
+      {
+        "originalLine": 57,
+        "section": "Priority query clusters",
+        "query": "robot hands / dexterous robot hands",
+        "originalRowSha256": "3121aac0280ae98a6b21c25d06c25c8085632a859c57e861c83109008cc5dc1f",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "a317f6e55d2b17138618955a1a8c7da4408dce718ed30976bf74b257f87a1e62",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "024fcbb8eda80566adc5d8219cfc72da8a94d4b1f311a87b18b41e36a8908cfa",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "1bb3c9ca6442350c819e8172ceb273af082fc20189db2b3976965f40cf276b1b",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "906a4b88548f99417b5add16f359ad3dc2f3b0d5bdfdf8431ab58fed48e4a3b2",
+        "newLine": 59
+      },
+      {
+        "originalLine": 58,
+        "section": "Priority query clusters",
+        "query": "robot safety / industrial robot safety",
+        "originalRowSha256": "e840ffc6ffee4acbeb2df104c2b7fdcc613b3731811f563682feb971f89f015d",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "cc8626bca54f846eebb4e40e423f13bf08ee35055d48bf5eb7d19a1afb6b506f",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "e6664b7d8a0ae3ac8f67e347a9865cc10582d249e181dba3109b5094917b53ce",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "fbad6abb1a08917898beeb7edfa8f7c14ec734995217df2e40d99500cbc69a87",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "ae49527cf93e82fef6b882443ae7d0e1d46e0df72addba42babe56cb90c45fc5",
+        "newLine": 60
+      },
+      {
+        "originalLine": 59,
+        "section": "Priority query clusters",
+        "query": "robotics datasets / robot learning datasets",
+        "originalRowSha256": "9c2048f22ecd3c3cb710314bf4ee23cc28b413aa21e4681efb68a50033a11688",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "bc2b18c8515dd0320933bdf444f4589f21808a8d572a25e198061d5cb0e59d84",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "ca3c8b6fa5c482af04372fe7468487624de161d57e4e33a2db782c0fad510e1d",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "ff7f944ec40b1b36e0bdad071b3db56462b35f6f1a287d4521f743e53251bb95",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "c916abcf23d9b29d801c180b13aaaa90b96c5fa2e5f843cc65c2b4739e5cbb8d",
+        "newLine": 61
+      },
+      {
+        "originalLine": 60,
+        "section": "Priority query clusters",
+        "query": "robot world models",
+        "originalRowSha256": "f664a50851aebe2d3c045a520d82defcdcc7733ef88b983879ae222ec883272f",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "7dea8c6ce7d3823ec8e2b315a61f99170aacc27ea0d8eb596df24921c4339765",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "dd8e4592f29ef6aebb230457a8039b0b9b205962a7599dbdd4911ec5dba12bb1",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "710cb7792d603803c4a97ec615fed5250dfdf4b9f9f1bb3c9a55b7db5e9a7793",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "ed42e41e323d520c074f48bb2d1ee577344333fda389b8b38f31f244a681e249",
+        "newLine": 62
+      },
+      {
+        "originalLine": 61,
+        "section": "Priority query clusters",
+        "query": "robot teleoperation / robot demonstration data",
+        "originalRowSha256": "7c467a29d8c0d674d35217cc9db2595faca9c770e272bde15e9cae59fe05e2eb",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "60de0060304b7b97b430298ea3a113ff0bf6451577877aeed2540033158d8cc0",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "cd689281d4b5c4421b5d4db50470c587c4958238f3c81f098ae891f97272495a",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "b6e617e77ed3a649b45f0d9e3ade60adfdaef66d4c073476656700f72c9211ce",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "c3ac493fb838704fa5aacba4f02a18443410ecdb021279d8d7d34d5c2919c24c",
+        "newLine": 63
+      },
+      {
+        "originalLine": 62,
+        "section": "Priority query clusters",
+        "query": "physical ai robot skin",
+        "originalRowSha256": "8d0c37837d0edb42370038ffb4ae08cc0c149f895a25167d540d802843cabe0e",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "594ac029da1f7698c214e792112ae7f85c7be30a61a2621f2d64b701b6e25227",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "9ea9612cd6be5949a53f7817c6b8887b1d692f18def630acafcd5785b66daefb",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "cc4435b01d4f2ea40a566946c0619c8266d0b73e524ab45b6b066377545a074c",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "205a59f6d4c125aa891343f25ac6b64492979d6fb7d1f97f790dfe174e2519ca",
+        "newLine": 64
+      },
+      {
+        "originalLine": 63,
+        "section": "Priority query clusters",
+        "query": "humanoid robot tactile sensing",
+        "originalRowSha256": "63f3b5cd2249da8fb676300dca29ea3b8149c628a9ccc702d2878ed45ae242dd",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "90508cf4cd963ffed43b069b4382ce84d964142f8af9b7fa9c08b9b054325743",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "6a869465b3a0ec8c479690043393fd57a5bf568f3b9fc368244554e269d799f3",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "15b7da3c75c534ce447ec1402bbc69326e5a878bd7b80f4d25124e0208d0386b",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "54c238e56feb9bc1fcd2fe17fc02575ae0824d944d87aded4447455eb0f9d7d2",
+        "newLine": 65
+      },
+      {
+        "originalLine": 64,
+        "section": "Priority query clusters",
+        "query": "embodied ai touch",
+        "originalRowSha256": "078aeb20c4ddd0d696576bcdb120b42e081f73615783e4cd80f9b0f122ab88a8",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "673e51c71a45109b5b9e5bae49912cb0cb1b277310356641597f9f4e147233dd",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "82323b9a4ce7cd26ffaf1216a9a5c64bba55a4f8b769c382c659f3e13cd3f352",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "8b1702a9d974000be676ad87e0be79e8497dd5948cf121102b3df3579e24c075",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "811768f66e18bb9898047848f2acd9bd6f8b7db1e53625c16551c3d29602b692",
+        "newLine": 66
+      },
+      {
+        "originalLine": 65,
+        "section": "Priority query clusters",
+        "query": "robot manipulation tactile sensor",
+        "originalRowSha256": "ba0ad7232fac2abf1593bbed2dc2b90c605b89f5f20c3b4bfa6e24f43a7f3f79",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "72dc779fefea71fc245a94083a34f126e86ce1e04bf2ccd441b792069dfb9f94",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "9f70790a0f5f6ceabf8e7e1a0258eff416b31f308b1707894a351097f9a48940",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "6ff362b11a12c63b78247930a9a6347dff1645f1e82f70c3f4fb686099493a15",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "a293ffd642c01edf5665a67c295182f6150bbaa1db7d89d905dc154832cc53b3",
+        "newLine": 67
+      },
+      {
+        "originalLine": 66,
+        "section": "Priority query clusters",
+        "query": "VLA and world-action model for robots",
+        "originalRowSha256": "51b1b0bcbc8c681594300d5f909c0c7522b9a0cc33c13aad2078761609db8b87",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "c388e448cfa31108011737b8de3c32a18e37170156f512a834b955492d5d1716",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "ce414a1323479c6e6240365293e8669d5c1b352af32997289c4033d43fb4936d",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "042e4e458e033548608d63737319b6a595e6983f37124f5950b732d10282ceb6",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "51d722d5e0919e89980e5c1683c97571df3a16e0d001cb03b4c2ffd8aa13cde9",
+        "newLine": 68
+      },
+      {
+        "originalLine": 67,
+        "section": "Priority query clusters",
+        "query": "physical ai tactile feedback",
+        "originalRowSha256": "0eeac425885ab3a3f43673ba8e14fc4727f12811f94470c75a5186a0f3e7c4f5",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "c8e8ff79a2ba6a9c5416ebe0f7ebd419096ecf6909b9977c3f2179d2b990acab",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "0eed1674496602a4afc1f4dc5b85a88987555b93c9bf71127fc919764ca90c03",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "29a8fae6d17fbf87f1bed8104bd89fc10b4d46a9d08ed5db6125be1673032bdd",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "dc024fe36c2fbc8eb64686f84af3645f337e9426c185f92b0f7706398b0737ba",
+        "newLine": 69
+      },
+      {
+        "originalLine": 68,
+        "section": "Priority query clusters",
+        "query": "robot skin for physical ai",
+        "originalRowSha256": "84b26d16df65ea8de07f4bf3b095696b690eaeb9b0ff3db61806e47952b65539",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "93a07d35166556f03626731939d31559608b30c0cc92af4ceb3ea3f802f3f72e",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "c95b44a1a8c39606fb7cd0b4678a9276666cd0870ad57c9d5b3ae188b1a684fa",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "996bb7c1ee2613d618dd98d29f119cc0df15855fe79c673c8deaad43739c5a6f",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "99e2c0c8681c33163dc2fcc970739ec9a6d486c7934b453a03da8eb555c95bf6",
+        "newLine": 70
+      },
+      {
+        "originalLine": 69,
+        "section": "Priority query clusters",
+        "query": "tactile ai robot skin",
+        "originalRowSha256": "03140020d85d2b6fb86f5a8a5310b1690f8fc41650eb3764a85828f81810debc",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "fe75421e80f3fb5f667ef006e60a10dd221a6c6de13399b4c65b3c9042ff4e3c",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "34a83c64a9afe13a05ebcf08c3c1d75ddd4637c907dcc4f126798a31be19329d",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "2d3bc523e7b48fb8c2bcd29460f750cd6899ea8b2770dc1ffa406da69d3f28a2",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "646fb00c822a6c05491d2463de676b87c8ae4f3e7cf28f2486d2421658fd42f0",
+        "newLine": 71
+      },
+      {
+        "originalLine": 70,
+        "section": "Priority query clusters",
+        "query": "robot touch data",
+        "originalRowSha256": "5c52e1541ba3b600e49107d29f004f2bbef62fb692f18bb60692e372221869ec",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "364d989a9e088956c377e4a02ff3e16c676e29db56f528aa4a475fce29d0662a",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "a32bfea5b227fc0c70f32c5b61cc4efcfc86c6f0fde86bcc157575eecde5055a",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "334882bf07f9a889419b0482924eda15c06cbd2ba85a634c8f0cfbf7f0152fac",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "1ec80e458b03351f23a074afb4ad61b516b5f9e47fb186b1fcb4552bb50cbf43",
+        "newLine": 72
+      },
+      {
+        "originalLine": 71,
+        "section": "Priority query clusters",
+        "query": "humanoid robot skin tactile sensor",
+        "originalRowSha256": "9f0b5096cca5cd47ed240b058ec164dd39b8d4a1621939632d9aed5bcd0d3c93",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "d4db5c148eb33e1e1c7897757a5c7e1888bd32f69cead2985c2fcfc104397536",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "df8394854ff0ad8be9b1f5139d5627a77ad71e4d54296ec19d51857d76a819ba",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "180c17459792a02e8065ebdf85a405d0b3de41b8a6835759c55c0a6b2a161dc9",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "fe6e2f138b141e54df47451b5b79a52cd2cace40715b77dd5cb1b13f953fa288",
+        "newLine": 73
+      },
+      {
+        "originalLine": 72,
+        "section": "Priority query clusters",
+        "query": "tactile sensor benchmark",
+        "originalRowSha256": "e017c143b4e30258f953d10224c20a7499530ca02c63f806ade330ce9df0a1e8",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "c84a9c4c69260ccd036f36c06123574533607277dc63bdb8d8740cd89bd80e58",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "d1ea12f73a2e273f7ac74b7c9813cb32f9650a49377bcaaa5903bb5d44e5018d",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "efaaa1379e6d1e941f0435952dc6c49ebff76d958bd89b666f1269a792c6313d",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "1036c4581529e2893ed822f6e2cc61d0c908279fccdd52d555ecab77c78a3535",
+        "newLine": 74
+      },
+      {
+        "originalLine": 73,
+        "section": "Priority query clusters",
+        "query": "tactile datasets robot learning",
+        "originalRowSha256": "759ea186423a848e3d000f394163937364709f5d57685a074be30718825655d3",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "20ff40a377d5cbbb8c01b72557042f8eac9737af478425289c2be77449d1d9ed",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "a40a7b01f9e7cc4b274a116bcfb904692264eb999581f93081ff1bc51a35535b",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "4f99b3eef4c2cb856a0a7aead33e061b9890918cc50bccba060c61d79af16ea3",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "04db8162b92cb4d0e32d22d273e74521b82f2657b169e86346e498e1c2355836",
+        "newLine": 75
+      },
+      {
+        "originalLine": 74,
+        "section": "Priority query clusters",
+        "query": "tactile foundation models",
+        "originalRowSha256": "be0482d251b3f57317d6a9bce2b5e00be00f2d4d328ae53d0b911d86d5c8ee5a",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "21e139b5ab0d4ac12d1684663ca75f6dad37849d02e3224cb5a5a4fae32f7d66",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "b4385c49014b63206627eeebe02658cfeb093aac1d5e216b6c776ce02846f709",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "c8b6e0bc79d98b1c53a8799fcb73408ab1e382a5f0f17c97009c00756f62000e",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "39277662cb65cd5618c1edcfb75cdadd12347d3e89098e45b0b08bc739d67b41",
+        "newLine": 76
+      },
+      {
+        "originalLine": 75,
+        "section": "Priority query clusters",
+        "query": "visuo-tactile world models robot manipulation",
+        "originalRowSha256": "9b88c723e46bbc0f32c4d39e4b0fd43d95e2b4194a11802045d559a53515b291",
+        "retainedCells": [
+          {
+            "column": "Query cluster",
+            "valueSha256": "0eade8d74a96e7a91b99550a997579164412a68f816b5dc621cf035b8dd2d482",
+            "exactMatch": true
+          },
+          {
+            "column": "Search intent",
+            "valueSha256": "185e31e830bde60832472972937b0796811c2d10ef03853b6b105a5a6f31fca4",
+            "exactMatch": true
+          },
+          {
+            "column": "Measurement rule",
+            "valueSha256": "d491f8af9314ef7d98b096a40747f3846eae0fe3ee22cd93ca76ad540dd43add",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URLs"
+        ],
+        "newRowSha256": "1feafb4ea89e192349bf8c984c790ddbf6afa6d2c9de76a6d7690879397b6091",
+        "newLine": 77
+      },
+      {
+        "originalLine": 102,
+        "section": "2026-10-12 tactile long-tail content batch",
+        "query": "how to choose a tactile sensor",
+        "originalRowSha256": "ca74fb14737ead6dd6f4a6a997016bb401e0a6ba499830166a8b2154e158034e",
+        "retainedCells": [
+          {
+            "column": "Query",
+            "valueSha256": "f1f090c43f83ec6eabb117e79666259845516be44226f9ab8886b3fdd5d4b80c",
+            "exactMatch": true
+          },
+          {
+            "column": "Distinct intent / measurement",
+            "valueSha256": "e19a5328958de3b497e4dd843ced7fcbcc8ab4f2a965c78737770f6a2d43b266",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URL"
+        ],
+        "newRowSha256": "35f2b91bbc979cf8273fffb1f540135a47d62c01c8f79138af3564687f30641d",
+        "newLine": 104
+      },
+      {
+        "originalLine": 103,
+        "section": "2026-10-12 tactile long-tail content batch",
+        "query": "tactile sensing minimally invasive surgery",
+        "originalRowSha256": "85e66bdad9754d95be9f4ccf346ac9fdd96fac0048f2682f08e5ce5bc6750d9f",
+        "retainedCells": [
+          {
+            "column": "Query",
+            "valueSha256": "99d47a9b7992c45e61bbac75647fdaafe92eab30ccfafccbcd30cd7550f449b9",
+            "exactMatch": true
+          },
+          {
+            "column": "Distinct intent / measurement",
+            "valueSha256": "ce4b171d98621fd8681683599168339d11311e2269583269b274e52b224d5b89",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URL"
+        ],
+        "newRowSha256": "ed07890c9f0af3dfba6e4d5594125f617632173746fc431edccdbbd526782ac9",
+        "newLine": 105
+      },
+      {
+        "originalLine": 104,
+        "section": "2026-10-12 tactile long-tail content batch",
+        "query": "tactile super-resolution explained",
+        "originalRowSha256": "e3356b7331403062d4469c7929a84d4dbfb26e563ba8b9caf817ef1609f8aefc",
+        "retainedCells": [
+          {
+            "column": "Query",
+            "valueSha256": "cb1552ed23b81637f08cf36cc3b7d9c627075ef79ca26bea3088ce2a5f259924",
+            "exactMatch": true
+          },
+          {
+            "column": "Distinct intent / measurement",
+            "valueSha256": "6d71e80522004b2f55581f455cd1460dc08b82ffc0d833712b060344fe8a0a80",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URL"
+        ],
+        "newRowSha256": "33b6910f5fbb15331de7555b3a5d9a901269e9f678e343c57848f259b56a6315",
+        "newLine": 106
+      },
+      {
+        "originalLine": 105,
+        "section": "2026-10-12 tactile long-tail content batch",
+        "query": "magnet-based tactile skin explained",
+        "originalRowSha256": "0c9a370c80eaa1fdcefe3d1c3c654ed31766cdc2f6f9f9563e04d8388c2c712b",
+        "retainedCells": [
+          {
+            "column": "Query",
+            "valueSha256": "f4147b9047e4056b8020c1778c4e5fcec71326b3f7ec5d2aaa36f4e615e27c5c",
+            "exactMatch": true
+          },
+          {
+            "column": "Distinct intent / measurement",
+            "valueSha256": "7d1d5c8fdc66acd37d3f64c2fa58f4e38835ece2f4fa7943ed90f3596047e85e",
+            "exactMatch": true
+          }
+        ],
+        "removedColumns": [
+          "Primary URL",
+          "Supporting URL"
+        ],
+        "newRowSha256": "3335feb3ceac7da642669e673ae43d3068efce083a356f76e97e25b8847b753a",
+        "newLine": 107
+      }
+    ],
+    "unchangedCanonicalOwnershipRules": {
+      "sha256": "db8cf91328aa5691491dfec63c1c9621d18eaaca2656cee0c7a8b9d1374b5526",
+      "originalStartLine": 77,
+      "newStartLine": 79,
+      "exactMatch": true
+    }
+  },
+  "webmasterChecklist": {
+    "path": "docs/seo-webmaster-checklist.md",
+    "originalBytes": 2795,
+    "newBytes": 2664,
+    "bytesRemoved": 131,
+    "originalSha256": "66976cff2f170a33d4ac6c60d50cfd54ecb42d7c229d14f31fbfd1aaf5b18ec4",
+    "newSha256": "d2fe151b88bcce213ca22b81b6a994a6dbfdc964ccbebe6238ee664e5a152356",
+    "removedMechanicalClaims": [
+      {
+        "originalLine": 10,
+        "text": "- Confirm `https://roboskin.ai/robots.txt` exposes the sitemap.",
+        "sha256": "174a230741c61426aba1f45ba7bde3ac0e27daee1c74b3e7e3e9db8c718bd325",
+        "anchors": [
+          "tests/seo-geo-expansion.test.mjs",
+          "scripts/verify-export.mjs",
+          "scripts/verify-production.mjs"
+        ],
+        "coverage": "Declared sitemap endpoints, robots rewrite/MIME, export policy and production HTTP robots body."
+      },
+      {
+        "originalLine": 11,
+        "text": "- Confirm `https://roboskin.ai/llms.txt` is reachable and includes canonical answer routes.",
+        "sha256": "7a738da43d1ea4605d8321694802ba1a038d9fb568b4a0d275fb87c5202c27a0",
+        "anchors": [
+          "tests/seo-geo-expansion.test.mjs",
+          "scripts/verify-export.mjs",
+          "scripts/verify-production.mjs"
+        ],
+        "coverage": "Actual public discovery-file route links, generated artifact presence, live HTTP status and text MIME."
+      },
+      {
+        "originalLine": 26,
+        "text": "- Confirm the homepage JSON-LD includes the Physical AI defined term and the `Physical AI route map on RoboSkin.ai` item list.",
+        "sha256": "2279eaff83b4d995add96e4a721f81fc0f0977b8ccb9205e78f0577bb1a5b404",
+        "anchors": [
+          "tests/seo-geo-expansion.test.mjs",
+          "tests/seo-geo.test.mjs"
+        ],
+        "coverage": "Executed DefinedTerm and ItemList builders, exact IDs, canonical route-map entries and homepage wiring."
+      }
+    ],
+    "allOtherOriginalLinesExact": true,
+    "retainedLines": [
+      {
+        "originalLine": 1,
+        "sha256": "798412cdf00c6fafe5c59ef49beafc1a45566ede71af916910f0069dfc84462c",
+        "newLine": 1
+      },
+      {
+        "originalLine": 3,
+        "sha256": "3309f563d8d43a9a5c9259e3ad810f9c01b45c6ed83f50e6d719ab7bc7c4b243",
+        "newLine": 3
+      },
+      {
+        "originalLine": 5,
+        "sha256": "36e1200cda02b0d9565ca6181bce6aa8888ed010f67b34d05682d04d24ad547b",
+        "newLine": 7
+      },
+      {
+        "originalLine": 7,
+        "sha256": "e33af04406f479ae75bf81d361f12d51f026731f71f063c50aff1967d3054078",
+        "newLine": 9
+      },
+      {
+        "originalLine": 8,
+        "sha256": "5d1b000133c7cb1976a2762a174c1d6b5f4b9d859b46653c2ca275867137a795",
+        "newLine": 10
+      },
+      {
+        "originalLine": 9,
+        "sha256": "ab584c98752b9eba132a42a708ba730bbbb557186f40e83a26e2b05ce47532eb",
+        "newLine": 11
+      },
+      {
+        "originalLine": 12,
+        "sha256": "64be3d2ed27e9937b93e04db905945c6a989953311ff2ab2d4d35c9f8026650b",
+        "newLine": 12
+      },
+      {
+        "originalLine": 13,
+        "sha256": "9ec265adaabb759de04506fd19fa48d5b2ff9bcc18839d4df3d8ae4a1d68b537",
+        "newLine": 13
+      },
+      {
+        "originalLine": 14,
+        "sha256": "86e9650c3d8f456b8ad9ecf0fb632f72568d37d74a54b8bd76fce5d5ad13ebad",
+        "newLine": 14
+      },
+      {
+        "originalLine": 15,
+        "sha256": "09fbf6aa42a50d1b0cf77f18d619b18a68338f07a4da0717e8e791f15eb3a669",
+        "newLine": 15
+      },
+      {
+        "originalLine": 16,
+        "sha256": "80c8319c5b76a528c1b79ed02ec06c6fd8bbc4b8a0beb69a6cc0645a4033e57c",
+        "newLine": 16
+      },
+      {
+        "originalLine": 17,
+        "sha256": "540473969d2ffae5fa6fdb07f57ace8767ecd45f6d2511bd461a9d853ce56b80",
+        "newLine": 17
+      },
+      {
+        "originalLine": 18,
+        "sha256": "d38b065b0684d4d9d8ec29172d2611f1d23c6df6318ae813035f31170b355190",
+        "newLine": 18
+      },
+      {
+        "originalLine": 19,
+        "sha256": "87a3e9a5069306ca34f8025113d143a068d0a17405feb8b1ebaa8293e40b1d8b",
+        "newLine": 19
+      },
+      {
+        "originalLine": 20,
+        "sha256": "cffba1cef73d229a4a0fefc1567d619f3544e6df805bedb0b770f98f15bdbdc5",
+        "newLine": 20
+      },
+      {
+        "originalLine": 22,
+        "sha256": "5392509ca3669882eb10ab6938db06c40f398b33e53dadcf6c31294c0c7ac30e",
+        "newLine": 22
+      },
+      {
+        "originalLine": 24,
+        "sha256": "64e4270eee1852765a6f3ccb91ee259b36db753fc769be6133fed5d47946f555",
+        "newLine": 24
+      },
+      {
+        "originalLine": 25,
+        "sha256": "7ddc61d050f0ffe525df6e896689ea5b12f4abfefe6740333a23df89d5a5233e",
+        "newLine": 25
+      },
+      {
+        "originalLine": 27,
+        "sha256": "834f5bce163ea7fc5582deba4d510aacada3a5e5d1244ca94ee4c43b4b6b5d47",
+        "newLine": 26
+      },
+      {
+        "originalLine": 28,
+        "sha256": "9814bb6f3ff8a0a971ae086a330a068c45084a4e74a337e5748dce44987e1f9b",
+        "newLine": 27
+      },
+      {
+        "originalLine": 30,
+        "sha256": "188e41c7806ed2efcbeb91c3374693d07eda1b420ea7d078aebb81bda71606c9",
+        "newLine": 29
+      },
+      {
+        "originalLine": 32,
+        "sha256": "402abcfbcfa0c92ae20ce6fc447324a9cc37d5c65787366e009a24b4d6dedd72",
+        "newLine": 31
+      },
+      {
+        "originalLine": 33,
+        "sha256": "394a0773f00b3a1313f7ab76e6d62fb6659c5fce8aab1d3c551bb7d0e7a4d54b",
+        "newLine": 32
+      },
+      {
+        "originalLine": 34,
+        "sha256": "9e2e2e4f90adb607d118f551dda62faeb548a5234b55fe242ed55617e758fa08",
+        "newLine": 33
+      },
+      {
+        "originalLine": 35,
+        "sha256": "baa39df8ff99857e16bb7b3066665745cf9bd4b8553382b45eef25aa0520dff7",
+        "newLine": 34
+      },
+      {
+        "originalLine": 36,
+        "sha256": "9ed7324873e5705a7278288f1d45c4ff20e9e5bf9762a90e41f7f671507ad897",
+        "newLine": 35
+      },
+      {
+        "originalLine": 37,
+        "sha256": "9e3ab89657744eb756433f4fe2cd82115094c99ab4369a29f97593891414b84d",
+        "newLine": 36
+      },
+      {
+        "originalLine": 38,
+        "sha256": "0f6e122e3bc8cdc0a93eefabab379a716051ed78eb0ea9c5a994d280f58e32fc",
+        "newLine": 37
+      },
+      {
+        "originalLine": 39,
+        "sha256": "86c990aab2b6ac1db62a15b52e2853c5706c51a498513da13d8eb36aaae067c7",
+        "newLine": 38
+      },
+      {
+        "originalLine": 40,
+        "sha256": "801c73177e1b2aa4418820f5c45378b5fa42403de0261f62f8272d2314a27e51",
+        "newLine": 39
+      },
+      {
+        "originalLine": 41,
+        "sha256": "be4145edee151abeef604ec00aaee05977b6be01b2db904065d3e8b715325084",
+        "newLine": 40
+      },
+      {
+        "originalLine": 43,
+        "sha256": "0d0b70d7c38e5dda7923ad0e045f93e530963d5cc6bc6895b6e4e75b764a98fb",
+        "newLine": 42
+      },
+      {
+        "originalLine": 45,
+        "sha256": "66f6a950dc41d3c0657db8b43d6b606f9383dda9aed4873bf70d1279a3291135",
+        "newLine": 44
+      },
+      {
+        "originalLine": 46,
+        "sha256": "2f4994cc0601da215fd860f286f13e17b08bf00760a0bfe63f3099f122e28990",
+        "newLine": 45
+      },
+      {
+        "originalLine": 47,
+        "sha256": "f8fd97e1fc885e7ef16965469341a48cc53ecc7ddd1a306ea5aed1c1b9667d18",
+        "newLine": 46
+      },
+      {
+        "originalLine": 48,
+        "sha256": "5ef49a5cef7c02a3d82135241c111be33fd5a15976221defa8d11bd5f00557ac",
+        "newLine": 47
+      }
+    ],
+    "retainedScope": [
+      "GSC and Bing submissions and property selection",
+      "Postdeployment URL inspections",
+      "Google Rich Results Test",
+      "Visible homepage UI and semantic structured-data correspondence",
+      "Stable schema identity across changes",
+      "Real AI citation observation and monthly notes",
+      "Original semantic content/source/claim boundaries"
+    ]
+  },
+  "registry": {
+    "path": "config/keyword-intent-contract.json",
+    "sha256": "54c92c67db3c477aeae01a4011294893cd2eeae3178a6d8ba2c1b6449025636b",
+    "sourceRows": 55,
+    "uniqueQueries": 66,
+    "queryOccurrences": 74
+  },
+  "limits": [
+    "This migration preserves substantive editorial judgments. No empirical instruction usefulness claim is made.",
+    "External submissions, live inspections, Rich Results checks and citation observations have not been performed by this editing task.",
+    "The remaining visible-UI and generic stable-identity judgments were not deleted based solely on helper-output assertions."
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "node --test tests/keyword-intent-contract.test.mjs tests/seo-geo-expansion.test.mjs",
+        "exitCode": 0,
+        "passedTests": 20
+      },
+      {
+        "command": "git diff --check -- docs/seo/keyword-query-matrix.md docs/seo-webmaster-checklist.md",
+        "exitCode": 0
+      }
+    ],
+    "preservationProofRechecked": true
+  }
+}

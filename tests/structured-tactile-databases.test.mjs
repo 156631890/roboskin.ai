@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { loadKeywordIntentContract } from '../scripts/lib/keyword-intent-contract.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -39,7 +40,7 @@ test('structured tactile databases and pillars are crawlable, source-bounded, an
     read('src/content/site.ts'),
     read('src/lib/topic-graph.ts'),
     read('public/llms.txt'),
-    read('docs/seo/keyword-query-matrix.md'),
+    loadKeywordIntentContract(),
   ]);
 
   const countRecords = (source) => (source.match(/\n  \{\n    id: '/g) ?? []).length;
@@ -50,7 +51,7 @@ test('structured tactile databases and pillars are crawlable, source-bounded, an
   for (const path of ['/benchmarks', '/sensors', '/tactile-manipulation', '/visuo-tactile']) {
     assert.match(topics, new RegExp(`path: '${path}'`));
     assert.match(llms, new RegExp(`https://roboskin\\.ai${path}`));
-    assert.match(keywordMatrix, new RegExp(`https://roboskin\\.ai${path}`));
+    assert.ok(keywordMatrix.assignments.some((entry) => entry.ownerUrl === `https://roboskin.ai${path}`));
   }
 
   assert.match(datasetRoute, /TactileDatasetExplorer/);

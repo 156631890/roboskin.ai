@@ -6,8 +6,6 @@
 
 **Architecture:** Keep the Next.js static-export architecture. Centralize reusable content in `src/content/site.ts`, reusable metadata in `src/lib/seo.ts`, static crawl assets in `public/`, and page-specific presentation in App Router pages.
 
-**Tech Stack:** Next.js App Router, React, TypeScript, Tailwind CSS, Node test runner.
-
 ---
 
 ## File Structure
@@ -166,8 +164,6 @@ Document current public routes and static contact behavior.
 - Modify: `next.config.ts`
 
 - [ ] **Step 1: Enable build enforcement**
-
-Remove TypeScript and ESLint ignore settings.
 
 - [ ] **Step 2: Run verification**
 

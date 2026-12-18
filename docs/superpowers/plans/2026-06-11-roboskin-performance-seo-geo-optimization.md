@@ -6,8 +6,6 @@
 
 **Architecture:** Use the existing Next.js App Router, static export, `next/image`, shared SEO helper, JSON-LD renderer, and local Node tests. The implementation updates tests first, then makes narrow performance changes, then strengthens the `/physics-ai` entity graph and `llms.txt` guidance.
 
-**Tech Stack:** Next.js 15, React 19, TypeScript, Tailwind CSS 4, Node test runner, static export.
-
 ---
 
 ## File Structure
@@ -678,10 +676,8 @@ If no final fixes were needed, do not create an empty commit.
 - [ ] `npm run build` passes.
 - [ ] `/`, `/physics-ai`, `/research`, and `/contact` return 200 locally.
 - [ ] Homepage non-critical sections use `.deferred-section`.
-- [ ] The below-the-fold `TactileStackMap` image no longer uses `priority`.
 - [ ] `/physics-ai` renders `DefinedTerm` JSON-LD.
 - [ ] `public/llms.txt` includes `## Canonical Answers`.
-- [ ] No `/physical-ai` route or internal link exists.
 - [ ] No new dependencies were added.
 - [ ] Static export compatibility remains intact.
 - [ ] `.next-dev-*` logs remain untracked and uncommitted.

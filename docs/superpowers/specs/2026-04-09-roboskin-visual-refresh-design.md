@@ -4,8 +4,6 @@
 
 **Architecture:** Keep the current Next.js App Router structure and existing information architecture from the PRD, but replace the current neon-heavy visual language with a calmer product-brand system. The site should read as a serious B2B hardware company: one accent color, neutral surfaces, large type, more whitespace, and fewer decorative effects. The homepage should lead with product clarity, while product and solutions pages should feel like structured technical catalogs rather than marketing landing pages.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Tailwind CSS 4
-
 ---
 
 ## Design Inputs
@@ -34,18 +32,6 @@ The shared pattern is consistent:
 
 Use a neutral-led palette with one controlled accent.
 
-Recommended tokens:
-
-- `bg`: `#F6F4EF`
-- `surface`: `#FFFFFF`
-- `surface-subtle`: `#EEEAE2`
-- `text`: `#111318`
-- `text-muted`: `#61656F`
-- `border`: `#D9D3C8`
-- `accent`: `#2E5BFF`
-- `accent-soft`: `#DDE6FF`
-- `accent-2`: `#0F766E` only as a secondary functional accent if needed
-
 Rules:
 
 - Do not use full-page neon gradients.
@@ -54,7 +40,6 @@ Rules:
 
 ### Typography
 
-- Use the existing `Space Grotesk` family for headlines.
 - Use a simple, highly legible sans for body text via the current system stack or the existing font fallback.
 - Increase hierarchy contrast:
   - hero H1 very large

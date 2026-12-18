@@ -868,14 +868,6 @@ In `src/lib/seo.ts`, retain these metadata titles:
 },
 ```
 
-In `src/app/research/page.tsx`, add this primary route link near the existing paper link:
-
-```tsx
-<Link href="/research-index" className="btn-secondary w-full sm:w-auto">
-  Browse the tactile research index
-</Link>
-```
-
 In `src/app/research/robot-skin-papers/page.tsx`, add this contextual link after the direct answer:
 
 ```tsx
@@ -1563,44 +1555,7 @@ Expected: FAIL because serializers and routes do not exist.
 
 - [ ] **Step 3: Add the CSV serializer to the research-index module**
 
-Append to `src/lib/research-index.ts`:
-
-```ts
-const csvColumns: (keyof ResearchIndexEntry)[] = [
-  'id', 'title', 'url', 'year', 'publisher', 'sourceTitle', 'sourceUrl',
-  'sensorPrinciple', 'modalities', 'formFactor', 'dataOutput', 'applications',
-  'evidence', 'limitations', 'reviewedAt',
-];
-
-function csvCell(value: string | number | string[]): string {
-  const text = Array.isArray(value) ? value.join('; ') : String(value);
-  return `"${text.replaceAll('"', '""')}"`;
-}
-
-export function serializeResearchIndexCsv(entries = researchIndexEntries): string {
-  const rows = entries.map((entry) => csvColumns.map((column) => csvCell(entry[column])).join(','));
-  return `${csvColumns.join(',')}\n${rows.join('\n')}\n`;
-}
-```
-
 - [ ] **Step 4: Add static CSV and JSON route handlers**
-
-Create `src/app/research-index.csv/route.ts`:
-
-```ts
-import { researchIndexEntries, serializeResearchIndexCsv } from '@/lib/research-index';
-
-export const dynamic = 'force-static';
-
-export function GET() {
-  return new Response(serializeResearchIndexCsv(researchIndexEntries), {
-    headers: {
-      'content-type': 'text/csv; charset=utf-8',
-      'content-disposition': 'inline; filename="roboskin-tactile-research-index.csv"',
-    },
-  });
-}
-```
 
 Create `src/app/research-index.json/route.ts`:
 
@@ -1647,20 +1602,6 @@ export function buildRssFeed(): string {
   }).join('');
 
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>RoboSkin.ai Research and News</title><link>${canonicalUrl('/')}</link><description>Source-backed robot skin, tactile AI, and electronic skin research.</description><language>en</language>${itemXml}</channel></rss>`;
-}
-```
-
-Create `src/app/feed.xml/route.ts`:
-
-```ts
-import { buildRssFeed } from '@/lib/feed';
-
-export const dynamic = 'force-static';
-
-export function GET() {
-  return new Response(buildRssFeed(), {
-    headers: { 'content-type': 'application/rss+xml; charset=utf-8' },
-  });
 }
 ```
 
@@ -1740,23 +1681,6 @@ node --test tests/discovery-output.test.mjs
 Expected: FAIL because the three scripts do not exist.
 
 - [ ] **Step 3: Generate one stable public IndexNow key**
-
-Create `scripts/configure-indexnow.mjs`:
-
-```js
-import { randomBytes } from 'node:crypto';
-import { access, writeFile } from 'node:fs/promises';
-
-const keyFile = new URL('../public/indexnow-key.txt', import.meta.url);
-const exists = await access(keyFile).then(() => true, () => false);
-
-if (!exists) {
-  await writeFile(keyFile, `${randomBytes(16).toString('hex')}\n`, { encoding: 'utf8', flag: 'wx' });
-  console.log('Created public/indexnow-key.txt');
-} else {
-  console.log('Reused existing public/indexnow-key.txt');
-}
-```
 
 Run:
 
@@ -1998,22 +1922,6 @@ node --test tests/discovery-output.test.mjs
 Expected: FAIL on the missing workflow checks, outreach document, or artifact ignore rule.
 
 - [ ] **Step 3: Gate GitHub Pages deployment**
-
-In `.github/workflows/deploy.yml`, add these steps after `npm ci` and before artifact upload:
-
-```yaml
-      - name: Test
-        run: npm test
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Build with Next.js
-        run: npm run build
-
-      - name: Verify static export
-        run: npm run verify:export
-```
 
 Remove the previous duplicate build step so the build runs exactly once.
 
@@ -2334,7 +2242,6 @@ Do not mark this plan complete until every item below has direct evidence:
 - [ ] Canonicals, sitemap, schema IDs, RSS, CSV, and JSON contain no `www` or preview host.
 - [ ] The five priority articles plus `/research` and `/research/robot-skin-papers` have the approved first-cycle treatment.
 - [ ] Visible and structured authorship consistently uses `RoboSkin.ai Editorial Team`.
-- [ ] The research index exposes the same seven identities on the static page, CSV, and JSON.
 - [ ] Methodology, limitations, evidence level, source URL, and editorial review date are visible.
 - [ ] Dataset and ItemList JSON-LD match visible content and parse successfully.
 - [ ] RSS is valid and links only to apex canonical URLs.

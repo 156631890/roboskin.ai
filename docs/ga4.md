@@ -5,10 +5,6 @@ RoboSkin.ai Web stream (`https://roboskin.ai`). The public measurement ID is sup
 by the Vercel **production-only** variable `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
 No API secret is needed. Preview builds and local hosts must not collect into it.
 
-The site asks visitors to allow or decline GA4. Before permission, no Google tag
-is loaded. A footer control reopens the choice. Withdrawal disables measurement
-and expires the site's `_ga` cookies. Vercel Web Analytics remains independent.
-
 `GoogleAnalytics` owns page views: `send_page_view: false`, then one explicit
 `page_view` for the initial page and each pathname change (including a return).
 Keep **Enhanced measurement off** in Admin → Data streams → RoboSkin.ai Web;
@@ -60,8 +56,6 @@ allow, then check `g/collect` uses the configured ID, sanitized `dl`/`dr`, and o
 `en=page_view` per navigation. Check GA4 Realtime for receipt, separately from
 HTTP transport success. Standard reports can take 24–48 hours to populate.
 
-Tests: `node --test tests/google-analytics.test.mjs`, then the project quality gate.
-
 ## Research service funnel
 
 The resource allowlist includes the landscape sample page (`research-sample`),
@@ -79,12 +73,6 @@ sent. A pending duplicate submit
 does not emit another attempt. Consent is required at the time of the event;
 earlier stages are never replayed after permission. Withdrawal removes collection.
 
-Only `form_id=research-services` and `page_path=/research-services` are sent.
-No names, emails, company names, budget values, research questions, receipt IDs,
-challenge tokens, queries or fragments enter these events. The form's existing
-delivery and Vercel Analytics behavior are retained. No automatic form tracking
-or additional persistence is enabled.
-
 An accepted event means the delivery service acknowledged the request. It does
 not confirm inbox delivery, qualification, a unique prospect, an order or revenue.
 Retries can be accepted separately; deduplicate real opportunities in the private
@@ -98,7 +86,6 @@ cannot be reconstructed. Configure event-scoped dimensions or key events only in
 the verified RoboSkin property if operationally needed. Do not assign monetary
 value to an accepted form or label it as a purchase. Realtime receipt remains a
 separate production check from the local transport/consent tests.
-
 
 The [research operations runbook](operations/research-operations.md) separates these
 browser signals from private inquiry qualification, provider payment evidence,

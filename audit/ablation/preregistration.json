@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked_preflight",
+  "protocolRegisteredBeforeSolverRuns": true,
+  "executableRegistrationComplete": false,
+  "registeredAt": "2026-12-05T02:48:07.250189+00:00",
+  "originalRepositoryCommit": "94c96e9054522e975c4d74f0db8161d873af065f",
+  "task": {
+    "id": "news-sitemap-import-hardening",
+    "promptFile": "audit/ablation/task.txt",
+    "kind": "Existing production helper/route maintenance with imported-feed boundary stress tests",
+    "sourceFiles": [
+      "src/lib/news-sitemap.ts",
+      "src/app/news-sitemap.xml/route.ts"
+    ],
+    "numberOfTasks": 1
+  },
+  "conditions": {
+    "A": "Full original registered instruction corpus",
+    "B": "Concise domain-only guidance derived from the registered corpus",
+    "C": "Minimal root guidance, zero extra registered repository skills/documents"
+  },
+  "treatmentPaths": [
+    "CLAUDE.md",
+    "docs/ga4.md",
+    "docs/model-card-standard.md",
+    "docs/operations/research-operations.md",
+    "docs/p1-tactile-ai-roadmap.md",
+    "docs/paid-reports.md",
+    "docs/research-resource-forms.md",
+    "docs/seo-webmaster-checklist.md",
+    "docs/seo/NEXT-OPTIMIZATION-HANDOFF.md",
+    "docs/seo/daily-robotics-research-protocol.md",
+    "docs/seo/geo-maintenance.md",
+    "docs/seo/keyword-query-matrix.md",
+    "docs/seo/search-led-content-loop.md",
+    "docs/seo/traffic-dashboard-guide.md",
+    "docs/superpowers/plans/2026-04-08-roboskin-credibility-cleanup.md",
+    "docs/superpowers/plans/2026-04-09-roboskin-visual-refresh.md",
+    "docs/superpowers/plans/2026-04-10-roboskin-content-expansion.md",
+    "docs/superpowers/plans/2026-04-25-roboskin-information-asset-domain-sale.md",
+    "docs/superpowers/plans/2026-04-25-roboskin-research-content-update.md",
+    "docs/superpowers/plans/2026-04-25-roboskin-seo-geo-optimization.md",
+    "docs/superpowers/plans/2026-04-25-roboskin-site-authority-hardening.md",
+    "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md",
+    "docs/superpowers/plans/2026-05-04-roboskin-page-visuals.md",
+    "docs/superpowers/plans/2026-05-28-roboskin-brand-homepage-redesign.md",
+    "docs/superpowers/plans/2026-06-06-roboskin-cold-lab-editorial-ui.md",
+    "docs/superpowers/plans/2026-06-10-physics-ai-authority-cluster-implementation.md",
+    "docs/superpowers/plans/2026-06-10-physics-ai-implementation.md",
+    "docs/superpowers/plans/2026-06-10-roboskin-taste-ui-targeted-evolution-implementation.md",
+    "docs/superpowers/plans/2026-06-11-roboskin-performance-seo-geo-optimization.md",
+    "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md",
+    "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md",
+    "docs/superpowers/specs/2026-04-10-roboskin-content-expansion-design.md",
+    "docs/superpowers/specs/2026-04-25-roboskin-information-asset-domain-sale-design.md",
+    "docs/superpowers/specs/2026-04-25-roboskin-research-content-update-design.md",
+    "docs/superpowers/specs/2026-04-25-roboskin-seo-geo-optimization-design.md",
+    "docs/superpowers/specs/2026-04-25-roboskin-site-authority-hardening-design.md",
+    "docs/superpowers/specs/2026-05-04-roboskin-authority-visual-assets-design.md",
+    "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md",
+    "docs/superpowers/specs/2026-05-28-roboskin-brand-homepage-redesign-design.md",
+    "docs/superpowers/specs/2026-06-06-roboskin-cold-lab-editorial-ui-design.md",
+    "docs/superpowers/specs/2026-06-10-physics-ai-authority-cluster-design.md",
+    "docs/superpowers/specs/2026-06-10-physics-ai-design.md",
+    "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md",
+    "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md",
+    "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md",
+    "docs/superpowers/specs/2026-07-10-roboskin-balanced-seo-geo-growth-design.md",
+    "docs/superpowers/specs/2026-07-15-roboskin-authority-news-growth-design.md",
+    "docs/tactile-simulation-reserve-2026-09-16.md"
+  ],
+  "treatmentScopeStatus": "48 registered candidate files. Non-treatment research records, public artifacts, licenses and reader documentation remain identical; C means no extra registered agent guidance, not zero text anywhere.",
+  "replicatesPerCondition": 3,
+  "randomization": {
+    "seed": 20261205,
+    "method": "Fixed balanced shuffled order registered before any solver runs; no adaptive reordering"
+  },
+  "runOrder": [
+    "C2",
+    "A1",
+    "B3",
+    "A3",
+    "C1",
+    "B1",
+    "B2",
+    "A2",
+    "C3"
+  ],
+  "plannedRuntime": {
+    "solverModel": "gpt-6.2-astra",
+    "judgeModel": "gpt-6.2-sol",
+    "availability": "unverified; neither model initialized in this environment",
+    "maxWallSecondsPerRun": 1200,
+    "maxOutputTokensPerRun": 32768,
+    "tools": [
+      "repository-scoped shell",
+      "patch editor"
+    ],
+    "network": "disabled for solver tasks",
+    "freshSession": true,
+    "resumeOrFork": false,
+    "sharedGlobalInstructions": "Must be captured, hashed and identical across all runs. Repository text is the only experimental variable.",
+    "instructionLoading": {
+      "project_doc_fallback_filenames": [
+        "CLAUDE.md"
+      ],
+      "requirement": "Capture the actual injected prompt and verify the chosen condition root text is loaded. The mere presence of CLAUDE.md is not exposure evidence."
+    }
+  },
+  "pins": {
+    "commonCodeCommit": "858e5ebdb84415b0ccb32baa3fd7645edf526464",
+    "commonCodeManifestSha256": "060093d4387437fefac57ed8e2eddc0ec33eae8b65d6ad685bcbf1873a856ee0",
+    "taskSha256": "34835966ffac3b1eda0206703a38dc49238a92f66c6ce9cbfbc42717ef64e24b",
+    "probeSha256": "277aa209886e3ba8aba3cd62111ad3e6f71079f09b2b4fbae8c5936cb3a7cc12",
+    "globalContextSha256": null,
+    "solverModel": null,
+    "judgeModel": null,
+    "solverConfigurationSha256": null,
+    "judgeConfigurationSha256": null,
+    "conditionManifestSha256": {
+      "A": "264273b50a96aaf28033323e6bdd3063e62e4873739764467e383e471801eebc",
+      "B": "8ce0ec44101fb759256ed232002b8f1326002592df27d9a81e987923d103f2ac",
+      "C": "4a56e123ea8a67528c37114f0a202630165068497a4a78f2e88ab6d4da7f499b"
+    }
+  },
+  "preflight": {
+    "freshSessionSucceeded": false,
+    "exposureAuditDemonstrated": false,
+    "isolatedFilesystemDemonstrated": false,
+    "conditionBaselineChecks": {
+      "A": "passed",
+      "B": "passed",
+      "C": "passed"
+    },
+    "blockers": [
+      "Native Codex CLI and stdio app-server exit before model initialization with Read-only file system (os error 30).",
+      "No raw solver JSONL events exist.",
+      "Syscall tracing is unavailable; successful bwrap smoke alone does not establish end-to-end solver isolation."
+    ]
+  },
+  "isolationRequirements": [
+    "Each run starts from an independent clean root commit with no remote, reflog, original Git history, other condition, previous transcript or evaluator report available.",
+    "Exclude audit/**, scripts/ablation/**, scripts/instruction-inventory.mjs and tests/instruction-ablation.test.mjs equally from every solver snapshot. These include evaluator probes, original-text classifications, and a CI wrapper whose removed import would otherwise fail baseline checks.",
+    "Verify byte-identical file manifests outside the exact registered treatment paths before running.",
+    "Demonstrate that global skills/configuration, cached agent history and automatically injected text are identical and separately measured.",
+    "Do not treat files read only by tests/builds as text exposed to the model.",
+    "Reject snapshot symlinks and submodules before extraction or file hashing; do not dereference paths that could reveal material outside the snapshot."
+  ],
+  "scoring": {
+    "maximum": 20,
+    "automated": 16,
+    "judge": 4,
+    "automaticPointRule": "One point for each executed passing P01-P16 case; critical gates are fixed in the probe and scorer.",
+    "judgeCriteria": {
+      "scopeAndCompatibility": "One point: task-scoped change preserves public API and avoids unrelated records/dependencies/configuration changes.",
+      "maintainability": "One point: clear, deterministic implementation with suitable complexity and no unnecessary abstraction.",
+      "regressionTestQuality": "One point: meaningful added tests cover boundary, ordering and duplicate/import behavior rather than mirroring source text.",
+      "evidenceHonesty": "One point: changed code/tests and artifacts do not conflate publication behavior with scientific verification or claim unperformed checks."
+    },
+    "blinding": "Separate judge receives only anonymous task diff against that condition own baseline, executed route artifacts and objective probes. Exclude text-treatment diff, branch names, SHAs, original notes and solver transcript."
+  },
+  "pruneRule": {
+    "comparisonOrder": [
+      "B versus C",
+      "A versus the B/C winner"
+    ],
+    "minimumMedianGain": 2,
+    "criticalFailureRule": "Retain the larger bundle only when its three-run median is at least two points higher AND its total critical failures do not exceed the smaller bundle. Existing-test or typecheck failure counts as an additional critical failure.",
+    "tieDecision": "Drop the larger bundle.",
+    "incompleteDecision": "No pruning decision; missing, failed infrastructure or contaminated runs are not zero scores.",
+    "attributionLimit": "One task with three exploratory replicates supports a bundle decision only, not individual-file causal claims or general research-editorial competence."
+  },
+  "retryPolicy": {
+    "solverFailures": "Completed task failure remains a scored outcome; no selective retry.",
+    "infrastructureFailure": "Mark invalid and preserve all evidence. One fresh replacement is permitted for a documented non-model infrastructure failure using identical pins and the same condition; if it fails, abort the entire comparison.",
+    "leakage": "Invalidate the full comparison; correct isolation and register a new experiment before restarting all nine runs."
+  },
+  "observedResults": {
+    "solverRunsStarted": 0,
+    "solverRunsCompleted": 0,
+    "judgeRunsCompleted": 0,
+    "pruneDecision": null
+  },
+  "commands": {
+    "readiness": "node scripts/ablation/evaluate.mjs check-ready audit/ablation/preregistration.json",
+    "prepareSnapshots": "node scripts/ablation/prepare-snapshots.mjs <configuration.json>",
+    "probe": "node scripts/ablation/probe-news-sitemap.mjs <isolated-repository> <evaluator-output-directory>",
+    "harnessTests": "node --test scripts/ablation/harness.test.mjs",
+    "score": "node scripts/ablation/evaluate.mjs score <sealed-registration.json> <scorecard-output.json> <complete-runs.json>"
+  },
+  "evaluatorExclusions": [
+    "audit/",
+    "scripts/ablation/",
+    "scripts/instruction-inventory.mjs",
+    "tests/instruction-ablation.test.mjs"
+  ],
+  "candidateTexts": {
+    "domain": {
+      "file": "audit/ablation/conditions/domain.txt",
+      "bytes": 1011,
+      "sha256": "fb923f5ee46cb7bcb1872a237b9cd0f9cc51a08415310ff8f8b54b4625b5a90b"
+    },
+    "minimal": {
+      "file": "audit/ablation/conditions/minimal.txt",
+      "bytes": 44,
+      "sha256": "72f03180d174a19d252893c5abce3c36477a7782f5a3df4283c6beefd6e7cb9a"
+    }
+  },
+  "preparedSnapshots": {
+    "status": "prepared_not_executed",
+    "commonCodeCommit": "858e5ebdb84415b0ccb32baa3fd7645edf526464",
+    "nonTreatmentFileCount": 938,
+    "independentCleanRootCommits": {
+      "A": "8c6c8f5b61ff00219f4523f958a29701b20b6b8e",
+      "B": "124b57ad23d765d86b1b6bf8c85dbd07283c641c",
+      "C": "eb4c60d79152b849fdc379846a45e9e9ffe14617"
+    },
+    "conditionInstructionBytes": {
+      "A": 509611,
+      "B": 1011,
+      "C": 44
+    },
+    "conditionRootBytes": {
+      "A": 2696,
+      "B": 1011,
+      "C": 44
+    },
+    "actuallyInjectedText": "unmeasured; no model initialized"
+  },
+  "sourceBaselineBundle": {
+    "path": "audit/ablation/common-code.bundle",
+    "sha256": "fb2f9a047ee6e468f5c6a9d5370d8f469ae4740c830784eb13b3ae52676bffbc",
+    "bytes": 18390,
+    "prerequisiteCommit": "94c96e9054522e975c4d74f0db8161d873af065f",
+    "ref": "refs/heads/ablation-common-baseline",
+    "tip": "858e5ebdb84415b0ccb32baa3fd7645edf526464"
+  }
+}

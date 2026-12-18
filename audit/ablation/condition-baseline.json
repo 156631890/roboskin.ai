@@ -1,0 +1,70 @@
+{
+  "kind": "condition_baseline_checks_not_solver_trials",
+  "modelInvocations": 0,
+  "nodeVersion": "v24.22.3",
+  "conditions": {
+    "A": {
+      "tests": {
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 26.82,
+        "totals": {
+          "tests": 419,
+          "pass": 419,
+          "fail": 0,
+          "skipped": 0
+        },
+        "logSha256": "107fc57998891ca23bbe79dd34f7a152027af0e7350380774b672bfefef46d1e"
+      },
+      "typecheck": {
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 6.22,
+        "totals": {},
+        "logSha256": "e582e7241a160d2dbe16dec05e6498104900a51ed4162a5f2804f4f346b333f5"
+      }
+    },
+    "B": {
+      "tests": {
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 27.49,
+        "totals": {
+          "tests": 419,
+          "pass": 419,
+          "fail": 0,
+          "skipped": 0
+        },
+        "logSha256": "02572ae2445d7e00e5a1bb7d1176614475d195bf1f501660ae0da96ace8e9207"
+      },
+      "typecheck": {
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 6.6,
+        "totals": {},
+        "logSha256": "e582e7241a160d2dbe16dec05e6498104900a51ed4162a5f2804f4f346b333f5"
+      }
+    },
+    "C": {
+      "tests": {
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 29.35,
+        "totals": {
+          "tests": 419,
+          "pass": 419,
+          "fail": 0,
+          "skipped": 0
+        },
+        "logSha256": "0e634b52804be47fdb8678151710d6c548acaa8e94989de748d0720c52f027fb"
+      },
+      "typecheck": {
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 6.81,
+        "totals": {},
+        "logSha256": "e582e7241a160d2dbe16dec05e6498104900a51ed4162a5f2804f4f346b333f5"
+      }
+    }
+  }
+}

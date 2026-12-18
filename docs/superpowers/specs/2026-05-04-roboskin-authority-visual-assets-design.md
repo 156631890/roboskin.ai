@@ -6,12 +6,7 @@ Add generated bitmap visuals that make the RoboSkin.ai authority portal feel mor
 
 ## Approved Scope
 
-The first batch focuses on authority portal visuals:
-
-- Homepage hero: `authority-hero-tactile-stack.webp`
-- Direct-answer visuals: `robot-skin-definition.webp`, `tactile-ai-loop.webp`
-- Industry asset covers: `state-of-tactile-ai-cover.webp`, `humanoid-stack-map-cover.webp`, `roboskin-index-cover.webp`
-- Research thumbnails: `research-graphene-liquid-metal.webp`, `research-soft-robotic-skin.webp`, `research-ros2-tactile-pipeline.webp`
+The first batch focuses on authority portal visuals.
 
 ## Visual Rules
 

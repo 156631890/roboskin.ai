@@ -1,0 +1,784 @@
+{
+  "baselineCommit": "94c96e9054522e975c4d74f0db8161d873af065f",
+  "changes": [
+    {
+      "path": "CLAUDE.md",
+      "beforeBytes": 2696,
+      "afterBytes": 235,
+      "removedBytes": 2461,
+      "removedClaimIds": [
+        "CLAUDE.md:3-3",
+        "CLAUDE.md:10-10",
+        "CLAUDE.md:11-11",
+        "CLAUDE.md:12-12",
+        "CLAUDE.md:13-13",
+        "CLAUDE.md:17-29",
+        "CLAUDE.md:35-51",
+        "CLAUDE.md:55-55",
+        "CLAUDE.md:57-57",
+        "CLAUDE.md:58-58",
+        "CLAUDE.md:59-59",
+        "CLAUDE.md:60-60",
+        "CLAUDE.md:63-63",
+        "CLAUDE.md:64-64",
+        "CLAUDE.md:65-65",
+        "CLAUDE.md:67-67",
+        "CLAUDE.md:71-71",
+        "CLAUDE.md:72-72",
+        "CLAUDE.md:73-73",
+        "CLAUDE.md:74-74",
+        "CLAUDE.md:79-79",
+        "CLAUDE.md:80-80",
+        "CLAUDE.md:81-81",
+        "CLAUDE.md:82-82"
+      ],
+      "basis": "Verified duplication or executable enforcement; no ablation finding.",
+      "beforeSha256": "942d3faaa193a976535f481e96f2363093e1d36c226dcc69b28c6c9ecfeca585",
+      "afterSha256": "5faf70dbf8ca6ba1ca6657703eab3a78b9fe98c61ad3260d34356d1606ba7570"
+    },
+    {
+      "path": "docs/ga4.md",
+      "beforeBytes": 6869,
+      "afterBytes": 6183,
+      "removedBytes": 686,
+      "removedClaimIds": [
+        "docs/ga4.md:8-10",
+        "docs/ga4.md:63-63",
+        "docs/ga4.md:82-86"
+      ],
+      "basis": "Verified duplication or executable enforcement; no ablation finding.",
+      "beforeSha256": "e6c3026cef6062601fc08b078fb5e86e9ca1386d0de91b7a73db1b9193bb5a6c",
+      "afterSha256": "903a76c226248096293799b4cd9524dbf459003c7a0a85d6d4add20e989edd00"
+    },
+    {
+      "path": "docs/model-card-standard.md",
+      "beforeBytes": 19117,
+      "afterBytes": 17709,
+      "removedBytes": 1408,
+      "removedClaimIds": [
+        "docs/model-card-standard.md:5-5",
+        "docs/model-card-standard.md:43-43",
+        "docs/model-card-standard.md:44-44",
+        "docs/model-card-standard.md:45-45",
+        "docs/model-card-standard.md:46-46"
+      ],
+      "basis": "Verified duplication or executable enforcement; no ablation finding.",
+      "beforeSha256": "2ffa75e502057a71d5110c5f5e4f174e2223780a09978fff08ecc661e051d30a",
+      "afterSha256": "f2bd4d2309f426dd27a152c162f9d4a3ba7c05ebb4f00b360c2e33e585d584c0"
+    },
+    {
+      "path": "docs/seo/daily-robotics-research-protocol.md",
+      "beforeBytes": 5569,
+      "afterBytes": 5117,
+      "removedBytes": 452,
+      "removedClaimIds": [
+        "docs/seo/daily-robotics-research-protocol.md:5-5",
+        "docs/seo/daily-robotics-research-protocol.md:6-6",
+        "docs/seo/daily-robotics-research-protocol.md:34-34"
+      ],
+      "basis": "Verified duplication or executable enforcement; no ablation finding.",
+      "beforeSha256": "330083cf28a7e57d9bcd17b109272757aefe2186c2380138cdded8a45b704abc",
+      "afterSha256": "4160a862ec21fd2ed87acaaee453bd952a9b04bace6b91e05e07aa92fc9d2abc"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-08-roboskin-credibility-cleanup.md",
+      "beforeBytes": 6337,
+      "afterBytes": 6231,
+      "removedBytes": 106,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-04-08-roboskin-credibility-cleanup.md:9-9",
+        "docs/superpowers/plans/2026-04-08-roboskin-credibility-cleanup.md:16-16"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "dff4e36331b6f39d3d9f6460b5b702d44e35d0c7bc7b6dcf43b55c0fa2a37122",
+      "afterSha256": "11e8a840475134883d3c773ab3fd9e76fb99c4e7e514ad5a37d97bca074c513e"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-09-roboskin-visual-refresh.md",
+      "beforeBytes": 6805,
+      "afterBytes": 6513,
+      "removedBytes": 292,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-04-09-roboskin-visual-refresh.md:9-9",
+        "docs/superpowers/plans/2026-04-09-roboskin-visual-refresh.md:21-33"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "964f27f954d1095843c6af9ac6e013e17fd6f59395fe7c719030aeec7d58ce20",
+      "afterSha256": "e69206bc964b7f3be80fcf0ee40331e89fd038f558792315f2cf3b77f63b194c"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-10-roboskin-content-expansion.md",
+      "beforeBytes": 14558,
+      "afterBytes": 14361,
+      "removedBytes": 197,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-04-10-roboskin-content-expansion.md:9-9",
+        "docs/superpowers/plans/2026-04-10-roboskin-content-expansion.md:231-231",
+        "docs/superpowers/plans/2026-04-10-roboskin-content-expansion.md:232-232",
+        "docs/superpowers/plans/2026-04-10-roboskin-content-expansion.md:233-233"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "8674897beef2e0aca6f8d8dac305b13f1cd4b2f99896ee29281cccb132e3bddc",
+      "afterSha256": "025bdd3a198dc967505a51fcd1fc8522d4090ea191d4e667d39f6ed0ec71c9ac"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-25-roboskin-information-asset-domain-sale.md",
+      "beforeBytes": 29041,
+      "afterBytes": 27505,
+      "removedBytes": 1536,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-04-25-roboskin-information-asset-domain-sale.md:9-9",
+        "docs/superpowers/plans/2026-04-25-roboskin-information-asset-domain-sale.md:125-149",
+        "docs/superpowers/plans/2026-04-25-roboskin-information-asset-domain-sale.md:155-165",
+        "docs/superpowers/plans/2026-04-25-roboskin-information-asset-domain-sale.md:767-769"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "period",
+          "before": "In `src/content/site.ts`, change the `site` object to include owner and positioning fields:",
+          "after": "In `src/content/site.ts`, change the `site` object to include owner and positioning fields."
+        },
+        {
+          "action": "remove",
+          "before": "Replace `primaryNavigation` with:",
+          "after": ""
+        },
+        {
+          "action": "period",
+          "before": "Use learning/resource language:",
+          "after": "Use learning/resource language."
+        }
+      ],
+      "beforeSha256": "474a87ac9ffed5b46fec8efeeac21ed3e156ded2c81b1d8d2c916d4f472f2b1f",
+      "afterSha256": "a4c17db5622fc9dc99c88a3cf163d61a4d4cb5093d477a0433b55ba50d1b4953"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-25-roboskin-research-content-update.md",
+      "beforeBytes": 3067,
+      "afterBytes": 2643,
+      "removedBytes": 424,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-04-25-roboskin-research-content-update.md:9-9",
+        "docs/superpowers/plans/2026-04-25-roboskin-research-content-update.md:39-39",
+        "docs/superpowers/plans/2026-04-25-roboskin-research-content-update.md:26-26",
+        "docs/superpowers/plans/2026-04-25-roboskin-research-content-update.md:66-66"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "3f00230090d23485c99832b47247b1703380ea4d36be571398d58887d34113a6",
+      "afterSha256": "d154300fc4e779721e8d86ee8f7de9380032fbb47d99ee2167450d62c8634e51"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-25-roboskin-seo-geo-optimization.md",
+      "beforeBytes": 4894,
+      "afterBytes": 4477,
+      "removedBytes": 417,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-04-25-roboskin-seo-geo-optimization.md:9-9",
+        "docs/superpowers/plans/2026-04-25-roboskin-seo-geo-optimization.md:75-75",
+        "docs/superpowers/plans/2026-04-25-roboskin-seo-geo-optimization.md:61-61",
+        "docs/superpowers/plans/2026-04-25-roboskin-seo-geo-optimization.md:100-100"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "dba65a6ab8a6e909a0d30625c67eea0e058f2494a8bffe8853b94917cbc05ee8",
+      "afterSha256": "7da64f3f78d48ccf03d75619bc7711fd1df728ca63bf2d7deebf921dd6e42e89"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-25-roboskin-site-authority-hardening.md",
+      "beforeBytes": 7434,
+      "afterBytes": 7299,
+      "removedBytes": 135,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-04-25-roboskin-site-authority-hardening.md:9-9",
+        "docs/superpowers/plans/2026-04-25-roboskin-site-authority-hardening.md:170-170"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "1414532e139c552c804a58d316e6f3bc7b6babc0118bd979bc5393c76181bc16",
+      "afterSha256": "9293e15865d0af0c7d4c5c75a98b08bd3eaef9755a77720898d5f13f482d7705"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md",
+      "beforeBytes": 3043,
+      "afterBytes": 2407,
+      "removedBytes": 636,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:26-26",
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:27-27",
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:28-28",
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:29-29",
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:30-30",
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:31-31",
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:32-32",
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:33-33",
+        "docs/superpowers/plans/2026-05-04-roboskin-authority-visual-assets.md:34-34"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "remove",
+          "before": "**Files:**",
+          "after": ""
+        }
+      ],
+      "beforeSha256": "760f1cf2024d2ebfb3b4ab666b7372d685142abf9e8ff2364765ea8ca67d020d",
+      "afterSha256": "3bfcd1f88be58516a13769e1eec113dafc214ce040ccd92ab202781e7b999909"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-05-04-roboskin-page-visuals.md",
+      "beforeBytes": 1812,
+      "afterBytes": 1356,
+      "removedBytes": 456,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-05-04-roboskin-page-visuals.md:16-16",
+        "docs/superpowers/plans/2026-05-04-roboskin-page-visuals.md:17-17",
+        "docs/superpowers/plans/2026-05-04-roboskin-page-visuals.md:18-18",
+        "docs/superpowers/plans/2026-05-04-roboskin-page-visuals.md:19-19",
+        "docs/superpowers/plans/2026-05-04-roboskin-page-visuals.md:7-7",
+        "docs/superpowers/plans/2026-05-04-roboskin-page-visuals.md:38-38"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "09ad64045bd46e9b1564e0401d726b6c79f01c0d97b768289b64cc2b28d996ff",
+      "afterSha256": "c50e54b101ce5d016658a3df196349a518af43c5aff28ef49bcb03a988041082"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-05-28-roboskin-brand-homepage-redesign.md",
+      "beforeBytes": 2922,
+      "afterBytes": 2444,
+      "removedBytes": 478,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-05-28-roboskin-brand-homepage-redesign.md:19-19",
+        "docs/superpowers/plans/2026-05-28-roboskin-brand-homepage-redesign.md:20-20",
+        "docs/superpowers/plans/2026-05-28-roboskin-brand-homepage-redesign.md:25-25",
+        "docs/superpowers/plans/2026-05-28-roboskin-brand-homepage-redesign.md:39-39"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "85cf86125a2717b25daddc1b69602965cc0d1cce09a4dabfcfdf4484d79266e1",
+      "afterSha256": "7b25488712abff09505f009c7da35e6b48b4c2ddd64f4ef9ed500a7af23cb505"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-06-06-roboskin-cold-lab-editorial-ui.md",
+      "beforeBytes": 12033,
+      "afterBytes": 11841,
+      "removedBytes": 192,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-06-06-roboskin-cold-lab-editorial-ui.md:9-9",
+        "docs/superpowers/plans/2026-06-06-roboskin-cold-lab-editorial-ui.md:158-158"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "779fc4306da819306bb6c0d7b41d18964158340f1cde2c67d876f577fee15f1d",
+      "afterSha256": "f9acba229da2c4ccd5791cc23607599eaf4e3b8e4eb5c9b868491fcf881a993b"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-06-10-physics-ai-authority-cluster-implementation.md",
+      "beforeBytes": 13477,
+      "afterBytes": 13279,
+      "removedBytes": 198,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-06-10-physics-ai-authority-cluster-implementation.md:9-9",
+        "docs/superpowers/plans/2026-06-10-physics-ai-authority-cluster-implementation.md:366-368",
+        "docs/superpowers/plans/2026-06-10-physics-ai-authority-cluster-implementation.md:370-370"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "remove",
+          "before": "Run:",
+          "after": ""
+        }
+      ],
+      "beforeSha256": "0a463705f50b4f661d913b8f1c22f12662403bed766897514606479874799936",
+      "afterSha256": "c9bc5613d1b41363aa5e85a1eab0a795018110b061b26f4baa883b07ec8da743"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-06-10-physics-ai-implementation.md",
+      "beforeBytes": 15962,
+      "afterBytes": 15777,
+      "removedBytes": 185,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-06-10-physics-ai-implementation.md:9-9",
+        "docs/superpowers/plans/2026-06-10-physics-ai-implementation.md:15-15",
+        "docs/superpowers/plans/2026-06-10-physics-ai-implementation.md:120-120"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "parent",
+          "before": "  - Owns the rendered `/physics-ai` page, page-local FAQ content, and page-local card arrays.",
+          "after": "- Page responsibilities:\n  - Owns the rendered `/physics-ai` page, page-local FAQ content, and page-local card arrays."
+        },
+        {
+          "action": "remove",
+          "before": "**Files:**",
+          "after": ""
+        }
+      ],
+      "beforeSha256": "06c51e5f3642341bea44e9b639f28cd07306ea9168d6f90682f51b69f78ca5cc",
+      "afterSha256": "7c601e55d6aedbb8e17e78f3eee08ed6032e7c936919e89d15893a9968a2f393"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-06-10-roboskin-taste-ui-targeted-evolution-implementation.md",
+      "beforeBytes": 21095,
+      "afterBytes": 20784,
+      "removedBytes": 311,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-06-10-roboskin-taste-ui-targeted-evolution-implementation.md:9-9",
+        "docs/superpowers/plans/2026-06-10-roboskin-taste-ui-targeted-evolution-implementation.md:158-158"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "15cb2362f973164e39a007bb001c0f5cc602d7c6774595b957519cab80037d91",
+      "afterSha256": "879d82a18c678dc78f40bdaec388de4ece286ca615ac010f97b09d9f24bad965"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-06-11-roboskin-performance-seo-geo-optimization.md",
+      "beforeBytes": 18931,
+      "afterBytes": 18700,
+      "removedBytes": 231,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-06-11-roboskin-performance-seo-geo-optimization.md:9-9",
+        "docs/superpowers/plans/2026-06-11-roboskin-performance-seo-geo-optimization.md:681-681",
+        "docs/superpowers/plans/2026-06-11-roboskin-performance-seo-geo-optimization.md:684-684"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "251743d58c757b8c4041b0b1fab0c0ae8153d8c93333c6e24775a48597c99046",
+      "afterSha256": "e7a20b975160cbb03c0ffc08d032eeb3b39331f12d939be0bb5c78e81fdd5c93"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md",
+      "beforeBytes": 90140,
+      "afterBytes": 87519,
+      "removedBytes": 2621,
+      "removedClaimIds": [
+        "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md:2337-2337",
+        "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md:873-877",
+        "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md:1568-1584",
+        "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md:1590-1603",
+        "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md:1655-1665",
+        "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md:1746-1759",
+        "docs/superpowers/plans/2026-07-10-roboskin-balanced-seo-geo-growth.md:2004-2016"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "remove",
+          "before": "In `src/app/research/page.tsx`, add this primary route link near the existing paper link:",
+          "after": ""
+        },
+        {
+          "action": "remove",
+          "before": "Append to `src/lib/research-index.ts`:",
+          "after": ""
+        },
+        {
+          "action": "remove",
+          "before": "Create `src/app/research-index.csv/route.ts`:",
+          "after": ""
+        },
+        {
+          "action": "remove",
+          "before": "Create `src/app/feed.xml/route.ts`:",
+          "after": ""
+        },
+        {
+          "action": "remove",
+          "before": "Create `scripts/configure-indexnow.mjs`:",
+          "after": ""
+        },
+        {
+          "action": "remove",
+          "before": "In `.github/workflows/deploy.yml`, add these steps after `npm ci` and before artifact upload:",
+          "after": ""
+        }
+      ],
+      "beforeSha256": "118f592f3804945e460d7e4437b9b75d9ff3b1e3b1d1ace6557345195f56194b",
+      "afterSha256": "a3dd03667352f6cf24397dbf5959e3063b2c7236516a42b023e058433b6da1c8"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md",
+      "beforeBytes": 6439,
+      "afterBytes": 6026,
+      "removedBytes": 413,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:7-7",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:39-39",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:40-40",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:41-41",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:42-42",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:43-43",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:44-44",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:45-45",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:46-46",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:47-47",
+        "docs/superpowers/specs/2026-04-09-roboskin-visual-refresh-design.md:57-57"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "remove",
+          "before": "Recommended tokens:",
+          "after": ""
+        }
+      ],
+      "beforeSha256": "5d52a544b3c1562498e463c69020af6e5e676e46abb741d1d133ef68fba478c3",
+      "afterSha256": "ed7dda3411292550ef0eb7768f9c6898549e23f7a993c2625fac37748e624b0c"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-10-roboskin-content-expansion-design.md",
+      "beforeBytes": 8686,
+      "afterBytes": 8612,
+      "removedBytes": 74,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-04-10-roboskin-content-expansion-design.md:7-7"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "1dd5d55e7bab4594fae7bad084d9fd89b494afd5113c3d221c8948896971b33e",
+      "afterSha256": "1773231ec6c37b267b6b14b035f7318c829c8252e0d3d7c86d6cd3313d97b028"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-25-roboskin-information-asset-domain-sale-design.md",
+      "beforeBytes": 6236,
+      "afterBytes": 6107,
+      "removedBytes": 129,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-04-25-roboskin-information-asset-domain-sale-design.md:30-30",
+        "docs/superpowers/specs/2026-04-25-roboskin-information-asset-domain-sale-design.md:93-93"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "90ae3052b14702c0a61c2ac4649fb54738a6bcd25c9576dc9166b05f60d72ba9",
+      "afterSha256": "9d1a036ecc6ea44c6bddef911e0f00b562f44b1c4e97c53f7cc675c74a98efcd"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-25-roboskin-research-content-update-design.md",
+      "beforeBytes": 3656,
+      "afterBytes": 3104,
+      "removedBytes": 552,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-04-25-roboskin-research-content-update-design.md:49-49",
+        "docs/superpowers/specs/2026-04-25-roboskin-research-content-update-design.md:51-51",
+        "docs/superpowers/specs/2026-04-25-roboskin-research-content-update-design.md:57-57",
+        "docs/superpowers/specs/2026-04-25-roboskin-research-content-update-design.md:58-58",
+        "docs/superpowers/specs/2026-04-25-roboskin-research-content-update-design.md:61-61"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "remove",
+          "before": "## Architecture",
+          "after": ""
+        }
+      ],
+      "beforeSha256": "c7ba636d8e54bc9aecf19f78e54d38d5719816407a6fcfca306bdc0610958a1f",
+      "afterSha256": "b6f18e6e7a7dda5851746d56ff870de7deea3919f4e38aaaa34296e74d11abe0"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-25-roboskin-seo-geo-optimization-design.md",
+      "beforeBytes": 4415,
+      "afterBytes": 4025,
+      "removedBytes": 390,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-04-25-roboskin-seo-geo-optimization-design.md:25-25",
+        "docs/superpowers/specs/2026-04-25-roboskin-seo-geo-optimization-design.md:33-33",
+        "docs/superpowers/specs/2026-04-25-roboskin-seo-geo-optimization-design.md:34-34",
+        "docs/superpowers/specs/2026-04-25-roboskin-seo-geo-optimization-design.md:41-41"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "2d00c55f6407ce7bc5f21c1e83a45a1297c4b0e87dff1b90468ea07375f37a72",
+      "afterSha256": "9b2e5c39961d9d57e76b8f0146fbf6714ca94fbad7137526c99684361e01e067"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-25-roboskin-site-authority-hardening-design.md",
+      "beforeBytes": 2794,
+      "afterBytes": 2726,
+      "removedBytes": 68,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-04-25-roboskin-site-authority-hardening-design.md:16-16"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "0d4cad1b99ea685159ef9e10355ed4196ca8c1caee928b3f1356ab115f5a3756",
+      "afterSha256": "c9f0ec58d8b03f70ab3598cc73a1ae0ed666d9b10e8518efe0e93eae0aeadfde"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-05-04-roboskin-authority-visual-assets-design.md",
+      "beforeBytes": 1779,
+      "afterBytes": 1392,
+      "removedBytes": 387,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-05-04-roboskin-authority-visual-assets-design.md:12-12",
+        "docs/superpowers/specs/2026-05-04-roboskin-authority-visual-assets-design.md:13-13",
+        "docs/superpowers/specs/2026-05-04-roboskin-authority-visual-assets-design.md:14-14",
+        "docs/superpowers/specs/2026-05-04-roboskin-authority-visual-assets-design.md:11-11"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "period",
+          "before": "The first batch focuses on authority portal visuals:",
+          "after": "The first batch focuses on authority portal visuals."
+        }
+      ],
+      "beforeSha256": "b54b502454978da7f397145db4de9cb078a230c1dab7f63d12bf346031d894dd",
+      "afterSha256": "ff948c69e881d53e778791c1704263dbb54da3f8d87b690a6ba8567c321d9fbf"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md",
+      "beforeBytes": 1444,
+      "afterBytes": 597,
+      "removedBytes": 847,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:11-11",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:12-12",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:13-13",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:14-14",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:15-15",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:16-16",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:17-17",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:18-18",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:19-19",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:29-29",
+        "docs/superpowers/specs/2026-05-04-roboskin-page-visuals-design.md:33-33"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "period",
+          "before": "Add nine page-level bitmap assets under `public/generated/pages/` and reuse them across related page families:",
+          "after": "Add nine page-level bitmap assets under `public/generated/pages/` and reuse them across related page families."
+        },
+        {
+          "action": "remove",
+          "before": "## Integration",
+          "after": ""
+        },
+        {
+          "action": "remove",
+          "before": "## Verification",
+          "after": ""
+        }
+      ],
+      "beforeSha256": "d5029c65d1a7e784c79dfa700fa938e8ce70be8ef320f05f7d09174d7326ae3b",
+      "afterSha256": "d4472d328077d4003528e7136571b261a9cc5bbeb311ec23464fd41af02afe41"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-05-28-roboskin-brand-homepage-redesign-design.md",
+      "beforeBytes": 2037,
+      "afterBytes": 1925,
+      "removedBytes": 112,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-05-28-roboskin-brand-homepage-redesign-design.md:25-25"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "3bb7aaf958a601ed5da0472750ac273aee14c25c35d7c8ba8e5bcf0899509c30",
+      "afterSha256": "2d74956573f6869fa0c45224c2806592cb61393403bf6d84a132f17e799f4727"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-06-06-roboskin-cold-lab-editorial-ui-design.md",
+      "beforeBytes": 5053,
+      "afterBytes": 4994,
+      "removedBytes": 59,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-06-06-roboskin-cold-lab-editorial-ui-design.md:42-42"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "8c61eba16d381e03450490ecaafb7ce9c426c5c7f6bd3b1a897eb7ec4f0ba2de",
+      "afterSha256": "2e71312cf1a6d103ddf0c8c1cc1cc4809dbac03c0f905dab05f24dbee8bc24ed"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-06-10-physics-ai-authority-cluster-design.md",
+      "beforeBytes": 7624,
+      "afterBytes": 7532,
+      "removedBytes": 92,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-06-10-physics-ai-authority-cluster-design.md:263-263",
+        "docs/superpowers/specs/2026-06-10-physics-ai-authority-cluster-design.md:264-264"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "d0b81bfbe5ded9d9c7784f62b29c87a54fc63cb06675e871134e8fb808e904a5",
+      "afterSha256": "8c629039c20ccfe73ab746d29907eb6da65c5cc0a23f8850574e81b9e16e52b7"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-06-10-physics-ai-design.md",
+      "beforeBytes": 5243,
+      "afterBytes": 5113,
+      "removedBytes": 130,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-06-10-physics-ai-design.md:124-124",
+        "docs/superpowers/specs/2026-06-10-physics-ai-design.md:125-125",
+        "docs/superpowers/specs/2026-06-10-physics-ai-design.md:126-126"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "period",
+          "before": "Use existing JSON-LD helpers:",
+          "after": "Use existing JSON-LD helpers."
+        }
+      ],
+      "beforeSha256": "e5616777919765ff70f302154dfdafd58b29915b952a05ad547cb0bd7280a663",
+      "afterSha256": "80d133c64773a0462c9008de1aaf6a18d7270d4ae782cf7cbcc46c7dc2d55cea"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md",
+      "beforeBytes": 8793,
+      "afterBytes": 8461,
+      "removedBytes": 332,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md:63-63",
+        "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md:64-64",
+        "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md:65-65",
+        "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md:66-66",
+        "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md:67-67",
+        "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md:150-150",
+        "docs/superpowers/specs/2026-06-10-physics-ai-tactile-feedback-guide-design.md:200-200"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "rephrase",
+          "before": "This is the lowest-risk implementation because the current research system already provides:",
+          "after": "This is the lowest-risk implementation because it reuses the current research system."
+        }
+      ],
+      "beforeSha256": "b76321b97625d9eba381759c5c23a6d2fecbcce5263d1f072542f97fd83194ac",
+      "afterSha256": "4c45d67be17b54f9b3b14b1ad852f226ae0d7eae16749186daf9fb169367a57d"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md",
+      "beforeBytes": 10178,
+      "afterBytes": 9911,
+      "removedBytes": 267,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md:26-26",
+        "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md:27-27",
+        "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md:28-28",
+        "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md:29-29",
+        "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md:31-31",
+        "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md:30-30",
+        "docs/superpowers/specs/2026-06-10-roboskin-taste-ui-targeted-evolution-design.md:155-155"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "remove",
+          "before": "Project stack:",
+          "after": ""
+        }
+      ],
+      "beforeSha256": "be35dbc2b7b9713e87d404cf1eee94eaf1ef5cf60aa6203333f99137519f4627",
+      "afterSha256": "80c1a3fe47c50725a4343312f2569f4042bdcaf5934b747bbceaaf7485765b1d"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md",
+      "beforeBytes": 5807,
+      "afterBytes": 5382,
+      "removedBytes": 425,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md:14-14",
+        "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md:15-15",
+        "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md:18-18",
+        "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md:24-24",
+        "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md:92-92",
+        "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md:111-111",
+        "docs/superpowers/specs/2026-06-11-roboskin-performance-seo-geo-design.md:112-112"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "4e0c5b2065bdab0b65e237e5556d81863f72f9d3d5f617bc63cb4b65234d73b9",
+      "afterSha256": "fdf59c2eb38cbabd9e82124e0927789e788665b9630074114f70c14fba7c8114"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-10-roboskin-balanced-seo-geo-growth-design.md",
+      "beforeBytes": 17949,
+      "afterBytes": 17604,
+      "removedBytes": 345,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-07-10-roboskin-balanced-seo-geo-growth-design.md:229-229",
+        "docs/superpowers/specs/2026-07-10-roboskin-balanced-seo-geo-growth-design.md:230-230",
+        "docs/superpowers/specs/2026-07-10-roboskin-balanced-seo-geo-growth-design.md:231-231",
+        "docs/superpowers/specs/2026-07-10-roboskin-balanced-seo-geo-growth-design.md:232-232",
+        "docs/superpowers/specs/2026-07-10-roboskin-balanced-seo-geo-growth-design.md:233-233"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "structuralCleanup": [
+        {
+          "action": "period",
+          "before": "Retain the current ownership boundaries:",
+          "after": "Retain the current ownership boundaries."
+        }
+      ],
+      "beforeSha256": "83b3f070c26b30a6bf55fadb63082a798286eda9d6bd6abc7473ba9ccd278d95",
+      "afterSha256": "a17eb1527b86e8cab2f74b0473d04680bebc6fad0387a3e396b02f196d719e99"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-15-roboskin-authority-news-growth-design.md",
+      "beforeBytes": 16150,
+      "afterBytes": 15983,
+      "removedBytes": 167,
+      "removedClaimIds": [
+        "docs/superpowers/specs/2026-07-15-roboskin-authority-news-growth-design.md:124-124",
+        "docs/superpowers/specs/2026-07-15-roboskin-authority-news-growth-design.md:281-281"
+      ],
+      "basis": "Manually verified code duplication, an existing executable predicate, or explicit implementation supersession. No empirical claim.",
+      "reviewEvidence": "audit/instructions/historical-review.json",
+      "beforeSha256": "f527ff0fac43fcebd54bbc342f25400efbb244bbe74465f0d52675cebe049dce",
+      "afterSha256": "1280763c290f3ac3a03c0b33128a0878786d613c8d2d0cca1d4a4ff1aab322db"
+    },
+    {
+      "path": "docs/seo/keyword-query-matrix.md",
+      "beforeBytes": 20653,
+      "afterBytes": 12768,
+      "removedBytes": 7885,
+      "basis": "Mechanical ownership/discovery rules moved to validated registry and generated-output checks; original residual judgments preserved.",
+      "reviewEvidence": "audit/instructions/registry-prose-migration.json",
+      "beforeSha256": "2fd1dc2a3cab04b974be7ce6eea4c14048d311497fa69b1e1209152b7c114cf3",
+      "afterSha256": "25b4bdd18ba346ff80d2244ebff314516e8eb0b34186adc0192bed4b8c370d63"
+    },
+    {
+      "path": "docs/seo-webmaster-checklist.md",
+      "beforeBytes": 2795,
+      "afterBytes": 2664,
+      "removedBytes": 131,
+      "basis": "Mechanical ownership/discovery rules moved to validated registry and generated-output checks; original residual judgments preserved.",
+      "reviewEvidence": "audit/instructions/registry-prose-migration.json",
+      "beforeSha256": "66976cff2f170a33d4ac6c60d50cfd54ecb42d7c229d14f31fbfd1aaf5b18ec4",
+      "afterSha256": "d2fe151b88bcce213ca22b81b6a994a6dbfdc964ccbebe6238ee664e5a152356"
+    }
+  ],
+  "retainedJudgmentStatus": "candidate_pending_empirical_evaluation",
+  "totals": {
+    "filesChanged": 39,
+    "bytesRemoved": 26227,
+    "wholeFilesDeleted": 0,
+    "removedByAblation": 0
+  },
+  "structuralCleanupBasis": "Remove empty labels/headings and dangling example introductions created by verified deletions; preserve residual sentences and fix list nesting. No new semantic prune decision."
+}

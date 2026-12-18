@@ -27,7 +27,6 @@ Secondary conversions:
 
 - Explore robot skin research and glossary content.
 - Request partnership or content collaboration.
-- Contact the owner using the corrected email `messigoat147@gmail.com` where domain-sale context is needed.
 
 ## Homepage Design
 
@@ -90,7 +89,6 @@ The contact page should support the new positioning.
 
 Required inquiry types:
 
-- Domain acquisition
 - Partnership or content collaboration
 - Research / information request
 - Other

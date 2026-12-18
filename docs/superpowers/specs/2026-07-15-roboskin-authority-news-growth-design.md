@@ -121,7 +121,6 @@ Upgrade `/news` from a compatibility surface to the active RoboSkin news hub.
 - Give the page a clear research-news title, description, answer-first introduction, and visible category framing.
 - Add `News` as a primary navigation destination and update repository route documentation accordingly.
 - Feature the newest items on the homepage and link the hub from Research and Resources.
-- Keep news cards statically rendered and crawlable without client-side interaction.
 - Preserve all four existing news URLs.
 - Generate sitemap entries, RSS items, and NewsArticle markup from the shared news data.
 
@@ -278,7 +277,6 @@ If production verification fails, do not submit IndexNow. Keep the last verified
 - `/news` functions as the active news hub and is present in primary navigation.
 - The new keyword clusters have one documented owner each.
 - Existing 2026-07-10 title experiments are not overwritten prematurely.
-- The research index exposes the same ten records in visible HTML, CSV, and JSON.
 - The July 2026 comparison update is visible, source-backed, and linked to the new analyses.
 - NewsArticle, Dataset, and ItemList markup parse and match visible content.
 - Sitemap, RSS, `llms.txt`, canonical tags, and exports use apex URLs.

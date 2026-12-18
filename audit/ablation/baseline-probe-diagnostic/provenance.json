@@ -1,0 +1,14 @@
+{
+  "kind": "evaluator_calibration_not_solver_trial",
+  "referenceCommitAtExecution": "9b3ff8126e48a80044f3344b9b68178fb5f933b9",
+  "sourceFilesSha256": {
+    "src/lib/news-sitemap.ts": "25e9c638545e81c3d099ae516d7e22d4310a4146031ef0654313c34440e14db6",
+    "src/app/news-sitemap.xml/route.ts": "3ec3f6fc4dfa0b703d24107d41e20cc9422f50da6cb7b4cdcd2a5554f220556d",
+    "scripts/lib/load-typescript.mjs": "7f1cf533757ab3ab85b5ef48f0930d4120a9b3099f168ff0f297eaf5222c63c2"
+  },
+  "probeImplementationSha256": "277aa209886e3ba8aba3cd62111ad3e6f71079f09b2b4fbae8c5936cb3a7cc12",
+  "resultSha256": "ac0c1dc37a8552875be3d246bf441eebff039696ce9f23fa4c05592a8b78959a",
+  "modelInvocations": 0,
+  "productionBuildExecuted": false,
+  "meaning": "The unmodified existing helper passes 8 of 16 proposed task expectations. This confirms nontrivial evaluator coverage; it is not an instruction-condition score or an empirical pruning result."
+}

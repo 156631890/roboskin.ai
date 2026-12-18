@@ -119,11 +119,7 @@ The route should not be added to the primary navigation. The site already has a 
 
 ## Structured Data
 
-Use existing JSON-LD helpers:
-
-- `buildPageJsonLd('/physics-ai')`
-- `buildBreadcrumbJsonLd('/physics-ai')`
-- `buildFaqJsonLd(physicsAiFaqItems, '/physics-ai')`
+Use existing JSON-LD helpers.
 
 Add a focused FAQPage object through the existing `JsonLd` component. No new schema helper is required.
 
