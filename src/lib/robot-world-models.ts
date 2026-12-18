@@ -238,9 +238,9 @@ export const robotWorldModelEvidenceEntries: RobotWorldModelEvidenceEntry[] = [
     robotSensorTaskBoundary:
       'Franka Panda, Robotiq 2F-85, fingertip Xense optical tactile sensors, Intel RealSense D435 external camera, and ZED Mini wrist camera; Charger Plugging, Cucumber Peeling, U-Block Insertion, and Cuboid Insertion.',
     realRobotEvidence:
-      'The setup uses 300 real expert demonstrations plus 50 real policy rollouts per task. Each downstream policy is evaluated in 10 real-robot trials per task; the authors report tactile pi-0.5 mean success rising from 42.5% with expert data to 67.5% after first-round generated-rollout augmentation.',
+      'In v3, Table I reports 50 physical trials per policy, training stage and task across four tasks on one Franka setup. Starting from 300 real expert demonstrations, tactile pi-0.5 averages 43.0%, 67.5% and 79.5% with expert data, then one and two human-screened augmentation rounds. Vision-only pi-0.5 averages 30.5%, 51.0% and 65.0%. The separate 50 real rollouts per task tune the world model; they are not the downstream evaluation series.',
     artifacts: {
-      paper: 'Public arXiv v1 preprint.',
+      paper: 'Public arXiv v3 preprint, including Table I and Section IV-C.',
       code: 'The official project page displayed “GitHub Coming Soon” on the review date; no implementation repository was verified.',
       weights: 'No public model weights were verified.',
       data: 'No downloadable training mixture or generated-rollout package was verified.',
@@ -248,12 +248,12 @@ export const robotWorldModelEvidenceEntries: RobotWorldModelEvidenceEntry[] = [
     },
     evidenceStatus: 'Preprint + official project page + author-run real-robot evaluation',
     limitations:
-      'The paper states that successful dream-data selection still partly relies on manual inspection. Evidence is limited to one Franka setup, four tasks, 10 trials per policy-task pair, author-run evaluation, and unreleased code, weights, and data.',
+      'The training trajectories were human-screened. Offline scoring ranked checkpoints within the four evaluated tasks, but had 12.33 percentage points mean absolute error across 12 checkpoint–task comparisons (600 paired starts). This is not cross-hardware validation, an isolated tactile effect, a physical pass/fail threshold, or an online control result.',
     internalEvidencePath: '/guides/visuo-tactile-world-models-robot-manipulation',
     primarySources: [
       {
-        label: 'ViTacWorld arXiv preprint',
-        url: 'https://arxiv.org/abs/2607.22530',
+        label: 'ViTacWorld v3: physical evaluation and offline scores',
+        url: 'https://arxiv.org/html/2607.22530v3#S4',
         type: 'paper',
       },
       {
@@ -262,6 +262,6 @@ export const robotWorldModelEvidenceEntries: RobotWorldModelEvidenceEntry[] = [
         type: 'project',
       },
     ],
-    sourceReviewed: '2026-08-22',
+    sourceReviewed: '2026-12-12',
   },
 ];
