@@ -161,8 +161,8 @@ export const pageSeo: Record<string, SeoRoute> = {
     path: '/physical-ai',
     title: 'Physical AI: Models, Robots & Real-World Action',
     description:
-      "Physical AI connects multimodal perception with action. Compare demonstrations, repeated trials and changed-condition evidence before deployment.",
-    updated: '2026-11-04',
+      "Physical AI connects multimodal perception to decisions and motion. Trace a robot placement error through a physics model, a world model and a controller.",
+    updated: '2026-12-19',
     priority: 0.92,
     changeFrequency: 'weekly',
     index: true,

@@ -17,6 +17,13 @@ The RoboSkin.ai robot skin knowledge hub connects tactile sensing to robot manip
 - [What should I check before LeRobot conversion?](https://roboskin.ai/guides/lerobot-dataset-format#tactile-extension) Verify signal units and time alignment, then [audit the split](https://roboskin.ai/guides/lerobot-dataset-format#tactile-split-audit).
 - [How does predicted contact reach a robot controller?](https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation#prediction-execution-contract) Compare the prediction with the executed action and [check the VLA interface](https://roboskin.ai/robot-vla-models#vla-interface-handoff).
 
+## Physical AI and model evaluation
+
+- [Physical AI system](https://roboskin.ai/physical-ai#model-test) distinguishes release pose from post-release motion. [Embodied AI](https://roboskin.ai/embodied-ai#model-test) isolates changes in body and viewpoint.
+- [Contact physics simulation](https://roboskin.ai/guides/robot-physics-models#time-step) compares a sliding equation with a discretized calculation. The downloadable trace is synthetic.
+- [Robot world models](https://roboskin.ai/robot-world-models#model-test) score an action choice. [VLA robotics](https://roboskin.ai/robot-vla-models#model-test) tests whether the instruction changes which object is selected.
+- [Evaluation examples in JSON](https://roboskin.ai/model-evaluation.json) include the original sources. Attribute published findings to their authors and keep proposed experiments separate from measured results.
+
 ## Programmatic access
 
 - [Public data API catalog](https://roboskin.ai/.well-known/api-catalog) lists the read-only JSON endpoints.

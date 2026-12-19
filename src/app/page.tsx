@@ -194,6 +194,9 @@ export default function Home() {
             ))}
           </nav>
           <nav className="contact-utility-links mt-6" aria-label="Research tools">
+            <IntentLink href="/guides/robot-physics-models#friction-lab">Try the friction simulation</IntentLink>
+            <IntentLink href="/embodied-ai">Embodied AI vs Physical AI</IntentLink>
+            <IntentLink href="/robot-world-models#model-test">Test a world model prediction</IntentLink>
             <IntentLink href="/vla/models">Compare VLA models ↗</IntentLink>
             <IntentLink href="/robot-vla-models#openvla-action-decoder">Decode an OpenVLA action ↗</IntentLink>
             <IntentLink href="/guides/lerobot-dataset-format#download">LeRobot dataset validation ↗</IntentLink>

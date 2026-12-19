@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-19",
+  "publisher": "https://roboskin.ai",
+  "scope": "Independent evaluation examples. Each source finding belongs to its cited authors. Examples, trial counts, proposed checks and decision rules are illustrative and are not hardware test results.",
+  "service": "https://roboskin.ai/research-services",
+  "entries": [
+    {
+      "id": "study-physical",
+      "url": "https://roboskin.ai/physical-ai#model-test",
+      "topic": "Physical AI",
+      "heading": "Where did the carton placement fail?",
+      "example": "A robot identifies the right carton and moves to the target. After release the carton slides outside the marked area. Three different systems could be responsible for that final miss.",
+      "check": "Compare the requested release pose, observed wrist pose and object motion after the fingers open. First verify that their clocks agree.",
+      "measure": "Separate wrist tracking error at release from carton travel after release. If the wrist lands on target, check velocity and surface friction before changing the vision model.",
+      "limit": "One final camera frame cannot tell you which stage failed.",
+      "source": {
+        "title": "Google DeepMind · Gemini Robotics and Gemini Robotics-ER",
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+        "finding": "The launch documentation distinguishes a model with action outputs from a spatial reasoning model used by roboticists in their own programs."
+      },
+      "nextUrl": "https://roboskin.ai/guides/robot-physics-models#friction-lab",
+      "nextLabel": "Calculate travel after release",
+      "researchQuestion": "Which evidence can separate perception, control and contact errors in our robot placement task?"
+    },
+    {
+      "id": "study-embodiment",
+      "url": "https://roboskin.ai/embodied-ai#model-test",
+      "topic": "Embodied AI",
+      "heading": "Would this policy work on a second robot?",
+      "example": "A simulated agent reaches a shelf. A physical arm sees the same target from a lower camera and has a shorter reach. A failed pickup on the second system leaves two plausible explanations.",
+      "check": "Start with reachable targets. Replay the camera change on the original body, then restore the camera and change only the reach limit. Keep the task and success rule fixed.",
+      "measure": "Report target localization, reachable targets and successful pickups separately. Record any adaptation data used for the second body.",
+      "limit": "If camera, reach and policy weights all change together, the trial cannot isolate which change mattered.",
+      "source": {
+        "title": "Habitat · A platform for embodied AI research",
+        "url": "https://arxiv.org/abs/1904.01201",
+        "finding": "Habitat supports simulated agents with configurable sensors and tasks such as navigation. Its simulation results need separate evidence for a physical arm."
+      },
+      "nextUrl": "https://roboskin.ai/robot-foundation-models#model-test",
+      "nextLabel": "Check the adaptation budget",
+      "researchQuestion": "Which parts of our simulated policy transfer to a different robot body, and what would we need to revalidate?"
+    },
+    {
+      "id": "study-physics",
+      "url": "https://roboskin.ai/guides/robot-physics-models#model-test",
+      "topic": "Physics simulation",
+      "heading": "Is a new friction coefficient really necessary?",
+      "example": "Imagine a block travels 40 mm in a recorded trial. With the default inputs above, a coarse grid predicts 32.91 mm. The equation predicts 40.77 mm.",
+      "check": "Keep the release speed and material fixed. Reduce the step to 10 ms before fitting a new material parameter.",
+      "measure": "The numerical prediction becomes 38.80 mm. Its gap from the hypothetical observation shrinks from 7.09 mm to 1.20 mm without any change in friction.",
+      "limit": "Closer agreement in a single example can be accidental. Use a second speed or surface and keep it out of the fit.",
+      "source": {
+        "title": "MuJoCo · Numerical integration",
+        "url": "https://mujoco.readthedocs.io/en/stable/computation/index.html",
+        "finding": "The documentation explains velocity and position updates for single-step integrators. The example here uses its own simplified stopping rule."
+      },
+      "nextUrl": "https://roboskin.ai/robot-world-models#model-test",
+      "nextLabel": "Compare a learned forecast against a simple baseline",
+      "researchQuestion": "For our task, which measured signals would distinguish solver error, incorrect material settings and missing contact physics?"
+    },
+    {
+      "id": "study-world",
+      "url": "https://roboskin.ai/robot-world-models#model-test",
+      "topic": "Robot world models",
+      "heading": "Can the forecast pick the better push?",
+      "example": "A planner can choose a short push or a longer one. One prediction looks realistic but places the carton beyond the target. Another looks blurry but preserves the correct ordering of the two actions.",
+      "check": "Record the starting state and evaluate both candidate pushes from matched resets. Compare the model with a simple physical baseline on the same surfaces.",
+      "measure": "For each reset pair, subtract the smaller measured miss distance from the miss distance of the chosen action. Report the median difference and how often the planner chose the better push. Separate ties.",
+      "limit": "A lower frame prediction error can coexist with worse decisions. Only score choices for which both outcomes are available.",
+      "source": {
+        "title": "V-JEPA 2 · Action-conditioned planning",
+        "url": "https://arxiv.org/abs/2506.09985",
+        "finding": "The authors distinguish video pretraining from the action-conditioned V-JEPA 2-AC stage for robot planning."
+      },
+      "nextUrl": "https://roboskin.ai/guides/robot-physics-models#choose-a-model",
+      "nextLabel": "Choose a physics baseline",
+      "researchQuestion": "Does a learned world model improve action selection over an analytical or simulated baseline for our task?"
+    },
+    {
+      "id": "study-vla",
+      "url": "https://roboskin.ai/robot-vla-models#model-test",
+      "topic": "VLA robotics",
+      "heading": "Is the instruction actually changing the action?",
+      "example": "Place a red block and a blue block in view. Ask for red, then blue, from the same reset. Swap their positions and repeat both instructions.",
+      "check": "Record the selected object before closing the gripper. Keep the camera, action conversion and controller configuration unchanged across all four cases.",
+      "measure": "Count correct object choices separately from completed placements. A policy that always picks left can finish a lift while ignoring the instruction.",
+      "limit": "Four cases are a diagnostic. Repeat with held-out objects and layouts before making a generalization claim.",
+      "source": {
+        "title": "OpenVLA · Vision-language-action policy",
+        "url": "https://arxiv.org/abs/2406.09246",
+        "finding": "The authors describe an open 7B policy trained on 970,000 robot demonstrations and evaluate adaptation to new settings."
+      },
+      "nextUrl": "https://roboskin.ai/robot-manipulation#model-test",
+      "nextLabel": "Separate lift success from placement success",
+      "researchQuestion": "Which VLA evaluations isolate language following from grasp execution and action conversion on our robot?"
+    },
+    {
+      "id": "study-foundation",
+      "url": "https://roboskin.ai/robot-foundation-models#model-test",
+      "topic": "Robot foundation models",
+      "heading": "What does it cost to adapt a checkpoint?",
+      "example": "Model A accepts an image goal. Model B expects a language instruction and a different action format. The team has 50 new demonstrations. Which investment would make the comparison informative?",
+      "check": "Reserve the same test objects for both models. Give each the same training episodes, and report any extra annotations, action adapters or sensor calibration separately.",
+      "measure": "Record the unadapted result where a valid interface exists, then the result after adaptation. Include integration hours, trainable parameters and performance on unseen objects.",
+      "limit": "When an interface is unsupported, mark that baseline unavailable. A failed conversion says little about policy quality.",
+      "source": {
+        "title": "Octo · Generalist robot policy",
+        "url": "https://arxiv.org/abs/2405.12213",
+        "finding": "Octo accepts language or image goals. The paper reports adaptation to new observation and action spaces across nine robot platforms."
+      },
+      "nextUrl": "https://roboskin.ai/robot-learning#model-test",
+      "nextLabel": "Design the held-out data split",
+      "researchQuestion": "Which robot foundation models fit our available sensors and action space within a fixed demonstration and integration budget?"
+    },
+    {
+      "id": "study-learning",
+      "url": "https://roboskin.ai/robot-learning#model-test",
+      "topic": "Robot learning",
+      "heading": "Could the train and test sets share a scene?",
+      "example": "A lab records 20 attempts on each of five tables. An episode-level shuffle can leave the same table texture, camera view and object arrangement in both sets.",
+      "check": "For a new-workcell claim, hold out one entire table and its recordings. Group clips derived from the same demonstration before splitting. Fit normalization on training data only.",
+      "measure": "Compare success on the unseen table with a separate set of unseen episodes on familiar tables. Report the counts and retain the original scene IDs.",
+      "limit": "A scene holdout addresses changes in environment. Transfer to a new arm still needs a split by robot and a compatible action definition.",
+      "source": {
+        "title": "DROID · Robot manipulation demonstrations",
+        "url": "https://arxiv.org/abs/2403.12945",
+        "finding": "The paper describes 76,000 trajectories across 564 scenes and 84 tasks. Several different evaluation splits are possible on a collection of that kind."
+      },
+      "nextUrl": "https://roboskin.ai/robotics-datasets#buying-checks",
+      "nextLabel": "Estimate cost per accepted episode",
+      "researchQuestion": "How should we split robot learning demonstrations to test performance in new workcells without scene or episode leakage?"
+    },
+    {
+      "id": "study-manipulation",
+      "url": "https://roboskin.ai/robot-manipulation#model-test",
+      "topic": "Robot manipulation",
+      "heading": "Did the gripper fail to pick, carry or place?",
+      "example": "In an illustrative set of 20 attempts, the robot lifts 18 parts, retains 15 through transport and places 12 within tolerance. Calling the task 90% successful would describe only pickup.",
+      "check": "Define each stage before testing. Use one trial ID from approach to release, and mark every retry or operator correction.",
+      "measure": "End-to-end success is 12/20, or 60%. Retention given a lift is 15/18. Placement given retention is 12/15. Three losses occur in each of the last two stages.",
+      "limit": "Conditional rates explain where failures happen. Report first-attempt completion against all starts as well.",
+      "source": {
+        "title": "Diffusion Policy · Visuomotor control",
+        "url": "https://arxiv.org/abs/2303.04137",
+        "finding": "The authors evaluate a policy that generates sequences of actions and uses receding-horizon control. The stage counts above are an illustrative audit."
+      },
+      "nextUrl": "https://roboskin.ai/physical-ai-touch#model-test",
+      "nextLabel": "Test whether feedback arrives in time",
+      "researchQuestion": "Which manipulation failures could respond to touch feedback, and which belong to grasp geometry, motion or release?"
+    },
+    {
+      "id": "study-robotics",
+      "url": "https://roboskin.ai/ai-robotics#model-test",
+      "topic": "AI in robotics",
+      "heading": "Which part of the stack needs a new model?",
+      "example": "A robot picks the right bottle but leaves it on the wrong shelf. Before collecting more images, identify where the destination first changes.",
+      "check": "Replay the same observation and instruction. Log the destination chosen by the planner, the target after frame conversion and the achieved pose in a common frame.",
+      "measure": "If the shelf identifier is correct but the transformed target is wrong, check frame names, calibration revision and units. If the target is correct, inspect tracking error.",
+      "limit": "A final task score alone cannot justify replacing a planner or collecting more training data.",
+      "source": {
+        "title": "Gemini Robotics · Actions and embodied reasoning",
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+        "finding": "DeepMind describes separate action-producing and embodied reasoning models in its initial release."
+      },
+      "nextUrl": "https://roboskin.ai/robot-vla-models#openvla-action-decoder",
+      "nextLabel": "Inspect a decoded robot action",
+      "researchQuestion": "Where should we add AI in the perception, planning and control stack for our specific robotics failure?"
+    },
+    {
+      "id": "study-humanoid",
+      "url": "https://roboskin.ai/humanoid-robots#model-test",
+      "topic": "Humanoid robots",
+      "heading": "Who controlled each part of the demonstration?",
+      "example": "A humanoid carries a tray while a person supplies hand targets. A balance controller handles walking. Later the robot repeats the route from a learned policy.",
+      "check": "Label the command source for the hands, legs and task sequence in each interval. Mark human corrections, resets and any replayed motion.",
+      "measure": "Report unattended completions out of all starts, assisted completions separately and the time under operator input. Keep stabilized locomotion distinct from task autonomy.",
+      "limit": "An autonomous balance controller can coexist with human control of the hands.",
+      "source": {
+        "title": "HumanPlus · Humanoid shadowing and imitation",
+        "url": "https://arxiv.org/abs/2406.10454",
+        "finding": "HumanPlus distinguishes motion shadowing used for collection from learned policies that perform tasks through imitation."
+      },
+      "nextUrl": "https://roboskin.ai/robot-teleoperation#buying-checks",
+      "nextLabel": "Specify a teleoperation pilot",
+      "researchQuestion": "Which parts of a humanoid demonstration are autonomous, and what evidence supports performance without operator input?"
+    },
+    {
+      "id": "study-touch",
+      "url": "https://roboskin.ai/physical-ai-touch#model-test",
+      "topic": "Touch feedback",
+      "heading": "Does the contact signal arrive before the correction?",
+      "example": "Suppose slip starts at 100 ms, the tactile observation reaches the policy at 145 ms, a correction is issued at 155 ms and the part leaves the gripper at 150 ms.",
+      "check": "Put sensor capture, delivery, command and measured motion on the same clock. Keep estimated clock offsets and uncertainty beside the timestamps.",
+      "measure": "Only 5 ms remain at delivery. The command already follows the loss by 5 ms. Work backward from loss to identify how much time detection, planning and actuation actually have.",
+      "limit": "When clock uncertainty is comparable to the gap, mark the event order unresolved. These numbers describe a hypothetical failure.",
+      "source": {
+        "title": "Dream-Tac · Contact-aware manipulation",
+        "url": "https://arxiv.org/abs/2606.08737",
+        "finding": "Dream-Tac jointly models actions, future visual observations and tactile dynamics. Individual deployments still need timing measurements."
+      },
+      "nextUrl": "https://roboskin.ai/guides/ros2-tactile-sensing#tactile-timing-audit",
+      "nextLabel": "Audit timestamps in ROS 2",
+      "researchQuestion": "How should we budget and measure the time between a tactile event and a corrective action on our robot?"
+    },
+    {
+      "id": "study-tactile",
+      "url": "https://roboskin.ai/tactile-ai#model-test",
+      "topic": "Tactile AI",
+      "heading": "Would a slip alarm improve the grasp?",
+      "example": "An alarm can fire during a stable lift when the load shifts across the pad. A controller that reacts every time may interrupt otherwise successful trials.",
+      "check": "Pair the tactile stream with an independent view of motion relative to the finger. Label stable load changes as well as actual slips. Lock the threshold before evaluation.",
+      "measure": "Report missed slips per labeled slip and false alarms per stable lift. Then measure whether acting on the alarm reduces drops without increasing damaged parts.",
+      "limit": "Detection accuracy and a successful intervention answer different questions. Count both on the same task.",
+      "source": {
+        "title": "Sparsh · General touch representations",
+        "url": "https://sparsh-ssl.github.io/",
+        "finding": "The project evaluates touch representations with a six-task benchmark. A deployment-specific intervention still needs an outcome test."
+      },
+      "nextUrl": "https://roboskin.ai/guides/slip-detection-robot-hand",
+      "nextLabel": "Design a slip detection trial",
+      "researchQuestion": "Which tactile AI signals can distinguish a stable load change from true slip before a grasp fails?"
+    },
+    {
+      "id": "study-encoder",
+      "url": "https://roboskin.ai/tactile-foundation-models#model-test",
+      "topic": "Tactile foundation models",
+      "heading": "Can a frozen touch encoder survive a sensor change?",
+      "example": "A team moves from one optical fingertip to another. The image crop, illumination and gel markings change along with the sensing hardware.",
+      "check": "Run a fixed encoder and task head first. Then refit only the head on a fixed number of target-sensor labels. Keep test objects and contact conditions separate from adaptation data.",
+      "measure": "Report target error before and after refitting, the number of labels, and preprocessing changes. Compare against a target-only baseline with the same labels.",
+      "limit": "If refitting was required, state that the representation was reused with adaptation. The complete prediction pipeline did not transfer unchanged.",
+      "source": {
+        "title": "Sparsh · Transfer across touch sensors",
+        "url": "https://sparsh-ssl.github.io/",
+        "finding": "The project distinguishes pretrained touch features from downstream decoders, including a decoder for normal and shear estimates."
+      },
+      "nextUrl": "https://roboskin.ai/benchmarks#model-test",
+      "nextLabel": "Check whether benchmark scores are comparable",
+      "researchQuestion": "Which tactile encoders have useful transfer evidence for our fingertip and how many new labels might adaptation require?"
+    },
+    {
+      "id": "study-benchmark",
+      "url": "https://roboskin.ai/benchmarks#model-test",
+      "topic": "Robotics benchmarks",
+      "heading": "Can the test mix reverse a leaderboard?",
+      "example": "Suppose A succeeds on 90% of easy and 50% of hard trials. B scores 80% and 60%. With equal weights both score 70%.",
+      "check": "Recompute on a shared mix. With 80% easy tasks A scores 82% and B scores 76%. With 80% hard tasks A scores 58% and B scores 64%.",
+      "measure": "Keep per-task counts, split, starting conditions, action horizon and reset policy beside each score. Choose weights from the intended workload before ranking.",
+      "limit": "These synthetic percentages illustrate a ranking reversal. They are independent of the source benchmark.",
+      "source": {
+        "title": "LIBERO · Lifelong robot learning",
+        "url": "https://arxiv.org/abs/2306.03310",
+        "finding": "LIBERO studies knowledge transfer across manipulation tasks. The evaluation protocol matters when comparing learned policies."
+      },
+      "nextUrl": "https://roboskin.ai/robot-learning#model-test",
+      "nextLabel": "Check for scene leakage",
+      "researchQuestion": "Would the ranking of candidate robot policies change under our actual task mix and reset rules?"
+    },
+    {
+      "id": "study-forecast",
+      "url": "https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation#model-test",
+      "topic": "Visuo-tactile world models",
+      "heading": "Did predicted contact change the selected action?",
+      "example": "A planner predicts a cable will slip behind an occluder. It can continue pulling or regrasp. An accurate contact forecast is useful here only if the planner can act on it in time.",
+      "check": "Compare a vision-only planner with a matched version that receives predicted contact. Keep the candidate actions, starting states, planning horizon and compute budget fixed.",
+      "measure": "Log the predicted slip time and selected action for both runs. Count how often the choice changes and compare actual completion and regrasp costs on paired resets.",
+      "limit": "Using measured future contact during evaluation leaks the outcome. Restrict the planner to observations available at decision time.",
+      "source": {
+        "title": "Visuo-Tactile World Models · VT-WM",
+        "url": "https://arxiv.org/abs/2602.06001",
+        "finding": "The authors report rollout fidelity and real-robot planning experiments. The cable scenario is a proposed test of the decision path."
+      },
+      "nextUrl": "https://roboskin.ai/robot-world-models#model-test",
+      "nextLabel": "Score a paired choice between two actions",
+      "researchQuestion": "What evidence shows that predicting tactile observations improves the action our planner selects under occlusion?"
+    }
+  ]
+}

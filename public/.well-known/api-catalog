@@ -22,6 +22,11 @@
           "href": "https://roboskin.ai/buying-checklists.json",
           "type": "application/json",
           "title": "Buying checklists, dated manufacturer listings and research questions"
+        },
+        {
+          "href": "https://roboskin.ai/model-evaluation.json",
+          "type": "application/json",
+          "title": "Physical AI and robot model evaluation examples with primary sources"
         }
       ]
     }
