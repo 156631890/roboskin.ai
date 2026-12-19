@@ -23,7 +23,7 @@ export default function RobotFoundationModelsPage() {
   return (
     <>
       <JsonLd data={buildRobotAiModelDirectoryJsonLd(robotAiModelEntries)} />
-      <SeoTopicArticle page={page}>
+      <SeoTopicArticle page={page} leadHref="#robot-ai-model-explorer-heading" leadLabel="Compare model records">
         <RobotAiModelExplorer
           entries={robotAiModelEntries}
           organizations={researchOrganizationEntries}

@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(readFileSync('src/components/CommercialInqui
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
 
-function mount(fetcher, endpoint = '/api/contact', hash = '') {
+function mount(fetcher, endpoint = '/api/contact', hash = '', studies = []) {
   const hooks = []; let index = 0; let tree; const stages = []; const requests = []; const exports = {};
   runInNewContext(compiled, {
     window: { location: { hash } }, exports, process: { env: { NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: endpoint } },
@@ -37,7 +37,7 @@ function mount(fetcher, endpoint = '/api/contact', hash = '') {
     },
   });
   function nodes(node) { return Array.isArray(node) ? node.flatMap(nodes) : node && typeof node === 'object' ? [node, ...nodes(node.props?.children)] : []; }
-  function render() { index = 0; tree = exports.default(); }
+  function render() { index = 0; tree = exports.default({ studies }); }
   function change(predicate, value, checked = false) {
     nodes(tree).find(predicate).props.onChange({ target: { value, checked } }); render();
   }
@@ -123,4 +123,21 @@ test('opening a scope question never marks consent, starts tracking or submits t
   app.fill();
   assert.equal(app.question(), 'Private decision details');
   assert.deepEqual(app.stages, ['start']);
+});
+
+test('model examples prefill only an approved, editable question and never submit or opt in', () => {
+  const studies = [{ id: 'study-physics', researchQuestion: 'How far will a part slide?' }];
+  for (const [hash, expected] of [
+    ['#inquiry-study-physics', studies[0].researchQuestion],
+    ['#inquiry-study-physics?consent=true', ''],
+    ['#inquiry-study-unknown', ''],
+  ]) {
+    const app = mount(() => assert.fail(), '/api/contact', hash, studies);
+    assert.equal(app.question(), expected);
+    assert.equal(app.consent(), false);
+    assert.deepEqual(app.stages, []);
+    assert.deepEqual(app.requests, []);
+    app.fill();
+    assert.equal(app.question(), 'Private decision details');
+  }
 });

@@ -1,6 +1,7 @@
 import { tactilePairedTrialsAudit } from '@/content/tactile-evaluation-notes';
 import { tactileDatasetEntries } from '@/lib/tactile-datasets';
 import { sensingIntegrationDepth } from '@/content/sensing-integration-depth';
+import { robotPhysicsGuide } from '@/content/robot-physics-guide';
 import { structureNewPages } from '@/content/structure-new-pages';
 import { robotDatasetStartingPoints, robotDataPreflight, teleoperationActionTrace } from '@/content/robot-data-evidence';
 import { printedTactileGuide } from '@/content/printed-tactile-guide';
@@ -75,6 +76,7 @@ export type SeoTopicPage = {
 
 export const seoTopicPages: SeoTopicPage[] = [
   ...structureNewPages,
+  robotPhysicsGuide,
   printedTactileGuide,
   whenTouchGuide,
   ...opticalTactileGuides,
@@ -88,12 +90,11 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/ai-robotics',
     title: "AI in Robotics: Models, Sensors and Control",
-    description:
-      "See how AI in robotics connects perception, learned policy, physical sensors and control. Identify which components make decisions and which execute actions.",
+    description: "See how AI in robotics connects planning, perception and control. Trace a wrong-shelf delivery to an instruction, coordinate conversion or motion error.",
     h1: "How AI in robotics connects models and physical action",
     kicker: 'AI and robotics hub',
     intent: 'Answer-first guide to AI in robotics, robot AI, embodied AI, VLMs, VLA models, world models, robot policies, control, and tactile feedback.',
-    updated: "2026-11-04",
+    updated: "2026-12-19",
     revisionNote: "November 4, 2026: added an interface-level failure trace and qualified touch inputs. Existing research examples and dates retained; no robot or API test.",
     priority: 0.94,
     changeFrequency: 'weekly',
@@ -347,13 +348,13 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/robot-foundation-models',
     title: "Robot Foundation Models (2026): Comparison",
-    description: "Compare robot foundation models by interfaces, checkpoints, data, access and evaluation conditions, with documented examples and tactile-evidence limits.",
-    introduction: "Robot foundation model refers to a broadly pretrained model intended for adaptation across robot tasks or embodiments. A robot foundation model can support perception, planning or action, but these roles are not interchangeable. Compare training data, robot compatibility, released artifacts and evaluation limits before deciding whether a system can run on your hardware.",
+    description: "Compare robot foundation models by inputs, action space, weights and adaptation cost. Check what transfers when the camera, robot or task changes.",
+    introduction: "A robot foundation model is a broadly pretrained model that teams can adapt to multiple tasks or bodies. To choose a robot foundation model, check whether it accepts your observations, produces a useful output and fits your budget for new demonstrations.",
     h1: "Robot Foundation Models: What Each One Can Do",
     kicker: 'Source-reviewed model directory',
     intent: 'Technical guide and structured directory for robot foundation models, generalist robot models, robot AI models, multi-embodiment transfer, and evaluation evidence.',
     published: '2026-08-21',
-    updated: "2026-11-04",
+    updated: "2026-12-19",
     revisionNote: "November 4, 2026: added model/API/framework entry points and protocol-comparison limits. Preserved the dated REKI checkpoint review; no installation, API call, benchmark reproduction or robot test.",
     priority: 0.9,
     changeFrequency: 'weekly',
@@ -836,7 +837,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     h1: "Tactile AI Explained: From Sensor Signal to Learned Policy",
     kicker: "Sensing, inference and evidence",
     intent: 'Definition and system map for tactile AI, touch data, Physical AI tactile feedback, and robot control queries.',
-    updated: "2026-12-14",
+    updated: "2026-12-19",
     priority: 0.95,
     changeFrequency: 'weekly',
     schemaType: 'DefinedTerm',
@@ -2145,7 +2146,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     h1: "Physical AI Needs Touch: The Tactile Sensing Roadmap",
     kicker: 'Technology guide',
     intent: 'Technology guide for Physical AI touch data, tactile feedback for robots, robot touch data, and contact-aware AI searches.',
-    updated: "2026-11-04",
+    updated: "2026-12-19",
     priority: 0.92,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -4270,14 +4271,13 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/tactile-foundation-models',
     revisionNote: "November 18, 2026: clarified the TaF-Foundation project page\u0027s conditional dataset release plan and placeholder artifact links. Preserved the November 17 adaptation and comparison review; no model execution.",
-    title: 'Tactile Foundation Models for Robotics',
-    description:
-      "Compare tactile representations by preprocessing, adaptation, task heads and transfer tests; distinguish learned force fields from measurements.",
+    title: "Tactile Foundation Models: Cross-Sensor Transfer",
+    description: "Compare tactile foundation models by sensor and task head. Test whether a frozen touch encoder transfers to a new fingertip or needs more labels.",
     h1: 'Tactile foundation models for robotics compared',
     kicker: 'Tactile AI model guide',
     intent: 'Comparison guide for tactile foundation models, reusable touch representations, tactile AI models, and robot learning system roles.',
     published: '2026-07-20',
-    updated: "2026-11-18",
+    updated: "2026-12-19",
     priority: 0.91,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -4664,13 +4664,12 @@ export const seoTopicPages: SeoTopicPage[] = [
     path: '/guides/visuo-tactile-world-models-robot-manipulation',
     revisionNote: "November 4, 2026: revisited the cited full papers, corrected the Dream-Tac gain description and added execution-interface questions. Original publication date and the September DexTouch-WM update remain; no models were run.",
     title: "Visuo-Tactile World Models for Robot Manipulation",
-    description:
-      "Compare visuo-tactile world models by predictions, control role, evaluation and limits. Follow the original sources for five robot learning systems.",
+    description: "Compare five visuo-tactile world models for manipulation. Check when a contact forecast reaches the planner and whether it changes the action.",
     h1: 'Visuo-tactile world models for robot manipulation',
     kicker: '2026 world-model guide',
     intent: 'Technical comparison for visuo-tactile world models, tactile world models, robot world models, and contact-rich manipulation searches.',
     published: '2026-08-15',
-    updated: '2026-11-04',
+    updated: "2026-12-19",
     priority: 0.87,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -4876,7 +4875,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: 'Structured benchmark directory',
     intent: 'Research directory for tactile benchmark robotics, tactile sensing benchmarks, robot manipulation evaluation, and visuo-tactile benchmark searches.',
     published: '2026-08-19',
-    updated: "2026-11-04",
+    updated: "2026-12-19",
     priority: 0.91,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -6038,13 +6037,12 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/humanoid-robots',
     title: 'Humanoid Robots: Physical AI, Hands & Tactile Sensing',
-    description:
-      "Evaluate humanoid robots by observation, planning, control and task outcomes; compare tactile sensing, contact models, timing and evidence boundaries.",
+    description: "See how humanoid robots balance, grasp and follow instructions. Separate operator input, motion replay and autonomous work in a demo.",
     h1: 'Humanoid robots: intelligence, manipulation and touch',
     kicker: "Humanoid systems and evidence",
     intent: 'Broad definition and research map for humanoid robots, humanoid robotics, general-purpose robots, robot hands, whole-body control, and Physical AI.',
     published: '2026-08-20',
-    updated: "2026-11-04",
+    updated: "2026-12-19",
     revisionNote: 'November 4, 2026: reviewed the full overview and official sources; added observation-to-control comparisons, timing and evaluation records. Research results remain author-reported; original publication date is retained.',
     priority: 0.96,
     changeFrequency: 'weekly',
@@ -6239,7 +6237,7 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/robot-vla-models',
-    title: "VLA Robotics Models: Interfaces and Touch",
+    title: "VLA Robotics: 11 Models and OpenVLA Decoding",
     description: "Compare 11 VLA robotics models by inputs, weights and touch. Decode an OpenVLA action without a GPU or try the LIBERO simulation setup.",
     introduction: "VLA robotics refers to vision-language-action systems that use visual observations and language instructions to produce or condition robot actions. For a first VLA robotics project, try decoding a gripper command without a GPU. Compare 11 models by parameters, training data, available weights and tactile inputs. Each entry distinguishes published results from what you can verify yourself.",
     h1: "VLA Robotics Models: Architecture, Open Weights and Touch Input",
@@ -6636,14 +6634,14 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/robot-manipulation',
-    title: 'Robot Manipulation: Learning, Grasping, Touch & Dexterity',
-    description:
-      "Compare robot manipulation by observation, decision and outcome; distinguish grasp retries, tactile feedback, training data and task-level evaluation.",
+    title: "Robot Manipulation: Grasp, Transport and Placement",
+    description: "Learn how robotic manipulation works from pickup to release. Calculate grasp, retention and placement success and decide when tactile feedback is useful.",
+    introduction: "Robot manipulation is the use of physical contact to change an object’s position, orientation or state. A gripper can lift a part and still miss its destination. Measure pickup, transport and placement separately to find the failure.",
     h1: 'Robot manipulation: learning, control and tactile feedback',
     kicker: "Manipulation methods and evidence",
     intent: 'Broad pillar for robot manipulation, robotic manipulation, dexterous manipulation, robot grasping, contact-rich tasks, manipulation learning, and tactile feedback.',
     published: '2026-08-20',
-    updated: "2026-11-04",
+    updated: "2026-12-19",
     revisionNote: "November 4, 2026: reviewed the full guide, source routes and embedded briefs; added contact-decision and attempted-trial comparisons, and refreshed PRISM access wording. Research results remain author-reported.",
     priority: 0.95,
     changeFrequency: 'weekly',
@@ -6858,14 +6856,14 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/robot-learning',
-    title: 'Robot Learning Data: Datasets, Formats & Evaluation',
-    description:
-      "Choose robot learning data and compare adaptation methods; inspect action interfaces, observation timing, human supervision and held-out evaluation.",
+    title: "Robot Learning: Data Collection, Splits and Transfer",
+    description: "Plan robot learning data collection. Compare imitation learning and other methods, check action labels and split demonstrations by scene to test transfer.",
+    introduction: "Robot learning uses demonstrations or interaction to change how a robot acts. If the goal is a new workcell, plan the data split before recording the first episode. A random split can let the policy see the test environment during training.",
     h1: 'Robot learning data: datasets, formats and evaluation',
     kicker: "Data, adaptation and evaluation",
     intent: 'Definition and research map for robot learning, imitation learning, reinforcement learning, robot datasets, sim-to-real transfer, policy training, and tactile learning.',
     published: '2026-08-20',
-    updated: "2026-11-04",
+    updated: "2026-12-19",
     revisionNote: "November 4, 2026: reviewed the full learning overview and added a comparison of memory, parameters, runtime context and human supervision. Earlier dataset records and local exercises retain their original dates and source versions; no new robot experiment or reproduction is claimed.",
     priority: 0.94,
     changeFrequency: 'weekly',
@@ -8056,14 +8054,14 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/robot-world-models',
-    title: 'Robot World Models: Prediction, Planning & Control',
-    description:
-      "Compare robot world-model prediction interfaces, action timing and physical evidence; separate training objectives, online forecasts and task outcomes.",
+    title: "Robot World Models: Prediction vs Action Selection",
+    description: "Compare learned robot world models, physics simulations and action policies. Score two candidate pushes and see when better predictions change a decision.",
+    introduction: "A robot world model predicts how a scene or robot state could change. A planner can use those predictions to choose between actions. For a pushing task, ask whether the forecast picks the action that leaves the object closer to its target.",
     h1: 'Robot world models: prediction for physical action',
     kicker: "Prediction, action and evidence",
     intent: 'Definition and evidence guide for robot world models, world models for robotics, world-action models, predictive robot models, learned dynamics, and tactile world models.',
     published: '2026-08-21',
-    updated: "2026-12-12",
+    updated: "2026-12-19",
     revisionNote: "December 12, 2026. Compared TouchWorld and VLA-Touch wiping evaluations against the v2 papers. The evidence records retain their own dates. No robot experiments were reproduced.",
     priority: 0.94,
     changeFrequency: 'weekly',

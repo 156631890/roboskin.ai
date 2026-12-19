@@ -6,6 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { researchPositioning } from '@/components/ResearchResourceActions';
 import { site } from '@/content/site';
 import sampleReport from '@/content/sample-report-2026.json';
+import studies from '../../../public/model-evaluation.json';
 import buying from '../../../public/buying-checklists.json';
 import buyerQuestions from '../../../public/resources/tactile-research-buyer-questions.json';
 import { buildBreadcrumbJsonLd, buildGraphJsonLd, buildPageJsonLd, buildPageMetadata } from '@/lib/seo';
@@ -249,7 +250,7 @@ export default function ResearchServicesPage() {
       </section>
 
       <section id="inquiry" className="services-inquiry relative" aria-labelledby="inquiry-heading">
-        {buying.entries.map(({ id }) => <span key={id} id={'inquiry-' + id} className="absolute top-0 scroll-mt-20" aria-hidden="true" />)}
+        {[...buying.entries, ...studies.entries].map(({ id }) => <span key={id} id={'inquiry-' + id} className="absolute top-0 scroll-mt-20" aria-hidden="true" />)}
         <div className="container-shell services-inquiry-grid">
           <div className="services-inquiry-intro">
             <p className="section-label">Commercial inquiry</p>
@@ -261,7 +262,7 @@ export default function ResearchServicesPage() {
               <a href={`mailto:${site.contact.inquiryEmail}`}>{site.contact.inquiryEmail}</a>
             </div>
           </div>
-          <CommercialInquiryForm />
+          <CommercialInquiryForm studies={studies.entries.map(({ id, researchQuestion }) => ({ id, researchQuestion }))} />
         </div>
       </section>
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ModelTest, { ModelRoutes } from '@/components/ModelTest';
 import JsonLd from '@/components/JsonLd';
 import PageHeroVisual from '@/components/PageHeroVisual';
 import { pageVisuals } from '@/content/site';
@@ -74,7 +75,7 @@ const evidenceQuestions = [
   'Which robot, sensors, end effector, action representation, and controller were used?',
   'Which observations entered each model, and what did each component actually output?',
   'What training data, simulation, demonstrations, interventions, and held-out conditions were used?',
-  'Was evaluation performed in simulation, on physical hardware, or both—and across how many trials?',
+  'Was evaluation performed in simulation, on physical hardware, or both? How many trials were reported?',
   'How were resets, human corrections, failures, recovery, force, damage, time, and success recorded?',
   'Is the result a provider demonstration, an author-reported study, a peer-reviewed study, or independent reproduction?',
 ];
@@ -184,18 +185,17 @@ export default function PhysicalAiPage() {
                 <span aria-hidden="true">/</span>
                 <span aria-current="page" className="text-[#c8d1de]">Physical AI</span>
               </nav>
-              <span className="eyebrow">Physical AI</span>
+              <span className="eyebrow">Physical AI / Direct answer</span>
               <h1 className="mt-5 text-4xl font-bold leading-tight text-white md:text-6xl">
                 Physical AI: perception, reasoning, action, and feedback
               </h1>
               <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#c8d1de]">
-                Physical AI is a broad term for AI systems that perceive, reason, and act through physical machines. The
-                AI model is one layer; the complete system also includes sensors, embodiment, policies, control,
-                actuators, integration, safety, and measured feedback.
+                Physical AI systems use sensors to decide how a machine should act and adjust its next move based on the result.
+                A robot placing a carton must locate the target, command the arm and check where the carton stops after release.
               </p>
-              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#8e98a8]">
-                RoboSkin.ai maps that full system, then follows touch into the contact-specific layer. It does not treat
-                Physical AI as one standardized architecture or use a model label as proof of real-world capability.
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-soft">
+                The physics model estimates motion. A world model can compare possible actions. A policy chooses what to do.
+                The controller and sensors close the loop.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/ai-robotics" className="btn-primary w-full sm:w-auto">
@@ -204,25 +204,20 @@ export default function PhysicalAiPage() {
                 <Link href="/physical-ai-touch" className="btn-secondary w-full sm:w-auto">
                   Explore Physical AI + touch
                 </Link>
-                <Link href="/research" className="btn-tertiary w-full sm:w-auto">
-                  Browse research
+                <Link href="#model-test" className="btn-tertiary w-full sm:w-auto">
+                  Diagnose a placement error
                 </Link>
               </div>
             </div>
 
             <div className="grid gap-4">
               <PageHeroVisual visual={pageVisuals.technology} priority />
-              <div className="signal-panel p-5">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#ff6b3d]">Direct answer</p>
-                <p className="mt-3 text-base leading-relaxed text-[#c8d1de]">
-                  AI supplies perception, learning, prediction, reasoning, or action selection. Robotics supplies the
-                  physical body, sensing, control, actuation, integration, and safety. Physical AI is the closed system
-                  that connects those layers to real-world action and feedback.
-                </p>
-              </div>
+              <ModelRoutes />
             </div>
           </div>
         </section>
+
+        <ModelTest path="/physical-ai" />
 
         <section id={evidenceLadder.id} className="deferred-section pb-14 md:pb-20">
           <div className="container-shell signal-panel p-6 md:p-8">

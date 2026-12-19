@@ -62,7 +62,10 @@ function buildMailtoHref(form: InquiryState) {
   return `mailto:${site.contact.inquiryEmail}?subject=${encodeURIComponent('RoboSkin Research Sprint inquiry')}&body=${encodeURIComponent(body)}`;
 }
 
-export default function CommercialInquiryForm() {
+type Study = { id: string; researchQuestion: string };
+const noStudies: Study[] = [];
+
+export default function CommercialInquiryForm({ studies = noStudies }: { studies?: Study[] } = {}) {
   const [form, setForm] = useState<InquiryState>(emptyInquiry);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
@@ -72,11 +75,11 @@ export default function CommercialInquiryForm() {
   const [challengeKey, setChallengeKey] = useState(0);
 
   useEffect(() => {
-    const question = selectedQuestion(window.location.hash, guide.entries);
+    const question = selectedQuestion(window.location.hash, [...guide.entries, ...studies]);
     if (question && !started.current) {
       setForm(current => current.researchQuestion ? current : { ...current, researchQuestion: question });
     }
-  }, []);
+  }, [studies]);
 
   function updateField<K extends keyof InquiryState>(field: K, value: InquiryState[K]) {
     if (field !== 'website' && !started.current) {

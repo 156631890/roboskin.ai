@@ -1,3 +1,4 @@
+import ModelTest, { modelTest } from '@/components/ModelTest';
 import BuyingChecks, { buyingGuide } from '@/components/BuyingChecks';
 import FramedImage from '@/components/FramedImage';
 import Link from 'next/link';
@@ -25,6 +26,7 @@ type SeoTopicArticleProps = {
 
 export default function SeoTopicArticle({ page, children, leadContent, leadHref, leadLabel, leadResourceEntry }: SeoTopicArticleProps) {
   const buying = buyingGuide(page.path);
+  const example = modelTest(page.path);
   const visual = pageVisuals[page.visualKey];
   const relatedQuestions = topicFaqs.find((topic) => topic.entryPoint === page.path);
   const sectionIds = buildSectionIds(page.sections);
@@ -86,7 +88,9 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
                 ) : null}
                 {buying ? <a href="#buying-checks" className="btn-secondary w-full sm:w-auto">
                   {buying.listingIds.length ? 'Check prices and kit contents' : ['data', 'capture'].includes(buying.id) ? 'Review buying criteria' : 'Compare hardware quotes'}
-                </a> : <Link href="/research" className="btn-secondary w-full sm:w-auto">Browse research</Link>}
+                </a> : example ? (
+                  <a href="#model-test" className="btn-secondary w-full sm:w-auto">See the worked example</a>
+                ) : <Link href="/research" className="btn-secondary w-full sm:w-auto">Browse research</Link>}
                 <Link href="/contact?requestType=research" className="btn-tertiary w-full sm:w-auto">
                   Submit a source
                 </Link>
@@ -126,7 +130,9 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
         </section>
 
         {buying && <BuyingChecks item={buying} />}
+        {example && page.path !== '/guides/robot-physics-models' && <ModelTest path={page.path} />}
         {leadContent}
+        {page.path === '/guides/robot-physics-models' && <ModelTest path={page.path} />}
 
         <div className="container-shell">
           <ArticleContents sections={page.sections.map((section, index) => ({ heading: section.heading, id: sectionIds[index] }))} />
