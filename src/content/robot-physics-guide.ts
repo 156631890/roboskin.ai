@@ -6,12 +6,15 @@ const motion = { label: 'OpenStax · Motion under constant acceleration', href: 
 const solver = { label: 'MuJoCo documentation · Contact dynamics and numerical integration', href: 'https://mujoco.readthedocs.io/en/stable/computation/index.html' };
 const soft = { label: 'MuJoCo documentation · Soft contact model', href: 'https://mujoco.readthedocs.io/en/stable/modeling.html' };
 const predictor = { label: 'Assran et al. · V-JEPA 2 and the action-conditioned V-JEPA 2-AC', href: 'https://arxiv.org/abs/2506.09985' };
+const gazebo = { label: 'Gazebo · Message exchange with ROS 2', href: 'https://gazebosim.org/docs/latest/ros2_integration/' };
+const webots = { label: 'Cyberbotics · Webots simulator, sensors and controllers', href: 'https://cyberbotics.com/' };
+const isaac = { label: 'NVIDIA Isaac Sim · Replicator tutorials', href: 'https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/index.html' };
 const transfer = { label: 'Tobin et al. · Domain randomization for object localization', href: 'https://arxiv.org/abs/1703.06907' };
 
 export const robotPhysicsGuide: SeoTopicPage = {
   path: '/guides/robot-physics-models',
-  title: 'Robot Physics Models: Friction and Simulation Error',
-  description: 'Compare analytical physics, contact simulation and learned world models. Change friction and time step in a sliding-block example and export the trace.',
+  title: 'Robot Physics Models and Simulation Software',
+  description: 'Choose robotics simulation software for contact, ROS 2 or camera tests. Change friction and time step in a sliding-block model and download the results.',
   introduction: 'A robot physics model predicts how forces and motion change a scene. When a pushed part travels too far, three explanations can look identical on video. The release speed may be wrong, the surface may be different, or the simulator may be taking steps that are too large.',
   h1: 'Robot physics models for contact and motion',
   kicker: 'Robotics simulation',
@@ -76,6 +79,24 @@ export const robotPhysicsGuide: SeoTopicPage = {
       links: [{ label: 'Audit clocks and timestamps in ROS 2', href: '/guides/ros2-tactile-sensing' }, { label: 'Plan a manipulation test', href: '/robot-manipulation#model-test' }],
     },
     {
+      id: 'simulation-software', heading: 'Which robotics simulation software fits the test?',
+      body: [
+        'Choose the measurement first. For the carton example, a contact solver can help explain the final slide. A camera simulator can help explain a bad release estimate. Either tool can produce a convincing video while leaving the other question open.',
+        'These are starting points drawn from the project documentation. They have overlapping features. RoboSkin has not benchmarked these packages against one another.',
+      ],
+      table: { headers: ['Tool to consider', 'Question to answer', 'Smallest useful trial', 'What remains unknown'], rows: [
+        ['MuJoCo', 'How sensitive is the slide to the contact model?', 'Use a level surface and a known initial velocity. Halve the time step and compare stopping distance before fitting friction.', 'Whether the chosen contact parameters match your particular pad and surface.'],
+        ['Gazebo with ROS 2', 'Will the controller receive the signals it expects?', 'Check that ros_gz_bridge supports the message type. Record one command and the returning joint states with their timestamps and frame names.', 'Whether the real driver and sensors have the same delay.'],
+        ['Webots', 'Does the controller respond to the right sensor?', 'Place a target at a known distance, change one sensor reading and log the first motor command that changes.', 'How real actuator limits and noise affect that response.'],
+        ['NVIDIA Isaac Sim with Replicator', 'Will camera placement bias the release estimate?', 'Keep the carton trajectory fixed. Render two camera poses with the same labels and compare the estimated release frames.', 'Whether the images reproduce the lighting and blur at the actual workcell.'],
+      ] },
+      subsections: [{
+        heading: 'What to request before choosing a simulator',
+        body: ['Give each team the same starting pose, units, input trace and tolerance. Request the scene file, software version, solver settings and timestamped output in return. A colleague should be able to change one parameter and reproduce the new result. If two runs disagree, align the clocks and coordinate frames before comparing the engines.'],
+      }],
+      links: [solver, gazebo, webots, isaac, { label: 'Check evidence before comparing robotics benchmarks', href: '/benchmarks#model-test' }],
+    },
+    {
       id: 'simulation-transfer', heading: 'When is a better simulator worth the effort?',
       body: [
         'Choose the tolerance from the task before fitting the model. For a hypothetical placement window of ±3 mm, the 40 ms example already consumes more than the entire error allowance. The 10 ms update falls within that allowance against the equation. Real surfaces, release timing and perception errors still need their own checks.',
@@ -96,5 +117,5 @@ export const robotPhysicsGuide: SeoTopicPage = {
     { label: 'Robot world models', href: '/robot-world-models', description: 'Compare predictions and the decisions that use them.' },
     { label: 'Robot VLA models', href: '/robot-vla-models', description: 'Check how a selected action becomes a robot command.' },
   ],
-  sources: [friction, motion, solver, soft, predictor, transfer],
+  sources: [friction, motion, solver, soft, predictor, transfer, gazebo, webots, isaac],
 };
