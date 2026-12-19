@@ -1,3 +1,4 @@
+import BuyingChecks, { buyingGuide } from '@/components/BuyingChecks';
 import FramedImage from '@/components/FramedImage';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -23,6 +24,7 @@ type SeoTopicArticleProps = {
 };
 
 export default function SeoTopicArticle({ page, children, leadContent, leadHref, leadLabel, leadResourceEntry }: SeoTopicArticleProps) {
+  const buying = buyingGuide(page.path);
   const visual = pageVisuals[page.visualKey];
   const relatedQuestions = topicFaqs.find((topic) => topic.entryPoint === page.path);
   const sectionIds = buildSectionIds(page.sections);
@@ -82,7 +84,9 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
                 {page.path === '/robot-vla-models' ? (
                   <a href="#openvla-action-decoder" className="btn-secondary w-full sm:w-auto">Decode an action without a GPU</a>
                 ) : null}
-                <Link href="/research" className="btn-secondary w-full sm:w-auto">Browse research</Link>
+                {buying ? <a href="#buying-checks" className="btn-secondary w-full sm:w-auto">
+                  {buying.listingIds.length ? 'Check prices and kit contents' : ['data', 'capture'].includes(buying.id) ? 'Review buying criteria' : 'Compare hardware quotes'}
+                </a> : <Link href="/research" className="btn-secondary w-full sm:w-auto">Browse research</Link>}
                 <Link href="/contact?requestType=research" className="btn-tertiary w-full sm:w-auto">
                   Submit a source
                 </Link>
@@ -121,6 +125,7 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
           </div>
         </section>
 
+        {buying && <BuyingChecks item={buying} />}
         {leadContent}
 
         <div className="container-shell">

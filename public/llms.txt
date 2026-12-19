@@ -19,7 +19,9 @@ The RoboSkin.ai robot skin knowledge hub connects tactile sensing to robot manip
 
 ## Programmatic access
 
-- [Public data API catalog](https://roboskin.ai/.well-known/api-catalog) lists the three read-only JSON endpoints.
+- [Public data API catalog](https://roboskin.ai/.well-known/api-catalog) lists the read-only JSON endpoints.
+- [Buying checklists](https://roboskin.ai/buying-checklists.json) maps decision questions to guides, with dated manufacturer listings and scope. Check current terms at the source.
+- [Robot gripper selection](https://roboskin.ai/robot-grippers#buying-checks) covers quote scope and acceptance. [Tactile sensor prices](https://roboskin.ai/robot-tactile-sensors#buying-checks) explains the difference between units and systems.
 - [Research skill index](https://roboskin.ai/.well-known/agent-skills/index.json) links to the [tactile evidence review procedure](https://roboskin.ai/.well-known/agent-skills/review-tactile-evidence/SKILL.md).
 - Request a public article with Accept: text/markdown or follow its Markdown alternate link. Cite the canonical article and the original source for a research claim.
 

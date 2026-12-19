@@ -17,6 +17,11 @@
           "href": "https://roboskin.ai/knowledge-graph.json",
           "type": "application/json",
           "title": "Robot touch entities, relationships and primary sources"
+        },
+        {
+          "href": "https://roboskin.ai/buying-checklists.json",
+          "type": "application/json",
+          "title": "Buying checklists, dated manufacturer listings and research questions"
         }
       ]
     }

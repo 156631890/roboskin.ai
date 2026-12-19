@@ -3,13 +3,13 @@ import type { SeoTopicPage } from '@/content/seo-topic-pages';
 export const sensorComparisonPages: SeoTopicPage[] = [
   {
     path: '/guides/gelsight-vs-digit',
-    title: 'GelSight vs DIGIT: Optical Tactile Sensor Guide',
-    description: 'Compare GelSight Mini and original DIGIT for robot touch: image output, mounting, calibration, software, reuse terms and a task-matched evaluation plan.',
+    title: 'GelSight Mini vs DIGIT: Price, Specs and Calibration',
+    description: 'Compare GelSight Mini and DIGIT kit prices, image output, mounting and software. Plan a two-finger budget and test both sensors on the same task.',
     h1: 'GelSight vs DIGIT: choosing an optical tactile sensor',
     kicker: 'Sensor selection / Source-based comparison',
     intent: 'Help researchers choose between GelSight Mini and original DIGIT and plan a fair robot-task evaluation.',
     published: '2026-10-07',
-    updated: '2026-11-03',
+    updated: '2026-12-19',
     revisionNote: "November 3, 2026: rechecked source evidence and added original-DIGIT software-continuity checks; no connected-sensor test. October 25, 2026: added blank protocol, trial and slip-event records with filling instructions for a matched GelSight Mini / original DIGIT evaluation. This is a planning resource, not new hardware test evidence. Existing source review dates are retained. October 17, 2026: linked maintenance and cross-principle selection guidance. October 13, 2026: added source-linked limits on gel wear, reconstruction accuracy and software-derived force estimates.",
     priority: 0.8,
     changeFrequency: 'monthly',

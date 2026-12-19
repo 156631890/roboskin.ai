@@ -71,7 +71,7 @@ export const tactileSensorCostSection: SeoTopicPage['sections'][number] = {
   id: 'tactile-sensor-cost',
   heading: 'How Much Do Tactile Sensors Cost?',
   body: [
-    'There is no single comparable tactile-sensor price range. Published examples span low-cost research fabrication and commercial sensor systems, but the quoted amounts buy different things. The table keeps the date, quantity assumption and cost category attached to each figure. Sources were reviewed on October 16, 2026; historical figures are not current offers.',
+    'There is no single comparable tactile-sensor price range. Published examples span low-cost research fabrication and commercial sensor systems, but the quoted amounts buy different things. The table keeps the date, quantity assumption and cost category attached to each figure. These historical examples were reviewed on October 16, 2026. For a current budget, start with the dated manufacturer listings above and ask for a quote for your configuration.',
   ],
   table: {
     headers: ['Example', 'Publicly reported amount (USD)', 'Date and scope', 'How to use the figure'],
@@ -107,6 +107,7 @@ export const tactileSensorCostSection: SeoTopicPage['sections'][number] = {
     },
   ],
   links: [
+    { label: 'Compare DIGIT and GelSight Mini store prices and contents', href: '/sensors#buying-checks' },
     { label: 'Tactile sensors vs force-torque sensors: selection guidance', href: '/technology#tactile-vs-force-torque' },
     { label: 'Robotiq TSF-85 specifications, SDK and limitations', href: '/sensors/robotiq-tsf-85' },
     { label: 'Original DIGIT evidence and build resources', href: '/sensors/digit' },
