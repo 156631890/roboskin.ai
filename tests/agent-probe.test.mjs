@@ -81,6 +81,8 @@ test('public skill metadata and digest match the served file, and the shared pol
   assert.equal(skill.digest, 'sha256:' + createHash('sha256').update(body).digest('hex'));
   assert.ok(body.startsWith('---\nname: ' + skill.name + '\ndescription: ' + skill.description + '\n---\n'));
   const policy = (await read('public/crawler-robots.txt')).replaceAll('\r\n', '\n').split('\n\n')[0];
+  assert.match(policy, /^Content-Signal: search=yes, ai-input=yes$/m);
+  assert.doesNotMatch(policy, /ai-train=/);
   for (const crawler of ['*', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) assert.ok(policy.includes('User-agent: ' + crawler));
   for (const path of ['/api/', '/private/', '/domain-sale.html']) assert.ok(policy.includes('Disallow: ' + path));
 });
