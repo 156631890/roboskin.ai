@@ -1,4 +1,5 @@
 # Preserve the exact bytes of published download files on every checkout.
+public/.well-known/agent-skills/** text eol=lf
 public/tutorials/** -text
 public/releases/** -text
 public/resources/robot-data/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

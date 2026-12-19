@@ -72,6 +72,7 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="alternate" type="application/rss+xml" title="RoboSkin.ai Research and News" href="/feed.xml" />
         <link rel="describedby" type="text/markdown" href="/llms.txt" />
+        <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog" />
         <meta name="theme-color" content="#181917" />
       </head>
       <body

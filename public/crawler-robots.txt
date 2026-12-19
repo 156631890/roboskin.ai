@@ -1,5 +1,9 @@
 User-agent: *
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
 Allow: /
+Content-Signal: search=yes, ai-input=yes
 Disallow: /api/
 Disallow: /private/
 Disallow: /domain-sale.html

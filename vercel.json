@@ -75,6 +75,24 @@
       }
     },
     {
+      "src": "^/[.]well-known/api-catalog$",
+      "headers": {
+        "Content-Type": "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\"",
+        "Link": "<https://roboskin.ai/datasets.json>; rel=\"item\", <https://roboskin.ai/research-index.json>; rel=\"item\", <https://roboskin.ai/knowledge-graph.json>; rel=\"item\"",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(?:_agent-markdown/.+|[.]well-known/agent-skills/review-tactile-evidence/SKILL)[.]md$",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "X-Robots-Tag": "noindex",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
       "src": "/feed\\.xml",
       "headers": {
         "Content-Type": "application/rss+xml; charset=utf-8"
@@ -89,7 +107,10 @@
       "continue": true
     },
     {
-      "src": "^/(?:$|(?!(?:_next|_vercel|api|private|_agent-markdown|weekly-reports|account|auth|login|logout|case-studies|comparison|downloads|implementation|rss|world-models/tracker)(?:/|$))(?!.*\\.[^/]+$).*)$",
+      "src": "^/(?:$|(?!(?:[.]well-known|_next|_vercel|api|private|_agent-markdown|weekly-reports|account|auth|login|logout|case-studies|comparison|downloads|implementation|rss|world-models/tracker)(?:/|$))(?!.*\\.[^/]+$).*)$",
+      "headers": {
+        "Link": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </feed.xml>; rel=\"alternate\"; type=\"application/rss+xml\""
+      },
       "transforms": [
         {
           "type": "response.headers",
@@ -117,7 +138,7 @@
       }
     },
     {
-      "src": "^/((?!(?:_next|_vercel|api|private|_agent-markdown|weekly-reports|account|auth|login|logout|case-studies|comparison|downloads|implementation|rss|world-models/tracker)(?:/|$))(?!.*\\.[^/]+$).+?)/?$",
+      "src": "^/((?!(?:[.]well-known|_next|_vercel|api|private|_agent-markdown|weekly-reports|account|auth|login|logout|case-studies|comparison|downloads|implementation|rss|world-models/tracker)(?:/|$))(?!.*\\.[^/]+$).+?)/?$",
       "has": [
         {
           "type": "header",
@@ -150,7 +171,7 @@
       "handle": "error"
     },
     {
-      "src": "^/(?:$|(?!(?:_next|_vercel|api|private|_agent-markdown|weekly-reports|account|auth|login|logout|case-studies|comparison|downloads|implementation|rss|world-models/tracker)(?:/|$))(?!.*\\.[^/]+$).*)$",
+      "src": "^/(?:$|(?!(?:[.]well-known|_next|_vercel|api|private|_agent-markdown|weekly-reports|account|auth|login|logout|case-studies|comparison|downloads|implementation|rss|world-models/tracker)(?:/|$))(?!.*\\.[^/]+$).*)$",
       "has": [
         {
           "type": "header",
