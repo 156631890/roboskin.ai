@@ -17,6 +17,13 @@ The RoboSkin.ai robot skin knowledge hub connects tactile sensing to robot manip
 - [What should I check before LeRobot conversion?](https://roboskin.ai/guides/lerobot-dataset-format#tactile-extension) Verify signal units and time alignment, then [audit the split](https://roboskin.ai/guides/lerobot-dataset-format#tactile-split-audit).
 - [How does predicted contact reach a robot controller?](https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation#prediction-execution-contract) Compare the prediction with the executed action and [check the VLA interface](https://roboskin.ai/robot-vla-models#vla-interface-handoff).
 
+## Comparing robotics purchases and model outputs
+
+- [Humanoid robot prices](https://roboskin.ai/guides/humanoid-robot-price#procurement) separates hardware, development editions and subscriptions. Exclude deposits from purchase prices. Null amounts require a supplier quote.
+- [Physical AI companies](https://roboskin.ai/physical-ai-companies) groups primary evidence by deliverable. [Embodied AI data](https://roboskin.ai/embodied-ai#procurement) compares cost per accepted episode using hypothetical proposals.
+- [World model vs LLM and VLA](https://roboskin.ai/guides/world-model-vs-llm) separates prediction, language planning and robot commands.
+- [Robotics procurement JSON](https://roboskin.ai/robotics-procurement.json) includes review date, sources and research questions. Opening a question does not submit an inquiry.
+
 ## Physical AI and model evaluation
 
 - [Physical AI system](https://roboskin.ai/physical-ai#model-test) distinguishes release pose from post-release motion. [Embodied AI](https://roboskin.ai/embodied-ai#model-test) isolates changes in body and viewpoint.

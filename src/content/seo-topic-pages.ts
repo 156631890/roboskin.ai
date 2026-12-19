@@ -1,6 +1,7 @@
 import { tactilePairedTrialsAudit } from '@/content/tactile-evaluation-notes';
 import { tactileDatasetEntries } from '@/lib/tactile-datasets';
 import { sensingIntegrationDepth } from '@/content/sensing-integration-depth';
+import { priceGuide, companyGuide, worldGuide } from '@/content/procurement-guides';
 import { robotPhysicsGuide } from '@/content/robot-physics-guide';
 import { structureNewPages } from '@/content/structure-new-pages';
 import { robotDatasetStartingPoints, robotDataPreflight, teleoperationActionTrace } from '@/content/robot-data-evidence';
@@ -76,6 +77,7 @@ export type SeoTopicPage = {
 
 export const seoTopicPages: SeoTopicPage[] = [
   ...structureNewPages,
+  priceGuide, companyGuide, worldGuide,
   robotPhysicsGuide,
   printedTactileGuide,
   whenTouchGuide,
@@ -6036,8 +6038,14 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/humanoid-robots',
-    title: 'Humanoid Robots: Physical AI, Hands & Tactile Sensing',
-    description: "See how humanoid robots balance, grasp and follow instructions. Separate operator input, motion replay and autonomous work in a demo.",
+    title: 'Humanoid Robots: Types, Prices and Real Uses',
+    description: "Explore humanoid robots for work, home and research. Compare published prices and check which tasks require human assistance before choosing a platform.",
+    introduction: "A humanoid robot has a humanlike body designed to work in spaces and with tools built for people. A warehouse transfer, a household task and a research project each call for a different machine. Start by checking what the robot must do on its own.",
+    startHere: { heading:'Choose a humanoid robot for a task', links:[
+      {label:'Compare humanoid robot prices', href:'/guides/humanoid-robot-price', description:'See R1, G1 and NEO listings and estimate pilot costs.'},
+      {label:'Check humanoid robot manufacturers', href:'/humanoid-robot-companies', description:'Look up specific platforms and disclosed sensing.'},
+      {label:'Compare Physical AI providers', href:'/physical-ai-companies', description:'Separate hardware from training data and policy software.'},
+    ] },
     h1: 'Humanoid robots: intelligence, manipulation and touch',
     kicker: "Humanoid systems and evidence",
     intent: 'Broad definition and research map for humanoid robots, humanoid robotics, general-purpose robots, robot hands, whole-body control, and Physical AI.',
@@ -8054,6 +8062,11 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/robot-world-models',
+    startHere: { heading:'Choose the right comparison', links:[
+      {label:'World models vs LLMs and VLAs', href:'/guides/world-model-vs-llm', description:'Compare four different outputs and a worked decision test.'},
+      {label:'Test contact physics', href:'/guides/robot-physics-models#friction-lab', description:'Compare numerical error with model mismatch.'},
+      {label:'Shortlist platform providers',href:'/physical-ai-companies',description:'Ask for the input, exported output and evidence from a replay.'},
+    ] },
     title: "Robot World Models: Prediction vs Action Selection",
     description: "Compare learned robot world models, physics simulations and action policies. Score two candidate pushes and see when better predictions change a decision.",
     introduction: "A robot world model predicts how a scene or robot state could change. A planner can use those predictions to choose between actions. For a pushing task, ask whether the forecast picks the action that leaves the object closer to its target.",

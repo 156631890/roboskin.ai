@@ -194,6 +194,9 @@ export default function Home() {
             ))}
           </nav>
           <nav className="contact-utility-links mt-6" aria-label="Research tools">
+            <IntentLink href="/guides/humanoid-robot-price">Humanoid robot prices</IntentLink>
+            <IntentLink href="/physical-ai-companies">Shortlist Physical AI companies</IntentLink>
+            <IntentLink href="/guides/world-model-vs-llm">World models vs LLMs</IntentLink>
             <IntentLink href="/guides/robot-physics-models#friction-lab">Try the friction simulation</IntentLink>
             <IntentLink href="/embodied-ai">Embodied AI vs Physical AI</IntentLink>
             <IntentLink href="/robot-world-models#model-test">Test a world model prediction</IntentLink>

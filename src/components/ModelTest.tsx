@@ -9,6 +9,8 @@ export function modelTest(path: string) {
 
 export function ModelRoutes() {
   const routes = [
+    ['/physical-ai-companies', 'Physical AI companies', 'Who supplies a system, policy, data or simulation?'],
+    ['/guides/world-model-vs-llm', 'World model vs LLM', 'Do you need a forecast, a plan or an action?'],
     ['/embodied-ai', 'Embodied AI', 'What changes when the robot body changes?'],
     ['/guides/robot-physics-models', 'Physics models', 'How far will a part slide after release?'],
     ['/robot-world-models', 'World models', 'Which action leads to a better outcome?'],
