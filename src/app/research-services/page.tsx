@@ -6,6 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { researchPositioning } from '@/components/ResearchResourceActions';
 import { site } from '@/content/site';
 import sampleReport from '@/content/sample-report-2026.json';
+import buying from '../../../public/buying-checklists.json';
 import buyerQuestions from '../../../public/resources/tactile-research-buyer-questions.json';
 import { buildBreadcrumbJsonLd, buildGraphJsonLd, buildPageJsonLd, buildPageMetadata } from '@/lib/seo';
 
@@ -32,7 +33,16 @@ const sprintQuestions = [
 export default function ResearchServicesPage() {
   return (
     <>
-      <JsonLd data={buildGraphJsonLd([buildPageJsonLd('/research-services'), buildBreadcrumbJsonLd('/research-services')])} />
+      <JsonLd data={buildGraphJsonLd([buildPageJsonLd('/research-services'), buildBreadcrumbJsonLd('/research-services'), {
+        '@type': 'Service',
+        '@id': site.url + '/research-services#sprint',
+        name: 'RoboSkin Research Sprint',
+        url: site.url + '/research-services',
+        provider: { '@id': site.url + '/#organization' },
+        serviceType: 'Tactile robotics research',
+        description: 'An independent decision brief, evidence register, comparison matrix and remote readout in five business days after kickoff.',
+        offers: { '@type': 'Offer', name: 'Pilot Sprint', priceCurrency: 'USD', price: '1500', url: site.url + '/research-services#inquiry' },
+      }])} />
 
       <section className="services-hero">
         <div className="container-shell services-hero-grid">
@@ -238,10 +248,12 @@ export default function ResearchServicesPage() {
         </div>
       </section>
 
-      <section id="inquiry" className="services-inquiry" aria-labelledby="inquiry-heading">
+      <section id="inquiry" className="services-inquiry relative" aria-labelledby="inquiry-heading">
+        {buying.entries.map(({ id }) => <span key={id} id={'inquiry-' + id} className="absolute top-0 scroll-mt-20" aria-hidden="true" />)}
         <div className="container-shell services-inquiry-grid">
           <div className="services-inquiry-intro">
             <p className="section-label">Commercial inquiry</p>
+            <p>Edit the question to describe your task and constraints. For hardware prices, contact the manufacturer. Use our <Link href="/robot-grippers#buying-checks" className="underline">gripper checklist</Link> or <Link href="/robot-tactile-sensors#buying-checks" className="underline">sensor price comparison</Link> to prepare.</p>
             <h2 id="inquiry-heading">What decision will the brief inform?</h2>
             <p>For a touch-versus-vision question, describe the task, where vision loses track of contact, and what evidence would change your next experiment. We will reply within two business days with fit, proposed scope, timing, and payment steps.</p>
             <div>

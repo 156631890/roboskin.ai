@@ -380,7 +380,7 @@ export const pageSeo: Record<string, SeoRoute> = {
     path: '/research-services',
     title: 'Tactile Robotics Research Services | RoboSkin.ai',
     description: 'Get a source-based brief on tactile sensors, robot hands or dataset licensing in five business days after kickoff. See the US$1,500 pilot scope and sample.',
-    updated: '2026-12-14',
+    updated: '2026-12-19',
     priority: 0.86,
     changeFrequency: 'monthly',
     index: true,

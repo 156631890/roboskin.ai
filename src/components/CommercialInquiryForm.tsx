@@ -2,7 +2,9 @@
 
 import { track } from '@vercel/analytics';
 import type { FormEvent } from 'react';
-import { useRef, useState } from 'react';
+import guide from '../../public/buying-checklists.json';
+import { selectedQuestion } from '@/lib/quote.mjs';
+import { useEffect, useRef, useState } from 'react';
 import { site } from '@/content/site';
 import AntiSpamChallenge from '@/components/AntiSpamChallenge';
 import { parseContactEndpoint, submitInquiry } from '@/lib/form-delivery.mjs';
@@ -68,6 +70,13 @@ export default function CommercialInquiryForm() {
   const started = useRef(false);
   const [challengeToken, setChallengeToken] = useState('');
   const [challengeKey, setChallengeKey] = useState(0);
+
+  useEffect(() => {
+    const question = selectedQuestion(window.location.hash, guide.entries);
+    if (question && !started.current) {
+      setForm(current => current.researchQuestion ? current : { ...current, researchQuestion: question });
+    }
+  }, []);
 
   function updateField<K extends keyof InquiryState>(field: K, value: InquiryState[K]) {
     if (field !== 'website' && !started.current) {

@@ -9,12 +9,12 @@ const robotiq = { label: 'Robotiq adaptive gripper specifications', href: 'https
 
 export const structureNewPages: SeoTopicPage[] = [
   {
-    ...shared, path: '/robot-grippers', title: 'Robot Grippers: 5 Types by Task and Payload',
-    updated: '2026-12-14',
-    revisionNote: 'November 4, 2026: reviewed the full guide and four manufacturer model sources; added contact-evidence distinctions and a receiving-test record linked to six source-reviewed studies. No hardware tests are claimed.',
+    ...shared, path: '/robot-grippers', title: 'Robot Grippers: 5 Types, 4 Models and Quote Comparison',
+    updated: '2026-12-19',
+    revisionNote: 'The quote calculator uses your figures. The model table links to manufacturer specifications. RoboSkin.ai has not tested these grippers.',
     h1: 'Robot Grippers: Types, Selection Guide and Vendors',
-    description: "Choose robot grippers by contact geometry, payload conditions, sensing and control evidence; compare models and define pickup-to-release acceptance.",
-    introduction: 'A robot gripper is the end effector that holds, releases or repositions an object at the end of a robot arm. Robot gripper selection starts with the object, contact geometry and load case, then the actuator and interface. The tables below separate gripper types from model-specific specifications so a payload rating is never mistaken for a measured grasp success rate.',
+    description: "Compare five robot gripper types and four Robotiq and OnRobot models. Check payload limits, finger fit and vacuum requirements, then compare two quotes.",
+    introduction: 'Start with the part. Try parallel jaws for two accessible faces, vacuum for a surface that seals, or soft fingers for fragile shapes. Compare the Robotiq 2F-85, OnRobot RG2-FT, VG10 and Soft Gripper under the load conditions each manufacturer specifies.',
     kicker: 'End-effector selection', intent: 'Compare robot gripper types and select a sourced model for an actual contact task.', keywords: ['robot gripper', 'robot gripper types', 'gripper selection', 'tactile sensing'],
     quickAnswer: ['Choose the contact method from object geometry, surface leakage, fragility and the required placement accuracy.', 'Check the exact payload conditions, available grip force, tool mass and controller interface together. A form-fit payload is not a friction-grip guarantee.', 'Tactile sensor data can support contact detection or slip feedback, but the controller must actually consume it at the required latency.'],
     sections: [
@@ -229,8 +229,8 @@ export const structureNewPages: SeoTopicPage[] = [
     sources: [{ label: 'Single-layer hydrogel skin: author-accepted manuscript', href: 'https://www.repository.cam.ac.uk/items/c0f9486d-ef1a-42c8-bd8a-27ca9e2a9828' }, { label: 'Three-channel textile: publisher abstract and metadata', href: 'https://doi.org/10.1016/j.nanoen.2026.112233' }, { label: 'Electronic skin pressure-sensor mechanisms and materials review', href: 'https://www.mdpi.com/1424-8220/20/16/4407' }, { label: 'Microstructured dielectric pressure sensors: original research', href: 'https://www.nature.com/articles/nmat2834' }, { label: 'Skin-inspired organic digital mechanoreceptor: original research', href: 'https://doi.org/10.1126/science.aaa9306' }],
   },
   {
-    ...shared, updated: "2026-11-24", revisionNote: "November 24, 2026: added a worked example of force calibration and test conditions for the LuxTac prototype. The 17 directory records retain their individual source dates.", path: '/robot-tactile-sensors', title: 'Robot Tactile Sensors: Models and Selection', h1: 'Robot Tactile Sensor Models: Specs and Selection',
-    description: "Select robot tactile sensors using dated evidence, output units, coverage, acquisition timing and calibration; keep missing specifications explicit.",
+    ...shared, updated: "2026-12-19", revisionNote: "The two store listings and 17 technical records have separate review dates. Confirm the exact revision with the manufacturer.", path: '/robot-tactile-sensors', title: 'Robot Tactile Sensors: 17 Models, Prices and Selection', h1: 'Robot Tactile Sensor Models: Specs and Selection',
+    description: "Compare 17 robot tactile sensor records by coverage, timing and calibration. Check GelSight Mini and DIGIT list prices and estimate the cost of a working setup.",
     introduction: 'A robot tactile sensor is a device that measures contact at a robot surface and exposes a signal for perception or control. Robot tactile sensor selection depends on the contact geometry, force range, sampling path and integration interface. The model library below preserves the source-review date for each record and separates published specifications from missing information.',
     kicker: 'Model library', intent: 'Select robot tactile sensor models using source-specific specifications, not a duplicate sensing-principles guide.', keywords: ['robot tactile sensor', 'tactile sensor models', 'sensor force range', 'tactile sensing'],
     quickAnswer: ['The library contains 17 existing sensor records. It is a tracked set, not a complete market census.', 'Specifications are taken from the linked manufacturer documentation or original research sources. No unreported rate, interface or force range is inferred from a related product.', 'Review is manual and event-driven: check a record when its source release changes or a correction arrives. There is no automatic refresh; the date on each row records the evidence actually reviewed.'],

@@ -3,6 +3,8 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
+import { selectedQuestion } from '../src/lib/quote.mjs';
+const guide = JSON.parse(readFileSync('public/buying-checklists.json'));
 import * as delivery from '../src/lib/form-delivery.mjs';
 import { researchInquiryEvent } from '../src/lib/research-inquiry-analytics.mjs';
 
@@ -10,16 +12,19 @@ const compiled = ts.transpileModule(readFileSync('src/components/CommercialInqui
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
 
-function mount(fetcher, endpoint = '/api/contact') {
+function mount(fetcher, endpoint = '/api/contact', hash = '') {
   const hooks = []; let index = 0; let tree; const stages = []; const requests = []; const exports = {};
   runInNewContext(compiled, {
-    exports, process: { env: { NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: endpoint } },
+    window: { location: { hash } }, exports, process: { env: { NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: endpoint } },
     require(name) {
       if (name === 'react/jsx-runtime') return { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) };
       if (name === 'react') return {
+        useEffect(run) { const i = index++; if (!hooks[i]) { hooks[i] = true; run(); } },
         useRef(initial) { return hooks[index++] ??= { current: initial }; },
         useState(initial) { const i = index++; hooks[i] ??= { value: initial }; return [hooks[i].value, value => { hooks[i].value = typeof value === 'function' ? value(hooks[i].value) : value; }]; },
       };
+      if (name === '../../public/buying-checklists.json') return { default: guide };
+      if (name === '@/lib/quote.mjs') return { selectedQuestion };
       if (name === '@vercel/analytics') return { track() {} };
       if (name === '@/content/site') return { site: { contact: { inquiryEmail: 'test@example.invalid' } } };
       if (name === '@/components/AntiSpamChallenge') return { default: 'AntiSpamChallenge' };
@@ -37,8 +42,11 @@ function mount(fetcher, endpoint = '/api/contact') {
     nodes(tree).find(predicate).props.onChange({ target: { value, checked } }); render();
   }
   render();
+  render();
   return {
     stages, requests,
+    question() { return nodes(tree).find(node => node.type === 'textarea').props.value; },
+    consent() { return nodes(tree).find(node => node.props?.type === 'checkbox' && node.props.required).props.checked; },
     openEmailDraft() { nodes(tree).find(node => node.type === 'a' && node.props.href?.startsWith('mailto:')).props.onClick(); render(); },
     fill() {
       change(n => n.type === 'input' && n.props.autoComplete === 'name', 'Private name');
@@ -104,4 +112,15 @@ test('email-app handoff has its own intent event and cannot become an accepted i
   });
   assert.equal(app.stages.includes('submit'), false);
   assert.equal(app.stages.includes('accepted'), false);
+});
+
+test('opening a scope question never marks consent, starts tracking or submits the form', () => {
+  const app = mount(() => assert.fail(), '/api/contact', '#inquiry-mini');
+  assert.equal(app.question(), guide.entries.find(row => row.id === 'mini').researchQuestion);
+  assert.equal(app.consent(), false);
+  assert.deepEqual(app.stages, []);
+  assert.deepEqual(app.requests, []);
+  app.fill();
+  assert.equal(app.question(), 'Private decision details');
+  assert.deepEqual(app.stages, ['start']);
 });

@@ -64,7 +64,7 @@ test('the discovery catalog lists only public data and returns the same links fo
   const routes = config.routes.filter(r => r.src && !r.has?.some(c => c.type === 'host') && new RegExp(r.src).test(path));
   assert.equal(routes.length, 1, 'Markdown negotiation must leave the well-known path alone');
   assert.match(routes[0].headers['Content-Type'], /^application\/linkset\+json/);
-  assert.deepEqual(linkset[0].item.map(i => i.href), ['datasets', 'research-index', 'knowledge-graph'].map(k => 'https://roboskin.ai/' + k + '.json'));
+  assert.deepEqual(linkset[0].item.map(i => i.href), ['datasets', 'research-index', 'knowledge-graph', 'buying-checklists'].map(k => 'https://roboskin.ai/' + k + '.json'));
   for (const { href, type } of linkset[0].item) {
     assert.equal(type, 'application/json');
     assert.ok(routes[0].headers.Link.includes('<' + href + '>; rel="item"'));

@@ -78,7 +78,7 @@
       "src": "^/[.]well-known/api-catalog$",
       "headers": {
         "Content-Type": "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\"",
-        "Link": "<https://roboskin.ai/datasets.json>; rel=\"item\", <https://roboskin.ai/research-index.json>; rel=\"item\", <https://roboskin.ai/knowledge-graph.json>; rel=\"item\"",
+        "Link": "<https://roboskin.ai/datasets.json>; rel=\"item\", <https://roboskin.ai/research-index.json>; rel=\"item\", <https://roboskin.ai/knowledge-graph.json>; rel=\"item\", <https://roboskin.ai/buying-checklists.json>; rel=\"item\"",
         "X-Content-Type-Options": "nosniff"
       },
       "continue": true

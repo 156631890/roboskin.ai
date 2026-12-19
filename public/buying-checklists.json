@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-19",
+  "publisher": "https://roboskin.ai",
+  "usage": "Read-only decision checklists. Each page contains its technical sources. Manufacturer prices are dated observations in USD. Verify the current configuration, availability, freight and tax with the seller. RoboSkin.ai offers independent research only.",
+  "service": "https://roboskin.ai/research-services",
+  "sample": "https://roboskin.ai/reports/roboskin-tactile-ai-robot-skin-sample-report-2026.pdf",
+  "listings": [
+    {
+      "id": "mini",
+      "name": "GelSight Mini System",
+      "sku": "GSS-R2D-00020",
+      "usd": 510,
+      "scope": "One Mini, standard gel, focus tool and USB Micro B to C cable.",
+      "source": "https://www.gelsight.com/product/gelsight-mini-system/"
+    },
+    {
+      "id": "digit",
+      "name": "DIGIT Tactile Sensor",
+      "sku": "DG-01",
+      "usd": 355,
+      "scope": "One DIGIT sensor. Confirm accessories separately with GelSight.",
+      "source": "https://www.gelsight.com/product/digit-tactile-sensor/"
+    }
+  ],
+  "entries": [
+    {
+      "id": "gripper",
+      "page": "https://roboskin.ai/robot-grippers",
+      "heading": "What does a robot gripper quote cover?",
+      "decision": "For a rigid carton with open sides, compare finger clearance with the footprint a suction cup needs. For a porous lid, request a leak test on the actual carton before comparing cycle times.",
+      "checks": [
+        "Send the smallest and largest part drawings, surface finish and loaded motion profile. Ask which payload applies to your grip.",
+        "Quote the flange, fingers or cups, controller, cables and any compressed air or vacuum equipment separately.",
+        "Agree on a trial with the same parts and motion. Count damaged, dropped and misaligned parts as separate outcomes."
+      ],
+      "researchQuestion": "Which gripper configurations fit our part geometry and load case, and which published limits need a trial before we order?",
+      "listingIds": []
+    },
+    {
+      "id": "models",
+      "page": "https://roboskin.ai/robot-tactile-sensors",
+      "heading": "How much does a robot tactile sensor cost?",
+      "decision": "Compare the cost for one working contact point. A fingertip, an optical system and a hand kit can all appear as one item on an invoice.",
+      "checks": [
+        "Check the usable contact area with the finger mounted and the cable routed through its full motion.",
+        "Ask for a timestamped sample with units and a description of the calibration needed for your target signal.",
+        "Request separate line items for the readout board, software, mounting, replacement surfaces and recalibration."
+      ],
+      "researchQuestion": "Which robot tactile sensors expose the signals we need, and what hardware and calibration are required for each option?",
+      "listingIds": [
+        "mini",
+        "digit"
+      ]
+    },
+    {
+      "id": "touch",
+      "page": "https://roboskin.ai/sensors",
+      "heading": "Which tactile sensor belongs on the shortlist?",
+      "decision": "If an object slips inside a steady grasp, start with a local signal you can compare against visible object motion. If only the final seating load matters, check whether your existing wrist measurement already resolves it.",
+      "checks": [
+        "State the decision the controller will make, the smallest useful change and the time available to react.",
+        "Ask for raw and processed traces from a similar object. Record the units, clock and any filtering delay.",
+        "Run the same trial with the existing measurement alone and count the decisions that change."
+      ],
+      "researchQuestion": "Would fingertip sensing resolve a failure our existing vision and wrist measurements miss, and how should we test it?",
+      "listingIds": []
+    },
+    {
+      "id": "hand",
+      "page": "https://roboskin.ai/robot-hands",
+      "heading": "What is included in a dexterous hand system?",
+      "decision": "For a hand that must rotate a part after pickup, ask for evidence of regrasp and release. A video of the initial lift leaves both untested.",
+      "checks": [
+        "List the joints you need to command independently and check which joints move together mechanically.",
+        "Confirm fingertip and palm coverage on the exact hand revision. Ask which streams the SDK exposes simultaneously.",
+        "Include adapters, power, replacement tendons or pads, software access and support in the cost per working hand."
+      ],
+      "researchQuestion": "Which dexterous robot hands document the control, tactile coverage and regrasp capability needed for our manipulation task?",
+      "listingIds": []
+    },
+    {
+      "id": "data",
+      "page": "https://roboskin.ai/robotics-datasets",
+      "heading": "Should you buy robot training data or collect it?",
+      "decision": "Estimate cost per accepted episode. A hypothetical $6,000 delivery with 800 usable episodes costs $7.50 per usable episode before conversion. If only 400 pass, that rises to $15.",
+      "checks": [
+        "Request a small sample containing one success, one failure and one intervention, with actions in the target frame.",
+        "Check file-level permissions for your intended training and redistribution. Flag any missing or conflicting terms for review.",
+        "Define rejection and replacement rules for missing contact frames, duplicates and episodes that cross the evaluation split."
+      ],
+      "researchQuestion": "Should we license an existing robotics dataset or commission demonstrations given our embodiment, intended use and acceptance criteria?",
+      "listingIds": []
+    },
+    {
+      "id": "capture",
+      "page": "https://roboskin.ai/robot-teleoperation",
+      "heading": "How should a data collection pilot be quoted?",
+      "decision": "Specify one short task with a visible contact event. Ask each provider for the same replayable episode before you compare hourly rates.",
+      "checks": [
+        "Separate operator time, station setup, resets, annotation and review. Ask whether failed attempts are billed and delivered.",
+        "Compare the commanded and executed motion at first contact. Keep device timestamps and intervention markers.",
+        "Agree on the accepted episode count, retake policy and rights to any video or metadata delivered with the actions."
+      ],
+      "researchQuestion": "What pilot evidence should we require from teleoperation data providers before paying for a larger collection?",
+      "listingIds": []
+    },
+    {
+      "id": "mini",
+      "page": "https://roboskin.ai/sensors/gelsight-mini",
+      "heading": "GelSight Mini price and kit contents",
+      "decision": "Budget for every contact surface you plan to observe. Two opposing fingertips would need two units if each uses its own Mini. The store lists one system per line item.",
+      "checks": [
+        "Confirm the gel version, contact geometry and mounting clearance for both fingertips.",
+        "Check camera bandwidth with both streams active and record the share of frames with valid timestamps.",
+        "Price a spare gel and allow time to repeat the reference capture after replacement."
+      ],
+      "researchQuestion": "Does the GelSight Mini system fit our mounting envelope and geometry measurement task, including replacement and recalibration?",
+      "listingIds": [
+        "mini"
+      ]
+    },
+    {
+      "id": "digit",
+      "page": "https://roboskin.ai/sensors/digit",
+      "heading": "What does a DIGIT tactile sensor cost?",
+      "decision": "Use the retail listing for a lab purchase. The original paper’s component estimate assumes a production run and cannot price an assembled unit for your bench.",
+      "checks": [
+        "Check the DG-01 revision and finger mounting pattern against your drawing.",
+        "Confirm which USB accessories, replacement surfaces and software support the order includes.",
+        "Request a capture in the operating mode you plan to use, with frame timestamps and missing frames reported."
+      ],
+      "researchQuestion": "Which DIGIT hardware and capture assumptions can we verify for our experiment before placing a hardware order?",
+      "listingIds": [
+        "digit"
+      ]
+    },
+    {
+      "id": "optical",
+      "page": "https://roboskin.ai/guides/gelsight-vs-digit",
+      "heading": "GelSight Mini vs DIGIT price comparison",
+      "decision": "At the listed prices, two Mini systems total $1,020 and two DIGIT units total $710. The $310 difference covers the listed items only. A different mount or calibration workload can change the project budget.",
+      "checks": [
+        "Match the number of contact points, usable field of view and output required at each point.",
+        "Compare accessory lists and ask for the cost of a replacement surface, mount and any missing cables.",
+        "Use the same object and reference geometry to compare repeatability before and after replacing a surface."
+      ],
+      "researchQuestion": "Which optical tactile sensor is a better fit for our geometry, recording setup and maintenance budget?",
+      "listingIds": [
+        "mini",
+        "digit"
+      ]
+    },
+    {
+      "id": "uskin",
+      "page": "https://roboskin.ai/sensors/xela-uskin",
+      "heading": "How to request an XELA uSkin hand quote",
+      "decision": "Specify the hand revision and every contact site. A price for a single fingertip cannot establish the cost or update rate of an assembled hand.",
+      "checks": [
+        "Attach a marked drawing of the Allegro or Tesollo hand with fingertip, finger and palm locations.",
+        "Ask for the module codes, number of sensing positions and a simultaneous trace with all modules connected.",
+        "Confirm the interface board, harness, calibration files, software access and replacement procedure in writing."
+      ],
+      "researchQuestion": "Which uSkin modules fit our hand revision and what evidence confirms full-hand coverage and timing?",
+      "listingIds": []
+    },
+    {
+      "id": "tsf",
+      "page": "https://roboskin.ai/sensors/robotiq-tsf-85",
+      "heading": "Check the gripper before ordering TSF-85 fingertips",
+      "decision": "Send the serial number and a photo of the installed finger mount to the supplier. Get written compatibility for that gripper revision before including a fingertip set in the budget.",
+      "checks": [
+        "Confirm the number of fingertips, required fasteners, cabling and software versions in the kit.",
+        "Ask for the actual pressure map update interval alongside the USB message rate.",
+        "Request a replacement procedure and a repeatable reference check for each finger."
+      ],
+      "researchQuestion": "Can our Robotiq gripper revision use TSF-85 fingertips, and which data rates and acceptance checks matter for the controller?",
+      "listingIds": []
+    },
+    {
+      "id": "reskin",
+      "page": "https://roboskin.ai/sensors/reskin",
+      "heading": "What should a ReSkin build budget include?",
+      "decision": "Compare a complete working assembly with a complete working assembly. A replaceable magnetic layer accounts for just one part of a sensing setup.",
+      "checks": [
+        "Itemize material preparation, board fabrication, readout electronics, assembly and failed builds.",
+        "Set aside a second skin and a second board to check whether calibration transfers after replacement.",
+        "Include labor for reference loads, mounting and drift checks in the first usable measurement cost."
+      ],
+      "researchQuestion": "What does the published ReSkin evidence establish about transfer between skins and boards for our proposed build?",
+      "listingIds": []
+    }
+  ]
+}
