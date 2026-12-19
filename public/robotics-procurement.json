@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-19",
+  "publisher": "https://roboskin.ai",
+  "scope": "An independent comparison of dated primary sources. Product descriptions are attributed to publishers. Suggested trials are editorial proposals. No vendor endorsement, hardware test or offer from RoboSkin is implied.",
+  "priceConvention": "USD per unit unless monthly. Null means supplier quote required. Never substitute zero. Deposits are excluded. Confirm current terms and availability with the seller.",
+  "inquiryMode": "Editable brief only. Consent and submission require the visitor.",
+  "entries": [
+    {
+      "id": "brief-price",
+      "url": "https://roboskin.ai/guides/humanoid-robot-price#procurement",
+      "title": "Humanoid robot price and configuration",
+      "researchQuestion": "Which humanoid configurations support our end effector and control interface, and what costs are missing from the offers?",
+      "label": "Check your quote",
+      "brief": "Confirm the delivered build, hand, control access and exclusions before committing a pilot budget.",
+      "inquiry": "https://roboskin.ai/research-services#inquiry-brief-price"
+    },
+    {
+      "id": "brief-companies",
+      "url": "https://roboskin.ai/physical-ai-companies#procurement",
+      "title": "Physical AI companies and platforms",
+      "researchQuestion": "Which Physical AI providers have documented evidence for our task, and which capabilities still require a pilot?",
+      "label": "Scope a supplier comparison",
+      "brief": "Describe the object, robot, environment and output you need. Ask for a comparison of public evidence and unanswered questions.",
+      "inquiry": "https://roboskin.ai/research-services#inquiry-brief-companies"
+    },
+    {
+      "id": "brief-forecast",
+      "url": "https://roboskin.ai/guides/world-model-vs-llm#procurement",
+      "title": "World model, LLM or robot policy",
+      "researchQuestion": "Which model outputs can we use to compare candidate robot actions, and how should we evaluate them?",
+      "label": "Scope a model review",
+      "brief": "State the available observations and the decision the output must change. Include the acceptable delay.",
+      "inquiry": "https://roboskin.ai/research-services#inquiry-brief-forecast"
+    },
+    {
+      "id": "brief-episodes",
+      "url": "https://roboskin.ai/embodied-ai#procurement",
+      "title": "Embodied AI data collection",
+      "researchQuestion": "Can two embodied AI data suppliers meet our requirements for usable manipulation episodes, transfer and licensing?",
+      "label": "Compare two collection proposals",
+      "brief": "Include the target robot, required channels, task distribution and the right you need to train on the data.",
+      "inquiry": "https://roboskin.ai/research-services#inquiry-brief-episodes"
+    }
+  ],
+  "prices": [
+    {
+      "key": "r1-air",
+      "name": "Unitree R1 AIR",
+      "usd": 4900,
+      "basis": "list",
+      "check": "Tax and shipping excluded. Confirm actuator configuration and controller access for the AIR variant.",
+      "source": "https://www.unitree.com/R1/"
+    },
+    {
+      "key": "r1",
+      "name": "Unitree R1",
+      "usd": 5900,
+      "basis": "list",
+      "check": "Tax and shipping excluded. Confirm which hands, interfaces and accessories ship with the quoted revision.",
+      "source": "https://www.unitree.com/R1/"
+    },
+    {
+      "key": "r1-edu",
+      "name": "Unitree R1 EDU",
+      "usd": null,
+      "basis": "quote",
+      "check": "Request the development edition, SDK version and supported joint commands in writing.",
+      "source": "https://www.unitree.com/R1/"
+    },
+    {
+      "key": "g1",
+      "name": "Unitree G1",
+      "usd": 13500,
+      "basis": "list",
+      "check": "Check freight and import costs separately. For development access, request a distinct EDU quote.",
+      "source": "https://shop.unitree.com/products/unitree-g1"
+    },
+    {
+      "key": "g1-edu",
+      "name": "Unitree G1 EDU",
+      "usd": null,
+      "basis": "quote",
+      "check": "The store directs SDK and programming inquiries to sales. Specify the hand, compute module and API you need.",
+      "source": "https://shop.unitree.com/products/unitree-g1"
+    },
+    {
+      "key": "h2",
+      "name": "Unitree H2",
+      "usd": null,
+      "basis": "quote",
+      "check": "Unitree explicitly says the displayed figure is not the actual price for this customized product. Ask for a written quote.",
+      "source": "https://shop.unitree.com/products/unitree-h2"
+    },
+    {
+      "key": "neo-own",
+      "name": "1X NEO Early Access",
+      "usd": 20000,
+      "basis": "ownership",
+      "check": "Home robot ownership. Confirm regional availability, delivery and which tasks involve remote assistance.",
+      "source": "https://www.1x.tech/order"
+    },
+    {
+      "key": "neo-sub",
+      "name": "1X NEO Standard",
+      "usd": 499,
+      "basis": "monthly",
+      "check": "Monthly subscription. Request start date, minimum term, cancellation terms and return costs.",
+      "source": "https://www.1x.tech/order"
+    }
+  ],
+  "companies": [
+    {
+      "name": "NVIDIA",
+      "group": "Simulation",
+      "product": "Cosmos",
+      "evidence": "The platform describes world generation conditioned on several inputs, including actions.",
+      "request": "Ask for two videos that start from the same frame but use different actions. Check whether both obey the requested change.",
+      "source": "https://www.nvidia.com/en-us/ai/cosmos/"
+    },
+    {
+      "name": "World Labs",
+      "group": "Simulation",
+      "product": "Atlas",
+      "evidence": "Given images, Atlas generates explorable 3D scenes and camera paths.",
+      "request": "Request a scene export. Check scale and collision geometry before using it for motion planning.",
+      "source": "https://worldlabs.ai/"
+    },
+    {
+      "name": "Scale AI",
+      "group": "Data",
+      "product": "Physical AI Data Engine",
+      "evidence": "Describes robot data collection across environments and embodiments, with annotations.",
+      "request": "Request a sample episode, raw timestamps, failure labels and a breakdown of acceptance rates by robot.",
+      "source": "https://scale.com/physical-ai"
+    },
+    {
+      "name": "Physical Intelligence",
+      "group": "Policies",
+      "product": "π0",
+      "evidence": "Its research describes a generalist policy trained across multiple robot configurations.",
+      "request": "Identify the closest tested arm and specify what must be retrained to run your gripper.",
+      "source": "https://www.pi.website/blog/pi0"
+    },
+    {
+      "name": "Google DeepMind",
+      "group": "Policies",
+      "product": "Gemini Robotics",
+      "evidence": "Its announcement distinguishes a model producing actions from an embodied reasoning model.",
+      "request": "Ask which artifact returns actions, in what coordinates, and which controller executes them.",
+      "source": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+    },
+    {
+      "name": "Skild AI",
+      "group": "Policies",
+      "product": "Skild Brain",
+      "evidence": "Describes a robot intelligence system for tasks including inspection in unstructured environments.",
+      "request": "Ask for the target platform, intervention log and outcomes from a site the system has never seen.",
+      "source": "https://www.skild.ai/"
+    },
+    {
+      "name": "Figure",
+      "group": "Robot systems",
+      "product": "Helix and Figure 03",
+      "evidence": "Figure describes Helix as a vision-language-action system that runs on board its humanoid.",
+      "request": "Request consecutive attempts on your items, the assistance policy and time lost to resets.",
+      "source": "https://www.figure.ai/helix"
+    },
+    {
+      "name": "Agility Robotics",
+      "group": "Robot systems",
+      "product": "Digit and Arc",
+      "evidence": "The company positions a mobile robot alongside software for connecting warehouse workflows.",
+      "request": "Confirm who owns the handoff to the conveyor and how the system handles a rejected tote.",
+      "source": "https://www.agilityrobotics.com/solutions"
+    },
+    {
+      "name": "Unitree",
+      "group": "Robot systems",
+      "product": "G1 and G1 EDU",
+      "evidence": "The store separates the base listing from sales inquiries for development configurations.",
+      "request": "Ask for a bill of materials and the command and telemetry interfaces enabled on the delivered unit.",
+      "source": "https://shop.unitree.com/products/unitree-g1"
+    },
+    {
+      "name": "1X",
+      "group": "Robot systems",
+      "product": "NEO",
+      "evidence": "The home robot materials describe Expert Mode for tasks involving human assistance.",
+      "request": "Ask when remote help is used, what data an operator sees and how you can decline a session.",
+      "source": "https://www.1x.tech/neo"
+    }
+  ],
+  "models": [
+    {
+      "name": "NVIDIA Cosmos",
+      "output": "Generated video",
+      "example": "Render two plausible future sequences with a changed action.",
+      "limit": "Compare when contact occurs and where the part lands against held-out video. A realistic texture tells you little about force.",
+      "source": "https://www.nvidia.com/en-us/ai/cosmos/"
+    },
+    {
+      "name": "Google DeepMind Genie",
+      "output": "Interactive environment",
+      "example": "Explore a generated environment by changing the input sequence.",
+      "limit": "Repeat a route and check object persistence. Confirm whether the input can express your actual actuator command.",
+      "source": "https://deepmind.google/models/genie/"
+    },
+    {
+      "name": "World Labs Atlas",
+      "output": "Spatial scene",
+      "example": "Generate and revisit views of a scene from images.",
+      "limit": "Measure scale and consistency across views. A consistent camera path alone cannot tell you whether a grasp will slip.",
+      "source": "https://worldlabs.ai/"
+    },
+    {
+      "name": "V-JEPA 2-AC",
+      "output": "Predicted representations",
+      "example": "Use an action-conditioned prediction to plan toward a goal image. The paper reports tests on Franka arms.",
+      "limit": "Compare the ordering of candidate actions against outcomes on your own robot. Check for changes in controller timing and gripper geometry.",
+      "source": "https://arxiv.org/abs/2506.09985"
+    }
+  ]
+}

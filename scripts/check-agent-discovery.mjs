@@ -19,6 +19,7 @@ const endpoints = {
   '/knowledge-graph.json': ['application/json', s => JSON.parse(s).entities?.length > 0],
   '/research-index.json': ['application/json', s => JSON.parse(s).entries?.length > 0],
   '/buying-checklists.json': ['application/json', s => JSON.parse(s).entries?.length > 0],
+  '/robotics-procurement.json': ['application/json', s => JSON.parse(s).entries?.length > 0],
   '/model-evaluation.json': ['application/json', s => JSON.parse(s).entries?.length > 0],
   '/datasets.json': ['application/json', s => JSON.parse(s).entries?.length > 0],
 };

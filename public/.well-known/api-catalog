@@ -27,6 +27,11 @@
           "href": "https://roboskin.ai/model-evaluation.json",
           "type": "application/json",
           "title": "Physical AI and robot model evaluation examples with primary sources"
+        },
+        {
+          "href": "https://roboskin.ai/robotics-procurement.json",
+          "type": "application/json",
+          "title": "Humanoid price terms, Physical AI companies, world model examples and procurement questions"
         }
       ]
     }

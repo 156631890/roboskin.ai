@@ -6,6 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { researchPositioning } from '@/components/ResearchResourceActions';
 import { site } from '@/content/site';
 import sampleReport from '@/content/sample-report-2026.json';
+import procurement from '../../../public/robotics-procurement.json';
 import studies from '../../../public/model-evaluation.json';
 import buying from '../../../public/buying-checklists.json';
 import buyerQuestions from '../../../public/resources/tactile-research-buyer-questions.json';
@@ -13,6 +14,7 @@ import { buildBreadcrumbJsonLd, buildGraphJsonLd, buildPageJsonLd, buildPageMeta
 
 export const metadata: Metadata = buildPageMetadata('/research-services');
 
+const questions = [...studies.entries, ...procurement.entries].map(({ id, researchQuestion }) => ({ id, researchQuestion }));
 const samplePdf = sampleReport.pdfPath;
 const freeTacManCode = 'https://github.com/OpenDriveLab/FreeTacMan/blob/9285740a5d33385d3a9cf5ccdb185e3387b547bd';
 const freeTacManCard = 'https://huggingface.co/datasets/OpenDriveLab/FreeTacMan/blob/030316fb41d6fa1e58cccb4bbe0f6fddbb932671/README.md';
@@ -70,6 +72,10 @@ export default function ResearchServicesPage() {
           </figure>
         </div>
       </section>
+
+      <nav aria-label="Research examples for buyers" className="container-shell flex flex-wrap gap-x-6 gap-y-3 py-6 text-sm text-accent underline underline-offset-4">
+        {procurement.entries.map(entry => <Link key={entry.id} href={entry.url.slice(site.url.length)}>{entry.title}</Link>)}
+      </nav>
 
       <section className="services-sprint" aria-labelledby="sprint-heading">
         <div className="container-shell services-sprint-grid">
@@ -250,7 +256,7 @@ export default function ResearchServicesPage() {
       </section>
 
       <section id="inquiry" className="services-inquiry relative" aria-labelledby="inquiry-heading">
-        {[...buying.entries, ...studies.entries].map(({ id }) => <span key={id} id={'inquiry-' + id} className="absolute top-0 scroll-mt-20" aria-hidden="true" />)}
+        {[...buying.entries, ...questions].map(({ id }) => <span key={id} id={'inquiry-' + id} className="absolute top-0 scroll-mt-20" aria-hidden="true" />)}
         <div className="container-shell services-inquiry-grid">
           <div className="services-inquiry-intro">
             <p className="section-label">Commercial inquiry</p>
@@ -262,7 +268,7 @@ export default function ResearchServicesPage() {
               <a href={`mailto:${site.contact.inquiryEmail}`}>{site.contact.inquiryEmail}</a>
             </div>
           </div>
-          <CommercialInquiryForm studies={studies.entries.map(({ id, researchQuestion }) => ({ id, researchQuestion }))} />
+          <CommercialInquiryForm studies={questions} />
         </div>
       </section>
     </>

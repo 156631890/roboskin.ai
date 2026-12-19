@@ -326,7 +326,11 @@ export const structureNewPages: SeoTopicPage[] = [
     sources: [{ label: 'DIGIT original sensor paper', href: 'https://arxiv.org/abs/2005.14679' }, { label: 'Robotiq TSF-85 user guide', href: 'https://robotiq.com/hubfs/Tactile%20Sensor%20Fingertips/Tactile%20Sensors%20TSF-85%20-%20User%20Guide.pdf' }],
   },
   {
-    ...shared, updated: "2026-11-04", revisionNote: "November 4, 2026: rechecked the five company rows, corrected the 1X location to the current official About page and added configuration-specific procurement questions. Documentation review only; no hardware trial.", path: '/humanoid-robot-companies', title: 'Humanoid Robot Companies: Tracked Directory', h1: 'Humanoid Robot Companies: A Tracked Directory (2026)',
+    ...shared, updated: "2026-12-19", revisionNote: "Added pricing and supplier comparison routes. The dates on the individual company records show when each source was checked.", path: '/humanoid-robot-companies', title: 'Humanoid Robot Companies: Tracked Directory', h1: 'Humanoid Robot Companies: A Tracked Directory (2026)',
+    startHere: {heading:'Compare a specific offer', links:[
+      {label:'Unitree and 1X prices by configuration',href:'/guides/humanoid-robot-price#procurement',description:'Separate base, development and subscription terms.'},
+      {label:'Compare ten Physical AI companies',href:'/physical-ai-companies',description:'Shortlist providers by deliverable and export questions.'},
+    ]},
     description: "Compare five humanoid companies through exact model configurations, tactile disclosure and availability evidence, with sources and dated review limits.",
     introduction: 'The humanoid robot companies directory is a source-checked list of businesses developing physical humanoid robots. Humanoid robot companies differ in their robot embodiments, deployment claims and published tactile hardware. This directory records five companies with official product or company sources; inclusion is not a ranking, investment assessment or confirmation of general autonomy.',
     kicker: 'Company directory', intent: 'Track humanoid robot companies and distinguish published touch hardware from missing disclosure.', keywords: ['humanoid robot companies', 'humanoid company directory', 'humanoid tactile sensing'],
@@ -420,6 +424,10 @@ export const structureNewPages: SeoTopicPage[] = [
     ...shared, updated: "2026-12-19", revisionNote: "The worked example separates a camera change from a change of robot body. It describes an evaluation design without claiming a hardware trial.", path: '/embodied-ai', title: 'Embodied AI vs Physical AI: Examples and Tests', h1: 'Embodied AI and Physical AI compared',
     description: "See how embodied AI works in a simulated agent and a real robot. Separate changes in camera view, reach, tasks and training before claiming transfer.",
     introduction: 'Embodied AI is the study of agents that learn or act through a body in an environment. A virtual robot navigating a room and a real arm reaching for a shelf are both embodied AI examples. A successful simulation still leaves a practical question. Can the real arm see and reach the same target?',
+    startHere:{heading:'Plan an embodied AI project',links:[
+      {label:'Choose a policy or data provider',href:'/physical-ai-companies#procurement',description:'Save questions for the vendors on your shortlist.'},
+      {label:'World models, LLMs and action policies',href:'/guides/world-model-vs-llm',description:'Check which output your task needs.'},
+    ]},
     kicker: 'Definition and methods', intent: 'Explain embodied AI methods and the difference from Physical AI without competing for a broad Physical AI hub.', keywords: ['embodied AI', 'embodied AI methods', 'embodied AI vs Physical AI'],
     quickAnswer: ['Embodiment constrains what an agent can observe, reach and do. Evaluate the policy together with its sensors, action space and environment.', 'Imitation learning, reinforcement learning, model-based planning and multimodal policies are methods that can be used in embodied systems. None alone establishes general capability.', 'Physical AI is commonly used for AI systems interacting with the physical world. The terms overlap in robotics, but their boundaries are not a universal technical standard.'],
     sections: [
