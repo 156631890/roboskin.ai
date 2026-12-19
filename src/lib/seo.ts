@@ -441,6 +441,12 @@ function isChineseRoute(path: string) {
   return path === '/zh' || path.startsWith('/zh/');
 }
 
+// The postbuild step writes one file per indexable canonical HTML document.
+export function markdownTypes(url: string) {
+  const path = new URL(url).pathname;
+  return { 'text/markdown': canonicalUrl('/_agent-markdown' + (path === '/' ? '/index' : path) + '.md') };
+}
+
 export function buildPageMetadata(path: keyof typeof pageSeo | string): Metadata {
   const route = pageSeo[path];
   if (!route) throw new Error(`Missing page SEO configuration for ${path}`);
@@ -453,6 +459,7 @@ export function buildPageMetadata(path: keyof typeof pageSeo | string): Metadata
     description: route.description,
     alternates: {
       canonical: url,
+      ...(route.index && { types: markdownTypes(url) }),
       ...(simulatorPage && {
         languages: {
           en: canonicalUrl('/guides/tacex-vs-tacto'),

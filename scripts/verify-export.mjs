@@ -1,3 +1,4 @@
+import domino from '@mixmark-io/domino';
 import { parseCsv } from './lib/research-index-csv.mjs';
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -103,6 +104,7 @@ for (const absoluteUrl of noindexUrls) {
   }
 
   const html = await readFile(outputFile, 'utf8');
+  if (/<link[^>]+type="text\/markdown"[^>]+_agent-markdown/i.test(html)) failures.push(pathname + ': noindex page advertises a Markdown file');
   if (canonicalFromHtml(html) !== canonicalFor(pathname)) failures.push(`${pathname}: invalid noindex canonical`);
   if ((html.match(/<h1\b/gi) ?? []).length !== 1) failures.push(`${pathname}: expected one H1`);
   if ((html.match(/<title>/gi) ?? []).length !== 1) failures.push(`${pathname}: expected one title`);
@@ -234,6 +236,14 @@ if (failures.length === 0) {
 
     const html = await readFile(outputFile, 'utf8');
     const canonical = canonicalFromHtml(html);
+    const head = domino.createDocument(html.split('</head>', 1)[0] + '</head><body></body>').head;
+    const alternate = head.querySelectorAll('link[rel="alternate"][type="text/markdown"]');
+    const markdownPath = '/_agent-markdown' + (pathname === '/' ? '/index' : pathname) + '.md';
+    if (alternate.length !== 1 || alternate[0].getAttribute('href') !== canonicalFor(markdownPath)
+      || !(await exists(path.join(out, markdownPath)))) {
+      failures.push(pathname + ': missing or incorrect Markdown alternate');
+    }
+    if (!head.querySelector('link[rel="api-catalog"][href="/.well-known/api-catalog"]')) failures.push(pathname + ': missing API catalog');
     const pageIds = new Set([`${entry.url}#webpage`, canonical ? `${canonical}#webpage` : null].filter(Boolean));
     const jsonLdNodes = parseJsonLd(html, `${pathname} sitemap lastmod`, failures)
       .flatMap((item) => Array.isArray(item?.['@graph']) ? item['@graph'] : [item]);
@@ -242,6 +252,26 @@ if (failures.length === 0) {
       failures.push(`/sitemap.xml: ${entry.url} is missing its canonical WebPage JSON-LD node`);
     } else if (pageNode.dateModified !== lastModifiedDate) {
       failures.push(`/sitemap.xml: ${entry.url} lastmod differs from WebPage dateModified`);
+    }
+  }
+
+  const skillIndex = JSON.parse(await readFile(path.join(out, '.well-known/agent-skills/index.json'), 'utf8'));
+  const catalog = JSON.parse(await readFile(path.join(out, '.well-known/api-catalog'), 'utf8'));
+  for (const item of catalog.linkset[0].item) {
+    const api = new URL(item.href);
+    if (api.origin !== canonicalOrigin || !(await exists(path.join(out, api.pathname)))) failures.push(item.href + ': missing public data export');
+  }
+  for (const skill of skillIndex.skills) {
+    if (!/^\/\.well-known\/agent-skills\/[a-z0-9-]+\/SKILL\.md$/.test(skill.url)) throw new Error('Invalid skill path');
+    const instructions = await readFile(path.join(out, skill.url), 'utf8');
+    for (const match of instructions.matchAll(/\]\((https:\/\/roboskin\.ai[^)]+)\)/g)) {
+      const { pathname, hash } = new URL(match[1]);
+      if (catalog.linkset[0].item.some(item => item.href === match[1])) continue;
+      if (!sitemapUrls.has(canonicalFor(pathname))) {
+        failures.push(match[1] + ': skill points outside the public research pages');
+      } else if (hash && !(await readFile(candidatesFor(pathname)[0], 'utf8')).includes('id="' + hash.slice(1) + '"')) {
+        failures.push(match[1] + ': missing evidence anchor');
+      }
     }
   }
 

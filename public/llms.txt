@@ -8,6 +8,21 @@ The RoboSkin.ai robot skin knowledge hub connects tactile sensing to robot manip
 
 - [RoboSkin homepage](https://roboskin.ai/): Broad research-map entry for robot skin, tactile AI, humanoid robots, robot hands, Physical AI, embodied AI, robot manipulation, and visuo-tactile world models.
 
+## Research questions and evidence
+
+- [How do I run a first tactile experiment?](https://roboskin.ai/tactile-ai#experiment-worksheet) Define the contact event, reference measurement and failure criterion before recording a trial.
+- [How should I timestamp and validate ROS 2 touch data?](https://roboskin.ai/guides/ros2-tactile-sensing#tactile-timing-audit) Check clock domains, missing samples and skew. [Inspect the message contract](https://roboskin.ai/guides/ros2-tactile-sensing#contract).
+- [Which tactile datasets have files and license evidence?](https://roboskin.ai/datasets#datasets-by-license) Check the [machine-readable records](https://roboskin.ai/datasets.json) for separate data, code, model and asset terms.
+- [How should I compare DIGIT and GelSight Mini for grasping or slip?](https://roboskin.ai/guides/gelsight-vs-digit#evaluation-plan) Apply the same task and ground truth to [ReSkin](https://roboskin.ai/sensors/reskin) before drawing a three-way comparison.
+- [What should I check before LeRobot conversion?](https://roboskin.ai/guides/lerobot-dataset-format#tactile-extension) Verify signal units and time alignment, then [audit the split](https://roboskin.ai/guides/lerobot-dataset-format#tactile-split-audit).
+- [How does predicted contact reach a robot controller?](https://roboskin.ai/guides/visuo-tactile-world-models-robot-manipulation#prediction-execution-contract) Compare the prediction with the executed action and [check the VLA interface](https://roboskin.ai/robot-vla-models#vla-interface-handoff).
+
+## Programmatic access
+
+- [Public data API catalog](https://roboskin.ai/.well-known/api-catalog) lists the three read-only JSON endpoints.
+- [Research skill index](https://roboskin.ai/.well-known/agent-skills/index.json) links to the [tactile evidence review procedure](https://roboskin.ai/.well-known/agent-skills/review-tactile-evidence/SKILL.md).
+- Request a public article with Accept: text/markdown or follow its Markdown alternate link. Cite the canonical article and the original source for a research claim.
+
 ## Original data checks and reproducible comparisons
 
 - [Tactile dataset access and licensing](https://roboskin.ai/datasets#datasets-by-license) lists 9 of 27 records with both a public file listing and documented data terms in the [December 19 snapshot](https://roboskin.ai/releases/datasets/v2026.12.19.json). Two UniVTAC records share one repository. This count does not establish commercial reuse rights.

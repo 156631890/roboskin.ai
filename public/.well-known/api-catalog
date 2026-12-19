@@ -1,0 +1,24 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://roboskin.ai/.well-known/api-catalog",
+      "item": [
+        {
+          "href": "https://roboskin.ai/datasets.json",
+          "type": "application/json",
+          "title": "Tactile dataset access, selection and licensing evidence"
+        },
+        {
+          "href": "https://roboskin.ai/research-index.json",
+          "type": "application/json",
+          "title": "Research records with reported evidence and limitations"
+        },
+        {
+          "href": "https://roboskin.ai/knowledge-graph.json",
+          "type": "application/json",
+          "title": "Robot touch entities, relationships and primary sources"
+        }
+      ]
+    }
+  ]
+}

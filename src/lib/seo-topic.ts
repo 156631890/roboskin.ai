@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { SeoTopicPage } from '@/content/seo-topic-pages';
 import { pageVisuals, site } from '@/content/site';
-import { buildEditorialTeamJsonLd, buildSearchTitle, canonicalUrl } from '@/lib/seo';
+import { buildEditorialTeamJsonLd, buildSearchTitle, canonicalUrl, markdownTypes } from '@/lib/seo';
 
 export function buildSeoTopicMetadata(page: SeoTopicPage): Metadata {
   const url = canonicalUrl(page.path);
@@ -14,6 +14,7 @@ export function buildSeoTopicMetadata(page: SeoTopicPage): Metadata {
     authors: [{ name: site.editorial.name, url: canonicalUrl(site.editorial.path) }],
     alternates: {
       canonical: url,
+      types: markdownTypes(url),
     },
     openGraph: {
       type: page.schemaType === 'TechArticle' ? 'article' : 'website',

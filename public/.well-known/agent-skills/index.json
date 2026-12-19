@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "review-tactile-evidence",
+      "description": "Check a tactile robotics claim against public dataset records, sensor comparisons and primary sources. Use for access, timing, task selection and model evidence questions.",
+      "url": "/.well-known/agent-skills/review-tactile-evidence/SKILL.md",
+      "type": "skill-md",
+      "digest": "sha256:795af827691d0e27a5f56352e383931b94f76b20fa3444208f7a7109399e7503"
+    }
+  ]
+}

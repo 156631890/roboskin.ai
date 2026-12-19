@@ -15,6 +15,7 @@ import {
   buildNewsArticlePageJsonLd,
   buildSearchTitle,
   canonicalUrl,
+  markdownTypes,
   socialImageUrl,
 } from '@/lib/seo';
 import { getResearchTopicLinks } from '@/lib/topic-graph';
@@ -54,6 +55,7 @@ export async function generateMetadata({ params }: NewsArticlePageProps): Promis
     keywords: post.technicalFocus,
     alternates: {
       canonical: url,
+      types: markdownTypes(url),
     },
     openGraph: {
       title: post.seoTitle ?? post.title,

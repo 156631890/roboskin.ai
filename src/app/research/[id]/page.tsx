@@ -18,6 +18,7 @@ import {
   buildResearchArticlePageJsonLd,
   buildSearchTitle,
   canonicalUrl,
+  markdownTypes,
   socialImageUrl,
 } from '@/lib/seo';
 import { getResearchTopicLinks } from '@/lib/topic-graph';
@@ -58,6 +59,7 @@ export async function generateMetadata({ params }: ResearchArticlePageProps): Pr
     keywords: post.technicalFocus,
     alternates: {
       canonical: url,
+      types: markdownTypes(url),
     },
     openGraph: {
       title: post.seoTitle ?? post.title,
