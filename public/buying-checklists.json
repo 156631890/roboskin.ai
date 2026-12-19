@@ -64,7 +64,10 @@
         "Run the same trial with the existing measurement alone and count the decisions that change."
       ],
       "researchQuestion": "Would fingertip sensing resolve a failure our existing vision and wrist measurements miss, and how should we test it?",
-      "listingIds": []
+      "listingIds": [
+        "mini",
+        "digit"
+      ]
     },
     {
       "id": "hand",
