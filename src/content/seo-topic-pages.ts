@@ -1,5 +1,7 @@
 import { tactilePairedTrialsAudit } from '@/content/tactile-evaluation-notes';
 import { tactileDatasetEntries } from '@/lib/tactile-datasets';
+import { datasetAudit, hasManifestAndTerms } from '@/lib/dataset-evidence.mjs';
+import { tactileSensorEntries } from '@/lib/tactile-sensors';
 import { sensingIntegrationDepth } from '@/content/sensing-integration-depth';
 import { priceGuide, companyGuide, worldGuide } from '@/content/procurement-guides';
 import { robotPhysicsGuide } from '@/content/robot-physics-guide';
@@ -2493,23 +2495,52 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/applications/robot-gripper-tactile-sensor',
-    title: 'Robot Gripper Tactile Sensor Guide for Contact-Aware Grasping',
-    description: "Plan tactile gripper integration by grasp phase, pad mechanics and controller response. Define a trial ledger, damage limits and acceptance evidence.",
-    h1: 'Robot gripper tactile sensor guide',
+    title: 'Robot Gripper Tactile Sensors for Grip and Slip',
+    description: "Choose a tactile sensor for a robot gripper. Compare pressure, vibration and optical signals, then test slip timing, grip recovery and object damage.",
+    h1: 'How to choose a tactile sensor for a robot gripper',
     kicker: 'Evaluation guide',
     intent: 'Buyer and evaluator page for robot gripper tactile sensor, tactile gripper, gripper slip detection, and contact-aware grasping queries.',
-    updated: '2026-11-03',
+    updated: '2026-12-20',
     priority: 0.79,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
     visualKey: 'applications',
     keywords: ['robot gripper tactile sensor', 'tactile gripper sensor', 'gripper contact sensing', 'robot gripper touch sensor', 'contact-aware gripper'],
     quickAnswer: [
-      'A robot gripper tactile sensor measures contact at the gripping surface so a robot can detect object seating, force patterns, slip, and unstable grasps.',
-      'The best gripper sensor depends on the task: delicate handling may need fast slip signals, while broad industrial handling may need durable contact maps and simple replacement.',
-      'Evaluation should cover mounting geometry, cable routing, protective layers, calibration drift, signal latency, and whether the controller actually changes behavior from tactile data.',
+      'To check whether an object is seated on the jaws, start with a pressure array. To see how a small contact patch moves, consider an optical fingertip. To catch rapid changes in grip, test a vibration channel against independently observed slip.',
+      'Check the jaw opening with the pads installed, the cable path through the full motion and the smallest object the gripper can still pick up. A sensor that changes the contact geometry can change the grasp even with its signal switched off.',
+      'Compare missed slips, false alarms, recovery time and object damage with the same pads and the same allowed grip force. Count a damaged object separately even if the gripper prevented a drop.',
     ],
     sections: [
+      {
+        id: 'gripper-signal-choice',
+        heading: 'Which signal should a gripper use for slip detection?',
+        body: [
+          'Use vibration to flag a possible slip and an independent view of the object moving relative to the jaws to check the alarm. Include stable holds, commanded motion and motor vibration in the test so that false alarms are visible.',
+          'The Robotiq TSF-85 guide lists a 4 × 7 pressure array at 60 Hz and a separate dynamic signal at 1,000 Hz. That gives one pressure update about every 16.7 ms and one dynamic sample every 1 ms. The guide specifies external processing. Neither interval tells you when a jaw will respond.',
+        ],
+        table: {
+          headers: ['Gripper decision', 'Candidate signal', 'First check on the mounted pad'],
+          rows: [
+            ['Is the part seated before lift?', 'Pressure distribution across the jaw', 'Repeat centered and edge grasps at the same load. Check for blind spots and saturated cells.'],
+            ['Did the object start sliding?', 'Vibration or motion of features on an optical gel', 'Time each alarm against a synchronized view of relative motion. Include firm, stationary holds.'],
+            ['Did the grasp recover?', 'Object motion, jaw position and applied load', 'Log the first physical response, final placement and any damage. An alarm alone cannot show recovery.'],
+          ],
+        },
+        subsections: [{
+          heading: 'How much time is left for recovery?',
+          body: [
+            'Consider a hypothetical trial with all timestamps on one clock. A reference camera brackets slip onset between 100 and 108 ms. The alarm arrives at 120 ms and the jaws first respond at 145 ms. Detection took 12–20 ms and the jaws took another 25 ms to respond.',
+            'Suppose the task requires a physical response within 40 ms of slip onset. The observed interval of 37–45 ms straddles that limit. Record this trial as inconclusive and improve the timing reference before declaring a pass or failure.',
+          ],
+        }],
+        links: [
+          { label: 'Robotiq TSF-85 user guide, pressure and dynamic signal tables', href: 'https://robotiq.com/hubfs/Tactile%20Sensor%20Fingertips/Tactile%20Sensors%20TSF-85%20-%20User%20Guide.pdf' },
+          { label: 'Check TSF-85 gripper compatibility and software', href: '/sensors/robotiq-tsf-85' },
+          { label: 'Compare two optical fingertips and a magnetic skin for slip detection', href: '/sensors/digit#section-choosing-between-digit-gelsight-mini-and-reskin' },
+          { label: 'Download the sensor evaluation worksheet (CSV)', href: '/resources/tactile-sensor-evaluation-template.csv', download: true },
+        ],
+      },
       {
         heading: 'What tactile sensing changes for grippers',
         body: [
@@ -2522,6 +2553,14 @@ export const seoTopicPages: SeoTopicPage[] = [
           'Pressure maps for soft, fragile, or irregular objects',
           'Replayable tactile logs for failed grasps',
         ],
+        subsections: [{
+          heading: 'What did tactile feedback achieve in an assembly trial?',
+          body: [
+            'Buschmann and colleagues fitted compliant Fin-Ray fingers with XELA uSkin arrays. In section 6.3.1 of their preprint, they report 289 successful insertions in 300 trials (96.3%) with a KET12 block. They manually varied its starting position within ±7 mm in x and ±3 mm in y. The robot used tactile correction followed by a blind search during insertion.',
+            'That result covers the complete assembly procedure. It cannot isolate how much the sensor contributed or predict slip detection accuracy. The authors needed object-specific calibration and did not study long-term drift. For your own trial, hold the fingers, cover and search motion fixed, then compare runs with and without tactile correction.',
+          ],
+          links: [{ label: 'Read the Fin-Ray assembly preprint, sections 6.3.1 and 7', href: 'https://arxiv.org/pdf/2612.19742v1' }],
+        }],
       },
       {
         heading: 'Gripper evaluation checklist',
@@ -3808,15 +3847,15 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/datasets',
-    revisionNote: "On December 19, 2026 we checked the CLAMP v1.0 license, five device ZIPs and one NPZ file. The December 12 checks cover Bench2Dex, T-Rex and ROMA Bench. The earlier TouchScale review covered public metadata only.",
-    title: "Tactile Datasets for Robot Learning: Index",
-    description: "Compare tactile datasets by contact origin, episodes, access and reuse terms; distinguish paper scale, listed files and inspected payloads.",
-    introduction: `A tactile dataset is a collection of recorded or simulated contact observations, often aligned with images, robot state or actions. This tactile dataset index contains ${tactileDatasetEntries.length} records organized by sensor type, task and license. Each record gives a source-review date and a download route. Check its access notes for file verification and reuse restrictions.`,
-    h1: "Tactile Datasets Index: What Each Dataset Contains",
+    revisionNote: "On December 20 we checked filenames for two human tool-use tasks. The December 19 review covered CLAMP v1.0 terms, five ZIPs and one NPZ header set. The December 12 checks cover Bench2Dex, T-Rex and ROMA Bench. The TouchScale review used public metadata only.",
+    title: "Tactile Datasets by Sensor, Task and License",
+    description: "Compare tactile datasets for robot learning by sensor, task and license. Check files and code for CLAMP, Bench2Dex and T-Rex before training.",
+    introduction: `A tactile dataset is a collection of recorded or simulated contact signals, often paired with images or robot actions. In our ${datasetAudit.compiledAt} tactile dataset review, ${tactileDatasetEntries.filter(hasManifestAndTerms).length} of ${tactileDatasetEntries.length} records had both a public file listing and documented data terms. Check the files, split and license for your intended use before training.`,
+    h1: "Tactile datasets for robot learning",
     kicker: 'Source-linked dataset directory',
     intent: 'Resource guide for tactile datasets, robot learning touch data, visuo-tactile datasets, and tactile manipulation dataset searches.',
     published: '2026-07-20',
-    updated: "2026-12-19",
+    updated: "2026-12-20",
     priority: 0.92,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -3825,6 +3864,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     startHere: {
       heading: "Find a named tactile dataset",
       links: [
+        { label: "EgoTouch and FreeTacMan", href: "/datasets#human-tool-use", description: "Compare pressure gloves with a wearable gripper for human tool use." },
         { label: "RoboTacDex", href: "/datasets#dataset-robotacdex", description: "Inspect humanoid visual-tactile-action data and its release status." },
         { label: "TactiDex", href: "/datasets#dataset-tactidex", description: "Check hand-sensing data, access evidence and reuse terms." },
         { label: "SoftVTBench", href: "/datasets#dataset-softvtbench", description: "Find the primary project, code and data-access evidence." },
@@ -5039,15 +5079,15 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/sensors',
-    title: "Tactile Sensor Comparison by Type and Output",
-    description: "Use this tactile sensor comparison to check resolution, force range, sample rate, interface and sources. Compare optical, magnetic and soft sensor records.",
-    introduction: "Tactile sensing is the conversion of physical interaction at a surface into observable signals. Geometry, force or contact state may then be inferred through device-specific calibration and processing; a recorded signal is not automatically used by a policy. This tactile sensing index covers 17 sensors across vision-based, magnetic and soft sensing systems. Compare spatial resolution, force range, sampling rate, interface and public specification sources; a missing published value is not a measured zero.",
-    h1: "Tactile sensing for robots: sensor comparison",
+    title: "Robot Tactile Sensor Comparison by Task",
+    description: "Compare robot tactile sensors by signal, sampling rate, force range and interface. Choose candidates for grasping, slip detection or full-hand coverage.",
+    introduction: `Tactile sensing is the measurement of physical contact at a surface. Compare ${tactileSensorEntries.length} sensors by the decision you need to make. For tactile sensing on a gripper, a pressure array can show where a jaw touches an object. Optical or magnetic changes can help flag motion, but a slip alarm needs a separate timing check.`,
+    h1: "Tactile sensing for robots by task and sensor type",
     kicker: 'Source-reviewed sensor directory',
     intent: 'Technical directory for tactile sensors for robots, tactile sensor robot hand, robot gripper sensors, optical tactile sensors, and magnetic tactile skins.',
     published: '2026-08-19',
-    updated: "2026-12-19",
-    revisionNote: "November 4, 2026: clarified the sensing definition and added a raw-signal-to-task comparison. Existing 17 records retain their individual review dates; no device test or current price/stock audit.",
+    updated: "2026-12-20",
+    revisionNote: "The comparison now includes reported rates for individual signals. Each record retains its source date. We have not tested the devices head to head.",
     priority: 0.92,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -5056,6 +5096,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     startHere: {
       heading: "Choose a comparison route",
       links: [
+        { label: "Compare sensor signals and rates", href: "/sensors#sensor-specifications", description: "Check grip, slip and shear requirements against model specifications." },
         { label: "Robotiq TSF-85", href: "/sensors/robotiq-tsf-85", description: "Pressure and vibration rates, official SDK and integration limits." },
         { label: "DIGIT tactile sensor", href: "/sensors/digit", description: "Original hardware specifications, Python frames and calibration limits." },
         { label: "GelSight Mini", href: "/sensors/gelsight-mini", description: "Read the integration and evidence guide before selecting hardware." },

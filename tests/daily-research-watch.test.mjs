@@ -6,6 +6,25 @@ import { buildArxivUrls, buildReport, indexPublishedPapers, preparePaperCandidat
 const arxivFixture = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2608.12345v1</id><updated>2026-08-15T10:00:00Z</updated><published>2026-08-15T10:00:00Z</published><title>Robot Skin for Humanoid Tactile Sensing</title><summary>A tactile sensor array for physical AI contact.</summary><author><name>Alex Example</name></author><category term="cs.RO" /></entry></feed>`;
 const trendsFixture = `<?xml version="1.0"?><rss xmlns:ht="https://trends.google.com/trending/rss"><channel><item><title>humanoid robot</title><ht:approx_traffic>20K+</ht:approx_traffic><pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate><link>https://trends.google.com/trending?geo=US</link><ht:news_item><ht:news_item_title>New humanoid robot demonstration</ht:news_item_title><ht:news_item_url>https://example.com/source</ht:news_item_url><ht:news_item_source>Example</ht:news_item_source></ht:news_item></item><item><title>football score</title><ht:approx_traffic>1M+</ht:approx_traffic><pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate><link>https://trends.google.com/trending?geo=US</link></item></channel></rss>`;
 
+test('foreground explicit tactile research while preserving article and specialist routes', () => {
+  const paper = (id, title, updated) => ({ id, title, updated, topics: ['robot learning'], relevanceScore: 2 });
+  const candidates = preparePaperCandidates([
+    paper('general', 'Humanoid robot learning', '2026-12-19'),
+    paper('slip', 'Tactile slip detection for grippers', '2026-12-15'),
+    paper('data', 'Visuotactile data sets for robot hands', '2026-12-16'),
+    paper('sensor', 'A flexible tactile sensor array for robot hands', '2026-12-17'),
+    paper('known', 'Optical tactile sensors for grasping', '2026-12-18'),
+    paper('camera', 'Camera sensors for navigation', '2026-12-20'),
+  ], new Map([['known', '/research/existing']]));
+  assert.deepEqual(candidates.map(p => p.id), ['known', 'sensor', 'data', 'slip', 'camera', 'general']);
+  assert.deepEqual(candidates.map(routePaper), [
+    '/research/existing', '/sensors', '/datasets', '/applications/robot-gripper-tactile-sensor',
+    '/robot-learning', '/robot-learning',
+  ]);
+  assert.equal(routePaper(paper('sim', 'Simulating a tactile sensor', '2026-12-20')), '/tactile-manipulation');
+  assert.equal(routePaper(paper('model', 'World model for tactile sensor arrays', '2026-12-20')), '/robot-world-models');
+});
+
 test('revisions keep canonical ownership and newest version without claiming new publication', () => {
   const index = indexPublishedPapers([{ prefix: '/research', text: `
     id: 'existing-paper',

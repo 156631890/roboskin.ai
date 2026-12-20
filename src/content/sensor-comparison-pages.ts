@@ -9,7 +9,7 @@ export const sensorComparisonPages: SeoTopicPage[] = [
     kicker: 'Sensor selection / Source-based comparison',
     intent: 'Help researchers choose between GelSight Mini and original DIGIT and plan a fair robot-task evaluation.',
     published: '2026-10-07',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     revisionNote: "November 3, 2026: rechecked source evidence and added original-DIGIT software-continuity checks; no connected-sensor test. October 25, 2026: added blank protocol, trial and slip-event records with filling instructions for a matched GelSight Mini / original DIGIT evaluation. This is a planning resource, not new hardware test evidence. Existing source review dates are retained. October 17, 2026: linked maintenance and cross-principle selection guidance. October 13, 2026: added source-linked limits on gel wear, reconstruction accuracy and software-derived force estimates.",
     priority: 0.8,
     changeFrequency: 'monthly',
@@ -19,7 +19,7 @@ export const sensorComparisonPages: SeoTopicPage[] = [
     quickAnswer: [
       'GelSight Mini and the original DIGIT both use a camera to observe a deformable, illuminated gel. Start with DIGIT when evaluating a compact fingertip research design; start with GelSight Mini when evaluating its documented camera, reconstruction and robot-mounting workflow. Neither is a universal winner for robot manipulation.',
       'Here, GelSight means GelSight Mini, not every sensor based on GelSight technology. DIGIT means the original 2020 design, not Digit 360 or DIGIT Pinki. Both deliver tactile images; calibrated depth, force estimates and slip decisions require additional processing and validation.',
-      'This is a comparison of primary documentation, not a hands-on review. RoboSkin.ai has not bench-tested these devices. The decision procedure below is an evaluation plan; it contains no measured ranking or current price claim.',
+      'The prices above come from dated GelSight store listings. Confirm kit contents and delivery costs with the supplier. RoboSkin.ai reviewed the documentation and prepared a test plan. We have not bench-tested or ranked these devices.',
     ],
     sections: [
       {
@@ -49,7 +49,10 @@ export const sensorComparisonPages: SeoTopicPage[] = [
         id: 'choose-by-task',
         heading: 'Which sensor fits your robot task?',
         body: ['Use these as conditional starting points for investigation. A task label such as grasping or insertion does not establish that either device will work on your robot.'],
-        contextLinks: [{ before: 'If the task requires learned representations or a policy, check the ', label: 'tactile datasets by learning task', href: '/datasets#choose-by-learning-task', after: ' for sensor and modality compatibility before treating an available collection as a reason to choose hardware.' }],
+        contextLinks: [
+          { before: 'Considering a magnetic fingertip too? ', label: 'Compare DIGIT, GelSight Mini and ReSkin for slip detection', href: '/sensors/digit#section-choosing-between-digit-gelsight-mini-and-reskin', after: ' with a worked example of recall and false alarms.' },
+          { before: 'If the task requires learned representations or a policy, check the ', label: 'tactile datasets by learning task', href: '/datasets#choose-by-learning-task', after: ' for sensor and modality compatibility before treating an available collection as a reason to choose hardware.' },
+        ],
         table: {
           headers: ['Your task', 'Shortlist logic', 'Evidence you still need'],
           rows: [

@@ -2,7 +2,18 @@
 
 Standing user direction, September 12, 2026: use the search baseline to expand topics that attract useful traffic, learn from stronger pages, and improve weak points. This is the current editorial prioritization rule for RoboSkin.ai.
 
-## Current evidence and action queue
+## December 2026 decision and 28-day review
+
+Start the observation window on the first full reporting day after the verified production release. Give priority to two reader decisions. Retain existing URLs, their publication dates and direct sources.
+
+| Decision | Main page and next step | Evidence for a further change |
+| --- | --- | --- |
+| Which sensor fits my gripper or hand? | `/sensors#sensor-specifications` → `/applications/robot-gripper-tactile-sensor#gripper-signal-choice` or `/sensors/digit#section-choosing-between-digit-gelsight-mini-and-reskin` → `/guides/gelsight-vs-digit#comparison-records` for the two optical sensors | A source revision, a specific unanswered task, or evidence that readers cannot get to the relevant test plan. Keep hypothetical timing separate from measured performance. |
+| Which tactile data can I inspect and reuse? | `/datasets#dataset-file-checks` and `/datasets#human-tool-use` → the pinned manifests, Python check and Bench2Dex split experiment. Use `/research-index` for the archived taxonomy and the dated annual review for the independent data audit. | A changed file listing, code or data terms, a reproducible failure or a newly verified measurement. Keep later reading guidance separate from the date of an archived release. |
+
+Use the [GEO review protocol](geo-maintenance.md) for metrics. Preserve the broad discovery feed. During the first 28 complete days, expand a broader topic only when it supplies evidence for one of these decisions or corrects a factual error. Keep other topics under observation. Do not refresh a title solely because a weekly check ran.
+
+## Historical evidence and action queue from September 2026
 
 The September 12 GSC CSV export covers August 13–September 9, 2026, Web search, all countries and devices. Its daily chart totals are 24,640 impressions and 170 clicks. The export contains 111 page rows and 323 disclosed query rows. These row counts are not the site's indexed-page count. Live GSC recheck during this September 12 continuation showed the same reporting window and totals.
 

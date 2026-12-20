@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createWindow } from '@mixmark-io/domino';
@@ -51,6 +52,84 @@ test('simulated tactile renderings have their own group even when named after a 
     listed.map(entry => '#dataset-' + entry.id).sort());
   assert.ok(doc.getElementById('datasets-by-license').textContent.includes(listed.length + ' of ' + entries.length));
   assert.equal(tactileDatasetEntries.find(e => e.id === 'bench2dex').sourceReviewed, '2026-09-18');
+});
+
+test('the two dated dataset counts differ only by CLAMP and keep code and data evidence separate', () => {
+  const { DatasetIndexes } = load('src/components/HubComparisonTables.tsx');
+  const doc = createWindow(renderToStaticMarkup(createElement(DatasetIndexes, { updated: '2026-12-20' }))).document;
+  const examples = doc.getElementById('dataset-file-checks');
+  const snapshot = day => JSON.parse(readFileSync('public/releases/datasets/v2026.12.' + day + '.json', 'utf8')).entries;
+  const ids = day => {
+    const entries = snapshot(day);
+    const listed = entries.filter(r => r.evidence.access === 'public-files' && r.evidence.licenseStatus === 'documented');
+    assert.ok(examples.textContent.includes(listed.length + ' of ' + entries.length));
+    return listed.map(r => r.id).sort();
+  };
+  assert.deepEqual([...ids(12), 'clamp'].sort(), ids(19));
+  for (const id of ['clamp', 'bench2dex', 't-rex']) {
+    const entry = snapshot(19).find(r => r.id === id);
+    const item = examples.querySelector('a[href="#dataset-' + id + '"]').closest('div');
+    const [data, code] = item.querySelectorAll('dd a[href^="https://"]');
+    assert.ok(data.href === entry.datasetUrl || entry.evidence.sources.includes(data.href), data.href);
+    assert.ok(code.href.startsWith(entry.githubUrl + '/blob/'), code.href);
+    assert.match(code.href, /\/[a-f0-9]{40}\/LICENSE$/);
+  }
+});
+
+test('tool-use check keeps groups separate and fails on missing data or a different revision', () => {
+  const { DatasetIndexes } = load('src/components/HubComparisonTables.tsx');
+  const doc = createWindow(renderToStaticMarkup(createElement(DatasetIndexes, { updated: '2026-12-20' }))).document;
+  const task = doc.getElementById('human-tool-use');
+  const script = task.querySelector('a[download]').getAttribute('href');
+  assert.equal(script, '/resources/check-tool-use-files.py');
+  const { entries } = JSON.parse(readFileSync('public/releases/datasets/v2026.12.19.json', 'utf8'));
+  for (const id of ['egotouch', 'freetacman']) {
+    const row = entries.find(entry => entry.id === id);
+    assert.ok(task.querySelector('a[href^="' + row.datasetUrl + '/tree/' + row.evidence.revision + '/"]'));
+    assert.ok(readFileSync('public' + script, 'utf8').includes(row.evidence.revision));
+  }
+  const result = spawnSync(process.platform === 'win32' ? 'python' : 'python3', ['-B', '-', 'public' + script], {
+    encoding: 'utf8', timeout: 10000, input: `
+import io, json, runpy, sys
+from unittest.mock import patch
+tool = runpy.run_path(sys.argv[1])
+paths = ["one/left", "one/right", "two/right", "two/right", "other/folder/left"]
+args = (paths, r"([^/]+)/([^/]+)", {"left", "right"})
+assert tool["count_groups"](*args) == (1, 2)
+for case in ("missing", "revision"):
+    try:
+        if case == "missing":
+            tool["check"]("test", *args, 2)
+        else:
+            response = io.BytesIO(json.dumps({"sha": "new", "siblings": [{"rfilename": "other"}]}).encode())
+            with patch.dict(tool["listing"].__globals__, urlopen=lambda *a, **kw: response):
+                tool["listing"]("test/example", "pinned")
+    except ValueError:
+        continue
+    raise AssertionError(case)
+`,
+  });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('initial sensor comparison renders every channel rate and the two task-specific decisions', () => {
+  const { SensorComparisonTable } = load('src/components/HubComparisonTables.tsx');
+  const { tactileSensorEntries } = load('src/lib/tactile-sensors.ts');
+  const doc = createWindow(renderToStaticMarkup(createElement(SensorComparisonTable, { detailLinks: {} }))).document;
+  const rows = [...doc.querySelectorAll('#sensor-specifications tbody tr')];
+  assert.equal(rows.length, tactileSensorEntries.length);
+  for (const entry of tactileSensorEntries) {
+    const row = rows.find(tr => tr.querySelector('th').textContent === entry.name);
+    assert.ok(row.textContent.includes(entry.reportedRate), entry.id);
+    assert.ok(row.querySelector('a[href="' + entry.sourceUrl + '"]'));
+  }
+  const { getSeoTopicPage } = load('src/content/seo-topic-pages.ts');
+  const guide = getSeoTopicPage('/applications/robot-gripper-tactile-sensor');
+  const example = guide.sections.find(s => s.id === 'gripper-signal-choice');
+  assert.ok(doc.querySelector('a[href="' + guide.path + '#' + example.id + '"]'));
+  assert.match(example.subsections[0].body.join(' '), /37–45 ms.*inconclusive/);
+  assert.ok(doc.querySelector('a[href="/sensors/digit#section-choosing-between-digit-gelsight-mini-and-reskin"]'));
 });
 
 test('the sensor decision route uses the existing free PDF prompts and an accessible destination', () => {

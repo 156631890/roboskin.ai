@@ -234,8 +234,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   '/research-index': {
     path: '/research-index',
     title: "RoboSkin Tactile Research Index",
-    description: "Use the RoboSkin Tactile Research Index to compare contact sensing studies by signal, hardware, evidence, source and documented limitations.",
-    updated: '2026-12-02',
+    description: "Compare 30 robot skin and tactile sensing records by signal, hardware and evidence. Download CSV or JSON and cite the archived edition with its DOI or BibTeX.",
+    updated: '2026-12-20',
     priority: 0.82,
     changeFrequency: 'monthly',
     index: true,
@@ -1036,7 +1036,8 @@ export function buildResearchIndexJsonLd(entries: ResearchIndexEntry[]) {
         description: 'A source-backed index of robot skin, tactile sensing, tactile AI, and integration research reviewed by RoboSkin.ai.',
         url: pageUrl,
         creator: { '@id': `${canonicalUrl(site.editorial.path)}#editorial-team` },
-        dateModified: pageSeo['/research-index'].updated,
+        // The web guide can change independently of the archived DOI edition.
+        dateModified: researchIndexRelease.reviewedAt,
         version: researchIndexRelease.version,
         license: researchIndexRelease.licenseUrl,
         identifier: {

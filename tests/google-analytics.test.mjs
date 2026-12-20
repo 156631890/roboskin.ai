@@ -377,6 +377,58 @@ test('the dataset study counts a PDF open separately from its kit and CSV reques
   assert.equal(events().length, files.length);
 });
 
+test('selection links measure specific decisions separately from the directory and study PDF', () => {
+  const origin = 'https://roboskin.ai';
+  for (const [path, anchor, id] of [
+    ['/datasets', 'dataset-file-checks', 'dataset-license-examples'],
+    ['/sensors/digit', 'section-choosing-between-digit-gelsight-mini-and-reskin', 'slip-sensor-comparison'],
+    ['/applications/robot-gripper-tactile-sensor', 'gripper-signal-choice', 'gripper-signal-choice'],
+  ]) {
+    const href = path + '?ignore=1#' + anchor;
+    assert.deepEqual(analytics.analyticsResourceEvent(origin + '/sensors?ignore=2', href), {
+      name: 'resource_open', parameters: { resource_id: id, from_path: '/sensors', target_path: path },
+    });
+    assert.equal(analytics.analyticsResourceEvent(origin + path + '#' + anchor, href), null);
+    assert.equal(analytics.analyticsResourceEvent(origin + '/sensors', 'https://other.example' + href), null);
+    assert.notEqual(analytics.robotDataResource('/releases/datasets/v2026.12.12/file-checks.pdf').id, id);
+  }
+});
+
+test('annual review separates the article, PDF, table and reproduction kit without tracking other releases', () => {
+  const article = '/research/state-of-robot-touch-2026';
+  const root = '/releases/robot-touch-2026/';
+  const files = [
+    ['report.pdf', 'robot-touch-2026-report', 'resource_open'],
+    ['records.csv', 'robot-touch-2026-records', 'resource_download'],
+    ['data.zip', 'robot-touch-2026-kit', 'resource_download'],
+  ];
+  const app = mount({ path: '/research-index?private=test' });
+  const events = () => app.commands().filter(args => args[0] === 'event' && ['resource_open', 'resource_download'].includes(args[1]));
+  app.render();
+  app.clickLink(article);
+  for (const [file] of files) app.clickLink(root + file);
+  assert.equal(events().length, 0);
+  app.click('Allow analytics');
+  app.clickLink(article + '?private=1');
+  assert.deepEqual(events()[0]?.slice(1), ['resource_open', {
+    resource_id: 'robot-touch-2026-review', from_path: '/research-index', target_path: article,
+  }]);
+  app.navigate(article);
+  app.clickLink('#sources');
+  for (const [file, id, event] of files) {
+    const path = root + file;
+    assert.deepEqual(analytics.robotDataResource(path), { id, event });
+    app.clickLink(path + '?private=1#private');
+    assert.deepEqual(events().at(-1).slice(1), [event, { resource_id: id, from_path: article, target_path: path }]);
+    app.clickLink('https://other.example' + path);
+  }
+  app.clickLink(root + 'unlisted.csv');
+  app.clickLink('/releases/robot-touch-2027/data.zip');
+  app.settings(); app.click('Decline');
+  for (const [file] of files) app.clickLink(root + file);
+  assert.equal(events().length, files.length + 1);
+});
+
 test('sensor comparison files use fixed IDs, distinguish instructions, and preserve consent and privacy', () => {
   const paths = [
     ['/resources/gelsight-digit-comparison-protocol.csv', 'gelsight-digit-protocol', 'resource_download'],

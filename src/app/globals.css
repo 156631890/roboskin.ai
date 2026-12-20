@@ -226,8 +226,8 @@ select:focus-visible {
   contain-intrinsic-size: auto 760px;
 }
 
-/* Citable directory anchors need the actual height of preceding sections. */
-.citation-directory .deferred-section {
+/* Deep links need real section heights before the browser scrolls, even without JS. */
+:is(.citation-directory, .seo-topic-article:has(:target)) .deferred-section {
   content-visibility: visible;
   contain-intrinsic-size: none;
 }

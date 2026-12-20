@@ -83,6 +83,10 @@ test('SEO and GEO source files expose metadata, schema, sitemap, and internal li
   assert.doesNotMatch(faq, /robots:\s*\{\s*index:\s*false/);
 
   assert.match(globals, /\.deferred-section/);
+  // In a 390px no-JS viewport the DIGIT comparison used to land several
+  // screens above the viewport. Ordinary unfragmented articles stay deferred.
+  assert.match(globals, /\.deferred-section\s*\{\s*content-visibility: auto/);
+  assert.match(globals, /:is\(\.citation-directory, \.seo-topic-article:has\(:target\)\) \.deferred-section\s*\{\s*content-visibility: visible;\s*contain-intrinsic-size: none/);
   // Progressive disclosure keeps the full reading routes and FAQ in server-rendered HTML.
   assert.match(home, /<details className="contact-fold">/);
   assert.match(home, /<AuthorityIndex groups=\{homeAuthorityLinkGroups\} compactLinks \/>/);
@@ -237,7 +241,10 @@ test('static SEO routes share evidence-based lastmod dates with sitemap and WebP
   assert.equal(pageSeo['/'].updated, [researchDate, newsDate, '2026-12-07'].sort().at(-1));
 
   assert.match(seo, /dateModified: route\.updated/);
-  assert.match(seo, /dateModified: pageSeo\['\/research-index'\]\.updated/);
+  const { researchIndexEntries, researchIndexUpdatedAt } = load('src/lib/research-index.ts');
+  const graph = load('src/lib/seo.ts').buildResearchIndexJsonLd(researchIndexEntries)['@graph'];
+  assert.equal(graph.find(node => node['@type'] === 'Dataset').dateModified, researchIndexUpdatedAt);
+  assert.ok(pageSeo['/research-index'].updated >= researchIndexUpdatedAt);
   assert.match(sitemap, /lastModified: new Date\(route\.updated\)/);
   assert.doesNotMatch(`${seo}\n${sitemap}`, /route\.updated \?\?|sitemapLastModified|const updatedAt/);
   assert.match(verifier, /pageNode\.dateModified !== lastModifiedDate/);

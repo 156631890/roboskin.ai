@@ -1031,7 +1031,6 @@ No official code, model-weight, or dataset download was found in the paper and a
   },
   {
     id: 'bench2dex-visuo-tactile-bimanual-benchmark-2026',
-    openingSectionHeading: "How Bench2Dex converts teleoperation into observations",
     title: 'Bench2Dex benchmarks bimanual robots with simulated touch',
     seoTitle: "Bench2Dex Dataset, Code and Bimanual Benchmark",
     seoDescription: "Find Bench2Dex teleoperation data, code and evaluation protocols for 12 hand embodiments. Check simulated touch and duplicate episodes before training.",
@@ -1049,7 +1048,17 @@ For data access and reuse limits, open the [Bench2Dex simulation dataset record]
 
 ## How should I split the public episodes?
 
-In our [December file review](/research/state-of-robot-touch-2026), 5,900 episode paths in the [teleoperation release](https://huggingface.co/datasets/Bench2Dex/teleopdata) mapped to 4,400 distinct file hashes. Group identical hashes before assigning train and test partitions. Then check whether related demonstrations still cross partitions. This check concerns a proposed split and says nothing about how the authors assigned their experiments.
+**Group identical files before assigning episodes to training and test sets.** Our [December 12 file review](/research/state-of-robot-touch-2026) found 5,900 episode paths and 4,400 distinct file hashes in the [Bench2Dex teleoperation release](https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/513a4600d09216596e7cfd885f6b05a27d204107).
+
+We simulated 100 splits targeting 80% training and 20% testing. When we assigned each path independently, a median of **39.70% of test paths** shared a file hash with the training set. For example, seed 0 produced 469 matches among 1,185 test paths. Keeping each group of identical hashes together produced zero exact matches in all 100 runs.
+
+These hypothetical splits do not tell us how the authors partitioned their experiments. Check for related demonstrations, objects and tasks separately, since different files can still describe similar trials.
+
+### How can I reproduce the overlap calculation?
+
+Extract the [offline replication kit (ZIP)](/releases/datasets/v2026.12.12/replication.zip) into a new folder. In that folder, run **python audit.py --out offline** with Python 3.10 or later. The script uses the bundled file index and the Python standard library. It needs no simulator or demonstration downloads.
+
+Compare **offline/splits.csv** with the [per-seed results (CSV)](/releases/datasets/v2026.12.12/splits.csv). For each row, divide matching test paths by all test paths and multiply by 100. Take the median within each method. Expect 39.70% for path assignment and 0% for grouping by file hash. Run **python -m unittest -v test_audit** to check the output against the packaged results.
 
 ## From teleoperation to offline observations
 
@@ -1148,7 +1157,7 @@ Use the [benchmark directory](/benchmarks) to compare evaluation questions and t
 `,
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-09-18',
-    updated: "2026-12-14",
+    updated: "2026-12-20",
     readTime: '8 min read',
     category: 'Robot learning',
     image: '/generated/authority/tactile-ai-loop.webp',

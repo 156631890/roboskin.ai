@@ -83,7 +83,10 @@ export default function ResearchIndexPage() {
       <section id="index-version-and-claim-check" className="pb-12 pt-8 scroll-mt-28">
         <div className="container-shell">
           <h2 className="text-2xl font-semibold text-white md:text-3xl">{"Use the taxonomy without inheriting an old availability claim"}</h2>
-          <p className="mt-4 max-w-4xl text-sm leading-relaxed text-soft">{"This structured index remains the 30-record edition identified above. Its root exports and preserved release have matching record content at this review. The November 4, 2026 update improves reading guidance; it does not redate every record or publish a new dataset edition."}</p>
+          <p className="mt-4 max-w-4xl text-sm leading-relaxed text-soft">
+            The index preserves the {researchIndexRelease.recordCount} records reviewed on {researchIndexRelease.reviewedAt}.
+            The CSV and JSON exports match the archived edition. Later guidance below helps you check access and reuse terms that may have changed since publication.
+          </p>
           <div className="mt-6 overflow-x-auto rounded-md border border-white/10" tabIndex={0} role="region" aria-label="Use the taxonomy without inheriting an old availability claim">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm"><thead><tr><th scope="col" className="border-b border-white/10 px-4 py-3 text-white">{"When you use a record"}</th><th scope="col" className="border-b border-white/10 px-4 py-3 text-white">{"What to check"}</th><th scope="col" className="border-b border-white/10 px-4 py-3 text-white">{"Where to continue"}</th></tr></thead><tbody>
               <tr><th scope="row" className="border-b border-white/10 px-4 py-4 align-top font-semibold text-white">{"Compare sensing approaches"}</th><td className="border-b border-white/10 px-4 py-4 align-top leading-relaxed text-soft">{"Read modality, output and application together. A three-axis force estimate and an optical image are not interchangeable observations."}</td><td className="border-b border-white/10 px-4 py-4 align-top"><Link href="/technology" className="text-accent underline underline-offset-4">{"Measurement principles and limits"}</Link></td></tr>
@@ -93,7 +96,12 @@ export default function ResearchIndexPage() {
           </div>
           <p className="mt-5 max-w-4xl text-sm leading-relaxed text-soft">{"CC BY 4.0 applies to the RoboSkin index metadata, not automatically to the papers, source datasets, model weights, images or code it references. The fixed research index and the evolving dataset directory count different things. For a citation, retain the edition and source URL; for an engineering decision, also retain the date and result of your own artifact check."}</p>
           <div className="mt-5 flex flex-wrap gap-4 text-sm"><Link href="/research" className="text-accent underline underline-offset-4">{"Current research reviews"}</Link><Link href="/editorial-policy" className="text-accent underline underline-offset-4">{"Source conflicts and corrections"}</Link><Link href="/contact?requestType=correction" className="text-accent underline underline-offset-4">{"Report a specific record issue"}</Link></div>
-          <p className="mt-5 text-xs text-soft">Reading guidance updated <time dateTime="2026-11-04">November 4, 2026</time>.</p>
+          <p className="mt-5 max-w-4xl text-sm leading-relaxed text-soft">
+            Choosing training data? Our separate <Link href="/research/state-of-robot-touch-2026" className="text-accent underline underline-offset-4">December 12 audit of 27 tactile dataset records</Link> found
+            eight with both a public file listing and documented data terms. The <Link href="/datasets#dataset-file-checks" className="text-accent underline underline-offset-4">data and code license comparison</Link> explains what changed after we checked CLAMP.
+            The audit includes a <a href="/releases/robot-touch-2026/records.csv" className="text-accent underline underline-offset-4">record-by-record evidence table (CSV)</a> and a worked example of duplicate files in a train/test split.
+          </p>
+          <p className="mt-5 text-xs text-soft">Reading guidance updated <time dateTime="2026-12-20">December 20, 2026</time>.</p>
         </div>
       </section>
 

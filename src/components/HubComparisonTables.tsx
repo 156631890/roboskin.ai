@@ -25,12 +25,19 @@ function Cells({ cells }: { cells: ReactNode[] }) {
 }
 
 export function SensorComparisonTable({ detailLinks }: { detailLinks: Record<string, string> }) {
-  return <section id="sensor-specifications" className="container-shell pb-12" aria-labelledby="sensor-specifications-heading">
-    <h2 id="sensor-specifications-heading" className="text-2xl font-semibold">Tactile sensing: published sensor specifications</h2>
-    <p className="mt-3 text-soft">{tactileSensorEntries.length} sensors. Values belong to the cited model and source-review date. Not published means no value in the reviewed material. Spatial resolution, force resolution, taxel count and image resolution are different measurements.</p>
-    <Table headers={['Sensor', 'Type', 'Spatial resolution', 'Force range', 'Interface', 'Source']} label="Sensor specifications with primary sources">
+  return <section id="sensor-specifications" className="container-shell scroll-mt-28 pb-12" aria-labelledby="sensor-specifications-heading">
+    <h2 id="sensor-specifications-heading" className="text-2xl font-semibold">Which tactile sensor fits the task?</h2>
+    <p className="mt-3 max-w-4xl leading-relaxed text-soft">
+      For a parallel gripper, <Link className="text-accent underline" href="/applications/robot-gripper-tactile-sensor#gripper-signal-choice">compare pressure and vibration against a response deadline</Link>.
+      {' '}For fingertip slip, <Link className="text-accent underline" href="/sensors/digit#section-choosing-between-digit-gelsight-mini-and-reskin">compare DIGIT, GelSight Mini and ReSkin</Link> using the same reference motion.
+      {' '}For a whole hand, <a href="#task-selector" className="text-accent underline">choose full-hand coverage</a> to check blind spots and wiring.
+    </p>
+    <p className="mt-4 max-w-4xl text-sm text-soft">Need both normal force and shear? Check the local axes and calibration of each sensing point, then measure the readout rate with every finger connected. The <Link className="underline" href="/sensors/xela-uskin#section-hand-configurations-positions-versus-measurement-items">uSkin hand comparison</Link> separates sensing locations from the number of reported channels.</p>
+    <p className="mt-4 max-w-4xl text-sm text-soft">Rates refer to specific signals and configurations. “Not published” means we could not establish the value from the sources reviewed for this table. Spatial resolution, force resolution, taxel count and image resolution measure different things.</p>
+    <Table headers={['Sensor', 'Type and reported rate', 'Spatial resolution', 'Force range', 'Interface', 'Source']} label="Sensor specifications with primary sources">
       {tactileSensorEntries.map(entry => { const spec = getSensorSpecifications(entry.id); return <tr key={entry.id}><Cells cells={[
-        <Link key="sensor" href={detailLinks[entry.id] ?? `#sensor-${entry.id}`} className="text-[#ffd5c5] underline underline-offset-4 hover:text-white">{entry.name}</Link>, entry.principle, spec.resolution, spec.force, spec.interface,
+        <Link key="sensor" href={detailLinks[entry.id] ?? `#sensor-${entry.id}`} className="text-[#ffd5c5] underline underline-offset-4 hover:text-white">{entry.name}</Link>,
+        <div key="rate" className="min-w-44">{entry.principle}<p className="mt-2">{entry.reportedRate}</p></div>, spec.resolution, spec.force, spec.interface,
         <a key="source" href={entry.sourceUrl} className="underline">{entry.name} source ({entry.sourceReviewed})</a>,
       ]} /></tr>; })}
     </Table>
@@ -101,12 +108,55 @@ export function DatasetIndexes({ updated }: { updated: string }) {
   };
   const groups = [...new Set(tactileDatasetEntries.map(sensorGroup))].sort();
   return <div className="container-shell pb-12">
-    <section id="datasets-by-sensor" aria-labelledby="datasets-by-sensor-heading">
+    <section id="dataset-file-checks" className="mb-10 scroll-mt-28" aria-labelledby="file-checks-heading">
+      <h2 id="file-checks-heading" className="text-2xl font-semibold">Which tactile datasets have public files, code and documented terms?</h2>
+      <p className="mt-3 max-w-4xl leading-relaxed text-soft">
+        Three examples from the <a className="underline" href="#dataset-license-table">license table</a> illustrate different checks.
+        The <Link className="underline" href="/research/state-of-robot-touch-2026">December 12 review</Link> counted 8 of 27 records with public file listings and documented data terms.
+        Verifying CLAMP brought the <a className="underline" href="/releases/datasets/v2026.12.19.json">December 19 snapshot</a> to 9 of 27. Two UniVTAC records share one repository.
+      </p>
+      <dl className="mt-5 grid gap-6 text-sm leading-relaxed text-soft lg:grid-cols-3">
+        <div className="border-t border-white/15 pt-4">
+          <dt className="font-semibold text-white"><a className="underline" href="#dataset-clamp">CLAMP</a> for material recognition</dt>
+          <dd className="mt-2"><a className="underline" href="https://doi.org/10.7910/DVN/HNS2Z4">Data under CC BY 4.0</a> · <a className="underline" href="https://github.com/empriselab/CLAMP/blob/9b23a9ffddaa628ee1bb99cefdbf728bf2d016bf/LICENSE">BSD-3-Clause code</a></dd>
+          <dd className="mt-2">The five smallest device ZIPs contained only empty directories. We did not inspect the other 15. <a className="text-accent underline" href="#clamp-file-check">Check the archives with Python</a> before counting devices.</dd>
+        </div>
+        <div className="border-t border-white/15 pt-4">
+          <dt className="font-semibold text-white"><a className="underline" href="#dataset-bench2dex">Bench2Dex</a> for simulated bimanual tasks</dt>
+          <dd className="mt-2"><a className="underline" href="https://huggingface.co/datasets/Bench2Dex/teleopdata/blob/513a4600d09216596e7cfd885f6b05a27d204107/README.md">Apache-2.0 data card</a> · <a className="underline" href="https://github.com/Bench2Dex/Bench2Dex/blob/f96a8b2b4eb475483af66e9e03916b35bc43f1be/LICENSE">MIT code</a></dd>
+          <dd className="mt-2">The 5,900 episode paths have 4,400 distinct file hashes. <Link className="text-accent underline" href="/research/bench2dex-visuo-tactile-bimanual-benchmark-2026#section-how-should-i-split-the-public-episodes">Reproduce the train/test overlap check</Link> before splitting by path.</dd>
+        </div>
+        <div className="border-t border-white/15 pt-4">
+          <dt className="font-semibold text-white"><a className="underline" href="#dataset-t-rex">T-Rex</a> for fingertip video and robot actions</dt>
+          <dd className="mt-2"><a className="underline" href="https://huggingface.co/datasets/zekaiwang/trex_dataset/blob/bf0eb24c4b8bdd95752b553f0fc50e46a22f1cc8/README.md">MIT data card</a> · <a className="underline" href="https://github.com/ZhuoyangLiu2005/T-Rex/blob/ba4047ce3e9f3d2013d60de600e136897e90ccb8/LICENSE">MIT code</a></dd>
+          <dd className="mt-2">One right-pinky deformation video spans 63 episodes. <a className="text-accent underline" href="/releases/datasets/v2026.12.12/trex-episodes.csv" download>Inspect the episode boundaries (CSV)</a> before treating adjacent frames as one trial.</dd>
+        </div>
+      </dl>
+      <p className="mt-5 max-w-4xl text-sm text-soft">Check individual files, third-party assets and model weights separately. These checks cover selected files and metadata. They do not establish training performance.</p>
+    </section>
+    <section id="human-tool-use" className="mb-10 max-w-4xl scroll-mt-28" aria-labelledby="human-tool-heading">
+      <h2 id="human-tool-heading" className="text-2xl font-semibold">Which datasets record touch when people use tools?</h2>
+      <p className="mt-3 leading-relaxed text-soft">
+        Start with <a href="#dataset-egotouch" className="underline">EgoTouch</a> for pressure on a person’s hands.
+        Choose <a href="#dataset-freetacman" className="underline">FreeTacMan</a> for a human-operated gripper with tactile cameras.
+        These two setups measure contact at different surfaces.
+      </p>
+      <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-soft">
+        <li>The <a className="underline" href="https://arxiv.org/abs/2605.13083">EgoTouch paper</a> describes pressure gloves. All 5 folders in the <a className="underline" href="https://huggingface.co/datasets/zhouzhoujy/EgoTouch/tree/cfdbb0ac31cc2af4247943820aa250575e7e6637/Workbench/change_screwdriver_bit">screwdriver-bit task</a> list <code>jq_pressure.json</code>, <code>pressure_grids.npz</code> and both left and right videos. We could not verify a separate data license.</li>
+        <li>The <a className="underline" href="https://arxiv.org/abs/2506.01941">FreeTacMan paper</a> describes a wearable gripper. All 117 numbered groups in its <a className="underline" href="https://huggingface.co/datasets/OpenDriveLab/FreeTacMan/tree/030316fb41d6fa1e58cccb4bbe0f6fddbb932671/Hammer">Hammer folder</a> list three camera files and a trajectory CSV. Check the camera mapping before using a stream as tactile input.</li>
+      </ul>
+      <p className="mt-4 text-sm leading-relaxed text-soft">
+        <time dateTime="2026-12-20">December 20, 2026</time> · <a href="/resources/check-tool-use-files.py" download className="text-accent underline">Download the file check (Python)</a>.
+        {' '}Run <code className="break-words">python check-tool-use-files.py</code> with Python 3.10+ and internet access. It reads two fixed public file lists.
+        Our check confirms filenames only. Before training, decode a recording, align the timestamps and verify the reuse terms.
+      </p>
+    </section>
+    <section id="datasets-by-sensor" className="scroll-mt-28" aria-labelledby="datasets-by-sensor-heading">
       <h2 id="datasets-by-sensor-heading" className="text-2xl font-semibold">Tactile dataset index by sensor type</h2><p className="mt-3 text-soft">{summary}</p>
       <p className="mt-3 text-soft">Simulated observations are grouped separately, even when a renderer uses a physical sensor’s name. Check each record for the signals available in your task and episode.</p>
       {groups.map(group => <div key={group} className="mt-6"><h3 className="text-xl font-semibold">{group}</h3><ul className="mt-3 space-y-3">{tactileDatasetEntries.filter(entry => sensorGroup(entry) === group).map(entry => <li key={entry.id}><Link href={`#dataset-${entry.id}`} className="underline">{entry.name} tactile dataset</Link>: {entry.sensor.join('; ')}. Source reviewed {entry.sourceReviewed}.</li>)}</ul></div>)}
     </section>
-    <section id="datasets-by-task" className="mt-9" aria-labelledby="datasets-by-task-heading">
+    <section id="datasets-by-task" className="mt-9 scroll-mt-28" aria-labelledby="datasets-by-task-heading">
       <h2 id="datasets-by-task-heading" className="text-2xl font-semibold">Tactile dataset index by task</h2><p className="mt-3 text-soft">{summary}</p>
       <p className="mt-3 text-soft">These groups match the stated task fields. They do not infer a slip or insertion label from a sensor name.</p>
       {(['grasping', 'slip', 'insertion'] as const).map(task => {
@@ -115,7 +165,7 @@ export function DatasetIndexes({ updated }: { updated: string }) {
         return <div key={task} className="mt-6"><h3 className="text-xl font-semibold">{task}</h3>{entries.length ? <ul className="mt-3 space-y-2">{entries.map(entry => <li key={entry.id}><Link href={`#dataset-${entry.id}`} className="underline">{entry.name} tactile dataset</Link>: {entry.tasks.join('; ')}.</li>)}</ul> : <p className="mt-3 text-soft">No record explicitly labels this task in the current index. Check the original release before assuming labels exist.</p>}</div>;
       })}
     </section>
-    <section id="datasets-by-license" className="mt-9" aria-labelledby="datasets-by-license-heading">
+    <section id="datasets-by-license" className="mt-9 scroll-mt-28" aria-labelledby="datasets-by-license-heading">
       <h2 id="datasets-by-license-heading" className="text-2xl font-semibold">Tactile dataset index by license</h2><p className="mt-3 text-soft">{summary}</p>
       <p className="mt-3 max-w-4xl text-soft">
         <strong className="text-white">{withTerms} of {licenseRows.length} records have both a public file listing and documented data terms.</strong>{' '}

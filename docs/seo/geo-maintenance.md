@@ -15,10 +15,8 @@ it does not establish indexing, an AI citation or useful human engagement.
 | Research discovery | Existing daily research watch, 09:17 Asia/Shanghai | Primary-source candidates and the editorial review queue. This does not measure private analytics or AI-answer citations. |
 | GEO review | Native local heartbeat, Tuesdays and Fridays at 09:30 Asia/Shanghai | Read available analytics, sample the fixed questions, inspect resource paths, and choose a supported maintenance action. |
 
-**Scheduling status, October 21, 2026:** native local heartbeat `roboskin-geo` is
-configured and active for the Tuesday/Friday schedule above. Creation and the
-local configuration were confirmed; its first scheduled execution has not yet
-occurred. Schedule configuration does not prove a completed review. Retain the
+The existing local heartbeat `roboskin-geo` uses the Tuesday/Friday schedule
+above. Schedule configuration does not prove a completed review. Retain the
 activation and subsequent run evidence in the local maintenance record and
 verify the host timezone. Local runs depend on an available host and required
 signed-in services. Keep the existing research-watch schedule, notification
@@ -30,6 +28,19 @@ and prior evidence first. Existing project authorization covers scoped technical
 repairs and their normal verified release process. It does not authorize new
 outreach, paid services, broader tracking or bulk content production. Follow the
 existing maintenance lock and release rules for authorized remote writes.
+
+## December 2026 follow-up for the two priority decisions
+
+Keep all six prompts below stable. Review Q2 and Q3 first. Record the exact answer URL, quoted claim and whether the cited source supports it. Distinguish recorded touch from simulation, hypothesized performance from measurements, and a manifest check from a working training run.
+
+| Path | Specific resource opens | Download requests to follow |
+| --- | --- | --- |
+| Q2, dataset selection and reproduction | `dataset-license-examples`, `bench2dex-review`, `robot-touch-2026-review`, `robot-touch-2026-report` | `tool-use-file-check`, `bench2dex-splits`, `dataset-replication-kit`, `robot-touch-2026-records`, `robot-touch-2026-kit` |
+| Q3, sensor selection and timing | `gripper-signal-choice`, `slip-sensor-comparison`, `gelsight-digit-comparison` | `sensor-evaluation-template`, `gelsight-digit-trials`, `gelsight-digit-slip-events` |
+
+During the next regular review, check the deployed commit and crawl dates of the seven pages in the [decision queue](search-led-content-loop.md), including the Bench2Dex article. For each URL record whether the last crawl follows the deployment. Check available final days on day 7, compare query groups on day 14 and use the first 28 complete days against the preceding 28 complete days when available. Keep the partial release day out of both periods. Match country, device and approximate position before interpreting CTR. Keep private analytics and answer captures in the local operations record.
+
+Report actual citation URLs, referral sessions and consenting sessions with at least one relevant action separately. Preserve the denominator and start date of tracking. Treat new event IDs as unavailable before deployment. Check landing page views for direct entrances and inspect the download route if opens grow without downstream actions. Ask for evidence from an independent run before claiming reproduction. Retain the existing review cadence and allow a no-change review.
 
 ## Fixed questions and resource mapping
 

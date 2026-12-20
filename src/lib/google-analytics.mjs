@@ -66,6 +66,7 @@ export function sensorEvaluationResource(pathname) {
 }
 
 const robotDataResources = new Map([
+  ['/resources/check-tool-use-files.py', ['tool-use-file-check', 'resource_download']],
   ['/resources/check-clamp-release.py', ['clamp-release-check', 'resource_download']],
   ['/tutorials/openvla/decode_spatial.py', ['openvla-decoder', 'resource_download']],
   ['/tutorials/openvla/trace.json', ['openvla-trace', 'resource_open']],
@@ -79,6 +80,9 @@ const robotDataResources = new Map([
   ['/releases/datasets/v2026.12.12/replication.zip', ['dataset-replication-kit', 'resource_download']],
   ['/releases/datasets/v2026.12.12/splits.csv', ['bench2dex-splits', 'resource_download']],
   ['/releases/datasets/v2026.12.12/trex-episodes.csv', ['trex-episodes', 'resource_download']],
+  ['/releases/robot-touch-2026/report.pdf', ['robot-touch-2026-report', 'resource_open']],
+  ['/releases/robot-touch-2026/records.csv', ['robot-touch-2026-records', 'resource_download']],
+  ['/releases/robot-touch-2026/data.zip', ['robot-touch-2026-kit', 'resource_download']],
 ]);
 
 export function robotDataResource(pathname) {
@@ -97,6 +101,9 @@ const resourceLinks = new Map([
   ['/robot-vla-models#first-vla-project', ['first-vla-project', 'resource_open']],
   ['/robot-vla-models#openvla-action-decoder', ['openvla-action-decoder', 'resource_open']],
   ['/datasets#clamp-file-check', ['clamp-file-check', 'resource_open']],
+  ['/datasets#dataset-file-checks', ['dataset-license-examples', 'resource_open']],
+  ['/sensors/digit#section-choosing-between-digit-gelsight-mini-and-reskin', ['slip-sensor-comparison', 'resource_open']],
+  ['/applications/robot-gripper-tactile-sensor#gripper-signal-choice', ['gripper-signal-choice', 'resource_open']],
   ['/vla/models', ['vla-model-comparison', 'resource_open']],
   ['/vla/timeline', ['vla-research-timeline', 'resource_open']],
   ['/robot-foundation-models', ['robot-foundation-models', 'resource_open']],
@@ -117,6 +124,7 @@ const resourceLinks = new Map([
   ['/sensors/melexis-tactaxis', ['melexis-tactaxis', 'resource_open']],
   ['/sensors/robotiq-tsf-85', ['robotiq-tsf-85', 'resource_open']],
   ['/research/bench2dex-visuo-tactile-bimanual-benchmark-2026', ['bench2dex-review', 'resource_open']],
+  ['/research/state-of-robot-touch-2026', ['robot-touch-2026-review', 'resource_open']],
   ['/news/cartesian-hand-all-linear-in-hand-manipulation', ['cartesian-hand-review', 'resource_open']],
   ['/guides/ros2-tactile-sensing', ['ros2-guide', 'resource_open']],
   ['/guides/python-tactile-data-processing', ['python-guide', 'resource_open']],

@@ -8,6 +8,7 @@ export const researchIndexRelease = {
   doi,
   doiUrl,
   version: 'v2026.08.22',
+  reviewedAt: snapshot.updated,
   recordCount: snapshot.entries.length,
   jsonPath: '/releases/research-index/v2026.08.22/research-index.json',
   csvPath: '/releases/research-index/v2026.08.22/research-index.csv',

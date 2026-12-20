@@ -79,7 +79,8 @@ test('the research index is indexable, filterable, and visible before interactio
   assert.match(explorer, /entry\.applications\.join\(', '\)/);
   assert.match(explorer, /colSpan=\{8\}/);
   assert.match(seo, /buildResearchIndexJsonLd/);
-  assert.match(seo, /dateModified: pageSeo\['\/research-index'\]\.updated/);
+  assert.ok(page.includes('href="/research/state-of-robot-touch-2026"'));
+  assert.ok(page.includes('href="/releases/robot-touch-2026/records.csv"'));
   assert.match(seo, /'\/research-index':/);
   assert.match(site, /href: '\/research-index'/);
   assert.match(sitemap, /seoRoutes/);
@@ -100,6 +101,8 @@ test('the archived dataset DOI identifies the 30-record edition across citation 
   assert.equal(edition.doi, '10.5281/zenodo.22841939');
   assert.equal(edition.doiUrl, 'https://doi.org/' + edition.doi);
   assert.equal(dataset.version, edition.version);
+  assert.equal(dataset.dateModified, researchIndexUpdatedAt);
+  assert.equal(dataset.dateModified, JSON.parse(await read('public' + edition.jsonPath)).updated);
   assert.deepEqual(dataset.identifier, { '@type': 'PropertyValue', propertyID: 'doi', value: edition.doi });
   assert.deepEqual(dataset.sameAs, [edition.repositoryUrl, edition.releaseUrl, edition.doiUrl]);
   assert.equal(dataset.citation, edition.doiUrl);

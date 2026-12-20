@@ -235,6 +235,7 @@ test('reproducible checks and guide jumps keep stable IDs and discard query valu
   const links = [
     ['#clamp-file-check', 'clamp-file-check', 'Guide Entry Open'],
     ['/robot-vla-models#openvla-action-decoder', 'openvla-action-decoder', 'Guide Entry Open'],
+    ['/resources/check-tool-use-files.py', 'tool-use-file-check', 'Robot Data Resource Download'],
     ['/resources/check-clamp-release.py', 'clamp-release-check', 'Robot Data Resource Download'],
     ['/tutorials/openvla/decode_spatial.py', 'openvla-decoder', 'Robot Data Resource Download'],
     ['/tutorials/openvla/trace.json', 'openvla-trace', 'Robot Data Resource Open'],
