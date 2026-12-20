@@ -35,7 +35,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav className="site-footer-navigation" aria-label="Footer navigation">
+          <nav id="site-sections" className="site-footer-navigation" aria-label="Footer navigation">
             {footerNavigation.map((column) => (
               <div key={column.title} className="site-footer-column">
                 <h3>{column.title}</h3>

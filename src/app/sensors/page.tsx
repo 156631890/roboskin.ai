@@ -37,11 +37,11 @@ export default function TactileSensorsPage() {
     <>
       <JsonLd data={buildTactileSensorsJsonLd(tactileSensorEntries, manufacturerOrganizationIds)} />
       <SeoTopicArticle page={page} leadHref="#task-selector" leadLabel="Choose by task" leadContent={
-        <><SensorComparisonTable detailLinks={detailLinks} /><TactileSensorExplorer
+        <><TactileSensorExplorer
           entries={tactileSensorEntries}
           organizationLinks={manufacturerOrganizationLinks}
           detailLinks={detailLinks}
-        /></>
+        /><SensorComparisonTable detailLinks={detailLinks} /></>
       } />
     </>
   );

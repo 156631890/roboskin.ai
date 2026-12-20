@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./contact-edition.css";
+import "./interface.css";
+import "./directory.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
@@ -73,7 +75,7 @@ export default function RootLayout({
         <link rel="alternate" type="application/rss+xml" title="RoboSkin.ai Research and News" href="/feed.xml" />
         <link rel="describedby" type="text/markdown" href="/llms.txt" />
         <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog" />
-        <meta name="theme-color" content="#181917" />
+        <meta name="theme-color" content="#ffffff" />
       </head>
       <body
         className={`${manrope.variable} ${ibmPlexMono.variable} antialiased flex flex-col min-h-screen`}

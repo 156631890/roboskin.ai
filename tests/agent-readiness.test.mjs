@@ -35,6 +35,24 @@ test('exported HTML is converted into a canonical, compact Markdown representati
   assert.doesNotMatch(markdown, /ignore this block|<script|__next_f/);
 });
 
+test('directory Markdown retains evidence and download links without UI labels or option lists', () => {
+  const markdown = htmlToMarkdown(
+    '<main><h1>Datasets</h1><label data-client-control="">Robot<select><option>All robots</option></select></label>' +
+    '<a href="/guide.csv">Checklist</a><table><thead><tr><th>Name</th><th>Evidence</th></tr></thead><tbody>' +
+    '<tr><th>FreeTacMan<label data-client-control="">Compare</label><details class="record-more"><summary>Details</summary>' +
+    '<button data-client-control="">Copy citation</button><span>Files inspected</span></details></th>' +
+    '<td><a href="/paper">Source</a></td></tr></tbody></table>' +
+    '<details><summary>Reuse conditions</summary>License not stated.</details></main>',
+    '/datasets',
+  );
+  assert.doesNotMatch(markdown, /All robots|Compare|Details|Copy citation/);
+  assert.match(markdown, /FreeTacMan\s+Files inspected/);
+  assert.match(markdown, /\[Source\]\(https:\/\/roboskin\.ai\/paper\)/);
+  assert.match(markdown, /\[Checklist\]\(https:\/\/roboskin\.ai\/guide.csv\)/);
+  assert.match(markdown, /Reuse conditions/);
+  assert.match(markdown, /License not stated/);
+});
+
 test('card links stay clickable without splitting labels into Markdown blocks', () => {
   const markdown = htmlToMarkdown(
     '<main id="main-content"><a href="/datasets"><span>Data</span><h3>Compare [robot] datasets</h3>' +

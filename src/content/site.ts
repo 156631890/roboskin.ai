@@ -229,13 +229,16 @@ export const footerNavigation = [
       { href: '/tactile-ai', label: 'Tactile AI' },
       { href: '/humanoid-robot-skin', label: 'Humanoid Robot Skin' },
       { href: '/physical-ai-touch', label: 'Physical AI + Touch' },
+      { href: '/benchmarks', label: 'Benchmarks' },
+      { href: '/zh', label: '中文指南' },
     ],
   },
   {
     title: 'Research',
     links: [
-      { href: '/research-index', label: 'Research Index' },
+      { href: '/sensors', label: 'Tactile Sensors' },
       { href: '/datasets', label: 'Datasets' },
+      { href: '/research-index', label: 'Research Index' },
       { href: '/research', label: 'Research Briefs' },
       { href: '/papers', label: 'Working Papers' },
       { href: '/news', label: 'News' },
@@ -482,9 +485,9 @@ export const homeBrandAssets: HomeBrandAssets = {
       'RoboSkin.ai brand system board showing a tactile grid logo, cold blue signal palette, typography, report cover, and robotic skin imagery.',
   },
   hero: {
-    image: '/generated/brand/roboskin-contact-cyber-v3.webp',
+    image: '/generated/brand/roboskin-touch.webp',
     imageAlt:
-      'AI-generated concept rendering of a titanium robotic fingertip deforming a flexible tactile sensing surface under cool studio light.',
+      'AI-generated concept of an articulated white robotic finger pressing a blue silicone pad into a flexible sensor grid.',
   },
 };
 

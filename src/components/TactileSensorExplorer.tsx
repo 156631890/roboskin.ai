@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import useRecordLinks from '@/components/useRecordLinks';
 import { useMemo, useState } from 'react';
 import type { TactileSensorEntry } from '@/lib/tactile-sensors';
 import { sensorTasks } from '@/lib/sensor-selection';
@@ -41,6 +42,8 @@ export default function TactileSensorExplorer({ entries, organizationLinks = {},
     setFormFactor('All form factors');
   }
 
+  useRecordLinks('sensor-', entries, resetFilters);
+
   const filters = [
     { label: 'Sensing principle', value: principle, setter: setPrinciple, all: 'All sensing principles', options: principles },
     { label: 'Reported signal', value: signal, setter: setSignal, all: 'All signals', options: signals },
@@ -48,10 +51,10 @@ export default function TactileSensorExplorer({ entries, organizationLinks = {},
   ];
 
   return (
-    <section className="research-data-explorer pb-14 md:pb-20" aria-labelledby="sensor-explorer-heading">
+    <section className="research-data-explorer record-library pb-14 md:pb-20" aria-labelledby="sensor-explorer-heading">
       <div className="container-shell">
         <p className="eyebrow">Structured sensor explorer</p>
-        <div className="mt-4 grid gap-5 lg:grid-cols-[0.7fr_1fr] lg:items-end">
+        <div className="directory-heading">
           <div>
             <h2 id="sensor-explorer-heading" className="text-3xl font-bold text-white md:text-4xl">Compare tactile sensors for robots</h2>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#c8d1de]">
@@ -63,15 +66,18 @@ export default function TactileSensorExplorer({ entries, organizationLinks = {},
           </p>
         </div>
 
-        <section id="task-selector" className="signal-panel mt-7 scroll-mt-24 p-5 md:p-7" aria-labelledby="task-selection-heading">
+        <noscript><p>All sensors are listed below. Open the evaluation plans or a sensor’s details to inspect the evidence. Enable JavaScript to filter the list.</p></noscript>
+        <section id="task-selector" className="task-picker" aria-labelledby="task-selection-heading">
           <h3 id="task-selection-heading" className="text-2xl font-semibold text-white">Start with the task, then compare the evidence</h3>
           <p className="mt-3 text-sm leading-relaxed text-soft">Editorial selection guidance, updated 2026-10-17. Candidate lists route you to documented sensing approaches; they are not exhaustive or ordered by performance. Individual source-review dates remain in the records below.</p>
-          <label className="mt-5 grid gap-2 text-sm font-semibold text-white">Your task
+          <label data-client-control="" className="mt-5 grid gap-2 text-sm font-semibold text-white">Your task
             <select value={taskId} onChange={(event) => { resetFilters(); setTaskId(event.target.value); }} className="min-h-11 w-full rounded-md border border-white/10 bg-[#020408] px-3 text-sm text-white">
               <option value="all">All tasks — show evaluation plans</option>
               {sensorTasks.map((task) => <option value={task.id} key={task.id}>{task.label}</option>)}
             </select>
           </label>
+          <details className="task-plans">
+            <summary>{activeTask ? 'Review the evaluation plan for this task' : 'View all task evaluation plans'}</summary>
           <div className={`mt-6 grid gap-6 ${activeTask ? '' : 'lg:grid-cols-3'}`}>
             {(activeTask ? [activeTask] : sensorTasks).map((task) => <article key={task.id} className="min-w-0 border-t border-white/10 pt-5 text-sm leading-relaxed text-soft">
               <h4 className="text-lg font-semibold text-white">{task.label}</h4>
@@ -87,13 +93,14 @@ export default function TactileSensorExplorer({ entries, organizationLinks = {},
               </dl>
             </article>)}
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-white/10 pt-5">
+          </details>
+          <div className="task-download mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-white/10 pt-5">
             <a href="/resources/tactile-sensor-evaluation-template.csv" download className="btn-secondary inline-flex">Download task evaluation template</a>
             <a href="/reports/tactile-ai-robot-skin-landscape-2026#evaluation-checklist" data-resource-entry="sensor-checklist" className="max-w-md text-sm font-semibold text-accent underline underline-offset-4">Before choosing a sensor, check 12 questions on task fit, timing and calibration</a>
           </div>
         </section>
 
-        <div className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <div data-client-control="" className="directory-filters sensor-filters">
           {filters.map((filter) => (
             <label key={filter.label} className="grid min-w-0 gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#8e98a8]">
               {filter.label}
@@ -115,9 +122,9 @@ export default function TactileSensorExplorer({ entries, organizationLinks = {},
         </p>
 
         <p className="mt-4 text-sm leading-relaxed text-soft">Keep source-reported specifications beside their conditions. Values from different test setups are not a leaderboard.</p>
-        <div className="signal-panel mt-4 overflow-x-auto p-0" role="region" aria-label="Sensor results table" tabIndex={0}>
-          <table className="w-full min-w-[1540px] border-collapse text-left text-sm">
-            <thead className="bg-white/[0.03] text-xs uppercase text-[#8e98a8]">
+        <div className="record-list" role="region" aria-label="Sensor results table">
+          <table className="record-table">
+            <thead className="sr-only">
               <tr>
                 {['Sensor', 'Principle / form factor', 'Reported signals', 'Rate / integration', 'Access', 'Evidence boundary', 'Primary links'].map((label) => (
                   <th key={label} scope="col" className="border-b border-white/10 px-4 py-3 font-semibold">{label}</th>
@@ -127,35 +134,45 @@ export default function TactileSensorExplorer({ entries, organizationLinks = {},
             <tbody>
               {filteredEntries.map((entry) => (
                 <tr id={`sensor-${entry.id}`} key={entry.id} className="scroll-mt-24 align-top text-[#c8d1de]">
-                  <th scope="row" className="w-[220px] border-b border-white/8 px-4 py-5">
-                    <span className="block text-base font-semibold text-white">{entry.name}</span>
-                    <span className="mt-1 block text-sm leading-snug">{entry.evaluation.title}</span>
-                    {detailLinks[entry.id] ? (
-                      <Link href={detailLinks[entry.id]} className="mt-2 block text-sm font-semibold text-[#ffd5c5] underline underline-offset-4">
+                  <th scope="row">
+                    <div className="record-name">
+                      <strong>{entry.name}</strong>
+                      <span>{entry.evaluation.title}</span>
+                    </div>
+                    <span className="record-access">{entry.principle}</span>
+                    <div className="record-guide">
+                      {detailLinks[entry.id] ? (
+                      <Link href={detailLinks[entry.id]} className="text-sm font-semibold text-accent underline underline-offset-4">
                         Read sensor guide
                       </Link>
                     ) : null}
-                    {organizationLinks[entry.id] ? (
-                      <a
-                        href={organizationLinks[entry.id]}
-                        className="mt-3 block text-xs font-semibold leading-relaxed text-[#ffd5c5] hover:text-white"
-                      >
-                        {entry.organization}
-                      </a>
-                    ) : (
-                      <span className="mt-3 block text-xs leading-relaxed text-[#8e98a8]">{entry.organization}</span>
-                    )}
-                    <span className="mt-2 block font-mono text-[11px] uppercase text-[#8e98a8]">Reviewed {entry.sourceReviewed}</span>
+                    </div>
+                    <details className="record-more">
+                      <summary aria-label={`Details for ${entry.name}`}>Details</summary>
+                      <div className="record-notes">
+                        {organizationLinks[entry.id] ? (
+                          <a
+                            href={organizationLinks[entry.id]}
+                            className="mt-3 block text-xs font-semibold leading-relaxed text-[#ffd5c5] hover:text-white"
+                          >
+                            {entry.organization}
+                          </a>
+                        ) : (
+                          <span className="mt-3 block text-xs leading-relaxed text-[#8e98a8]">{entry.organization}</span>
+                        )}
+                        <span className="mt-2 block font-mono text-[11px] uppercase text-[#8e98a8]">Reviewed {entry.sourceReviewed}</span>
+                      </div>
+                    </details>
                   </th>
-                  <td className="w-[230px] border-b border-white/8 px-4 py-5">{entry.principle}<br /><strong className="mt-3 inline-block text-white">Form:</strong> {entry.formFactor}</td>
-                  <td className="w-[230px] border-b border-white/8 px-4 py-5">{entry.signals.join('; ')}</td>
-                  <td className="w-[250px] border-b border-white/8 px-4 py-5"><strong className="text-white">Rate:</strong> {entry.reportedRate}<br /><strong className="mt-3 inline-block text-white">Integration:</strong> {entry.integration}</td>
-                  <td className="w-[220px] border-b border-white/8 px-4 py-5">{entry.access}</td>
-                  <td className="w-[260px] border-b border-white/8 px-4 py-5">
+                  <td data-label="Principle / form factor">{entry.principle}<br /><strong className="mt-3 inline-block text-white">Form:</strong> {entry.formFactor}</td>
+                  <td data-label="Reported signals">{entry.signals.join('; ')}</td>
+                  <td data-label="Rate / integration"><strong className="text-white">Rate:</strong> {entry.reportedRate}<br /><strong className="mt-3 inline-block text-white">Integration:</strong> {entry.integration}</td>
+                  <td data-label="Access">{entry.access}</td>
+                  <td data-label="Evidence boundary">
                     <p>{entry.evidenceBoundary}</p>
                     <p className="mt-3"><strong className="text-white">Evaluation step:</strong> {entry.evaluation.check}</p>
                   </td>
-                  <td className="w-[170px] border-b border-white/8 px-4 py-5">
+                  <td data-label="Primary links">
                     <div className="grid gap-2">
                       {entry.researchUrl ? <Link href={entry.researchUrl} className="font-semibold text-white hover:text-[#ffd5c5]">RoboSkin evidence review</Link> : null}
                       <a href={entry.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#ffd5c5] hover:text-white">Primary source ↗</a>

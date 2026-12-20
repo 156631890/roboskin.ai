@@ -7,10 +7,13 @@
   grid-template-columns: minmax(0, 1fr) minmax(13rem, 19rem);
   align-items: center;
   gap: clamp(1.5rem, 5vw, 5rem);
-  border-top: 1px solid #29414b;
-  border-bottom: 1px solid #29414b;
-  background: radial-gradient(ellipse at 80% 50%, #142731, #0a111a 68%);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
   padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+.copy > p:first-child {
+  color: #abc7ff;
 }
 
 .copy h2 {
@@ -25,17 +28,17 @@
 .copy p:not(:first-child) {
   margin-top: 1rem;
   max-width: 42ch;
-  color: #c4d8df;
+  color: #d8e4f6;
   line-height: 1.55;
 }
 
 .copy .note {
-  color: #a8c0c7;
+  color: #b8cbe8;
   font-size: .85rem;
 }
 
 .copy a {
-  color: #b7edeb;
+  color: #bcd0ff;
   text-decoration: underline;
 }
 
@@ -44,12 +47,14 @@
   max-width: 19rem;
   justify-self: center;
   aspect-ratio: 9 / 16;
-  border: 1px solid #38505a;
+  border: 1px solid #40516a;
+  border-radius: var(--radius-lg);
   background: #0a111a;
 }
 
 .play,
 .player {
+  border-radius: inherit;
   width: 100%;
   height: 100%;
 }
@@ -66,21 +71,22 @@
 
 .playLabel {
   width: 100%;
-  border: 1px solid #76b9bd;
-  background: #0b1920;
-  color: #def3f3;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--ink);
   padding: .7rem .8rem;
   font-weight: 600;
   text-align: center;
 }
 
 .play:hover .playLabel {
-  background: #203b42;
+  background: var(--panel-strong);
+  color: var(--accent);
 }
 
 .play:focus-visible,
 .player:focus-visible {
-  outline: 2px solid #a8efeb;
+  outline: 2px solid #d6e6ff;
   outline-offset: 4px;
 }
 

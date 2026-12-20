@@ -12,7 +12,8 @@ const researchPath = new URL('../src/app/research/page.tsx', import.meta.url);
 const glossaryPath = new URL('../src/app/glossary/page.tsx', import.meta.url);
 const brandVisualAssets = [
   'public/generated/brand/roboskin-brand-board.webp',
-  'public/generated/brand/roboskin-contact-cyber-v3.webp',
+  'public/generated/brand/roboskin-touch.webp',
+  ...[480, 900, 1200].map((width) => `public/generated/brand/roboskin-touch-${width}.webp`),
   'public/generated/brand/roboskin-material-cyber-v3.webp',
 ];
 const authorityVisualAssets = [

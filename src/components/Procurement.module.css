@@ -1,27 +1,27 @@
-.panel {scroll-margin-top:6rem; padding-block:clamp(2rem,4vw,4rem); color:#e7e8e4; overflow-wrap:anywhere}
-.panel p {max-width:78ch; line-height:1.65; font-size:.96rem; color:#c2c8c7; margin-block:.68rem}
+.panel {scroll-margin-top:6rem; padding-block:clamp(2rem,4vw,4rem); color:var(--text); overflow-wrap:anywhere}
+.panel p {max-width:78ch; line-height:1.65; font-size:.96rem; color:var(--text-soft); margin-block:.68rem}
 .panel h3 {font-size:clamp(1.2rem,2.7vw,1.6rem);letter-spacing:-.025em;font-weight:600;line-height:1.23;margin:.55rem 0}
-.link {color:#ffd4ba;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.panel b,.panel strong,.panel legend {color:white;font-weight:600}
+.link {color:var(--accent);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.panel b,.panel strong,.panel legend {color:var(--text);font-weight:600}
 .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
 .grid>* {min-width:0}
-.card,.lab,.sprint {background:#1e211f;border:1px solid #ffffff27;padding:clamp(1rem,2.4vw,1.8rem);border-radius:14px}
+.card,.lab,.sprint {background:var(--bg-soft);border:1px solid var(--panel-border);padding:clamp(1rem,2.4vw,1.8rem);border-radius:14px}
 .card {display:flex;flex-direction:column;align-items:stretch}
-.card .request {margin-top:auto;border-top:1px solid #ffffff26;padding-top:.8rem;margin-bottom:0;font-size:.9rem}
+.card .request {margin-top:auto;border-top:1px solid var(--panel-border);padding-top:.8rem;margin-bottom:0;font-size:.9rem}
 .filters {display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0}
-.filters button {background:#252927;color:white;border-radius:8px;padding:.6rem .9rem;cursor:pointer;border:1px solid #ffffff38;font-size:.9rem}
-.filters button[aria-pressed=true],.filters button:last-child:enabled {background:#ffc7a0;color:#131413}
+.filters button {background:#fff;color:var(--text);border-radius:8px;padding:.6rem .9rem;cursor:pointer;border:1px solid #a8b9cc;font-size:.9rem}
+.filters button[aria-pressed=true],.filters button:last-child:enabled {background:var(--accent);color:#fff}
 .filters button:disabled {opacity:.54;cursor:default}
 .save {display:inline-flex;gap:.5rem;align-items:center;min-height:40px;cursor:pointer;font-size:.9rem}
-.save input {width:18px;height:18px;accent-color:#ffb687}
-.panel :focus-visible {outline:2px solid #ffe1ad;outline-offset:3px}
-.row {padding:1rem 0;border-bottom:1px solid #ffffff30;display:grid;grid-template-columns:1fr .85fr 2fr;gap:1.2rem;align-items:start}
-.row dd {margin:0;font-size:.93rem;color:#c2c8c7}
-.row .number {font-variant-numeric:tabular-nums;color:white;font-weight:600}
+.save input {width:18px;height:18px;accent-color:var(--accent)}
+.panel :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.row {padding:1rem 0;border-bottom:1px solid var(--panel-border);display:grid;grid-template-columns:1fr .85fr 2fr;gap:1.2rem;align-items:start}
+.row dd {margin:0;font-size:.93rem;color:var(--text-soft)}
+.row .number {font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
 .lab,.sprint {margin-top:2rem;scroll-margin-top:6rem}
-.lab fieldset {padding:1rem;background:#141816;border:1px solid #ffffff33;border-radius:10px}
+.lab fieldset {padding:1rem;background:#fff;border:1px solid var(--panel-border);border-radius:10px}
 .lab label {display:block;font-size:.88rem;margin-bottom:.6rem}
-.lab input,.lab select {display:block;background:#0f1311;color:white;margin-top:.34rem;padding:.72rem;width:100%;min-height:46px;min-width:0;border:1px solid #ffffff50;border-radius:6px;font-size:1rem}
-.lab .notice,.lab output {color:#fcd2af;font-size:1.08rem;font-weight:600}
-.sprint {border-left:3px solid #f7ad83}
+.lab input,.lab select {display:block;background:#fff;color:var(--text);margin-top:.34rem;padding:.72rem;width:100%;min-height:46px;min-width:0;border:1px solid #9babca;border-radius:6px;font-size:1rem}
+.lab .notice,.lab output {color:var(--accent);font-size:1.08rem;font-weight:600}
+.sprint {border-left:3px solid var(--accent)}
 @media(max-width:720px){.grid,.row{grid-template-columns:minmax(0,1fr)}.row{gap:.36rem}.lab fieldset{padding:.8rem}.lab input,.lab select{font-size:1rem}.panel h3{font-size:1.3rem}}

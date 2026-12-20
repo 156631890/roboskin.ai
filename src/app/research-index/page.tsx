@@ -25,7 +25,7 @@ export default function ResearchIndexPage() {
       ])} />
       <JsonLd data={buildResearchIndexJsonLd(researchIndexEntries)} />
 
-      <section className="py-14 md:py-20">
+      <section className="index-intro">
         <div className="container-shell grid gap-10 lg:grid-cols-[1fr_420px] lg:items-center">
           <div>
             <p className="eyebrow">Original research asset</p>
@@ -40,7 +40,7 @@ export default function ResearchIndexPage() {
               cite edition <strong>{researchIndexRelease.version}</strong>. Cite each original paper for its measurements.
               {' '}<a href="#research-index-citation-heading" className="text-accent underline">Get the formatted citation and BibTeX</a>.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="topic-actions">
               <a href="#research-explorer" className="btn-primary">Explore records <span aria-hidden="true"> ↓</span></a>
               <Link href="/research-index.csv" className="btn-secondary">Open CSV data</Link>
               <Link href="/research-index.json" className="btn-secondary">Open JSON data</Link>
@@ -80,6 +80,12 @@ export default function ResearchIndexPage() {
         </div>
       </section>
 
+      <section className="pb-16 md:pb-20" aria-label="Search the research index">
+        <div className="container-shell">
+          <ResearchIndexExplorer entries={researchIndexEntries} />
+        </div>
+      </section>
+
       <section id="index-version-and-claim-check" className="pb-12 pt-8 scroll-mt-28">
         <div className="container-shell">
           <h2 className="text-2xl font-semibold text-white md:text-3xl">{"Use the taxonomy without inheriting an old availability claim"}</h2>
@@ -105,11 +111,6 @@ export default function ResearchIndexPage() {
         </div>
       </section>
 
-      <section className="pb-16 md:pb-20" aria-label="Search the research index">
-        <div className="container-shell">
-          <ResearchIndexExplorer entries={researchIndexEntries} />
-        </div>
-      </section>
 
       <section className="border-y border-white/8 bg-white/[0.018] py-10 md:py-14" aria-labelledby="research-index-citation-heading">
         <div className="container-shell grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">

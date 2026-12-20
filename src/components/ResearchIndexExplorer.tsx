@@ -65,9 +65,9 @@ export default function ResearchIndexExplorer({ entries }: ResearchIndexExplorer
           <p className="quiet-label">Find the evidence</p>
           <h2>Explore the research</h2>
         </div>
-        <p>Search a topic, sensor, or paper. Narrow the results by source type and year.</p>
+        <p data-client-control="">Search a topic, sensor, or paper. Narrow the results by source type and year.</p>
       </div>
-      <div className="research-search">
+      <div data-client-control="" className="research-search">
         <label htmlFor="research-query">Search research records</label>
         <div className="research-search-field">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -80,7 +80,7 @@ export default function ResearchIndexExplorer({ entries }: ResearchIndexExplorer
           {query ? <button type="button" onClick={() => { setQuery(''); searchRef.current?.focus(); }}>Clear search</button> : null}
         </div>
       </div>
-      <div className="research-filters grid gap-4 border-b border-white/10 py-5 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
+      <div data-client-control="" className="research-filters grid gap-4 border-b border-white/10 py-5 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
         <label className="grid gap-2 text-sm font-semibold text-white">
           Modality
           <select
