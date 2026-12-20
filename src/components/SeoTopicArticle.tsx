@@ -2,6 +2,7 @@ import ModelTest, { modelTest } from '@/components/ModelTest';
 import BuyingChecks, { buyingGuide } from '@/components/BuyingChecks';
 import FramedImage from '@/components/FramedImage';
 import Link from 'next/link';
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 import JsonLd from '@/components/JsonLd';
 import EditorialReview from '@/components/EditorialReview';
@@ -28,6 +29,13 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
   const buying = buyingGuide(page.path);
   const example = modelTest(page.path);
   const visual = pageVisuals[page.visualKey];
+  const directory = page.path === '/sensors' ? {
+    image: 'sensor', alt: 'Exploded concept view of the electrodes and flexible layers in a pressure sensor.',
+    href: '#sensor-specifications', label: 'See specifications',
+  } : page.path === '/datasets' ? {
+    image: 'data', alt: 'Illustrative sequence of contact patterns on transparent plates.',
+    href: '#dataset-file-checks', label: 'Check files and licenses',
+  } : null;
   const relatedQuestions = topicFaqs.find((topic) => topic.entryPoint === page.path);
   const sectionIds = buildSectionIds(page.sections);
   const pathParts = page.path.split('/').filter(Boolean);
@@ -46,8 +54,8 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
     <>
       <JsonLd data={buildSeoTopicGraph(page)} />
       <article className={`seo-topic-article${page.path === '/datasets' ? ' citation-directory' : ''}`}>
-        <section className="py-14 md:py-20">
-          <div className="container-shell grid gap-10 lg:grid-cols-[0.74fr_1.06fr] lg:items-center">
+        <section className="topic-intro" data-library={directory?.image}>
+          <div className="container-shell topic-intro-layout">
             <div>
               <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-[#8e98a8]">
                 <Link href="/" className="hover:text-white">Home</Link>
@@ -62,7 +70,24 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
               </nav>
               <p className="section-label">{page.kicker}</p>
               <h1 className="mt-5 text-4xl font-bold leading-tight text-white md:text-6xl">{page.h1}</h1>
-              <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#c8d1de]">{page.introduction ?? page.description}</p>
+              <p className="topic-deck">{page.introduction ?? page.description}</p>
+              <div className="topic-actions">
+                <Link href={leadHref ?? (leadContent ? '#dataset-explorer' : '#quick-answer')} data-resource-entry={leadResourceEntry} className="btn-primary">
+                  {leadLabel ?? (leadContent ? 'Find and compare datasets' : 'Read the short answer')}
+                </Link>
+                {page.path === '/robot-vla-models' ? (
+                  <a href="#openvla-action-decoder" className="btn-secondary">Decode an action without a GPU</a>
+                ) : null}
+                {directory ? (
+                  <a href={directory.href} className="btn-secondary">{directory.label}</a>
+                ) : buying ? <a href="#buying-checks" className="btn-secondary">
+                  {buying.listingIds.length ? 'Check prices and kit contents' : ['data', 'capture'].includes(buying.id) ? 'Review buying criteria' : 'Compare hardware quotes'}
+                </a> : example ? (
+                  <a href="#model-test" className="btn-secondary">See the worked example</a>
+                ) : <Link href="/research" className="btn-secondary">Browse research</Link>}
+                {directory && buying && <a href="#buying-checks" className="btn-tertiary">Review buying criteria</a>}
+                {!directory && <Link href="/contact?requestType=research" className="btn-tertiary">Submit a source</Link>}
+              </div>
               {page.introduction && !page.revisionNote && page.schemaType !== 'TechArticle' ? <p className="mt-4 text-sm text-[#8e98a8]">Last updated: <time dateTime={page.updated}>{page.updated}</time></p> : null}
               {page.path === '/robot-vla-models' ? <p className="mt-4 text-sm text-soft">Sub-pages: <Link href="/vla/models" data-structure-position="subpages" className="underline">VLA model index</Link>, <Link href="/vla/timeline" data-structure-position="subpages" className="underline">VLA timeline</Link>, <Link href="/vla/concepts" data-structure-position="subpages" className="underline">VLA concepts</Link>.</p> : null}
               {['/robot-grippers', '/robot-tactile-sensors'].includes(page.path) ? <p className="mt-4 text-sm text-soft">Part of <Link href="/sensors" data-structure-position="subpage_parent" className="underline">tactile sensing</Link>: compare sensing principles before selecting a model or end effector.</p> : null}
@@ -78,60 +103,62 @@ export default function SeoTopicArticle({ page, children, leadContent, leadHref,
                   Updated <time dateTime={page.updated}>{page.updated}</time> by <Link href={site.editorial.path} rel="author" className="underline underline-offset-4">{site.editorial.name}</Link>
                 </p>
               ) : null}
-              {page.revisionNote ? <p className="mt-3 text-sm leading-relaxed text-[#8e98a8]">{page.revisionNote}</p> : null}
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link href={leadHref ?? (leadContent ? '#dataset-explorer' : '#quick-answer')} data-resource-entry={leadResourceEntry} className="btn-primary w-full sm:w-auto">
-                  {leadLabel ?? (leadContent ? 'Find and compare datasets' : 'Read the short answer')}
-                </Link>
-                {page.path === '/robot-vla-models' ? (
-                  <a href="#openvla-action-decoder" className="btn-secondary w-full sm:w-auto">Decode an action without a GPU</a>
-                ) : null}
-                {buying ? <a href="#buying-checks" className="btn-secondary w-full sm:w-auto">
-                  {buying.listingIds.length ? 'Check prices and kit contents' : ['data', 'capture'].includes(buying.id) ? 'Review buying criteria' : 'Compare hardware quotes'}
-                </a> : example ? (
-                  <a href="#model-test" className="btn-secondary w-full sm:w-auto">See the worked example</a>
-                ) : <Link href="/research" className="btn-secondary w-full sm:w-auto">Browse research</Link>}
-                <Link href="/contact?requestType=research" className="btn-tertiary w-full sm:w-auto">
-                  Submit a source
-                </Link>
-              </div>
+              {page.revisionNote ? (
+                <details className="revision-note">
+                  <summary>What changed</summary>
+                  <p>{page.revisionNote}</p>
+                </details>
+              ) : null}
             </div>
 
-            <div className="grid gap-4">
-              <PageHeroVisual visual={visual} priority />
-              {page.startHere ? (
-                <nav aria-label={page.startHere.heading} className="signal-panel p-5">
-                  <h2 className="text-lg font-semibold text-white">{page.startHere.heading}</h2>
-                  <ul className="mt-3 divide-y divide-white/10">
+            <div className="topic-visual">
+              {directory ? (
+                <figure>
+                  <picture>
+                    <source srcSet={`/generated/brand/roboskin-${directory.image}-540.webp 540w, /generated/brand/roboskin-${directory.image}-1080.webp 1080w`} sizes="(max-width: 840px) 114px, 36vw" />
+                    <Image src={`/generated/brand/roboskin-${directory.image}-1080.webp`} alt={directory.alt} width={1080} height={720} loading="eager" />
+                  </picture>
+                  <figcaption>AI-generated concept</figcaption>
+                </figure>
+              ) : <PageHeroVisual visual={visual} priority />}
+              {!page.startHere && !directory && !buying ? (
+                <dl className="topic-stats">
+                  <div><dt>{page.sections.length}</dt><dd>sections</dd></div>
+                  <div><dt>{page.faqs.length}</dt><dd>questions</dd></div>
+                  <div><dt>{page.relatedLinks.length}</dt><dd>next routes</dd></div>
+                </dl>
+              ) : null}
+            </div>
+          </div>
+          {page.startHere ? (
+            <div className="container-shell">
+              <details className="topic-routes" open={!directory}>
+                <summary><h2>{page.startHere.heading}</h2></summary>
+                <nav aria-label={page.startHere.heading}>
+                  <ul className="topic-route-list">
                     {page.startHere.links.map((link) => (
-                      <li key={link.href} className="py-3 first:pt-0 last:pb-0">
+                      <li key={link.href}>
                         <Link href={link.href} data-search-route="true" className="font-semibold text-[#ffd5c5] underline underline-offset-4 hover:text-white">{link.label}</Link>
                         <p className="mt-1 text-sm leading-relaxed text-[#c8d1de]">{link.description}</p>
                       </li>
                     ))}
                   </ul>
+                  {directory && (
+                    <div className="topic-links">
+                      <Link href="/research">Browse research</Link>
+                      <Link href="/contact?requestType=research">Submit a source</Link>
+                    </div>
+                  )}
                 </nav>
-              ) : <dl className="grid gap-3 sm:grid-cols-3">
-                <div className="signal-panel p-4">
-                  <dt className="font-mono text-lg font-semibold text-white">{page.sections.length}</dt>
-                  <dd className="mt-1 text-xs uppercase tracking-[0.12em] text-[#8e98a8]">sections</dd>
-                </div>
-                <div className="signal-panel p-4">
-                  <dt className="font-mono text-lg font-semibold text-white">{page.faqs.length}</dt>
-                  <dd className="mt-1 text-xs uppercase tracking-[0.12em] text-[#8e98a8]">questions</dd>
-                </div>
-                <div className="signal-panel p-4">
-                  <dt className="font-mono text-lg font-semibold text-white">{page.relatedLinks.length}</dt>
-                  <dd className="mt-1 text-xs uppercase tracking-[0.12em] text-[#8e98a8]">next routes</dd>
-                </div>
-              </dl>}
+              </details>
             </div>
-          </div>
+          ) : null}
         </section>
 
-        {buying && <BuyingChecks item={buying} />}
+        {buying && !directory && <BuyingChecks item={buying} />}
         {example && page.path !== '/guides/robot-physics-models' && <ModelTest path={page.path} />}
         {leadContent}
+        {buying && directory && <BuyingChecks item={buying} />}
         {page.path === '/guides/robot-physics-models' && <ModelTest path={page.path} />}
 
         <div className="container-shell">

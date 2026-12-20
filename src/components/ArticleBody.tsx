@@ -90,7 +90,7 @@ export default function ArticleBody({ content, hubBacklink = false, openingSecti
 
     if (header?.length && rows.length) {
       elements.push(
-        <div key={`table-${elements.length}`} className="mt-6 overflow-x-auto rounded-lg border border-white/8">
+        <div key={`table-${elements.length}`} tabIndex={0} role="region" aria-label={header.join(', ')} className="mt-6 overflow-x-auto rounded-lg border border-white/8">
           <table className="w-full min-w-[620px] border-collapse text-left text-sm">
             <thead className="bg-[#0d1016] text-white">
               <tr>

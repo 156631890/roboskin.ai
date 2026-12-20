@@ -1,3 +1,4 @@
+import { isLibraryCatalog } from '../src/lib/library-search.mjs';
 import domino from '@mixmark-io/domino';
 import { parseCsv } from './lib/research-index-csv.mjs';
 import { access, readFile, readdir } from 'node:fs/promises';
@@ -201,6 +202,13 @@ if (failures.length === 0) {
   const sitemapLocs = sitemapEntries.map((entry) => entry.url).filter(Boolean);
   const sitemapUrls = new Set(sitemapLocs);
   verifiedSitemapUrlCount = sitemapUrls.size;
+  const searchCatalog = JSON.parse(await readFile(path.join(out, 'library-search.json'), 'utf8'));
+  if (!isLibraryCatalog(searchCatalog)) throw new Error('/library-search.json: invalid or duplicate search entries');
+  const destinations = new Set(searchCatalog.map(([href]) => href));
+  const sitemapPaths = new Set(sitemapLocs.map((url) => new URL(url).pathname));
+  for (const [href] of searchCatalog) {
+    if (!sitemapPaths.has(href.split('#')[0])) failures.push(`Search destination outside sitemap: ${href}`);
+  }
   const expectedSitemapUrls = new Set([
     ...protectedUrls.filter((url) => !redirects[new URL(url).pathname]),
     canonicalFor('/research-index'),
@@ -236,6 +244,17 @@ if (failures.length === 0) {
 
     const html = await readFile(outputFile, 'utf8');
     const canonical = canonicalFromHtml(html);
+    if (!destinations.has(pathname)) failures.push(`Search catalog missing ${pathname}`);
+    if (pathname === '/sensors' || pathname === '/datasets') {
+      const records = new Set([...html.matchAll(/<tr\b[^>]*\bid="((?:sensor|dataset)-[^"]+)"/g)].map((match) => match[1]));
+      if (!records.size) failures.push(`Missing search records on ${pathname}`);
+      for (const id of records) {
+        if (!destinations.has(`${pathname}#${id}`)) failures.push(`Search catalog missing ${pathname}#${id}`);
+      }
+      for (const href of destinations) {
+        if (href.startsWith(pathname + '#') && !records.has(href.split('#')[1])) failures.push(`Missing search target ${href}`);
+      }
+    }
     const head = domino.createDocument(html.split('</head>', 1)[0] + '</head><body></body>').head;
     const alternate = head.querySelectorAll('link[rel="alternate"][type="text/markdown"]');
     const markdownPath = '/_agent-markdown' + (pathname === '/' ? '/index' : pathname) + '.md';

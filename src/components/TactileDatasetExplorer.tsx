@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import useRecordLinks from '@/components/useRecordLinks';
 import { usePathname } from 'next/navigation';
-import { useMemo, useRef, useState } from 'react';
+import { type ReactNode, useMemo, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 import { buildDatasetCitation, buildDatasetCsv, buildOriginalDatasetReference, matchesDatasetQuery, datasetSensorLabel } from '@/lib/dataset-tools.mjs';
 import { accessLabels, getDatasetEvidence } from '@/lib/dataset-evidence.mjs';
@@ -21,6 +22,26 @@ function unique(values: string[]) {
   return [...new Set(values)].sort((left, right) => left.localeCompare(right));
 }
 
+const comparisonFields: [string, (entry: RoboticsDatasetEntry) => ReactNode][] = [
+  ['Collection setup', (entry) => `${entry.robot.join('; ')} / ${entry.sensor.join('; ')}`],
+  ['Signals and tasks', (entry) => `${entry.modalities.join('; ')}. ${entry.tasks.join('; ')}`],
+  ['Data format', (entry) => getDatasetEvidence(entry).formatDetails],
+  ['Access', (entry) => entry.availability],
+  ['Download entry', (entry) => entry.datasetUrl ?
+    <a href={entry.datasetUrl} target="_blank" rel="noreferrer">Provider download / access route ↗</a> :
+    <>No separate dataset download verified. <a href={entry.projectUrl ?? entry.paperUrl} target="_blank" rel="noreferrer">Check official source ↗</a></>],
+  ['Dataset-file license', (entry) => getDatasetEvidence(entry).dataLicense],
+  ['Intended use — editorial guidance', (entry) => getDatasetSelection(entry).intendedUse],
+  ['Use limitations — editorial guidance', (entry) => getDatasetSelection(entry).useLimitations],
+  ['Train / test split', (entry) => getDatasetEvidence(entry).splitDetails],
+  ['Verification boundary', (entry) => getDatasetEvidence(entry).verificationScope],
+  ['Access checked / revision', (entry) => {
+    const evidence = getDatasetEvidence(entry);
+    return `${evidence.accessCheckedAt} / ${evidence.revision ?? 'No pinned artifact revision verified'}`;
+  }],
+  ['Primary paper', (entry) => <><a href={entry.paperUrl} target="_blank" rel="noreferrer">Primary paper ↗</a><br />Source reviewed {entry.sourceReviewed}</>],
+];
+
 export default function TactileDatasetExplorer({
   entries,
   eyebrow = 'Structured dataset explorer',
@@ -32,6 +53,7 @@ export default function TactileDatasetExplorer({
   const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [useCase, setUseCase] = useState('All uses');
+  const [comparisonOpen, setComparisonOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [feedback, setFeedback] = useState('');
   const [copyFallback, setCopyFallback] = useState('');
@@ -63,7 +85,7 @@ export default function TactileDatasetExplorer({
     && (year === 'All years' || String(entry.year) === year),
   );
 
-  function resetFilters() {
+  function clearFilters() {
     setQuery('');
     setUseCase('All uses');
     setSensor('All sensors');
@@ -71,6 +93,12 @@ export default function TactileDatasetExplorer({
     setTask('All tasks');
     setModality('All modalities');
     setYear('All years');
+  }
+
+  useRecordLinks('dataset-', entries, clearFilters);
+
+  function resetFilters() {
+    clearFilters();
     searchRef.current?.focus();
     track('Dataset Filter', { path: pathname, filter: 'reset', value: 'all' });
   }
@@ -78,6 +106,7 @@ export default function TactileDatasetExplorer({
   function toggleCompare(id: string) {
     const removing = selectedIds.includes(id);
     if (!removing && selectedIds.length >= 3) return;
+    if (!removing || selectedIds.length === 1) setComparisonOpen(false);
     setSelectedIds((current) => removing ? current.filter((item) => item !== id) : [...current, id]);
     track('Dataset Compare', { path: pathname, dataset: id, action: removing ? 'remove' : 'add' });
   }
@@ -115,10 +144,10 @@ export default function TactileDatasetExplorer({
   ];
 
   return (
-    <section id="dataset-explorer" className="research-data-explorer scroll-mt-24 pb-14 md:pb-20" aria-labelledby="dataset-explorer-heading">
+    <section id="dataset-explorer" className="research-data-explorer record-library scroll-mt-24 pb-14 md:pb-20" aria-labelledby="dataset-explorer-heading">
       <div className="container-shell">
         <p className="eyebrow">{eyebrow}</p>
-        <div className="mt-4 grid gap-5 lg:grid-cols-[0.7fr_1fr] lg:items-end">
+        <div className="directory-heading">
           <div>
             <h2 id="dataset-explorer-heading" className="text-3xl font-bold text-white md:text-4xl">{heading}</h2>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#c8d1de]">
@@ -130,10 +159,9 @@ export default function TactileDatasetExplorer({
           </p>
         </div>
 
-        {pathname === '/datasets' ? <div className="mt-5 flex flex-wrap gap-5 text-sm underline"><a href="#availability-analysis">Read the availability analysis</a><a href="#dataset-changelog">What changed in this directory</a><a href="/datasets.json">Open full audit JSON</a></div> : null}
-        {pathname === '/datasets' ? <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#c8d1de]" aria-label="Follow or discuss dataset research"><a className="underline" href="#newsletter">Free newsletter / signup status</a><a className="underline" href="/reports/tactile-ai-robot-skin-landscape-2026">Free sample report</a><a className="underline" href="/research-services#inquiry">Discuss a dataset research question</a></p> : null}
-        <div className="signal-panel mt-7 grid gap-5 p-5 md:grid-cols-[1fr_auto] md:items-end">
-          <label className="grid gap-2 text-sm font-semibold text-white">
+        <noscript><p>All records are listed below. Open Details for sources and file checks. Enable JavaScript to filter, compare or export a selection.</p></noscript>
+        <div className="dataset-search">
+          <label data-client-control="" className="grid gap-2 text-sm font-semibold text-white">
             Search datasets
             <input ref={searchRef} type="search" value={query} placeholder="Try DIGIT, material, or EgoTouch"
               onChange={(event) => setQuery(event.target.value)}
@@ -142,7 +170,7 @@ export default function TactileDatasetExplorer({
           </label>
           <a href="/resources/tactile-dataset-selection-checklist.csv" download className="btn-secondary text-center">Download selection checklist</a>
           {useCases?.length ? (
-            <label className="grid gap-2 text-sm font-semibold text-white md:col-span-2">
+            <label data-client-control="" className="dataset-use">
               Start with a research use
               <select value={useCase} onChange={(event) => {
                 setUseCase(event.target.value);
@@ -156,7 +184,7 @@ export default function TactileDatasetExplorer({
           ) : null}
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-6">
+        <div data-client-control="" className="directory-filters">
           {filters.map((filter) => (
             <label key={filter.label} className="grid min-w-0 gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#8e98a8]">
               {filter.label}
@@ -180,57 +208,78 @@ export default function TactileDatasetExplorer({
           <p className="font-mono text-xs uppercase text-[#8e98a8]" aria-live="polite">
             Showing {filteredEntries.length} of {entries.length} datasets
           </p>
-          <button type="button" disabled={!filteredEntries.length} onClick={() => exportCsv(filteredEntries, 'results')}
-            className="btn-secondary disabled:cursor-not-allowed disabled:opacity-40">Export results as CSV</button>
+          <div className="flex flex-wrap items-center gap-3">
+            {selectedEntries.length > 0 && <>
+              <button type="button" onClick={() => {
+                setComparisonOpen(false);
+                setSelectedIds([]);
+                track('Dataset Compare', { path: pathname, action: 'clear' });
+              }} className="min-h-11 text-sm text-accent underline">Clear selection</button>
+              <button type="button" onClick={() => exportCsv(selectedEntries, 'comparison')} className="btn-primary">Export comparison</button>
+            </>}
+            <button data-client-control="" type="button" disabled={!filteredEntries.length} onClick={() => exportCsv(filteredEntries, 'results')}
+              className="btn-secondary disabled:cursor-not-allowed disabled:opacity-40">Export results as CSV</button>
+          </div>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-[#8e98a8]">Select up to three records to compare sensors, tasks, file format, dataset license, download route, intended use and limitations. Your selection stays when filters change. Exports preserve evidence notes; they do not redistribute dataset files.</p>
+        <p data-client-control="" className="mt-3 text-xs leading-relaxed text-[#8e98a8]">Select up to three records to compare sensors, tasks, file format, dataset license, download route, intended use and limitations. Your selection stays when filters change. Exports preserve evidence notes; they do not redistribute dataset files.</p>
         <p role="status" className="mt-3 text-sm text-[#ffd5c5]">{feedback}</p>
         {copyFallback ? <label className="mt-3 grid gap-2 text-sm text-white">Citation to copy
           <textarea readOnly value={copyFallback} rows={5} onFocus={(event) => event.target.select()}
             className="w-full rounded-md border border-white/10 bg-[#020408] p-3 text-sm" />
         </label> : null}
 
-        {selectedEntries.length ? (
-          <section className="signal-panel mt-5 p-5" aria-labelledby="dataset-comparison-heading">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 id="dataset-comparison-heading" className="text-xl font-semibold text-white">Your comparison ({selectedEntries.length}/3)</h3>
-              <div className="flex flex-wrap gap-3">
-                <button type="button" onClick={() => exportCsv(selectedEntries, 'comparison')} className="btn-secondary">Export comparison</button>
-                <button type="button" onClick={() => { setSelectedIds([]); track('Dataset Compare', { path: pathname, action: 'clear' }); }} className="text-sm text-[#c8d1de] underline">Clear selection</button>
-              </div>
+        {selectedEntries.length > 0 && <>
+          <section id="dataset-comparison" hidden={!comparisonOpen} aria-labelledby="dataset-comparison-heading">
+            <div className="comparison-header">
+              <h3 id="dataset-comparison-heading" tabIndex={-1}>Your comparison ({selectedEntries.length}/3)</h3>
+              <button type="button" onClick={() => {
+                setComparisonOpen(false);
+                document.getElementById('comparison-toggle')?.focus();
+              }}>Back to results ↓</button>
             </div>
-            <div className="mt-5 grid gap-5 lg:grid-cols-3">
-              {selectedEntries.map((entry) => (
-                <article key={entry.id} className="min-w-0 border-t border-white/10 pt-4 text-sm leading-relaxed text-[#c8d1de]">
-                  <h4 className="text-lg font-semibold text-white">{entry.name}</h4>
-                  <dl className="mt-4 space-y-3">
-                    <div><dt className="font-semibold text-white">Collection setup</dt><dd>{entry.robot.join('; ')} / {entry.sensor.join('; ')}</dd></div>
-                    <div><dt className="font-semibold text-white">Signals and tasks</dt><dd>{entry.modalities.join('; ')}. {entry.tasks.join('; ')}</dd></div>
-                    <div><dt className="font-semibold text-white">Data format</dt><dd>{getDatasetEvidence(entry).formatDetails}</dd></div>
-                    <div><dt className="font-semibold text-white">Access</dt><dd>{entry.availability}</dd></div>
-                    <div><dt className="font-semibold text-white">Download entry</dt><dd>{entry.datasetUrl ? <a href={entry.datasetUrl} target="_blank" rel="noreferrer" className="underline">Provider download / access route ↗</a> : <>No separate dataset download verified. <a href={entry.projectUrl ?? entry.paperUrl} target="_blank" rel="noreferrer" className="underline">Check official source ↗</a></>}</dd></div>
-                    <div><dt className="font-semibold text-white">Dataset-file license</dt><dd>{getDatasetEvidence(entry).dataLicense}</dd></div>
-                    <div><dt className="font-semibold text-white">Intended use — editorial guidance</dt><dd>{getDatasetSelection(entry).intendedUse}</dd></div>
-                    <div><dt className="font-semibold text-white">Use limitations — editorial guidance</dt><dd>{getDatasetSelection(entry).useLimitations}</dd></div>
-                    <div><dt className="font-semibold text-white">Train / test split</dt><dd>{getDatasetEvidence(entry).splitDetails}</dd></div>
-                    <div><dt className="font-semibold text-white">Verification boundary</dt><dd>{getDatasetEvidence(entry).verificationScope}</dd></div>
-                    <div><dt className="font-semibold text-white">Access checked / revision</dt><dd className="break-all">{getDatasetEvidence(entry).accessCheckedAt} / {getDatasetEvidence(entry).revision ?? 'No pinned artifact revision verified'}</dd></div>
-                  </dl>
-                  <p className="mt-4 text-xs text-[#8e98a8]">Source reviewed {entry.sourceReviewed}</p>
-                  <div className="mt-4 flex flex-wrap gap-4">
-                    <a href={entry.paperUrl} target="_blank" rel="noreferrer" className="text-[#ffd5c5] underline">Primary paper ↗</a>
-                    <button type="button" onClick={() => toggleCompare(entry.id)} className="underline" aria-label={`Remove ${entry.name} from comparison`}>Remove</button>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <table className="comparison-table" role="table" aria-label="Selected dataset comparison">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Dataset</th>
+                  {selectedEntries.map((entry) => (
+                    <th key={entry.id} scope="col" role="columnheader">
+                      {entry.name}
+                      <button type="button" onClick={() => toggleCompare(entry.id)} aria-label={`Remove ${entry.name} from comparison`}>Remove</button>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {comparisonFields.map(([label, value]) => (
+                  <tr key={label} role="row">
+                    <th role="rowheader" scope="row">{label}</th>
+                    {selectedEntries.map((entry) => (
+                      <td key={entry.id} role="cell">
+                        <strong aria-hidden="true">{entry.name}</strong>
+                        {value(entry)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </section>
-        ) : null}
-
-        <p className="mt-4 text-xs text-[#8e98a8] lg:hidden">Scroll the table horizontally for all fields, or select records to read the comparison above.</p>
-        <div className="signal-panel mt-4 overflow-x-auto p-0" role="region" aria-label="Dataset results table" tabIndex={0}>
-          <table className="w-full min-w-[1560px] border-collapse text-left text-sm">
-            <thead className="bg-white/[0.03] text-xs uppercase text-[#8e98a8]">
+          <div className="record-jump">
+            <span aria-live="polite">{selectedEntries.length} of 3 selected</span>
+            <button type="button" id="comparison-toggle" aria-expanded={comparisonOpen} aria-controls="dataset-comparison"
+              onClick={() => {
+                setComparisonOpen(!comparisonOpen);
+                if (!comparisonOpen) requestAnimationFrame(() => {
+                  const heading = document.getElementById('dataset-comparison-heading');
+                  heading?.focus({ preventScroll: true });
+                  heading?.scrollIntoView({ block: 'start' });
+                });
+              }}>{comparisonOpen ? 'Hide comparison' : 'View comparison ↑'}</button>
+          </div>
+        </>}
+        <div className="record-list" role="region" aria-label="Dataset results table">
+          <table className="record-table">
+            <thead className="sr-only">
               <tr>
                 {['Dataset', 'Institution / year', 'Robot / sensor', 'Modalities / scale', 'Tasks / objects', 'Format / license', 'Primary links'].map((label) => (
                   <th key={label} scope="col" className="border-b border-white/10 px-4 py-3 font-semibold">{label}</th>
@@ -240,43 +289,51 @@ export default function TactileDatasetExplorer({
             <tbody>
               {filteredEntries.map((entry) => { const evidence = getDatasetEvidence(entry); return (
                 <tr id={`dataset-${entry.id}`} key={entry.id} className="scroll-mt-24 align-top text-[#c8d1de]">
-                  <th scope="row" className="w-[240px] border-b border-white/8 px-4 py-5">
-                    <a href={`${pathname}#dataset-${entry.id}`} className="block text-base font-semibold text-white hover:text-[#ffd5c5]">{entry.name}</a>
-                    <label className="mt-3 flex items-center gap-2 text-sm font-normal text-[#c8d1de]">
+                  <th scope="row">
+                    <div className="record-name">
+                      <a href={`${pathname}#dataset-${entry.id}`} className="block text-base font-semibold text-white hover:text-[#ffd5c5]">{entry.name}</a>
+                      <span>{entry.year} · {entry.modalities.join(', ')}</span>
+                    </div>
+                    <span className="record-access">{accessLabels[evidence.access]}</span>
+                    <label data-client-control="" className="record-select">
                       <input type="checkbox" checked={selectedIds.includes(entry.id)}
                         disabled={selectedIds.length >= 3 && !selectedIds.includes(entry.id)}
                         onChange={() => toggleCompare(entry.id)} aria-label={`Compare ${entry.name}`}
-                        className="h-4 w-4 accent-[#ff6b3d]" /> Compare
+                        className="h-4 w-4" /> Compare
                     </label>
-                    <button type="button" onClick={() => copyCitation(entry)} className="mt-3 text-xs font-normal text-[#ffd5c5] underline" aria-label={`Copy citation for ${entry.name}`}>Copy directory citation</button>
-                    <button type="button" onClick={() => copyCitation(entry, true)} className="mt-3 block text-xs font-normal text-[#ffd5c5] underline" aria-label={`Copy original source for ${entry.name}`}>Copy original-source reference</button>
-                    <span className="mt-3 block text-xs font-normal">Use the authors’ citation instructions on the primary paper or project page.</span>
-                    <span className="mt-3 block text-xs font-semibold">{accessLabels[evidence.access]}</span>
-                    <span className="mt-2 block text-xs font-normal">Access checked {evidence.accessCheckedAt}</span>
-                    <span className="mt-3 block text-xs leading-relaxed text-[#8e98a8]">{entry.availability}</span>
-                    <span className="mt-2 block font-mono text-[11px] uppercase text-[#8e98a8]">Reviewed {entry.sourceReviewed}</span>
+                    <details className="record-more">
+                      <summary aria-label={`Details for ${entry.name}`}>Details</summary>
+                      <div className="record-notes">
+                        <button data-client-control="" type="button" onClick={() => copyCitation(entry)} className="mt-3 text-xs font-normal text-[#ffd5c5] underline" aria-label={`Copy citation for ${entry.name}`}>Copy directory citation</button>
+                        <button data-client-control="" type="button" onClick={() => copyCitation(entry, true)} className="mt-3 block text-xs font-normal text-[#ffd5c5] underline" aria-label={`Copy original source for ${entry.name}`}>Copy original-source reference</button>
+                        <span className="mt-3 block text-xs font-normal">Use the authors’ citation instructions on the primary paper or project page.</span>
+                        <span className="mt-2 block text-xs font-normal">Access checked {evidence.accessCheckedAt}</span>
+                        <span className="mt-3 block text-xs leading-relaxed text-[#8e98a8]">{entry.availability}</span>
+                        <span className="mt-2 block font-mono text-[11px] uppercase text-[#8e98a8]">Reviewed {entry.sourceReviewed}</span>
+                      </div>
+                    </details>
                   </th>
-                  <td className="w-[230px] border-b border-white/8 px-4 py-5">{entry.institution.join('; ')}<br /><span className="mt-2 block font-mono text-xs text-white">{entry.year}</span>
+                  <td data-label="Institution / year">{entry.institution.join('; ')}<br /><span className="mt-2 block font-mono text-xs text-white">{entry.year}</span>
                     {entry.authors?.length ? <p className="mt-3"><strong className="text-white">Original authors:</strong> {entry.authors.join('; ')}</p> : null}
                     {entry.firstPublished ? <p className="mt-3">First submitted {entry.firstPublished}</p> : null}
                     {entry.paperVersion ? <p className="mt-2">{entry.paperVersion}</p> : null}
                     {entry.dataOrigin ? <p className="mt-2"><strong className="text-white">Data origin:</strong> {entry.dataOrigin}</p> : null}
                   </td>
-                  <td className="w-[230px] border-b border-white/8 px-4 py-5"><strong className="text-white">Robot:</strong> {entry.robot.join('; ')}<br /><strong className="mt-3 inline-block text-white">Sensor:</strong> {entry.sensor.join('; ')}</td>
-                  <td className="w-[230px] border-b border-white/8 px-4 py-5">{entry.modalities.join('; ')}<br /><strong className="mt-3 inline-block text-white">Reported / previously documented scale:</strong> {entry.sampleCount}
+                  <td data-label="Robot / sensor"><strong className="text-white">Robot:</strong> {entry.robot.join('; ')}<br /><strong className="mt-3 inline-block text-white">Sensor:</strong> {entry.sensor.join('; ')}</td>
+                  <td data-label="Modalities / scale">{entry.modalities.join('; ')}<br /><strong className="mt-3 inline-block text-white">Reported / previously documented scale:</strong> {entry.sampleCount}
                     <p className="mt-3"><strong className="text-white">Public-file audit:</strong> {evidence.publicFileScale}</p>
                     <p className="mt-3"><strong className="text-white">Independent check:</strong> {evidence.verificationScope}</p></td>
-                  <td className="w-[250px] border-b border-white/8 px-4 py-5">{entry.tasks.join('; ')}<br /><strong className="mt-3 inline-block text-white">Objects:</strong> {entry.objectCategories}
+                  <td data-label="Tasks / objects">{entry.tasks.join('; ')}<br /><strong className="mt-3 inline-block text-white">Objects:</strong> {entry.objectCategories}
                     <p className="mt-3"><strong className="text-white">Use limitations (editorial):</strong> {getDatasetSelection(entry).useLimitations}</p>
                     {entry.generalization ? <p className="mt-3"><strong className="text-white">Generalization:</strong> {entry.generalization}</p> : null}
                   </td>
-                  <td className="w-[250px] border-b border-white/8 px-4 py-5">{evidence.formatDetails}<br /><strong className="mt-3 inline-block text-white">Dataset-file license:</strong> {evidence.dataLicense}
+                  <td data-label="Format / license">{evidence.formatDetails}<br /><strong className="mt-3 inline-block text-white">Dataset-file license:</strong> {evidence.dataLicense}
                     <p className="mt-3"><strong className="text-white">Code / source terms:</strong> {entry.license}</p>
                     {entry.codeLicense ? <p className="mt-3"><strong className="text-white">Code license:</strong> {entry.codeLicense}</p> : null}
                     {entry.assetLicense ? <p className="mt-3"><strong className="text-white">Asset license:</strong> {entry.assetLicense}</p> : null}
                     {entry.modelLicense ? <p className="mt-3"><strong className="text-white">Model license:</strong> {entry.modelLicense}</p> : null}
                     <p className="mt-3"><strong className="text-white">Train / test split:</strong> {evidence.splitDetails}</p></td>
-                  <td className="w-[180px] border-b border-white/8 px-4 py-5">
+                  <td data-label="Primary links">
                     <div className="grid gap-2">
                       {evidence.sources.map((url: string) => <a key={url} href={url} target="_blank" rel="noreferrer" className="font-semibold text-[#ffd5c5] hover:text-white">Access evidence ↗</a>)}
                       {entry.researchUrl ? <Link href={entry.researchUrl} className="font-semibold text-white hover:text-[#ffd5c5]">RoboSkin evidence review</Link> : null}
@@ -298,6 +355,8 @@ export default function TactileDatasetExplorer({
           <a href="/rss" className="underline">Follow research updates via RSS</a>
           <Link href="/contact?requestType=research" className="underline">Suggest a source or correction</Link>
         </div>
+        {pathname === '/datasets' ? <div className="mt-5 flex flex-wrap gap-5 text-sm underline"><a href="#availability-analysis">Read the availability analysis</a><a href="#dataset-changelog">What changed in this directory</a><a href="/datasets.json">Open full audit JSON</a></div> : null}
+        {pathname === '/datasets' ? <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#c8d1de]" aria-label="Follow or discuss dataset research"><a className="underline" href="#newsletter">Free newsletter / signup status</a><a className="underline" href="/reports/tactile-ai-robot-skin-landscape-2026">Free sample report</a><a className="underline" href="/research-services#inquiry">Discuss a dataset research question</a></p> : null}
       </div>
     </section>
   );

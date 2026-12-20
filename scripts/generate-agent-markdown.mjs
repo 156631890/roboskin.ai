@@ -99,6 +99,12 @@ export function htmlToMarkdown(html, pathname) {
   const escapeText = turndown.escape.bind(turndown);
   turndown.escape = (text) => escapeText(text).replace(/<(?=\/?[a-z][a-z0-9-]*>)/gi, '\\<');
   turndown.use(gfm);
+  // Omit interactive prompts, keeping native details, source notes and file links in the document.
+  turndown.addRule('directoryControls', {
+    filter: (node) => node.hasAttribute('data-client-control') ||
+      (node.nodeName === 'SUMMARY' && node.parentNode.classList.contains('record-more')),
+    replacement: () => '',
+  });
   turndown.addRule('singleLineTableCell', {
     filter: ['th', 'td'],
     replacement: (content, node) => {

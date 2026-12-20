@@ -32,7 +32,7 @@
 .tutorial-table th { font-weight: 600; }
 .tutorial-table thead { background: rgba(255,255,255,.04); color: var(--text); }
 .tutorial-table tbody td { color: var(--text-soft); }
-.tutorial-code { min-width: 0; max-width: 100%; border: 1px solid var(--panel-border); background: #0e100f; margin: 1.5rem 0; }
+.tutorial-code { min-width: 0; max-width: 100%; border: 1px solid var(--panel-border); background: #0f1e36; color: #edf4ff; --text: #ffffff; --text-soft: #c7d6ed; --text-muted: #becee2; --secondary: #a4cbff; --panel-border: #435371; border-radius: 12px; margin: 1.5rem 0; }
 .tutorial-code-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; padding: .75rem 1rem; border-bottom: 1px solid var(--panel-border); font-size: .8rem; color: var(--text-soft); }
 .tutorial-code-toolbar span { min-width: 0; overflow-wrap: anywhere; }
 .tutorial-code button { min-height: 40px; padding: .45rem .8rem; border: 1px solid var(--panel-border); color: var(--text); cursor: pointer; }
