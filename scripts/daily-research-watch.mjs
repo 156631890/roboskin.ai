@@ -204,11 +204,25 @@ function truncate(value, length = 520) {
   return value.length <= length ? value : `${value.slice(0, length - 1).trimEnd()}…`;
 }
 
+// Use explicit title evidence for triage. A passing mention in an abstract
+// is too weak to displace a paper about sensor hardware or a data release.
+function tactileReviewRoute(title) {
+  const touch = /\b(?:visuo|vision|video)?[- ]?tactile\b|\bhaptics?\b|\btouch\b/i.test(title);
+  if (touch && /\b(?:data[ -]?sets?|data collection|demonstration corpus)\b/i.test(title)) return '/datasets';
+  if (/\b(?:grippers?|grasping)\b/i.test(title) && /\bslip (?:detection|prediction)\b/i.test(title) && touch) {
+    return '/applications/robot-gripper-tactile-sensor';
+  }
+  if (/\b(?:visuo[- ]?)?tactile (?:force |pressure |sensor )?(?:sensors?|arrays?|taxels?)\b/i.test(title)) return '/sensors';
+  return null;
+}
+
 export function routePaper(paper) {
   if (paper.existingPath) return paper.existingPath;
-  if (/tactile|touch|haptic/i.test(paper.title) && /dataset|data collection/i.test(paper.title)) return '/datasets';
+  const focus = tactileReviewRoute(paper.title);
+  if (focus === '/datasets') return focus;
   if (/world[ -](?:action[ -])?model/i.test(paper.title)) return '/robot-world-models';
   if (/tactile.*simulat|simulat.*tactile/i.test(paper.title)) return '/tactile-manipulation';
+  if (focus) return focus;
   if (paper.topics.includes('robot skin') || paper.topics.includes('electronic skin')) return '/robot-skin';
   if (paper.topics.includes('humanoid robot')) return '/humanoid-robots';
   if (paper.topics.includes('robot foundation model')) return '/robot-foundation-models';
@@ -249,7 +263,8 @@ export function preparePaperCandidates(papers, publishedIndex = new Map()) {
       existingPath: existingPath || null,
       editorialAction: existingPath ? 'review-existing-page' : 'review-primary-source',
     };
-  }).sort((a, b) => (b.updated || b.published).localeCompare(a.updated || a.published)
+  }).sort((a, b) => Number(Boolean(tactileReviewRoute(b.title))) - Number(Boolean(tactileReviewRoute(a.title)))
+    || (b.updated || b.published).localeCompare(a.updated || a.published)
     || b.relevanceScore - a.relevanceScore);
 }
 
@@ -314,7 +329,9 @@ ${sourceHealth.trends.map((source) => `- Google Trends ${source.geo}: ${source.o
 
 ## Priority paper candidates
 
-Submitted-date and updated-date discovery are combined, deduplicated by arXiv ID, and sorted by source update date. Existing primary-source owners are routed to their current article. This is a bounded discovery window, not an exhaustive literature or historical-report comparison.
+Review tactile datasets, sensor hardware and gripper slip studies first. For data releases, check a file, its terms and the split. For sensors, check the signal, reference measurement and task outcome. Record which steps can be reproduced and what remains untested. Keep each existing article as the primary destination for its revisions.
+
+Both searches are deduplicated by arXiv ID. Explicit title matches appear first, then other topics. Each group is sorted by source update date. The search window and displayed results are limited.
 
 | First published / updated | Paper | Matched topic | Proposed action | Topic matches (not demand) |
 | --- | --- | --- | --- | ---: |
@@ -334,6 +351,8 @@ ${trendRows}
 
 | Large term | Canonical route | Daily role |
 | --- | --- | --- |
+| tactile datasets | /datasets | Verify file availability, code and data terms, episode boundaries and reproducible checks. |
+| tactile sensors | /sensors | Compare the signal, mounting and timing constraints for a specific task. |
 | robotics | /research | Broad discovery term; route visitors into source-backed research rather than a thin generic page. |
 | Physical AI | /physical-ai | Own the definition and connect physical intelligence to touch, control, and evidence. |
 | humanoid robot | /humanoid-robots | Connect the broad embodiment term to Physical AI, whole-body touch, hands, and safety evidence. |

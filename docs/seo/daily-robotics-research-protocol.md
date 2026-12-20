@@ -12,6 +12,8 @@
 
 ## Monitored topic set
 
+For the December 2026 review, the daily brief prioritizes titles explicitly about tactile data, sensor hardware or gripper slip before applying the display limit. Within each group retain source recency, deduplicate revisions and point existing papers back to their owning page. The broader queries still run. Use the [two reader decisions](search-led-content-loop.md) to judge whether a finding warrants a revision. A title match alone is insufficient.
+
 1. robotics and robot learning
 2. humanoid robot and humanoid robotics
 3. Physical AI and embodied AI

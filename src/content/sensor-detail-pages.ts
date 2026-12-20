@@ -168,7 +168,7 @@ export const sensorDetailPages: SeoTopicPage[] = [
     kicker: 'Sensor evidence / Vision-based fingertip',
     intent: 'Help robotics researchers evaluate the original DIGIT hardware and start with its documented Python interface.',
     published: '2026-09-12',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     priority: 0.75,
     changeFrequency: 'monthly',
     schemaType: 'TechArticle',
@@ -273,8 +273,24 @@ export const sensorDetailPages: SeoTopicPage[] = [
       {
         heading: 'Choosing between DIGIT, GelSight Mini, and ReSkin',
         body: [
-          'DIGIT is relevant when a compact visual fingertip and an established research interface fit the robot geometry. GelSight Mini offers a separate commercial optical-sensor workflow and replaceable gel cartridge. ReSkin uses magnetic measurements from a replaceable elastomer, producing a different observation space.',
-          'Choose using mounting geometry, signal requirements, calibration effort, component access, and maintainable software. A camera pixel count cannot be compared directly with a magnetic channel count as a universal measure of tactile quality. The linked sensor guides preserve these distinctions.',
+          'DIGIT and GelSight Mini use cameras to observe a deforming gel. The Mini has a replaceable gel cartridge. ReSkin measures magnetic field changes as its replaceable elastomer deforms. Pixel counts and magnetic channel counts cannot tell you which sensor will catch a slip sooner.',
+          'For slip detection, compare the alarms against the same independent reference for object motion relative to the gripper. A synchronized external camera can provide that reference if it resolves the motion. Keep the objects, loads and alarm window fixed. Record differences in mounting, contact area and software.',
+          'Worked example with hypothetical counts. If a detector catches 8 of 10 confirmed slips, its recall is 80%. Two false alarms during 5 minutes of confirmed stable contact give 0.4 false alarms per minute. Report delay for the 8 matches, keep both misses visible and score successful recoveries separately. These numbers illustrate the calculation for any detector.',
+        ],
+        table: {
+          headers: ['Sensor', 'Signal to record', 'Check before comparing slip alarms'],
+          rows: [
+            ['Original DIGIT', 'Tactile images from a compact fingertip', 'Check actual frame timing and dropped frames during a fast slip.'],
+            ['GelSight Mini', 'Gel images and, if used, tracked marker positions', 'Test whether a change in normal load moves markers during a stable grasp.'],
+            ['ReSkin', 'Magnetic readings from a replaceable skin', 'Repeat the same contacts after replacing the skin and record any recalibration.'],
+          ],
+        },
+        links: [
+          { label: 'Define slip onset and timing uncertainty', href: '/guides/slip-detection-robot-hand' },
+          { label: 'Get the two optical sensors’ trial and event logs', href: '/guides/gelsight-vs-digit#comparison-records' },
+          { label: 'Check calibration after a ReSkin replacement', href: '/sensors/reskin' },
+          { label: 'GelSight Mini marker tracking example', href: 'https://github.com/gelsightinc/gsrobotics/blob/321d6a22da64529138ff10237335038fd8c5189f/README.md' },
+          { label: 'ReSkin paper on magnetic sensing and replacement', href: 'https://arxiv.org/abs/2111.00071' },
         ],
       },
       {
