@@ -29,7 +29,8 @@ test('the audited production URL inventory is protected', async () => {
   const protectedUrls = JSON.parse(await read('config/protected-urls.json'));
   const redirects = JSON.parse(await read('config/protected-redirects.json'));
 
-  assert.equal(protectedUrls.length, 245);
+  assert.equal(protectedUrls.length, 246);
+  assert.ok(protectedUrls.includes('https://roboskin.ai/news/gpt-ada-physical-ai-robotics'));
   for (const path of ['/guides/humanoid-robot-price','/physical-ai-companies','/guides/world-model-vs-llm']) {
     assert.ok(protectedUrls.includes('https://roboskin.ai' + path));
   }

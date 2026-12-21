@@ -34,6 +34,44 @@ export type NewsSummary = Pick<
 
 export const newsPosts: NewsPost[] = [
   {
+    "id": "gpt-ada-physical-ai-robotics",
+    "title": "GPT-Ada and Physical AI: What OpenAI's robot demos show",
+    "seoTitle": "GPT-Ada and Physical AI: What the Robot Demos Show",
+    "seoDescription": "What GPT-Ada's 50-task benchmark, vase recovery and piano demo reveal about Physical AI, and what they leave unproven about touch and reliability.",
+    "excerpt": "OpenAI's GPT-Ada sought another camera view to recover a tilted vase and improved a piano passage with feedback. Here's what those demos show, and what they leave unproven about robot touch.",
+    "author": "RoboSkin.ai Editorial Team",
+    "date": "2026-12-21",
+    "updated": "2026-12-21",
+    "sourceDate": "2026-12-21",
+    "readTime": "5 min read",
+    "category": "Physical AI analysis",
+    "image": "/generated/pages/application-contexts.webp",
+    "imageAlt": "Editorial illustration of robot manipulation in physical AI applications.",
+    "imageCaption": "RoboSkin editorial illustration. It does not depict OpenAI's robot or an experimental result.",
+    "evidenceStatus": "OpenAI release, lab demonstrations and internal benchmark; no independent replication or tactile input ablation established for GPT-Ada in the cited material.",
+    "sourceTitle": "OpenAI: Introducing OpenAI Voyager",
+    "sourceUrl": "https://openai.com/index/voyager/",
+    "sources": [
+      {
+        "title": "OpenAI Voyager: robotics demonstrations, benchmark and access",
+        "url": "https://openai.com/index/voyager/#robotics"
+      },
+      {
+        "title": "VLA-Touch: tactile feedback in vision-language-action models",
+        "url": "https://arxiv.org/abs/2507.17294"
+      }
+    ],
+    "technicalFocus": [
+      "GPT-Ada",
+      "Physical AI",
+      "robot manipulation",
+      "active perception",
+      "tactile sensing",
+      "sim-to-real evidence"
+    ],
+    "content": "# GPT-Ada and Physical AI: What OpenAI's robot demos show\n\nOpenAI introduced GPT-Ada on December 21, 2026 as the first model offered through [OpenAI Voyager](https://openai.com/index/voyager/), starting with selected organizations. The most useful robotics result is not that a robot can lift a vase or play a piano. It is that the system could change its approach when the first attempt was not good enough. In the vase demo it sought another camera view. In the piano demo it used researcher feedback and simulation between physical attempts. Neither result establishes that GPT-Ada uses live tactile sensing or that it can run a production workcell unattended.\n\n## Three results, three kinds of evidence\n\n| OpenAI example | What was reported | What not to infer |\n| --- | --- | --- |\n| Internal robotics benchmark | GPT-Ada outperformed earlier OpenAI models across an internal suite of 50 tasks tested in hardware and simulation. | Fifty tasks is the scope of the suite, not the number of repeat trials or an independent estimate of field reliability. |\n| Removing a 3D-printed vase | When the vase tilted, the system used the wrist camera on the free hand to get another view and guide the hand holding the vase. | Changing the viewpoint shows visual recovery in the reported case. It does not reveal grip force, a slip detector, or how often recovery works. |\n| Playing a piano passage | With feedback from a researcher and movement trials in simulation, the robot went from missing 12 of 59 notes to playing all 59 correctly in one passage in under 20 minutes. | That is a within-session result for one passage, not a blind test across songs or evidence of autonomous learning without human input. |\n\nThese are [OpenAI-reported demonstrations and internal evaluations](https://openai.com/index/voyager/#robotics), not trials performed by RoboSkin. OpenAI also says the 58-second vase edit condenses about 73 minutes across four sessions, including connectivity interruptions. Neither duration gives the median time for one extraction. If the application has a cycle-time target, ask for unedited per-trial durations with resets and connectivity interruptions recorded separately.\n\n## Seeing a tilted vase is not the same as feeling it slip\n\nA wrist camera is useful because moving the free hand changes what the system can see. That is a case of active perception: instead of continuing with a poor view, the robot changes the observation before it acts again. The physical decision is still the same: is the object secure enough to continue?\n\nImagine two visually identical vases, one dry and one dusty. The silhouette can look the same while friction at the fingertips differs. Conversely, detecting an object tilt by vision does not tell you which fingertip lost contact first. A tactile sensor, motor-current estimate and wrist force-torque reading each measure something different. A robot need not use all of them, but a deployment team should know which signal it relies on and whether that signal arrives soon enough.\n\nFor a contrast, [VLA-Touch](https://arxiv.org/abs/2507.17294) explicitly describes how it supplies tactile information to high-level planning and uses touch again to refine actions during manipulation. That makes the touch pathway inspectable. It does not make its scores comparable to GPT-Ada's internal suite. The Voyager announcement describes camera use in the vase case but does not specify the full sensor stack or show what changes when tactile input is removed. The right label for GPT-Ada's tactile contribution in these public results is **not established**, not **absent**.\n\n## How to evaluate the claim on your own robot\n\n1. **Separate familiar from unfamiliar conditions.** Hold out objects, shapes and surface finishes. Log whether each test is in simulation or on the real bench, and whether demonstrations or feedback were available during the run.\n2. **Measure recovery separately from completion.** For vase extraction, note whether an extra view was requested, whether a tilt was corrected, whether contact was lost and whether an operator intervened. Report all attempts and the actual elapsed time, not just the edited successes.\n3. **Run a matched sensor comparison.** If hardware access and the interface allow it, compare the same robot and objects with camera input alone and with contact information enabled. Use independent measurements for force and damage. Check whether added sensing reduces drops without increasing crushing or interventions.\n4. **Define the safe stop before the task.** Keep local validated limits and stopping independent of remote model availability. Record latency and what happens on connection loss. A model capability rating, a successful demo and a system-level safety assessment are different things.\n\nRoboSkin's [tactile sensor benchmark guide](/guides/tactile-sensor-benchmark-robot-manipulation) explains how to set a contact-sensitive acceptance test. For a second example of why visible success does not establish safe forces, see [motion versus ground force](/news/impedancemimic-humanoid-force-vs-motion).\n\n## Is GPT-Ada publicly available for robot developers?\n\nThe December 21 announcement describes selected Voyager partners, not general availability. It lists Codex, the OpenAI API and partner platforms as access routes for participants and discusses a real-time robotics API in the context of partnerships. It does not give this article a basis to promise a public robotics endpoint, broad hardware compatibility or production service guarantees.\n\nThe release is best read as evidence that general-purpose models can participate in physical recovery and iterative practice in specific settings. The next evidence to look for is a repeatable hardware protocol with the observation inputs, intervention rules, failure counts and timings attached."
+  },
+  {
     "id": "impedancemimic-humanoid-force-vs-motion",
     "title": "ImpedanceMimic: matching a robot’s motion does not prove it matches the force",
     "seoTitle": "ImpedanceMimic: Humanoid Motion vs. Ground Force",
