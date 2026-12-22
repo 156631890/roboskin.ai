@@ -23,6 +23,33 @@ test('dataset search combines terms across fields and preserves an empty-query r
   assert.equal(matchesDatasetQuery(entry, '  '), true);
 });
 
+test('dataset names accept omitted and alternate dashes alongside literal filters', () => {
+  for (const [name, query] of [
+    ['T-Rex Tactile-Reactive Dexterous Manipulation Dataset', 'T‑Rex'],
+    ['T-Rex', 'trex'],
+    ['HT-Bench', 'HTBench'],
+    ['ROMI-2K', 'ROMI2K'],
+    ['ROMI-2K', 'ROMI–2K'],
+    ['Sparsh-X', '  sparshX  DIGIT 2026 '],
+    ['Open X-Embodiment Dataset', 'XEmbodiment'],
+  ]) {
+    assert.equal(matchesDatasetQuery({ ...entry, name }, query), true, query);
+  }
+});
+
+test('dash matching keeps all terms required and preserves non-name fields and versions', () => {
+  const record = { ...entry, name: 'Sparsh-X', sensor: ['Sensor-2'] };
+  assert.equal(matchesDatasetQuery(record, 'sparshX Sensor-2'), true);
+  assert.equal(matchesDatasetQuery(record, 'sparshX sensor2'), false);
+  assert.equal(matchesDatasetQuery(record, 'sparshX unknown'), false);
+  assert.equal(matchesDatasetQuery(record, '——'), false);
+  assert.equal(matchesDatasetQuery(record, '!!!'), false);
+  const versioned = { ...entry, name: 'ObjectFolder 2.0', year: 2019 };
+  assert.equal(matchesDatasetQuery(versioned, 'ObjectFolder 2.0'), true);
+  assert.equal(matchesDatasetQuery(versioned, 'ObjectFolder 2.1'), false);
+  assert.equal(matchesDatasetQuery(versioned, 'ObjectFolder20'), false);
+});
+
 test('CSV preserves quoted and multiline evidence while neutralizing spreadsheet formulas', () => {
   const csv = buildDatasetCsv([{ ...entry, institution: ['  =HYPERLINK("x")'] }], '/datasets');
   assert.ok(csv.startsWith('\uFEFF"id","name"'));
