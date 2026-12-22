@@ -15,7 +15,13 @@ export function datasetSensorLabel(label) {
 export function matchesDatasetQuery(entry, query) {
   const text = [entry.name, ...entry.institution, ...entry.robot, ...entry.sensor,
     ...entry.tasks, ...entry.modalities, String(entry.year)].join(' ').toLowerCase();
-  return query.trim().toLowerCase().split(/\s+/).filter(Boolean).every((term) => text.includes(term));
+  // Accept copied or omitted dashes in dataset names without changing hardware labels or versions.
+  const name = entry.name.toLowerCase().replace(/\p{Dash}/gu, '');
+  return query.trim().toLowerCase().split(/\s+/).filter(Boolean).every((term) => {
+    if (text.includes(term)) return true;
+    const compact = term.replace(/\p{Dash}/gu, '');
+    return compact.length > 0 && name.includes(compact);
+  });
 }
 
 /** @param {string | number | string[]} value */
