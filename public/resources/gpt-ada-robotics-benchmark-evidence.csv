@@ -1,0 +1,6 @@
+evaluation,environment,metric,value,condition,limitation,source_url,source_date,review_status
+Internal real-world,Physical robot,Mean reward (0–1),0.785256,"GPT-Ada; 13,739.07 generated tokens",Not binary success rate or cycle time,https://openai.com/index/voyager/#robotics,2026-12-21,Provider-reported; not reproduced by RoboSkin
+Internal simulation,Simulation,Chart score (0–100),83.1,"Internal harness, OpenAI models only",Not a hardware result,https://openai.com/index/voyager/#robotics,2026-12-21,Provider-reported; not reproduced by RoboSkin
+Internal simulation,Simulation,Chart score (0–100),69.1,Open-RUA harness,Not identical to internal harness,https://openai.com/index/voyager/#robotics,2026-12-21,Provider-reported; not reproduced by RoboSkin
+BEHAVIOR-1K 2026,Simulation,Full-task success rate,60.8%,OpenAI release chart; 100 household tasks,Not physical home deployment or BDDL partial-credit score,https://openai.com/index/voyager/#behavior-1k,2026-12-21,Provider-reported; not reproduced by RoboSkin
+RoboColiseum II,Simulation,Chart score,58.4,GPT-Ada; no practice,Not success percentage or same protocol as practice-enabled comparison,https://openai.com/index/voyager/#robocoliseum,2026-12-21,Provider-reported; not reproduced by RoboSkin

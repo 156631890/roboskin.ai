@@ -217,6 +217,10 @@ export default function PhysicalAiPage() {
           </div>
         </section>
 
+        <aside className="container-shell pb-8" aria-label="GPT-Ada robotics evidence">
+          <p className="text-sm leading-relaxed text-soft">New case study: <Link href="/news/gpt-ada-physical-ai-robotics" className="text-accent underline underline-offset-4">GPT-Ada and Physical AI</Link>. Read the <Link href="/news/gpt-ada-robotics-demos" className="text-accent underline underline-offset-4">piano and vase demonstration breakdown</Link> and compare <Link href="/news/gpt-ada-robotics-benchmarks" className="text-accent underline underline-offset-4">reported robotics benchmark metrics</Link> from simulation and hardware.</p>
+        </aside>
+
         <ModelTest path="/physical-ai" />
 
         <section id={evidenceLadder.id} className="deferred-section pb-14 md:pb-20">

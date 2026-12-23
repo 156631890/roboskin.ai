@@ -28,6 +28,7 @@ export default function RobotWorldModelsPage() {
       <JsonLd data={buildRobotWorldModelEvidenceJsonLd(robotWorldModelEvidenceEntries)} />
       <SeoTopicArticle page={page} leadHref="#world-models-research-update" leadLabel="Explore papers and visual guides" leadContent={<>
         <ResearchReadingGuide update={worldModelResearchUpdate} />
+        <p className="container-shell my-6 text-sm text-soft">For an example of simulation used between physical attempts, see <Link href="/news/gpt-ada-robotics-demos" className="text-accent underline underline-offset-4">GPT-Ada's robot demonstrations</Link>. This is a case study, not a claim that GPT-Ada is a documented robot world-model architecture.</p>
         <section id="recent-world-models" className="container-shell scroll-mt-28 pb-14" aria-labelledby="recent-world-models-heading">
           <p className="eyebrow">Tactile world model tracker</p>
           <h2 id="recent-world-models-heading" className="mt-4 text-3xl font-semibold text-white">Recently added</h2>
