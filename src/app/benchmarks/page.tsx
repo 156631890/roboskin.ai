@@ -30,6 +30,7 @@ export default function TactileBenchmarksPage() {
             Reproducing a simulation result? Check the <Link className="text-accent underline" href="/guides/aspire-libero-pro-setup">ASPIRE LIBERO-Pro setup and seed policy</Link>.
             For hand transfer, compare the <Link className="text-accent underline" href="/research/tactidex-tactile-guided-dexterous-benchmark-2026">TactiDex contact criteria</Link> with
             the <Link className="text-accent underline" href="/research/bench2dex-visuo-tactile-bimanual-benchmark-2026">Bench2Dex two-hand evaluation</Link> before interpreting success rates.
+            To isolate the effect of touch, review the <Link className="text-accent underline" href="/research/adept-visuo-tactile-dexterity-rl-2026">ADEPT insertion trials</Link> on the same arm and hand with and without tactile input.
           </p>
         </aside>
         <TactileBenchmarkExplorer entries={tactileBenchmarkEntries} />

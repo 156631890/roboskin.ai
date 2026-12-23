@@ -137,6 +137,10 @@ export const roboticsProgramming: ProgrammingPage = {
     },
     {
       id: 'without-hardware', heading: 'A learning route without a robot',
+      contextLinks: [
+        { before: 'To test how much a simulation depends on its time step, try the ', label: 'sliding-block friction model', href: '/guides/robot-physics-models', after: '. Keep the release speed and friction fixed, halve the time step and compare stopping distances.' },
+        { before: 'For a policy test, use the ', label: 'ASPIRE LIBERO-Pro setup guide', href: '/guides/aspire-libero-pro-setup', after: ' to check whether different seeds actually start the robot in different states.' },
+      ],
       body: ['Begin with files: read a small dataset, validate its shape and draw an output you can inspect. Next, learn the same concepts in a stream: publish synthetic messages, monitor them and record them. Then stop the publisher and replay the recording so the inputs can be examined again.', 'Synthetic messages test software plumbing. They do not simulate a physical sensor or prove a robot can perform a task. When you need geometry and dynamics, follow an official simulator tutorial with its own supported ROS and simulator versions.'],
       bullets: ['First: finish the Python exercise and explain every unknown value in its output.', 'Next: use the ROS 2 walkthrough on its declared Linux/ROS combination and record your own runtime evidence.', 'Then: connect observations to robot-learning concepts, dataset access conditions and evaluation splits before training a model.'],
     },

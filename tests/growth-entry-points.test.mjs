@@ -13,8 +13,9 @@ const { NextRequest } = createRequire(import.meta.url)('next/server');
 const { middleware } = load('src/middleware.ts');
 const root = 'https://roboskin.ai/research-services';
 
-test('only the two old inquiry routes redirect, with no loop or loss of campaign parameters', () => {
-  for (const source of ['home', 'research']) {
+test('only the five obsolete inquiry sources redirect, with no loop or loss of campaign parameters', () => {
+  for (const source of ['home', 'research', 'research-index', 'datasets',
+    'dataset%20selection%20and%20reproduction%20planning', 'dataset+selection+and+reproduction+planning']) {
     for (const method of ['GET', 'HEAD']) {
       const res = middleware(new NextRequest(root + '?source=' + source, { method }));
       assert.equal(res.status, 308);
@@ -22,6 +23,7 @@ test('only the two old inquiry routes redirect, with no loop or loss of campaign
     }
   }
   for (const path of ['', '?source=other', '?source=home&source=research', '?source=home&utm_source=test',
+    '?source=datasets&utm_source=mail', '?source=datasets&source=research-index', '?source=research-index-2',
     '?source=home&_rsc=abc', '?source=homeowner', '/other?source=research']) {
     assert.equal(middleware(new NextRequest(root + path)).headers.get('location'), null);
   }

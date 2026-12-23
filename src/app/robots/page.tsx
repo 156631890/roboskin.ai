@@ -215,6 +215,12 @@ export default function RobotsPage() {
                 </div>
                 <p className="font-mono text-sm text-[var(--text-muted)]">{robots.length} records</p>
               </div>
+              {kind === 'humanoid robot' && (
+                <p className="mb-6 max-w-4xl text-sm leading-relaxed text-soft">
+                  Planning a pilot? Compare <Link href="/guides/humanoid-robot-price" className="text-accent underline">humanoid prices by configuration</Link> and
+                  check which <Link href="/physical-ai-companies" className="text-accent underline">Physical AI providers</Link> supply the hardware, control software or training data you need.
+                </p>
+              )}
 
               <div className="grid gap-5 lg:grid-cols-2">
                 {robots.map((robot) => {
@@ -381,7 +387,7 @@ export default function RobotsPage() {
               A platform appearing in training data does not prove the released checkpoint works on that hardware. A fine-tuned downstream policy is not a zero-shot base-model result. A simulated score is not a real-robot score. Family-level records remain family-level until a source identifies the exact product revision.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-              Coverage is intentionally incomplete. Generic phrases such as “nine robot configurations,” undisclosed simulation embodiments, sensors, and dataset mixtures are not converted into robot entities merely to increase the count.
+              We leave a platform out when the source gives too little detail to identify it. For example, the <Link href="/research/humanoid-visual-tactile-action-dataset-2025" className="text-accent underline">GIST towel and sponge study</Link> describes the hand sensors but leaves the humanoid model unspecified.
             </p>
           </article>
 

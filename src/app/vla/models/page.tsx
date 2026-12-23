@@ -91,7 +91,8 @@ export default function VlaModelsPage() {
         <div className="signal-panel p-6 text-sm leading-relaxed text-[#c8d1de]">
           <h2 className="text-xl font-semibold text-white">How to read the VLA model comparison</h2>
           <p className="mt-3">Inclusion: published robot policies that connect visual observations and instructions to action, plus explicitly labeled related planners and policy methods needed to understand the field.
-            PaLM-E is a related planner; original Diffusion Policy is a related visuomotor policy. Inclusion does not imply that every row is an end-to-end VLA.</p>
+            PaLM-E is a related planner. The original Diffusion Policy is a visuomotor policy. To see how the outputs differ,
+            compare <Link href="/guides/world-model-vs-llm" className="text-[#ffd5c5] underline underline-offset-4">a world model, an LLM and a VLA on the same pushing task</Link>.</p>
           <p className="mt-3">Sources: arXiv papers, official project pages and author-linked repositories. Each factual cell links its evidence. Year means first arXiv submission; access describes the source-review date.
             Updates are manual and event-driven: records are revised when a release or correction is checked against primary sources. There is no automatic refresh.</p>
           <p className="mt-3">“Open code” describes a released implementation, not unrestricted weights, data or a fully reproducible deployment. Partial releases and unknown availability have separate filters.
