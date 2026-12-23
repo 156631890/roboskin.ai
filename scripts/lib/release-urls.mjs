@@ -6,6 +6,15 @@ export function canonicalFor(pathname) {
   return pathname === '/' ? canonicalOrigin : new URL(pathname, canonicalOrigin).href;
 }
 
+export function verifyInquiryRedirect(requestUrl, response) {
+  const location = response.headers.get('location');
+  // Next middleware may send a relative Location for a same-origin redirect.
+  const target = location && URL.parse(location, requestUrl);
+  if (response.status !== 308 || target?.href !== canonicalFor('/research-services#inquiry')) {
+    throw new Error(`Unexpected inquiry redirect from ${requestUrl}: ${response.status} ${location}`);
+  }
+}
+
 export function canonicalFromHtml(html) {
   // Ordinary exports put the whole head before the much larger hydration/body payload.
   // A marker inside a quoted attribute, script or comment can look like a closing

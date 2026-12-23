@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { inspectWorkingPaper } from './lib/working-paper-contract.mjs';
-import { canonicalFor, canonicalFromHtml, canonicalOrigin, verifyWwwRedirect } from './lib/release-urls.mjs';
+import { canonicalFor, canonicalFromHtml, canonicalOrigin, verifyInquiryRedirect, verifyWwwRedirect } from './lib/release-urls.mjs';
 
 const base = new URL(process.argv[2] ?? canonicalOrigin);
 const reportFile = new URL('../.artifacts/production-verification.json', import.meta.url);
@@ -641,11 +641,8 @@ if (base.origin === canonicalOrigin) {
   for (const source of ['home', 'research', 'research-index', 'datasets', 'dataset selection and reproduction planning']) {
     const url = new URL('/research-services?source=' + encodeURIComponent(source), base);
     const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
-    const location = res.headers.get('location');
     await res.body?.cancel();
-    if (res.status !== 308 || location !== canonicalFor('/research-services#inquiry')) {
-      throw new Error('Unexpected inquiry redirect ' + source + ': ' + res.status + ' ' + location);
-    }
+    verifyInquiryRedirect(url, res);
   }
   for (const pathname of ['/', '/research']) {
     const requestUrl = new URL(pathname, 'https://www.roboskin.ai');
