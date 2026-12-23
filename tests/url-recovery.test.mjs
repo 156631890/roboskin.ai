@@ -2,6 +2,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
+import { verifyInquiryRedirect } from '../scripts/lib/release-urls.mjs';
+
+test('inquiry redirects resolve relative or absolute Location and enforce the exact origin and fragment', () => {
+  const request = new URL('https://roboskin.ai/research-services?source=home');
+  const check = (location, status = 308) => verifyInquiryRedirect(request,
+    new Response(null, { status, headers: location ? { location } : {} }));
+  check('/research-services#inquiry');
+  check('https://roboskin.ai/research-services#inquiry');
+  for (const bad of [null, '/research-services', '/research-services?source=home#inquiry',
+    '//example.org/research-services#inquiry', '/contact#inquiry']) {
+    assert.throws(() => check(bad), /Unexpected inquiry redirect/);
+  }
+  assert.throws(() => check('/research-services#inquiry', 302), /Unexpected inquiry redirect/);
+});
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const { routes } = JSON.parse(read('vercel.json'));
