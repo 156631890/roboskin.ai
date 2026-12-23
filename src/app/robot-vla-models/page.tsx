@@ -32,6 +32,7 @@ export default function RobotVlaModelsPage() {
         leadContent={<>
           <VlaComparisonTable />
           <VlaQuickStart entries={vlaModelEntries} />
+          <p className="container-shell my-6 text-sm text-soft">New comparison: <Link className="text-accent underline underline-offset-4" href="/news/gpt-ada-vs-vla-models">GPT-Ada vs OpenVLA, π0 and Gemini Robotics</Link>. Compare documented action interfaces, access and touch evidence without conflating benchmark scores.</p>
           <p className="container-shell my-6"><Link className="underline" href="/reports/tactile-ai-robot-skin-landscape-2026#weekly-preview">Preview the weekly tactile robotics report</Link></p>
           <ResearchReadingGuide update={vlaResearchUpdate} />
         </>}
