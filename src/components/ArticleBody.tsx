@@ -26,7 +26,7 @@ function renderInline(text: string): ReactNode[] {
 
     nodes.push(
       <a
-        key={`${href}-${match.index}`}
+        key={`link-${match.index}`}
         href={href}
         target={isExternal ? '_blank' : undefined}
         rel={isExternal ? 'noreferrer' : undefined}
@@ -70,8 +70,8 @@ export default function ArticleBody({ content, hubBacklink = false, openingSecti
 
     elements.push(
       <ul key={`list-${elements.length}`} className="mt-4 space-y-2 text-sm leading-relaxed text-[#d8dce4]">
-        {listItems.map((item) => (
-          <li key={item} className="rounded-lg border border-white/8 bg-[#0d1016] px-4 py-2.5">
+        {listItems.map((item, itemIndex) => (
+          <li key={`item-${itemIndex}`} className="rounded-lg border border-white/8 bg-[#0d1016] px-4 py-2.5">
             {renderInline(item)}
           </li>
         ))}
@@ -94,8 +94,8 @@ export default function ArticleBody({ content, hubBacklink = false, openingSecti
           <table className="w-full min-w-[620px] border-collapse text-left text-sm">
             <thead className="bg-[#0d1016] text-white">
               <tr>
-                {header.map((cell) => (
-                  <th key={cell} className="border-b border-white/8 px-4 py-3 font-semibold">
+                {header.map((cell, column) => (
+                  <th key={`column-${column}`} className="border-b border-white/8 px-4 py-3 font-semibold">
                     {renderInline(cell.trim())}
                   </th>
                 ))}
@@ -103,9 +103,9 @@ export default function ArticleBody({ content, hubBacklink = false, openingSecti
             </thead>
             <tbody className="divide-y divide-white/8">
               {rows.map((row, rowIndex) => (
-                <tr key={`${row.join('-')}-${rowIndex}`}>
+                <tr key={`row-${rowIndex}`}>
                   {row.map((cell, cellIndex) => (
-                    <td key={`${cell}-${cellIndex}`} className="px-4 py-3 text-soft">
+                    <td key={`cell-${cellIndex}`} className="px-4 py-3 text-soft">
                       {renderInline(cell.trim())}
                     </td>
                   ))}

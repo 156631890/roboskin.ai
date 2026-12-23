@@ -163,6 +163,11 @@ if (failures.length === 0) {
   for (const file of htmlFiles) {
     const html = await readFile(file, 'utf8');
     const label = `/${path.relative(out, file).replaceAll('\\', '/')}`;
+    // A real href plus its character offset in an RSC key looks like a second URL.
+    const payload = html.replaceAll('\\"', '"');
+    if (/\["\$","a","(\/[^"]+)-\d+",\{"href":"\1"/.test(payload)) {
+      failures.push(`${label}: serialized article key exposes a fictitious URL`);
+    }
     const unavailable = html.match(/<section[^>]+class="[^"]*newsletter-form-unavailable[^"]*"[^>]*>[\s\S]*?<\/section>/i)?.[0];
     const providerForm = html.match(/<form[^>]+class="[^"]*newsletter-form[^"]*"[^>]*>[\s\S]*?<\/form>/i)?.[0];
 

@@ -609,6 +609,44 @@ if (deployment.commitSha !== expectedCommitSha) {
 }
 
 if (base.origin === canonicalOrigin) {
+  // Check the first hop, not just the final HTML. These exact routes are
+  // deliberately separate from the sitemap and the original alias inventory.
+  const { routes } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const recovery = routes.filter((r) => /^\^\/(?:[a-z0-9/_-]|\[\.\])+\$$/.test(r.src) && !r.has &&
+    (r.dest?.startsWith('/fonts/legacy/') || r.status === 308));
+  const files = new Set();
+  for (let i = 0; i < recovery.length; i += 4) {
+    await Promise.all(recovery.slice(i, i + 4).map(async (rule) => {
+      const path = rule.src.slice(1, -1).replaceAll('[.]', '.');
+      const res = await fetch(new URL(path, base), { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+      if (rule.dest) {
+        const bytes = await readFile(new URL('../public' + rule.dest, import.meta.url));
+        if (res.status !== 200 || !res.headers.get('content-type')?.includes('font/woff2') ||
+          !bytes.equals(Buffer.from(await res.arrayBuffer()))) throw new Error('Invalid legacy font ' + path);
+      } else {
+        const location = res.headers.get('location');
+        await res.body?.cancel();
+        if (res.status !== 308 || location !== rule.headers.Location) throw new Error(path + ' returned ' + res.status + ' to ' + location);
+        const target = new URL(location);
+        if (!sitemapUrls.has(canonicalFor(target.pathname))) files.add(target.pathname);
+      }
+    }));
+  }
+  for (const file of files) {
+    const res = await fetchOk(file);
+    if (res.redirected || res.headers.get('content-type')?.includes('text/html')) throw new Error('Invalid file target ' + file);
+    await res.body?.cancel();
+  }
+  console.log('Verified ' + recovery.length + ' exact recovery routes and ' + files.size + ' linked downloads.');
+  for (const source of ['home', 'research', 'research-index', 'datasets', 'dataset selection and reproduction planning']) {
+    const url = new URL('/research-services?source=' + encodeURIComponent(source), base);
+    const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+    const location = res.headers.get('location');
+    await res.body?.cancel();
+    if (res.status !== 308 || location !== canonicalFor('/research-services#inquiry')) {
+      throw new Error('Unexpected inquiry redirect ' + source + ': ' + res.status + ' ' + location);
+    }
+  }
   for (const pathname of ['/', '/research']) {
     const requestUrl = new URL(pathname, 'https://www.roboskin.ai');
     const response = await fetch(requestUrl, {
