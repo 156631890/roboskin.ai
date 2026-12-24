@@ -14,7 +14,8 @@ test('GPT-Ada cluster preserves the original entry and each explainer maps to a 
     assert.ok(existsSync('public'+r.image));
     assert.ok(r.content.startsWith('# '+r.title+'\n'));
     for(const id of ids.filter(id=>id!==r.id)) assert.ok(r.content.includes('(/news/'+id+')'),r.id+' does not link '+id);
-    assert.ok(r.content.includes('(/#newsletter)'));
+    assert.ok(r.content.includes('(/news/'+r.id+'#newsletter)'), r.id+' needs a same-article newsletter target');
+    assert.ok(!r.content.includes('(/#newsletter)'));
     assert.ok(r.content.includes('(/weekly-reports)'));
   }
 });
