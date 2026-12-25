@@ -29,3 +29,14 @@ test('benchmark citation retains reward, simulation harness, and practice condit
   assert.ok(records[1].content.includes('12 missed notes out of 59'));
   assert.ok(records[3].content.includes('no general public endpoint'));
 });
+
+test('GPT-Ada benchmark preserves the release snapshot and distinguishes the dated public unranked entry', () => {
+  const post = records[2];
+  assert.equal(post.date, '2026-12-23');
+  assert.equal(post.sourceDate, '2026-12-21');
+  assert.ok(post.content.includes('Public leaderboard check, December 25, 2026'));
+  assert.ok(post.content.includes('58.40 but marks it unranked'));
+  assert.ok(post.content.includes('HexaShell (54.08)'));
+  assert.ok(post.content.includes('not a matched comparison'));
+  assert.ok(post.sources.some(source => source.url === 'https://robocoliseum.ai/#robocoliseum'));
+});
