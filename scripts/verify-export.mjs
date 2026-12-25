@@ -4,6 +4,7 @@ import { parseCsv } from './lib/research-index-csv.mjs';
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { getNewsletterConfig } from '../src/lib/newsletter-config.mjs';
+import { getDatasetEvidence } from '../src/lib/dataset-evidence.mjs';
 import { validateDatasetDistributions } from './lib/dataset-structured-data.mjs';
 import { inspectWorkingPaper } from './lib/working-paper-contract.mjs';
 import { canonicalFor, canonicalFromHtml, canonicalOrigin } from './lib/release-urls.mjs';
@@ -258,6 +259,19 @@ if (failures.length === 0) {
       }
       for (const href of destinations) {
         if (href.startsWith(pathname + '#') && !records.has(href.split('#')[1])) failures.push(`Missing search target ${href}`);
+      }
+    }
+    if (pathname === '/datasets' || pathname === '/robotics-datasets') {
+      const rows = domino.createDocument(html).querySelectorAll('tr[id^="dataset-"]');
+      if (!rows.length) failures.push(`${pathname}: missing dataset rows`);
+      for (const row of rows) {
+        const evidence = getDatasetEvidence({ id: row.id.slice('dataset-'.length) });
+        const expected = evidence.licenseStatus === 'documented' && evidence.dataLicenseUrl;
+        const cell = row.querySelector('td[data-label="Format / license"]');
+        const links = cell?.querySelectorAll('a[href]');
+        if (!links || (expected ? links.length !== 1 || links[0].getAttribute('href') !== expected : links.length !== 0)) {
+          failures.push(`${pathname}#${row.id}: dataset-file license link differs from documented evidence`);
+        }
       }
     }
     const head = domino.createDocument(html.split('</head>', 1)[0] + '</head><body></body>').head;
