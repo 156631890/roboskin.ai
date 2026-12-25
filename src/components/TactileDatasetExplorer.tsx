@@ -22,6 +22,20 @@ function unique(values: string[]) {
   return [...new Set(values)].sort((left, right) => left.localeCompare(right));
 }
 
+function DatasetLicense({ evidence }: { evidence: ReturnType<typeof getDatasetEvidence> }) {
+  const { dataLicense, dataLicenseUrl, licenseStatus } = evidence;
+  if (licenseStatus !== 'documented' || !dataLicenseUrl) return <>{dataLicense}</>;
+
+  return (
+    <>
+      {dataLicense}{' '}
+      <a href={dataLicenseUrl} target="_blank" rel="noreferrer" className="text-[#ffd5c5] underline hover:text-white">
+        {dataLicenseUrl.startsWith('https://huggingface.co/datasets/') ? 'Dataset card' : 'License text'} ↗
+      </a>
+    </>
+  );
+}
+
 const comparisonFields: [string, (entry: RoboticsDatasetEntry) => ReactNode][] = [
   ['Collection setup', (entry) => `${entry.robot.join('; ')} / ${entry.sensor.join('; ')}`],
   ['Signals and tasks', (entry) => `${entry.modalities.join('; ')}. ${entry.tasks.join('; ')}`],
@@ -30,7 +44,7 @@ const comparisonFields: [string, (entry: RoboticsDatasetEntry) => ReactNode][] =
   ['Download entry', (entry) => entry.datasetUrl ?
     <a href={entry.datasetUrl} target="_blank" rel="noreferrer">Provider download / access route ↗</a> :
     <>No separate dataset download verified. <a href={entry.projectUrl ?? entry.paperUrl} target="_blank" rel="noreferrer">Check official source ↗</a></>],
-  ['Dataset-file license', (entry) => getDatasetEvidence(entry).dataLicense],
+  ['Dataset-file license', (entry) => <DatasetLicense evidence={getDatasetEvidence(entry)} />],
   ['Intended use — editorial guidance', (entry) => getDatasetSelection(entry).intendedUse],
   ['Use limitations — editorial guidance', (entry) => getDatasetSelection(entry).useLimitations],
   ['Train / test split', (entry) => getDatasetEvidence(entry).splitDetails],
@@ -327,7 +341,7 @@ export default function TactileDatasetExplorer({
                     <p className="mt-3"><strong className="text-white">Use limitations (editorial):</strong> {getDatasetSelection(entry).useLimitations}</p>
                     {entry.generalization ? <p className="mt-3"><strong className="text-white">Generalization:</strong> {entry.generalization}</p> : null}
                   </td>
-                  <td data-label="Format / license">{evidence.formatDetails}<br /><strong className="mt-3 inline-block text-white">Dataset-file license:</strong> {evidence.dataLicense}
+                  <td data-label="Format / license">{evidence.formatDetails}<br /><strong className="mt-3 inline-block text-white">Dataset-file license:</strong> <DatasetLicense evidence={evidence} />
                     <p className="mt-3"><strong className="text-white">Code / source terms:</strong> {entry.license}</p>
                     {entry.codeLicense ? <p className="mt-3"><strong className="text-white">Code license:</strong> {entry.codeLicense}</p> : null}
                     {entry.assetLicense ? <p className="mt-3"><strong className="text-white">Asset license:</strong> {entry.assetLicense}</p> : null}
