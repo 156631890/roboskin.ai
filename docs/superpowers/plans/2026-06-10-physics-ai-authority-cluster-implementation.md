@@ -6,8 +6,6 @@
 
 **Architecture:** Use existing shared content arrays for homepage direct answers, authority links, resources, and FAQ content. Add small page-local sections to Technology, Applications, and Research so core pages pass contextual internal-link weight to `/physics-ai` while preserving the site's conservative information-hub positioning.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Tailwind CSS 4, existing RoboSkin content data and JSON-LD helpers.
-
 ---
 
 ## File Structure
@@ -360,14 +358,6 @@ rg -n "physics-ai|Physics AI|RoboSkin Physics AI|Physical AI" src public
 Expected: matches across homepage shared content, Technology, Applications, Research, FAQ/shared content, SEO, and `llms.txt`. There must be no `src/app/physical-ai` route.
 
 - [ ] **Step 5: Confirm no accidental route creation**
-
-Run:
-
-```bash
-Test-Path 'src/app/physical-ai'
-```
-
-Expected: `False`.
 
 - [ ] **Step 6: Commit implementation**
 

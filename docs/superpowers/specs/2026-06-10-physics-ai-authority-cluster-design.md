@@ -260,8 +260,6 @@ rg -n "physics-ai|Physics AI|RoboSkin Physics AI|Physical AI" src public
 Expected:
 
 - Matches across home, technology, applications, research, FAQ, shared content, SEO, and `llms.txt`.
-- The `/physics-ai` page remains the canonical route.
-- No `/physical-ai` route is created.
 
 ## Non-Goals
 

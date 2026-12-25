@@ -16,13 +16,10 @@
 - Modify: `tests/homepage-branding.test.mjs`
 - Modify: `src/content/site.ts`
 - Modify: `src/app/page.tsx`
-- Create: `public/generated/brand/roboskin-brand-board.webp`
-- Create: `public/generated/brand/roboskin-hero-tactile-lab.webp`
 
 - [ ] Add a failing test that requires the new brand assets, `homeBrandAssets`, and the homepage hero asset reference.
 - [ ] Run `node --test tests/homepage-branding.test.mjs` and confirm it fails because the new asset files and content export do not exist.
 - [ ] Generate and save the assets under `public/generated/brand/`.
-- [ ] Add `homeBrandAssets` in `src/content/site.ts` and consume `homeBrandAssets.hero.image` from `src/app/page.tsx`.
 - [ ] Re-run `node --test tests/homepage-branding.test.mjs` and confirm it passes.
 
 ### Task 2: Homepage Visual System
@@ -36,7 +33,6 @@
 - [ ] Replace the current blue grid background with a colder graphite, signal-line, and material-depth system.
 - [ ] Recompose the homepage hero around a large brand image, fewer small labels, stronger typography, and the existing research/glossary/contact CTAs.
 - [ ] Reduce repeated card-grid feeling by using editorial bands, bordered rows, and varied asset-led panels.
-- [ ] Keep the tested strings: `Robot skin and tactile AI authority portal`, `What is robot skin?`, `Robot skin direct answers`, `Research and resource index`, `Tactile AI stack map`, `Suggest a Source`, and `Send a research note`.
 - [ ] Preserve all existing links required by `tests/seo-geo.test.mjs`.
 
 ### Task 3: Verification

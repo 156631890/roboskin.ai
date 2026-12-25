@@ -6,8 +6,6 @@
 
 **Architecture:** Centralize SEO data and schema builders in `src/lib/seo.ts`, render JSON-LD through `src/components/JsonLd.tsx`, and update pages to consume shared metadata helpers. Validate behavior with Node source-inspection tests plus lint and static export build.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Node test runner, static export.
-
 ---
 
 ### Task 1: SEO Regression Test
@@ -58,8 +56,6 @@ test('SEO and GEO source files expose metadata, schema, sitemap, and internal li
 
 Run: `node --test tests/seo-geo.test.mjs`
 
-Expected: FAIL because `src/lib/seo.ts` and `src/components/JsonLd.tsx` do not exist yet.
-
 ### Task 2: Shared SEO Data and JSON-LD Renderer
 
 **Files:**
@@ -71,8 +67,6 @@ Expected: FAIL because `src/lib/seo.ts` and `src/components/JsonLd.tsx` do not e
 Create route-level metadata definitions, `buildPageMetadata`, and JSON-LD builders for organization, website, page, breadcrumbs, product list, and FAQ.
 
 - [ ] **Step 2: Implement JSON-LD component**
-
-Create a component that renders `<script type="application/ld+json">` with escaped JSON.
 
 - [ ] **Step 3: Run focused test**
 
@@ -96,8 +90,6 @@ Use shared metadata definitions and remove placeholder verification codes.
 Render JSON-LD in root layout for site-level entities.
 
 - [ ] **Step 3: Make sitemap stable**
-
-Use the shared route list, add `/faq`, `/comparison`, `/implementation`, and `/downloads`, and set `lastModified` to `new Date('2026-04-25')`.
 
 - [ ] **Step 4: Keep static assets crawlable**
 

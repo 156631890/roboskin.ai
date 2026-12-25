@@ -6,13 +6,11 @@
 
 **Architecture:** Add one App Router page that reuses existing page components, content conventions, and JSON-LD helpers. Register the route in the shared SEO route map so sitemap inclusion remains automatic, then add lightweight GEO and internal-link support through `llms.txt` and shared content data.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Tailwind CSS 4, existing RoboSkin content and SEO helpers.
-
 ---
 
 ## File Structure
 
-- Create: `src/app/physics-ai/page.tsx`
+- Page responsibilities:
   - Owns the rendered `/physics-ai` page, page-local FAQ content, and page-local card arrays.
   - Reuses `JsonLd`, `PageHeroVisual`, `pageVisuals.technology`, and SEO JSON-LD helpers.
 - Modify: `src/lib/seo.ts`
@@ -115,9 +113,6 @@ Expected: matches in the new resource item and glossary term.
 ---
 
 ### Task 3: Create `/physics-ai` Page
-
-**Files:**
-- Create: `src/app/physics-ai/page.tsx`
 
 - [ ] **Step 1: Create the page with local content arrays**
 

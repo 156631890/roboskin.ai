@@ -22,17 +22,6 @@
 
 ### Task 2: Generate Image Assets
 
-**Files:**
-- Create: `public/generated/authority/authority-hero-tactile-stack.webp`
-- Create: `public/generated/authority/robot-skin-definition.webp`
-- Create: `public/generated/authority/tactile-ai-loop.webp`
-- Create: `public/generated/authority/state-of-tactile-ai-cover.webp`
-- Create: `public/generated/authority/humanoid-stack-map-cover.webp`
-- Create: `public/generated/authority/roboskin-index-cover.webp`
-- Create: `public/generated/authority/research-graphene-liquid-metal.webp`
-- Create: `public/generated/authority/research-soft-robotic-skin.webp`
-- Create: `public/generated/authority/research-ros2-tactile-pipeline.webp`
-
 - [ ] Use built-in `image_gen` once per final asset.
 - [ ] Copy generated outputs from `C:\Users\Administrator\.codex\generated_images` into `public/generated/authority/`.
 - [ ] Verify filenames and extensions match the test contract.

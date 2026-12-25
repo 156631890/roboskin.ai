@@ -21,15 +21,6 @@ Installed and read local skills:
 - `design-taste-frontend`
 - `redesign-existing-projects`
 
-Project stack:
-
-- Next.js 15
-- React 19
-- Tailwind CSS 4
-- `next/font`
-- Existing fonts: Space Grotesk and Geist Mono
-- No Motion, GSAP, icon library, shadcn, or external design-system dependency
-
 ## Design Read
 
 RoboSkin.ai is an existing B2B robotics and tactile AI authority site for technical readers, AI-search readers, and research-oriented buyers. The right direction is a dark technical editorial system, not a generic AI landing page and not a consumer-style brand reset.
@@ -151,8 +142,6 @@ Background:
 - Keep subtle texture because a completely flat dark background would feel unfinished.
 
 ### Typography
-
-Keep Space Grotesk and Geist Mono. Do not add a new font dependency.
 
 Adjustments:
 

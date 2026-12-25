@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { loadKeywordIntentContract } from '../scripts/lib/keyword-intent-contract.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -19,7 +20,7 @@ test('tactile benchmark, dataset, foundation-model, and world-model guides form 
     read('src/app/sitemap.ts'),
     read('src/content/site.ts'),
     read('public/llms.txt'),
-    read('docs/seo/keyword-query-matrix.md'),
+    loadKeywordIntentContract(),
     read('src/app/guides/tactile-sensor-benchmark-robot-manipulation/page.tsx'),
     read('src/app/datasets/page.tsx'),
     read('src/app/tactile-foundation-models/page.tsx'),
@@ -30,7 +31,7 @@ test('tactile benchmark, dataset, foundation-model, and world-model guides form 
     assert.match(topics, new RegExp(`path: '${path}'`));
     assert.match(site, new RegExp(`href: '${path}'`));
     assert.match(llms, new RegExp(`https://roboskin\\.ai${path}`));
-    assert.match(keywordMatrix, new RegExp(`https://roboskin\\.ai${path}`));
+    assert.ok(keywordMatrix.assignments.some((entry) => entry.ownerUrl === `https://roboskin.ai${path}`));
   }
 
   assert.match(benchmarkRoute, /getSeoTopicPage\('\/guides\/tactile-sensor-benchmark-robot-manipulation'\)/);

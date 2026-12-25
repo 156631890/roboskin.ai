@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { loadKeywordIntentContract } from '../scripts/lib/keyword-intent-contract.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -17,7 +18,7 @@ test('broad robotics topics route search demand back into the RoboSkin tactile a
     read('src/content/site.ts'),
     read('src/app/page.tsx'),
     read('public/llms.txt'),
-    read('docs/seo/keyword-query-matrix.md'),
+    loadKeywordIntentContract(),
     read('docs/seo/search-console-monitoring.md'),
     read('docs/seo/indexing-submission-log.md'),
     read('src/app/humanoid-robots/page.tsx'),
@@ -29,7 +30,7 @@ test('broad robotics topics route search demand back into the RoboSkin tactile a
     assert.match(topics, new RegExp(`path: '${path}'`));
     assert.match(site, new RegExp(`href: '${path}'`));
     assert.match(llms, new RegExp(`https://roboskin\\.ai${path}`));
-    assert.match(keywordMatrix, new RegExp(`https://roboskin\\.ai${path}`));
+    assert.ok(keywordMatrix.assignments.some((entry) => entry.ownerUrl === `https://roboskin.ai${path}`));
     assert.match(monitoring, new RegExp(`https://roboskin\\.ai${path}`));
     assert.match(indexing, new RegExp(`https://roboskin\\.ai${path}`));
   }

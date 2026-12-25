@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked_not_run",
+  "reason": "The native runner fails before model initialization. No valid A/B/C or judge run has occurred.",
+  "groups": {
+    "A": {
+      "planned": 3,
+      "started": 0,
+      "completed": 0,
+      "scores": null,
+      "median": null,
+      "criticalFailures": null,
+      "openedDocuments": null,
+      "neverOpenedDocuments": null
+    },
+    "B": {
+      "planned": 3,
+      "started": 0,
+      "completed": 0,
+      "scores": null,
+      "median": null,
+      "criticalFailures": null,
+      "openedDocuments": null,
+      "neverOpenedDocuments": null
+    },
+    "C": {
+      "planned": 3,
+      "started": 0,
+      "completed": 0,
+      "scores": null,
+      "median": null,
+      "criticalFailures": null,
+      "openedDocuments": null,
+      "neverOpenedDocuments": null
+    }
+  },
+  "retainedCondition": null,
+  "deletedByPruneRule": [],
+  "interpretation": "No empirical retention/deletion conclusion is available. Automated baseline probe diagnostics test the evaluator against existing code and are not instruction-condition scores."
+}

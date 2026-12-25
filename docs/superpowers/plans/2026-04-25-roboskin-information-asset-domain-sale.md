@@ -6,8 +6,6 @@
 
 **Architecture:** Keep the existing Next.js App Router and static export structure. Update shared content, metadata, global styling, primary pages, and tests in small slices so the site remains crawlable and buildable after each commit. Preserve research, glossary, sitemap, and `llms.txt` authority work while removing misleading hardware-company sales language.
 
-**Tech Stack:** Next.js App Router, React 19, TypeScript, Tailwind CSS 4, Node test runner, ESLint.
-
 ---
 
 ## File Structure
@@ -120,49 +118,9 @@ git commit -m "test: assert roboskin domain asset positioning"
 
 - [ ] **Step 1: Add domain inquiry contact fields**
 
-In `src/content/site.ts`, change the `site` object to include owner and positioning fields:
-
-```ts
-export const site = {
-  name: 'RoboSkin.ai',
-  url: 'https://roboskin.ai',
-  tagline: 'Robot skin and tactile AI information hub',
-  description: 'A robot skin and tactile AI information asset built around the premium robot skin domain RoboSkin.ai.',
-  contact: {
-    primaryEmail: 'contact@roboskin.ai',
-    ownerEmail: 'messigoat147@gmail.com',
-    salesEmail: 'sales@roboskin.ai',
-    legalEmail: 'legal@roboskin.ai',
-    privacyEmail: 'privacy@roboskin.ai',
-    whatsapp: '15755596955',
-    whatsappDial: '8615755596955',
-    wechat: '15755596955',
-  },
-  domainInquiry: {
-    label: 'RoboSkin.ai domain inquiry',
-    headline: 'RoboSkin.ai is available for acquisition or partnership inquiry.',
-    summary: 'An exact-match .ai name for robot skin, tactile AI, humanoid robotics, e-skin research, and tactile sensing media.',
-    href: '/contact?requestType=domain',
-    ctaLabel: 'Inquire about RoboSkin.ai',
-  },
-};
-```
+In `src/content/site.ts`, change the `site` object to include owner and positioning fields.
 
 - [ ] **Step 2: Update primary navigation**
-
-Replace `primaryNavigation` with:
-
-```ts
-export const primaryNavigation = [
-  { href: '/', label: 'Home' },
-  { href: '/research', label: 'Research' },
-  { href: '/glossary', label: 'Glossary' },
-  { href: '/applications', label: 'Applications' },
-  { href: '/technology', label: 'Technology' },
-  { href: '/resources', label: 'Resources' },
-  { href: '/about', label: 'About' },
-];
-```
 
 - [ ] **Step 3: Update contact paths**
 
@@ -762,11 +720,7 @@ Change hero copy to:
 
 - [ ] **Step 5: Reframe resources and downloads**
 
-Use learning/resource language:
-
-```tsx
-<h1 className="text-4xl font-bold text-[var(--text)] md:text-6xl">Robot skin learning resources</h1>
-```
+Use learning/resource language.
 
 Replace final CTAs with links to `/research`, `/glossary`, and `/contact?requestType=domain`.
 
