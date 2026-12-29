@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
+import InsertionEvidence from '@/components/InsertionEvidence';
 import RobotWorldModelEvidenceTable from '@/components/RobotWorldModelEvidenceTable';
 import SeoTopicArticle from '@/components/SeoTopicArticle';
 import ResearchReadingGuide from '@/components/ResearchReadingGuide';
@@ -47,6 +48,7 @@ export default function RobotWorldModelsPage() {
           <p className="text-sm text-soft">For the complete, updated list, visit the <Link href={trackerPath} className="text-accent underline underline-offset-4">tactile world model tracker (review preview)</Link>. The {robotWorldModelEvidenceEntries.length} records below retain their original source-review dates and paper versions.</p>
         </aside>
         <RobotWorldModelEvidenceTable entries={robotWorldModelEvidenceEntries} />
+        <InsertionEvidence />
       </SeoTopicArticle>
     </>
   );
