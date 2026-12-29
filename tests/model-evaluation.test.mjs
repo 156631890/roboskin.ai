@@ -20,7 +20,7 @@ test('model examples resolve on unique reviewed pages and the full inquiry allow
     const url = new URL(item.url);
     assert.equal(url.hash, '#model-test');
     assert.ok(routes.has(url.origin + url.pathname));
-    if (url.pathname !== '/physical-ai') assert.equal(dates.get(url.pathname), '2026-12-19', url.pathname);
+    if (url.pathname !== '/physical-ai') assert.equal(dates.get(url.pathname), url.pathname === '/robot-vla-models' ? '2026-12-29' : '2026-12-19', url.pathname);
     assert.ok(routes.has(item.nextUrl.split('#')[0]));
     assert.equal(new URL(item.source.url).protocol, 'https:');
     assert.ok(item.source.finding && item.measure && item.check && item.limit);
