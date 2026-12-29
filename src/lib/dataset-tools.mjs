@@ -39,12 +39,17 @@ export function buildDatasetCsv(entries, pathname) {
     'availability', 'sourceReviewed', 'paperUrl', 'projectUrl', 'datasetUrl', 'githubUrl',
     'authors', 'firstPublished', 'paperVersion', 'dataOrigin', 'codeLicense', 'assetLicense', 'modelLicense', 'generalization'];
   const evidenceFields = ['access', 'accessCheckedAt', 'publicFileScale', 'verificationScope', 'dataLicense', 'licenseStatus', 'splitStatus', 'splitDetails', 'revision'];
-  const rows = entries.map((entry) => [...fields.map((field) => entry[field] ?? ''),
-    ...evidenceFields.map(field => getDatasetEvidence(entry)[field] ?? ''),
-    getDatasetEvidence(entry).formatDetails, getDatasetSelection(entry).intendedUse,
-    getDatasetSelection(entry).useLimitations, getDatasetSelection(entry).basis,
-    `https://roboskin.ai${pathname}#dataset-${entry.id}`]);
-  return '\uFEFF' + [[...fields, ...evidenceFields, 'auditedFormat', 'intendedUse', 'useLimitations', 'selectionBasis', 'directoryRecordUrl'], ...rows]
+  const rows = entries.map((entry) => {
+    const evidence = getDatasetEvidence(entry);
+    const selection = getDatasetSelection(entry);
+    // The source licenseUrl may cover code only or point to a project record.
+    const dataLicenseUrl = evidence.licenseStatus === 'documented' ? evidence.dataLicenseUrl ?? '' : '';
+    return [...fields.map((field) => entry[field] ?? ''),
+      ...evidenceFields.map(field => evidence[field] ?? ''),
+      evidence.formatDetails, selection.intendedUse, selection.useLimitations, selection.basis,
+      dataLicenseUrl, `https://roboskin.ai${pathname}#dataset-${entry.id}`];
+  });
+  return '\uFEFF' + [[...fields, ...evidenceFields, 'auditedFormat', 'intendedUse', 'useLimitations', 'selectionBasis', 'dataLicenseUrl', 'directoryRecordUrl'], ...rows]
     .map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
 
