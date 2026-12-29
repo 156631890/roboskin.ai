@@ -22,6 +22,38 @@ export default function DatasetAvailabilityAnalysis({ entries }: { entries: Robo
         </table>
       </div>
       <p className="mt-5 text-soft">{stats.manifestInspected} directory records include a pinned revision. Two UniVTAC records share one repository. Start by checking the release, reuse terms, units and split boundaries for the task you plan to run.</p>
+      <section id="prism-file-check" aria-labelledby="prism-check-heading" className="mt-8 scroll-mt-24 border-t border-white/10 pt-7">
+        <p className="eyebrow">PRISM · File listing checked 30 December 2026</p>
+        <h3 className="mt-3 text-2xl font-semibold" id="prism-check-heading">Do 154 camera sets match 154 robot files?</h3>
+        <div className="mt-4 max-w-4xl space-y-4 leading-relaxed text-soft">
+          <p>In the <code>sorting</code> folder, <strong className="text-white">153 timestamps match</strong> between four camera views and a robot file.
+            One camera set has no robot file with the same timestamp. One robot file has no matching camera set. Pairing files by row number would hide both exceptions.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-lg border border-white/15 p-4">
+              <h4 className="font-semibold text-white">Camera names only</h4>
+              <p className="mt-2 font-mono text-sm text-accent">2025-04-16_15-07-01</p>
+              <p className="mt-2 text-sm">Left, middle, right and top AVI paths share this stamp. No PKL name in this folder matches it.</p>
+            </div>
+            <div className="rounded-lg border border-white/15 p-4">
+              <h4 className="font-semibold text-white">Robot filename only</h4>
+              <p className="mt-2 font-mono text-sm text-accent">2025-04-03_15-07-04</p>
+              <p className="mt-2 text-sm">This PKL path has no exact AVI match here. Keep it separate until a session log explains the difference.</p>
+            </div>
+          </div>
+          <p>We read four pages of the <a href="https://modelscope.cn/datasets/Turboyuuuu/PRISM" className="underline">ModelScope repository</a> at revision <code>b5bf9f7</code>.
+            The tree lists 1,682 files. Of these, 1,320 are AVI and 360 are PKL. The other two are repository files. Directory entries and viewer rows cannot be used to count complete episodes.</p>
+          <p>The 1,680 AVI and PKL paths carry 1,586 distinct SHA-256 values in the listing. All 89 repeated values occur across top-level folders.
+            Group these matches before splitting by session. We did not download the recordings, recalculate hashes or test a training split.
+            Filenames alone cannot establish data loss, frame alignment or tactile coverage.</p>
+          <p>The <a className="underline" href="https://modelscope.cn/api/v1/datasets/Turboyuuuu/PRISM">dataset metadata</a> lists Apache License 2.0. Check file-specific terms before reuse.
+            See <Link className="underline" href="/research/prism-contact-rich-industrial-skill-dataset-2026">which signals the paper reports</Link>.</p>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-accent underline underline-offset-4">
+          <a href="/releases/datasets/v2026.12.30/prism-manifest.csv" download>File paths, byte sizes and published hashes (CSV)</a>
+          <a href="/releases/datasets/v2026.12.30/prism-reproduction.zip" download>Recount offline with Python (ZIP)</a>
+          <a href="/releases/datasets/v2026.12.30/results.json">Counts by folder (JSON)</a>
+        </div>
+      </section>
       <section id="clamp-file-check" aria-labelledby="clamp-check-heading" className="mt-8 scroll-mt-24 border-t border-white/10 pt-7">
         <p className="eyebrow">RoboSkin file checks · 19 December 2026</p>
         <h3 id="clamp-check-heading" className="mt-3 text-2xl font-semibold">Do all 20 CLAMP device ZIPs contain recordings?</h3>
@@ -60,6 +92,7 @@ export default function DatasetAvailabilityAnalysis({ entries }: { entries: Robo
       </details>
       <div id="dataset-changelog" className="mt-8 scroll-mt-24">
         <h3 className="text-xl font-semibold">Directory change log</h3>
+        <p className="mt-3 text-sm text-soft"><time>2026-12-30</time> — Checked the PRISM file list and license field. <a className="underline" href="#prism-file-check">Compare timestamps</a> or see the <a className="underline" href="/releases/datasets/v2026.12.19.json">previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-12-19</time> — Verified the CLAMP release license and file listing. <a className="underline" href="#clamp-file-check">Inspect the five empty device archives and NPZ headers</a> or see the <a className="underline" href="/releases/datasets/v2026.12.12.json">previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-12-12</time> — Checked sample files in Bench2Dex and T-Rex, replaced an unavailable ROMA revision and separated its public evaluation questions from the pending training release. Verified that the Daimon-Infinity API listing omits files. <a className="underline" href="/releases/datasets/v2026.12.01.json">Previous audit snapshot</a>.</p>
         <p className="mt-3 text-sm text-soft"><time>2026-12-01</time> — Recorded the Bench2Dex card’s Apache-2.0 label and the pinned public file listing. File-level rights and payload integrity remain unverified. <a className="underline" href="/releases/datasets/v2026.11.17.json">Previous audit snapshot</a>.</p>

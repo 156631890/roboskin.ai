@@ -1,5 +1,5 @@
 // Access audit metadata is separate from scientific-source review dates.
-export const datasetAudit = { version: 'v2026.12.19', compiledAt: '2026-12-19', scope: 'RoboSkin tactile directory audit. This edition checks the CLAMP v1.0 manifest, dataset license, five device archives and one NPZ header set. Other records retain their previous checks. Full coverage, training performance, hardware behavior and file-level rights remain open.' };
+export const datasetAudit = { version: 'v2026.12.30', compiledAt: '2026-12-30', scope: 'RoboSkin tactile directory audit. This update checks the PRISM file listing and dataset-level license label on ModelScope. The scientific records and all other access checks retain their previous dates. File contents, rights for individual assets and training results remain unverified.' };
 export const datasetAccessEvidence = {
   touchscale: {
     access: 'gated',
@@ -228,19 +228,24 @@ export const datasetAccessEvidence = {
     "listedFileCount": 22897
   },
   "prism-industrial-skill": {
-    "access": "linked-unverified",
-    "accessCheckedAt": "2026-11-04",
-    "licenseStatus": "unknown",
-    "dataLicense": "Unknown: a dataset-file license has not been verified separately from paper or code terms.",
-    "publicFileScale": "Unknown: no independently recounted public-file total in this record.",
-    "verificationScope": "Official project data link checked. Linked ModelScope page did not expose readable file manifest or terms; no payload download, checksum, loader, training or hardware test.",
+    "access": "public-files",
+    "accessCheckedAt": "2026-12-30",
+    "licenseStatus": "documented",
+    "dataLicense": "ModelScope labels the PRISM dataset Apache License 2.0. This is the host metadata at the time of the check. Verify file-specific permissions and third-party rights separately.",
+    "dataLicenseUrl": "https://modelscope.cn/datasets/Turboyuuuu/PRISM",
+    "publicFileScale": "1,682 file paths including 1,320 AVI and 360 PKL files, plus README.md and .gitattributes. The 1,680 AVI and PKL paths have 1,586 distinct SHA-256 values in the directory listing.",
+    "verificationScope": "Checked four pages of the pinned ModelScope tree and the dataset-level license field. Grouped published hashes and compared filename timestamps. No payload download, decoding, checksum recomputation or training.",
+    "revision": "b5bf9f747f7e26d0632e05d03a1ec4b3221292a8",
+    "listedFileCount": 1682,
     "splitStatus": "unknown",
-    "splitDetails": "Unknown: no train/test split manifest verified in this audit.",
+    "splitDetails": "89 published hash values occur across folders. No train/test split was verified. Group matching files before assigning complete episodes to a split.",
     "formatStatus": "described",
-    "formatDetails": "The paper describes timestamped episodes in a cross-platform schema and conversion to LeRobot v3.0 for its experiments. The current linked host did not expose a readable manifest or payload in this review; final file layout and decoding remain unverified.",
+    "formatDetails": "The listing includes 1,320 AVI paths and 360 PKL paths. The paper describes conversion to LeRobot v3.0 for experiments. Filenames alone do not establish the released schema, touch coverage or alignment.",
     "sources": [
       "https://tengbo-yu.github.io/PRISM/",
-      "https://modelscope.cn/datasets/Turboyuuuu/PRISM"
+      "https://modelscope.cn/datasets/Turboyuuuu/PRISM",
+      "https://modelscope.cn/api/v1/datasets/Turboyuuuu/PRISM",
+      "https://modelscope.cn/api/v1/datasets/Turboyuuuu/PRISM/repo/tree?Revision=b5bf9f747f7e26d0632e05d03a1ec4b3221292a8&Recursive=True&PageNumber=1&PageSize=500"
     ]
   },
   "softvtbench": {

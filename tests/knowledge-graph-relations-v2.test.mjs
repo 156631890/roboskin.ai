@@ -10,9 +10,9 @@ test('a newly checked dataset route does not refresh its older scientific eviden
   const route = graph.sources.find((item) => item.url === 'https://modelscope.cn/datasets/Turboyuuuu/PRISM');
   const paper = graph.sources.find((item) => item.url === 'https://arxiv.org/abs/2608.17962');
   assert.equal(entity.reviewedAt, '2026-08-22');
-  assert.equal(route.reviewedAt, '2026-11-04');
+  assert.equal(route.reviewedAt, '2026-12-30');
   const edgeTo = (source) => graph.edges.find((edge) => edge.from === entity.id && edge.to === source.id);
-  assert.equal(edgeTo(route).reviewedAt, '2026-11-04');
+  assert.equal(edgeTo(route).reviewedAt, '2026-12-30');
   assert.equal(edgeTo(paper).reviewedAt, '2026-08-22');
   const roma = graph.entities.find(item => item.id === 'dataset:romi-2k');
   const romaRoute = graph.sources.find(item => item.url === 'https://huggingface.co/datasets/GeWu-Lab/ROMA');
@@ -24,7 +24,7 @@ test('a newly checked dataset route does not refresh its older scientific eviden
   const clampPaper = graph.sources.find(item => item.url === 'https://arxiv.org/html/2505.21495v1');
   assert.equal(clampRoute.reviewedAt, '2026-12-19');
   assert.equal(clampPaper.reviewedAt, '2026-10-27');
-  assert.equal(graph.updated, '2026-12-19');
+  assert.equal(graph.updated, '2026-12-30');
   assert.deepEqual(validateKnowledgeGraph(graph), []);
 });
 

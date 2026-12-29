@@ -330,3 +330,55 @@ test('the file-check study links to reproducible results and keeps simulated spl
   assert.equal(stop, 78958);
   assert.ok(section.textContent.includes('78,958'));
 });
+
+test('PRISM counts file paths separately from episodes and verifies its camera exceptions', async () => {
+  const doc = renderRoute('/datasets');
+  const panel = doc.getElementById('prism-file-check');
+  const data = await load('src/app/datasets.json/route.ts').GET().json();
+  const entry = data.entries.find(record => record.id === 'prism-industrial-skill');
+  const { evidence } = entry;
+  assert.equal(entry.sourceReviewed, '2026-08-22');
+  assert.equal(entry.datasetUrlReviewed, evidence.accessCheckedAt);
+  assert.equal(evidence.access, 'public-files');
+  assert.equal(evidence.licenseStatus, 'documented');
+  assert.equal(evidence.dataLicenseUrl, entry.datasetUrl);
+  assert.equal(evidence.splitStatus, 'unknown');
+  assert.match(evidence.verificationScope, /No payload download/);
+  assert.match(panel.textContent, /Filenames alone cannot establish data loss/);
+  const dir = '/releases/datasets/v2026.12.30/';
+  for (const name of ['prism-manifest.csv', 'prism-reproduction.zip', 'results.json']) {
+    assert.ok(panel.querySelector('a[href="' + dir + name + '"]'));
+    assert.ok(existsSync('public' + dir + name));
+  }
+  const summary = JSON.parse(readFileSync('public' + dir + 'results.json', 'utf8'));
+  const files = readFileSync('public' + dir + 'prism-manifest.csv', 'utf8')
+    .trim().split(/\r?\n/).slice(1).map(r => r.split(','));
+  assert.equal(new Set(files.map(([name]) => name)).size, files.length);
+  assert.equal(files.length, evidence.listedFileCount);
+  assert.equal(summary.revision, evidence.revision);
+  assert.equal(summary.listed_bytes, files.reduce((total, row) => total + Number(row[1]), 0));
+  const records = files.filter(([name]) => /\.(avi|pkl)$/.test(name));
+  assert.equal(records.length, 1680);
+  const counts = new Map();
+  for (const [name, , digest] of records) {
+    assert.match(digest, /^[0-9a-f]{64}$/);
+    if (!counts.has(digest)) counts.set(digest, new Set());
+    counts.get(digest).add(name.split('/')[0]);
+  }
+  assert.equal(counts.size, 1586);
+  assert.equal([...counts.values()].filter(folders => folders.size > 1).length, 89);
+  assert.equal(summary.distinct_media_and_record_hashes, counts.size);
+  const sort = records.filter(([name]) => name.startsWith('sorting/'));
+  const stamps = location => new Set(sort.filter(([name]) => name.includes('/' + location + '/'))
+    .map(([name]) => name.match(/\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d/)[0]));
+  const robot = stamps('robot_dataset');
+  const views = ['left', 'mid', 'right', 'top'].map(stamps);
+  for (const view of views) assert.deepEqual(view, views[0]);
+  assert.equal(robot.size, 154);
+  assert.equal(views[0].size, 154);
+  assert.equal([...robot].filter(t => views[0].has(t)).length, 153);
+  assert.match(panel.textContent, /153 timestamps match/);
+  const exceptions = [...new Set([...robot, ...views[0]])].filter(t => !robot.has(t) || !views[0].has(t));
+  assert.deepEqual(exceptions.sort(), Object.keys(summary.sorting_unpaired_filenames).sort());
+  for (const time of exceptions) assert.ok(panel.textContent.includes(time));
+});

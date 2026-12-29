@@ -52,7 +52,7 @@ test('PRISM brief and dataset preserve tactile coverage, image-count, access, li
   assert.match(brief, /5,000\+ robot trajectories/);
   assert.match(brief, /tactile sensing is included for only a subset of episodes/);
   assert.match(brief, /combine visual and visuotactile streams/);
-  assert.match(brief, /official data route linked; payload and reuse terms unverified/);
+  assert.match(brief, /ModelScope dataset metadata[\s\S]*?Apache License 2.0[\s\S]*?Check third-party rights/);
   assert.match(brief, /modelscope\.cn\/datasets\/Turboyuuuu\/PRISM/);
   assert.match(brief, /25% \| 20% \| −5 percentage points/);
   assert.match(brief, /https:\/\/arxiv\.org\/abs\/2608\.17962/);
@@ -63,8 +63,8 @@ test('PRISM brief and dataset preserve tactile coverage, image-count, access, li
 
   assert.match(dataset, /name: 'PRISM: Precision and contact-rich Real-world Industrial Skill dataset with Multimodal sensing'/);
   assert.match(dataset, /The paper does not disclose the number or share of tactile-equipped episodes/);
-  assert.match(dataset, /Dataset-file license not verified/);
-  assert.match(dataset, /Download route linked; files, payload completeness, reuse license and loader execution remain unverified/);
+  assert.match(dataset, /ModelScope labels the PRISM dataset Apache License 2.0[\s\S]+file-specific permissions/);
+  assert.match(dataset, /1,682 files under revision b5bf9f7[\s\S]+did not download the payload or run a loader/);
   assert.match(dataset, /datasetUrl: \'https:\/\/modelscope\.cn\/datasets\/Turboyuuuu\/PRISM\'/);
   assert.doesNotMatch(dataset, /\n\s+licenseUrl:/);
   assert.doesNotMatch(dataset, /DIGIT|GelSight|TacTip|uSkin/);
@@ -138,8 +138,8 @@ test('pillar pages and homepage expose reverse links without adding a new thin r
   for (const path of ['/datasets', '/robot-manipulation', '/robotics-datasets']) {
     assert.match(pages[path], /prism-contact-rich-industrial-skill-dataset-2026/);
   }
-  assert.match(pages['/datasets'], /official project links a ModelScope dataset route; file inventory, payload and dataset-file license remain unverified/);
-  assert.match(pages['/robotics-datasets'], /official project linked a ModelScope route; payload and dataset-file terms were not verified/);
+  assert.match(pages['/datasets'], /ModelScope lists 1,682 files[\s\S]+rights to individual assets need separate checks/);
+  assert.match(pages['/robotics-datasets'], /ModelScope listing contains 1,320 AVI and 360 PKL paths[\s\S]+Check exact timestamps/);
   assert.match(pages['/tactile-manipulation'], /missing-touch-spatial-tactile-feedback-teleoperation-2026/);
   assert.match(pages['/robot-teleoperation'], /missing-touch-spatial-tactile-feedback-teleoperation-2026/);
   assert.match(pages['/robot-teleoperation'], /prism-contact-rich-industrial-skill-dataset-2026/);

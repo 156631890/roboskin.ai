@@ -47,7 +47,7 @@ test('simulated tactile renderings have their own group even when named after a 
   assert.match(row, /Apache-2\.0/);
   assert.match(row, /2026-12-12/);
   const licenseRows = Array.from(doc.querySelectorAll('#dataset-license-table tbody tr'));
-  const { entries } = JSON.parse(readFileSync('public/releases/datasets/v2026.12.19.json', 'utf8'));
+  const { entries } = JSON.parse(readFileSync('public/releases/datasets/v2026.12.30.json', 'utf8'));
   const listed = entries.filter(({ evidence }) => evidence.access === 'public-files' && evidence.licenseStatus === 'documented');
   assert.equal(licenseRows.length, entries.length);
   assert.deepEqual(licenseRows.slice(0, listed.length).map(tr => tr.querySelector('a').getAttribute('href')).sort(),
@@ -56,7 +56,7 @@ test('simulated tactile renderings have their own group even when named after a 
   assert.equal(tactileDatasetEntries.find(e => e.id === 'bench2dex').sourceReviewed, '2026-09-18');
 });
 
-test('the two dated dataset counts differ only by CLAMP and keep code and data evidence separate', () => {
+test('CLAMP and PRISM explain the dated dataset changes while code and data evidence stay separate', () => {
   const { DatasetIndexes } = load('src/components/HubComparisonTables.tsx');
   const doc = createWindow(renderToStaticMarkup(createElement(DatasetIndexes, { updated: '2026-12-20' }))).document;
   const examples = doc.getElementById('dataset-file-checks');
@@ -68,6 +68,7 @@ test('the two dated dataset counts differ only by CLAMP and keep code and data e
     return listed.map(r => r.id).sort();
   };
   assert.deepEqual([...ids(12), 'clamp'].sort(), ids(19));
+  assert.deepEqual([...ids(19), 'prism-industrial-skill'].sort(), ids(30));
   for (const id of ['clamp', 'bench2dex', 't-rex']) {
     const entry = snapshot(19).find(r => r.id === id);
     const item = examples.querySelector('a[href="#dataset-' + id + '"]').closest('div');
