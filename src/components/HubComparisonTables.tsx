@@ -152,7 +152,8 @@ export function DatasetIndexes({ updated }: { updated: string }) {
       <p className="mt-3 max-w-4xl leading-relaxed text-soft">
         Three examples from the <a className="underline" href="#dataset-license-table">license table</a> illustrate different checks.
         The <Link className="underline" href="/research/state-of-robot-touch-2026">December 12 review</Link> counted 8 of 27 records with public file listings and documented data terms.
-        Verifying CLAMP brought the <a className="underline" href="/releases/datasets/v2026.12.19.json">December 19 snapshot</a> to 9 of 27. Two UniVTAC records share one repository.
+        Verifying CLAMP brought the <a className="underline" href="/releases/datasets/v2026.12.19.json">December 19 snapshot</a> to 9 of 27.
+        The <a className="underline" href="#prism-file-check">PRISM directory check</a> brings the December 30 count to 10 of 27. Two UniVTAC records share one repository.
       </p>
       <dl className="mt-5 grid gap-6 text-sm leading-relaxed text-soft lg:grid-cols-3">
         <div className="border-t border-white/15 pt-4">

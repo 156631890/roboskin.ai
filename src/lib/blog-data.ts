@@ -1923,30 +1923,32 @@ The arXiv article is distributed under CC BY 4.0. That article license does not 
     id: 'prism-contact-rich-industrial-skill-dataset-2026',
     openingSectionHeading: "What the PRISM dataset records",
     title: 'PRISM maps 5,000+ contact-rich industrial robot trajectories',
-    seoTitle: "PRISM Dataset for Contact-Rich Robot Tasks",
+    seoTitle: "PRISM Dataset on ModelScope: File and Timestamp Checks",
     seoDescription:
-      "Review PRISM modality coverage, native timestamps, task-level pretraining results and the updated official data route without assuming verified payload access.",
+      "See how 1,320 AVI and 360 PKL paths map to PRISM tasks. Compare filename timestamps, repeated hashes and the paper’s reported tactile coverage.",
     excerpt:
-      "PRISM combines industrial skill data across multiple collection interfaces. Review modality coverage, task-level transfer results and its linked but unverified data payload.",
+      "The PRISM paper reports 5,000+ robot trajectories. A public file listing reveals how pairing cameras and robot records by position can go wrong.",
     content: `# PRISM maps 5,000+ contact-rich industrial robot trajectories
 
-**Evidence review - August 2026**
+**Study published in August 2026 · ModelScope files checked December 30, 2026**
 
-PRISM is an August 18, 2026 arXiv preprint and announced multimodal dataset for contact-rich industrial manipulation. The authors report more than 5,000 robot trajectories, an equal number of paired human demonstrations, more than 45 hours of data, and more than 25 tasks across Franka, Realman, and LEJU platforms.
+PRISM is an August 18, 2026 arXiv preprint and multimodal dataset for contact-rich industrial manipulation. The authors report more than 5,000 robot trajectories, an equal number of paired human demonstrations, more than 45 hours of data, and more than 25 tasks across Franka, Realman, and LEJU platforms.
 
 The most important qualification is easy to lose in a headline: tactile sensing is included for only a subset of episodes. The approximately 27 million images reported by the paper combine visual and visuotactile streams; they are not 27 million tactile images. PRISM is therefore a broad industrial robot-learning dataset with a tactile subset, not a uniformly tactile dataset.
 
+For the released files, start with the [PRISM timestamp comparison](/datasets#prism-file-check). The sorting folder has 154 sets of camera filenames and 154 robot records. Only 153 timestamp groups line up. Matching files by their order in a list would hide this difference.
+
 ## Source snapshot
 
-**Source review: November 4, 2026.** New checks below distinguish author results, public documentation and proposed reproduction checks. Earlier dated file inspections remain snapshots; no new model, hardware or dataset-payload experiment was run.
+**Directory review: December 30, 2026.** We checked the published metadata. The scientific results below come from the authors. We did not open the robot recordings, decode video or run the models.
 
 | Field | Source-reported state | RoboSkin interpretation |
 | --- | --- | --- |
 | Scale | 5,000+ robot trajectories and 5,000 paired human demonstrations over 45+ hours | Author-reported scale; this review has not counted or checked the hosted payload. |
-| Tasks | 25+ industrial manipulation tasks | Coverage includes insertion, packaging, installation, plug/unplug, and conveyor sorting; task balance and file inventory still require payload verification. |
+| Tasks | 25+ industrial manipulation tasks | Coverage includes insertion, packaging, installation, plug/unplug, and conveyor sorting; the file list does not establish task balance. |
 | Images | Approximately 27 million across vision and visuotactile streams | Do not rewrite this as 27 million tactile frames. |
 | Tactile coverage | Visuotactile observations when available and a tactile-equipped subset | Tactile data does not cover every trajectory or hardware configuration. |
-| Access | The project page now provides a ModelScope dataset link | The November 4 check confirms the route, but could not read its file manifest or dataset terms. The August 22 “soon” observation is historical. |
+| Access | The project page now provides a ModelScope dataset link | The December directory check found 1,682 files. ModelScope labels the dataset Apache License 2.0. Check individual file rights before reuse. |
 
 ## Seven hardware configurations
 
@@ -2004,9 +2006,13 @@ The table qualifies the paper’s broad improvement language: not every task-pol
 
 ## Availability and license audit
 
-The August 22 review observed a disabled dataset button. On November 4, the [official project page](https://tengbo-yu.github.io/PRISM/) instead linked to [PRISM on ModelScope](https://modelscope.cn/datasets/Turboyuuuu/PRISM). The source reader could open that destination but returned no readable dataset contents. This updates the access route; it does not verify the payload, file count or terms, and it is not evidence that the resource is unavailable to every reader.
+The [official project](https://tengbo-yu.github.io/PRISM/) links to [PRISM on ModelScope](https://modelscope.cn/datasets/Turboyuuuu/PRISM). The August project button and the November web preview did not expose the file list. We retrieved all four pages of the repository tree at revision b5bf9f747f7e26d0632e05d03a1ec4b3221292a8. The 1,734 entries comprise 52 directories, 1,320 AVI paths, 360 PKL paths and two repository files. Those counts describe this public revision only.
 
-The [reviewed repository at 6464761](https://github.com/Tengbo-Yu/PRISM/tree/6464761b31cadbb6a9c5a6f3188c35bd93b00b7a) contains the project materials and README. No dataset-file license was verified in this review. PRISM is therefore recorded here as **official data route linked; payload and reuse terms unverified**. Do not inherit the paper’s license for dataset files or assume that a visible download link grants commercial reuse.
+In the 3c electronic component sorting folder, five videos named with the top camera prefix also appear under the left camera folder. Each of those five pairs carries the same published SHA-256 value. A folder-based split could put the same clip on both sides. Group by the supplied digest first, then check the underlying session and task before assigning a split. We have no evidence that the authors used a folder-based split.
+
+[Download the path table (CSV)](/releases/datasets/v2026.12.30/prism-manifest.csv) or [repeat the metadata checks offline (ZIP)](/releases/datasets/v2026.12.30/prism-reproduction.zip). The script reads file names, sizes and hashes. It never opens PKL files.
+
+The [ModelScope dataset metadata](https://modelscope.cn/api/v1/datasets/Turboyuuuu/PRISM) names Apache License 2.0. The [project repository at 6464761](https://github.com/Tengbo-Yu/PRISM/tree/6464761b31cadbb6a9c5a6f3188c35bd93b00b7a) is a separate source for the research materials. Check third-party rights and file-specific terms independently.
 
 ## Why PRISM matters for tactile AI
 
@@ -2041,7 +2047,7 @@ For [robot teleoperation](/robot-teleoperation), the three interfaces create a u
 `,
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-08-22',
-    updated: "2026-11-04",
+    updated: "2026-12-30",
     readTime: "6 min read",
     category: 'Tactile datasets',
     image: '/generated/authority/roboskin-index-cover.webp',
@@ -2052,6 +2058,8 @@ For [robot teleoperation](/robot-teleoperation), the three interfaces create a u
       'https://arxiv.org/html/2608.17962v1',
       'https://tengbo-yu.github.io/PRISM/',
       'https://github.com/Tengbo-Yu/PRISM',
+      'https://modelscope.cn/datasets/Turboyuuuu/PRISM',
+      'https://modelscope.cn/api/v1/datasets/Turboyuuuu/PRISM',
     ],
     technicalFocus: ['PRISM dataset', 'robotics dataset', 'contact-rich manipulation', 'robot teleoperation', 'tactile sensing', 'industrial robotics'],
   },

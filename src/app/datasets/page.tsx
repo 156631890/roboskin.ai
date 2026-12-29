@@ -35,6 +35,7 @@ export default function TactileDatasetsPage() {
               <a href="#datasets-by-task">By task</a>
               <a href="#datasets-by-license">All data licenses</a>
               <a href="#human-tool-use">Human tool-use recordings</a>
+              <a href="#prism-file-check">PRISM camera and robot timestamp check ↓</a>
               <a href="#clamp-file-check">CLAMP download and empty ZIP check ↓</a>
               <a href="#dataset-audit-20261212">Check for duplicate files and episode boundaries ↓</a>
               <Link href="/guides/lerobot-dataset-format#download">LeRobot numeric validation ↗</Link>

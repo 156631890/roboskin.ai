@@ -3847,15 +3847,15 @@ export const seoTopicPages: SeoTopicPage[] = [
   },
   {
     path: '/datasets',
-    revisionNote: "On December 20 we checked filenames for two human tool-use tasks. The December 19 review covered CLAMP v1.0 terms, five ZIPs and one NPZ header set. The December 12 checks cover Bench2Dex, T-Rex and ROMA Bench. The TouchScale review used public metadata only.",
+    revisionNote: "On December 30 we compared the PRISM camera and robot filenames and checked the ModelScope license field. Earlier checks covered two human tool-use tasks, CLAMP, Bench2Dex, T-Rex and ROMA Bench.",
     title: "Tactile Datasets by Sensor, Task and License",
-    description: "Compare tactile datasets for robot learning by sensor, task and license. Check files and code for CLAMP, Bench2Dex and T-Rex before training.",
+    description: "Compare 27 tactile datasets by sensor, task and license. Recheck PRISM file matches, CLAMP archives and T-Rex episodes before choosing training data.",
     introduction: `A tactile dataset is a collection of recorded or simulated contact signals, often paired with images or robot actions. In our ${datasetAudit.compiledAt} tactile dataset review, ${tactileDatasetEntries.filter(hasManifestAndTerms).length} of ${tactileDatasetEntries.length} records had both a public file listing and documented data terms. Check the files, split and license for your intended use before training.`,
     h1: "Tactile datasets for robot learning",
     kicker: 'Source-linked dataset directory',
     intent: 'Resource guide for tactile datasets, robot learning touch data, visuo-tactile datasets, and tactile manipulation dataset searches.',
     published: '2026-07-20',
-    updated: "2026-12-20",
+    updated: "2026-12-30",
     priority: 0.92,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -3936,9 +3936,9 @@ export const seoTopicPages: SeoTopicPage[] = [
         },
         "subsections": [
           {
-            "heading": "A concrete access-state change: PRISM",
+            "heading": "What does the PRISM file listing tell you?",
             "body": [
-              "On November 4, 2026, the official PRISM project linked a ModelScope dataset route. The target page did not expose a readable file manifest or reuse terms in this check. This supersedes the earlier disabled-button observation, but it does not establish payload completeness, a dataset license or successful decoding. The record therefore distinguishes a linked route from verified files.",
+              "The PRISM project links to ModelScope. On December 30, 2026, we counted 1,682 file paths in the pinned directory. The host lists Apache License 2.0 for this dataset. Inspect the files and confirm any additional restrictions for your use.",
               "For tactile adaptation, also preserve the paper's modality boundary: tactile sensing covers an unspecified subset. The project's broad multimodal description should not be used to fill missing episode-level touch fields. No dataset payload was downloaded for this update."
             ]
           }
@@ -3949,7 +3949,7 @@ export const seoTopicPages: SeoTopicPage[] = [
             "href": "https://tengbo-yu.github.io/PRISM/"
           },
           {
-            "label": "PRISM linked host; files and terms unverified",
+            "label": "PRISM dataset on ModelScope",
             "href": "https://modelscope.cn/datasets/Turboyuuuu/PRISM"
           },
           {
@@ -4111,7 +4111,7 @@ export const seoTopicPages: SeoTopicPage[] = [
         table: {
           headers: ['Resource', 'Signals and scale', 'Best-fit question', 'Evaluation unit', 'Evidence boundary'],
           rows: [
-            ['PRISM', '5,000+ robot trajectories, 5,000 paired human demonstrations, 45+ hours, and approximately 27M images across visual and visuotactile streams; tactile sensing covers an unspecified subset.', 'Industrial contact-rich manipulation across multiple robots, grippers, and teleoperation interfaces.', 'Split by complete episode, task, operator, hardware configuration, object, and modality availability.', 'November 4, 2026: the official project links a ModelScope dataset route; file inventory, payload and dataset-file license remain unverified.'],
+            ['PRISM', '5,000+ robot trajectories, 5,000 paired human demonstrations, 45+ hours, and approximately 27M images across visual and visuotactile streams; tactile sensing covers an unspecified subset.', 'Industrial contact-rich manipulation across multiple robots, grippers, and teleoperation interfaces.', 'Split by complete episode, task, operator, hardware configuration, object, and modality availability.', 'ModelScope lists 1,682 files and labels the dataset Apache License 2.0. Episode completeness, tactile signals and rights to individual assets need separate checks.'],
             ['EgoTouch', '208 human bimanual manipulation tasks across 1,891 episodes with head and dual-wrist RGB, 3D hand pose, and wearable pressure maps; the repository reports about 2M frames.', 'Egocentric vision-to-touch prediction and human contact representation pretraining.', 'Split by complete episode, task, object, scene, and subject or collection condition where exposed.', 'This is human-wearable interaction data, not robot action trajectories. Hosted files exist, but the official repository warns that upload may be incomplete and a separate dataset-file license was not verified.'],
             ['HT-Bench', '10M egocentric RGB frames and 7.8M full-hand tactile frames collected across 226 tasks.', 'Full-hand tactile representation learning, cross-modal alignment, and unseen-task evaluation.', 'Split by task and trajectory; test held-out tasks, objects, sensor units, or embodiments for the claimed transfer.', 'A 2026 preprint. Scale does not make temporally adjacent frames independent, and reported results are specific to the benchmark setup.'],
             ['RCT', '29,279 tactile frames from 122 industrial reference materials in 7 categories, collected with 3 DIGIT sensors; paired touch, image, language, and force context.', 'Material understanding and tactile-language retrieval.', 'Keep full press or contact sequences together; test held-out materials where possible.', 'A 2026 preprint. Reported performance is specific to its sensors, materials, models, and splits.'],
@@ -6690,8 +6690,8 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: "Manipulation methods and evidence",
     intent: 'Broad pillar for robot manipulation, robotic manipulation, dexterous manipulation, robot grasping, contact-rich tasks, manipulation learning, and tactile feedback.',
     published: '2026-08-20',
-    updated: "2026-12-19",
-    revisionNote: "November 4, 2026: reviewed the full guide, source routes and embedded briefs; added contact-decision and attempted-trial comparisons, and refreshed PRISM access wording. Research results remain author-reported.",
+    updated: "2026-12-30",
+    revisionNote: "December 30, 2026: separated the PRISM file count from reported task coverage. November 4, 2026: reviewed the full guide, source routes and embedded briefs; added contact-decision and attempted-trial comparisons, and refreshed PRISM access wording. Research results remain author-reported.",
     priority: 0.95,
     changeFrequency: 'weekly',
     schemaType: 'DefinedTerm',
@@ -6720,7 +6720,7 @@ export const seoTopicPages: SeoTopicPage[] = [
         heading: 'Manipulation task families',
         body: [
           'A model that succeeds at pick-and-place has not automatically solved insertion, deformable objects, tool use, or multi-finger dexterity. Task families create different sensing, control, and evaluation requirements.',
-          'PRISM reports 5,000+ trajectories across 25+ industrial tasks and multiple robot and teleoperation configurations, including insertion, packaging, installation, and conveyor sorting. Tactile observations cover only an unspecified subset. The official project now links a ModelScope data route, but this review did not verify its payload or reuse terms. The paper describes the collection; it is not an independently audited open benchmark.',
+          'PRISM reports 5,000+ trajectories across 25+ industrial tasks and multiple robot and teleoperation configurations, including insertion, packaging, installation, and conveyor sorting. Tactile observations cover only an unspecified subset. The December 30 ModelScope check found 1,682 file paths. A path count cannot tell you how many grasps have both tactile frames and robot actions. The paper describes the collection; it is not an independently audited open benchmark.',
         ],
         table: {
           headers: ['Task family', 'Physical challenge', 'Useful feedback', 'Evidence to report'],
@@ -7743,8 +7743,8 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: 'Robot data pillar',
     intent: 'Structured guide for robotics datasets, robot learning datasets, manipulation datasets, LeRobot datasets, VLA training data, teleoperation data, and humanoid datasets.',
     published: '2026-08-21',
-    updated: "2026-12-19",
-    revisionNote: "November 29, 2026: added a full public-versus-commissioned dataset decision workflow, acceptance receipt, delivery checks and cost boundary for teams evaluating whether to buy robotics datasets. Source records remain version-bounded; no dataset payload, robot, loader or policy was tested. November 16, 2026: added a GEAR DexUMI readiness matrix. Earlier evidence retained.",
+    updated: "2026-12-30",
+    revisionNote: "December 30, 2026: added the PRISM camera and robot file counts. November 29, 2026: added a full public-versus-commissioned dataset decision workflow, acceptance receipt, delivery checks and cost boundary for teams evaluating whether to buy robotics datasets. Source records remain version-bounded; no dataset payload, robot, loader or policy was tested. November 16, 2026: added a GEAR DexUMI readiness matrix. Earlier evidence retained.",
     priority: 0.95,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -8026,7 +8026,7 @@ export const seoTopicPages: SeoTopicPage[] = [
         table: {
           headers: ['Resource', 'Scope', 'Primary-source signal', 'Boundary to verify'],
           rows: [
-            ['PRISM', 'Contact-rich industrial manipulation across Franka, Realman, and a source-literal LEJU upper-body humanoid setup', 'The 2026 preprint reports 5,000+ robot trajectories, paired human demonstrations, 45+ hours, and three teleoperation interfaces', 'Tactile signals cover only an unspecified subset. On November 4, 2026 the official project linked a ModelScope route; payload and dataset-file terms were not verified'],
+            ['PRISM', 'Contact-rich industrial manipulation across Franka, Realman, and a source-literal LEJU upper-body humanoid setup', 'The 2026 preprint reports 5,000+ robot trajectories, paired human demonstrations, 45+ hours, and three teleoperation interfaces', 'Tactile signals cover only an unspecified subset. The December 30 ModelScope listing contains 1,320 AVI and 360 PKL paths. Check exact timestamps before joining views to robot files.'],
             ['Open X-Embodiment', 'Aggregated multi-embodiment robot learning data', 'Research paper describes cross-institution robot data and generalist-policy experiments', 'Individual source datasets, embodiments, action mappings, and licenses differ'],
             ['DROID', 'Large real-world robot manipulation dataset', 'Paper documents diverse manipulation collection across settings and tasks', 'Read the current project and dataset records for exact access, version, schema, and license'],
             ['LeRobot datasets', 'Open tooling and standardized dataset format for robot episodes', 'Official documentation and Dataset v3 materials describe storage and loading conventions', 'Quality and rights remain dataset-specific; format compatibility is not capability evidence'],
@@ -8814,7 +8814,7 @@ export const seoTopicPages: SeoTopicPage[] = [
       { label: 'Robot hands', href: '/robot-hands', description: 'Map end-effector interfaces, sensing, and dexterous action spaces.' },
       { label: 'Tactile datasets', href: '/datasets', description: 'Find touch-specific data resources and sensor metadata.' },
       { label: 'The Missing Touch research brief', href: '/research/missing-touch-spatial-tactile-feedback-teleoperation-2026', description: 'Review spatial cutaneous feedback, participant evidence, and the autonomous-policy boundary.' },
-      { label: 'PRISM research brief', href: '/research/prism-contact-rich-industrial-skill-dataset-2026', description: 'Review the industrial collection design, tactile subset, and pending release status.' },
+      { label: 'PRISM research brief', href: '/research/prism-contact-rich-industrial-skill-dataset-2026', description: 'Check the industrial collection design, tactile subset and the public file listing.' },
       { label: 'FreeTacMan research brief', href: '/research/freetacman-robot-free-visuotactile-data-collection-2025', description: 'Review wearable robot-free visuo-tactile collection evidence.' },
     ],
     sources: [

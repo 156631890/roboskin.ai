@@ -1094,7 +1094,7 @@ export const researchSemanticRelations: ResearchSemanticRelation[] = [
     toId: 'prism-industrial-skill',
     evidenceUrls: ['https://arxiv.org/abs/2608.17962'],
     sourceLabels: ['PRISM: Precision and contact-rich Real-world Industrial Skill dataset with Multimodal sensing'],
-    evidenceBoundary: 'The paper introduces the named PRISM dataset, but tactile sensing covers only an unspecified subset of episodes and the reported approximately 27 million images combine visual and visuotactile streams. The abstract says open-sourced while the official project currently marks the dataset as “soon”; this relation identifies the research artifact and does not promise downloadable files, an open dataset license, or independent benchmark results.',
+    evidenceBoundary: 'The paper introduces the named PRISM dataset, but tactile sensing covers only an unspecified subset of episodes and the reported approximately 27 million images combine visual and visuotactile streams. The project showed “soon” at the August 2026 review. This relationship refers to the paper. The separate directory record tracks file availability and terms.',
     sourceReviewed: '2026-08-22',
   },
   {

@@ -1,0 +1,66 @@
+{
+  "avi": 1320,
+  "distinct_media_and_record_hashes": 1586,
+  "file_paths": 1682,
+  "files_by_folder": {
+    "3c_electronic_component_sorting": {
+      "avi": 25,
+      "pkl": 5
+    },
+    "automotive_parts_sorting": {
+      "avi": 20,
+      "pkl": 5
+    },
+    "automotive_parts_sorting_humanoid": {
+      "pkl": 15
+    },
+    "nist_assembly": {
+      "avi": 599,
+      "pkl": 166
+    },
+    "parts_fastening": {
+      "avi": 20,
+      "pkl": 5
+    },
+    "sorting": {
+      "avi": 616,
+      "pkl": 154
+    },
+    "tube_to_hole_alignment": {
+      "avi": 20,
+      "pkl": 5
+    },
+    "wire_to_hole_alignment": {
+      "avi": 20,
+      "pkl": 5
+    }
+  },
+  "hash_groups_spanning_top_level_folders": 89,
+  "listed_bytes": 53024368952,
+  "nist_assembly_filename_patterns": {
+    "left+mid+right": 45,
+    "left+mid+right+robot_dataset": 132,
+    "left+mid+robot_dataset": 34
+  },
+  "other_paths": 2,
+  "paths_in_repeated_groups": 183,
+  "pkl": 360,
+  "repeated_hash_groups": 89,
+  "revision": "b5bf9f747f7e26d0632e05d03a1ec4b3221292a8",
+  "sorting_filename_patterns": {
+    "left+mid+right+robot_dataset+top": 153,
+    "left+mid+right+top": 1,
+    "robot_dataset": 1
+  },
+  "sorting_unpaired_filenames": {
+    "2025-04-03_15-07-04": [
+      "robot_dataset"
+    ],
+    "2025-04-16_15-07-01": [
+      "left",
+      "mid",
+      "right",
+      "top"
+    ]
+  }
+}
