@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createTypeScriptLoader } from '../scripts/lib/load-typescript.mjs';
+import { parseCsv } from '../scripts/lib/research-index-csv.mjs';
+import { getDatasetEvidence } from '../src/lib/dataset-evidence.mjs';
 import { buildDatasetCitation, buildDatasetCsv, matchesDatasetQuery, datasetSensorLabel } from '../src/lib/dataset-tools.mjs';
 
 test('physical DIGIT labels share a filter without conflating simulated or newer hardware', () => {
@@ -68,6 +71,37 @@ test('export is limited to the provided selection and does not invent download U
   assert.ok(csv.includes('Material recognition. Collection: Human collection.'));
   assert.ok(csv.includes('Applicability outside the recorded tasks'));
   assert.ok(csv.includes('not an independent reproduction'));
+});
+
+test('comparison CSV keeps dataset-file terms separate from source links', () => {
+  const { tactileDatasetEntries } = createTypeScriptLoader()('src/lib/tactile-datasets.ts');
+  const selected = ['clamp', 'tacverse', 'vtdexmanip'].map(id => tactileDatasetEntries.find(row => row.id === id));
+  const rows = parseCsv(buildDatasetCsv(selected, '/datasets').slice(1));
+  const ccBy = 'https://creativecommons.org/licenses/by/4.0/';
+  assert.deepEqual(rows.map(row => [row.id, row.licenseUrl, row.dataLicenseUrl]), [
+    ['clamp', 'https://doi.org/10.7910/DVN/HNS2Z4', ccBy],
+    ['tacverse', '', ccBy],
+    ['vtdexmanip', 'https://opensource.org/license/mit', ''],
+  ]);
+});
+
+test('both result exports retain the directory URL last and leave unverified file links blank', () => {
+  const load = createTypeScriptLoader();
+  for (const [path, entries] of [
+    ['/datasets', load('src/lib/tactile-datasets.ts').tactileDatasetEntries],
+    ['/robotics-datasets', load('src/lib/robotics-datasets.ts').roboticsDatasetEntries],
+  ]) {
+    const rows = parseCsv(buildDatasetCsv(entries, path).slice(1));
+    assert.equal(rows.length, entries.length);
+    assert.deepEqual(Object.keys(rows[0]).slice(-3), ['selectionBasis', 'dataLicenseUrl', 'directoryRecordUrl']);
+    for (const [index, row] of rows.entries()) {
+      const record = entries[index];
+      const evidence = getDatasetEvidence(record);
+      assert.equal(row.directoryRecordUrl, `https://roboskin.ai${path}#dataset-${record.id}`);
+      assert.equal(row.licenseUrl, record.licenseUrl ?? '');
+      assert.equal(row.dataLicenseUrl, evidence.licenseStatus === 'documented' ? evidence.dataLicenseUrl ?? '' : '');
+    }
+  }
 });
 
 test('citation separates the directory editor from the original research', () => {
