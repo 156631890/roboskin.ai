@@ -62,6 +62,20 @@ test('the VLA entry reaches a short simulation check before the comparison table
   assert.equal(world.querySelectorAll('a[data-resource-entry="vla-start"]').length, 0);
 });
 
+test('the three project choices distinguish simulation, hardware and controller releases', () => {
+  const guide = vla.getElementById('vla-project-files');
+  const rows = guide.querySelectorAll('dd');
+  assert.equal(rows.length, 3);
+  assert.ok(rows[0].querySelector('a[href$="openvla-7b-finetuned-libero-spatial"]'));
+  assert.match(rows[0].textContent, /Llama 2 terms/);
+  assert.ok(rows[1].querySelector('a[href*="T-Rex_midtrain"]'));
+  assert.match(rows[1].textContent, /partial credit/);
+  assert.match(rows[2].textContent, /modified RDT inference script as pending/);
+  for (const a of guide.querySelectorAll('a[href^="#"]')) {
+    assert.ok(vla.getElementById(a.getAttribute('href').substring(1)));
+  }
+});
+
 test('selected VLAs and the broader catalog preserve distinct counts and model destinations', () => {
   const catalog = renderRoute('/vla/models');
   const entries = load('src/lib/vla-catalog.ts').vlaCatalog;

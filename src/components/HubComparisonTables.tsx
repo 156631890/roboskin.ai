@@ -57,6 +57,45 @@ export function VlaComparisonTable() {
       This table covers {models.length} selected VLAs. The <Link href="/vla/models" className="text-accent underline">sortable catalog</Link> covers {vlaCatalog.length} records across {catalogVlas} VLAs and {vlaCatalog.length - catalogVlas} related architectures.
       {' '}<a href="#vla-start" className="text-accent underline">Explore VLA models and code</a>.
     </p>
+    <section id="vla-project-files" aria-labelledby="vla-project-heading" className="my-6 scroll-mt-28 rounded-lg border border-white/15 p-5">
+      <h3 id="vla-project-heading" className="text-xl font-semibold">Which VLA robotics project can I run with the available weights?</h3>
+      <p className="mt-3 leading-relaxed text-soft">
+        For a simulation project, start with OpenVLA on LIBERO-Spatial. For a tactile policy you can fine-tune,
+        T-Rex publishes a midtraining checkpoint. VLA-Touch shares a controller for a separate base policy.
+      </p>
+      <dl className="mt-5 grid gap-6 text-sm leading-relaxed text-[#c8d1de] lg:grid-cols-3">
+        <div>
+          <dt className="font-semibold text-white">OpenVLA · simulation</dt>
+          <dd className="mt-2">
+            Use the <a className="text-accent underline" href="https://huggingface.co/openvla/openvla-7b-finetuned-libero-spatial">Spatial checkpoint</a> with
+            the <a className="text-accent underline" href="#first-vla-project">one-trial-per-task command</a> below.
+            The card lists MIT. The <a className="text-accent underline" href="https://github.com/openvla/openvla">authors flag Llama 2 terms</a> for
+            the base model. Check both before redistributing a derivative. To inspect the gripper signal alone,
+            use the <a className="text-accent underline" href="#openvla-action-decoder">browser decoder</a> without loading weights.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-white">T-Rex · real robot with fingertip touch</dt>
+          <dd className="mt-2">
+            The <a className="text-accent underline" href="https://github.com/ZhuoyangLiu2005/T-Rex">training instructions</a> point to
+            a <a className="text-accent underline" href="https://huggingface.co/miniFranka/T-Rex_midtrain_mecka23k_ucb100_vqvae_epoch6">midtraining checkpoint tagged MIT</a>.
+            The <a className="text-accent underline" href="https://arxiv.org/html/2606.17055v1">paper</a> evaluates task-adapted policies on a
+            Dexmate Vega-1 with two Sharpa Wave hands. Each of 12 tasks had 16 trials. Some rubrics award partial credit.
+            Plan for task training and a check of the sensor and joint mapping.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-white">VLA-Touch · real robot with a tactile controller</dt>
+          <dd className="mt-2">
+            The <a className="text-accent underline" href="https://github.com/jxbi1010/VLA-Touch">MIT code repository</a> links controller checkpoints
+            and lists its modified RDT inference script as pending. We could not verify separate checkpoint terms.
+            To reproduce the <a className="text-accent underline" href="https://arxiv.org/html/2507.17294v1">wiping experiment</a>,
+            first check access to the base policy, its inference code and the tactile input pipeline.
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-4 text-xs leading-relaxed text-soft">RoboSkin checked the release files, model cards and papers on December 29, 2026. We did not run the policies. The hardware results come from the authors.</p>
+    </section>
     <p className="mt-3 text-soft">Y means a documented input or released model checkpoint. N means the reviewed release explicitly lacks it. Not disclosed preserves unresolved evidence. Partial controller checkpoints do not establish a released full VLA policy. Open weights do not imply unrestricted licensing.</p>
     <Table headers={['Model', 'Params', 'Training data', 'Tactile input (Y/N)', 'Open weights (Y/N)', 'Source']} label="Eleven VLA models, training data and artifact availability">
       {models.map(entry => {

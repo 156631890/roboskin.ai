@@ -930,10 +930,10 @@ For format preparation, use the [LeRobot dataset guide](/guides/lerobot-dataset-
     openingSectionHeading: "Tactus glove measurements and test conditions",
     title: 'How Meta’s Tactus glove records touch and hand pose for robot learning',
     seoTitle: 'Meta Tactus Glove: Force and Hand Pose Tests',
-    seoDescription: 'Meta’s Tactus glove records touch and pose for robot learning. Compare its 0.59 N detection threshold with JQ and PPS and check real-time tracking errors.',
+    seoDescription: 'What can Meta’s Tactus glove measure? Compare the 0.59 N touch threshold, slip detection and real-time hand pose error with the tests behind each result.',
     excerpt: 'Meta’s Tactus glove detected lighter touches than JQ and PPS in a fingertip test. JQ estimated force slightly more accurately. Which matters for your task?',
     author: 'RoboSkin.ai Editorial Team',
-    date: '2026-10-31', updated: '2026-12-19', sourceDate: '2026-12-09',
+    date: '2026-10-31', updated: '2026-12-29', sourceDate: '2026-12-09',
     readTime: '7 min read', category: 'Tactile data collection',
     image: '/generated/news/tactus-data-evidence.png',
     imageAlt: 'RoboSkin evaluation diagram separating contact measurement, hand pose, calibration and a later robot transfer test.',
@@ -966,7 +966,17 @@ How light a touch can the glove detect? How accurately can it estimate the appli
 
 If you need to label the first light touch, Tactus had the lowest detection threshold in this test. If you need to reproduce a squeeze, JQ had the smallest reported force error, by 0.02 N compared with Tactus. With just three participants, check whether that small difference holds for your wearers, objects and force range.
 
-Can Tactus measure shear? The glove measures pressure. In the [slip experiment](https://arxiv.org/html/2610.39076v4#S6.SS2), a model inferred slip from changing pressure patterns across fingertip sensors. The team trained on five sessions and tested on two in a single split. The same pressure pattern can arise under different tangential loads, so a slip label cannot tell you how much shear force the finger applied.
+## How does Meta’s Tactus glove detect slip?
+
+Tactus records pressure. A model looks for changes across eight fingertip channels over the previous four seconds. In the [controlled slip test in Section VI-B](https://arxiv.org/html/2610.39076v4#S6.SS2), a spring pulled a sled until it slipped and stuck again. The researchers used the sled’s position and tangential load to label three states. The glove only supplied the pressure signals to the model.
+
+| What the researchers checked | What the result tells you |
+| --- | --- |
+| No slip, pre-slip and slip on the rig | The authors report an F1 score of 1.00 on one split of five training sessions and two test sessions. |
+| Detection time relative to the reference signal | The model fired within 0.01 seconds of labeled onset in that setup. A robot would also need time for communication and actuation. |
+| Tangential force in newtons | The external rig provided the reference load. The glove alone gives no direct shear-force measurement. |
+
+For a new gripper project, keep the test objects and pull directions separate from training. Count false alarms during stable holds and measure the delay from the reference onset to the first change in grip. A detector that fires promptly can still leave too little time to prevent a drop. The [tactile VLA comparison](/robot-vla-models#vla-project-files) shows where a policy or controller enters that loop.
 
 ## Start from the decision a recording must support
 
@@ -1034,7 +1044,7 @@ Keep the robot, objects, training budget and success definition fixed in that la
 For practical planning, the next useful artifact is a small, inspectable episode with its calibration and timing record. Use our [sensor task-selection guide](/sensors#human-demonstration-gloves) to define the measurement requirements, then the [tactile dataset index](/datasets) to compare available records. The companion [DexSuite data review](/news/dexsuite-tactile-simulation-lerobot-data) examines a different evidence stage: inspecting a public simulated tactile dataset before treating it as training-ready.
 
 
-Updated December 19, 2026 to compare the calibration, fingertip and hand pose tests in version 4 of the paper.
+Updated December 29, 2026 to explain the slip test, its reference signals and the limits of the timing result in version 4 of the paper.
 `,
   },
   {
