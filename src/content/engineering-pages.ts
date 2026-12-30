@@ -15,13 +15,13 @@ const lerobotSource = 'https://github.com/huggingface/lerobot/blob/89236ea0f4f81
 export const lerobotTutorial: ProgrammingPage = {
   path: '/guides/lerobot-dataset-format',
   revisionNote: "November 4, 2026: inspected the versioned temporal reader and added an episode-boundary review. The September and October execution records below retain their original dates and scope; this addition is source review, not a new loader run. November 19, 2026: Added a provenance split audit with a worked example.",
-  title: "LeRobot Dataset Format: Episodes and Validation",
+  title: "LeRobot Dataset Format v3: Episode and Video File Lookup",
   h1: "LeRobot dataset format and episode validation",
-  description: "Inspect the LeRobot dataset format for episode metadata, timestamps, video, state and actions. Run a Python check with stated validation limits.",
+  description: "Look up a LeRobot v3 row across 102 episodes and two cameras. Check Parquet ranges, file offsets and local timestamps with a reproducible Python script.",
   kicker: 'Robot data tutorial', intent: 'Understand the LeRobot dataset format and run bounded robot dataset validation before training.',
   published: checked, updated: '2026-11-19', priority: 0.8, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
   keywords: ['lerobot dataset format', 'lerobot dataset v3', 'lerobot dataset visualizer', 'robot dataset validation'],
-  verification: 'Checked on September 16, 2026. The PyArrow-only numeric checker passed 16 behavior tests on Windows x64. A separate LeRobot 0.6.1 exercise also wrote and loaded 8 numeric frames across 2 episodes through the official writer and loader, and rejected missing action and wrong-shape inputs. Neither exercise tests video decoding, policy training, real hardware or complete format compatibility. On October 25, 2026, a separate pinned public-data check loaded 445 numeric rows from episode 0, decoded two camera streams and read five complete samples through LeRobot 0.6.1. This tests file timestamps, not physical synchronization or hardware calibration. The visualizer workflow was source-checked; its UI was not run.',
+  verification: 'The December 30 row map checks numeric rows and camera metadata only. Earlier work follows. Checked on September 16, 2026. The PyArrow-only numeric checker passed 16 behavior tests on Windows x64. A separate LeRobot 0.6.1 exercise also wrote and loaded 8 numeric frames across 2 episodes through the official writer and loader, and rejected missing action and wrong-shape inputs. Neither exercise tests video decoding, policy training, real hardware or complete format compatibility. On October 25, 2026, a separate pinned public-data check loaded 445 numeric rows from episode 0, decoded two camera streams and read five complete samples through LeRobot 0.6.1. This tests file timestamps, not physical synchronization or hardware calibration. The visualizer workflow was source-checked; its UI was not run.',
   quickAnswer: ['LeRobot dataset v3.0 separates storage files from episodes: multiple episodes can share Parquet and MP4 shards, while metadata identifies each episode and its offsets. A filename is not an episode boundary.', 'Start by checking what each observation and action means, then check shapes, timestamps and episode coverage. Passing a numeric check does not establish that a policy can use the data.'],
   sections: [
     { id: 'version', heading: 'Which version does this guide describe?', body: [
@@ -263,12 +263,12 @@ videos/observation.images.front/chunk-000/file-000.mp4` }], table: { headers: ['
 
 export const calibrationTutorial: ProgrammingPage = {
   path: '/guides/tactile-sensor-calibration',
-  revisionNote: 'November 3, 2026: added validation splits, error interpretation, uncertainty and reuse/refit decisions. The original DIGIT/Mini steps, gel-maintenance link and blank record remain. Earlier tutorial verification is dated separately below.',
+  revisionNote: 'December 30, 2026. Reconciled the DIGIT interface notes with the pinned connection code. November 3, 2026: added validation splits, error interpretation, uncertainty and reuse/refit decisions. The original DIGIT/Mini steps, gel-maintenance link and blank record remain. Earlier tutorial verification is dated separately below.',
   title: 'Tactile Sensor Calibration: DIGIT and GelSight Mini Workflows',
   h1: 'Tactile Sensor Calibration: DIGIT and GelSight Mini Workflows',
   description: 'Plan DIGIT and GelSight Mini calibration, held-out validation, error and uncertainty checks. Know when to reuse or refit, with blank recording worksheets.',
   kicker: 'Tactile engineering guide', intent: 'Choose and document an appropriate tactile sensor calibration workflow without conflating image, depth and force.',
-  published: checked, updated: '2026-11-03', priority: 0.8, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
+  published: checked, updated: '2026-12-30', priority: 0.8, changeFrequency: 'monthly', schemaType: 'TechArticle', visualKey: 'resources',
   keywords: ['tactile sensor calibration', 'DIGIT calibration', 'GelSight Mini calibration', 'robotic tactile sensing'],
   verification: 'Official sensor materials, source READMEs and the 3D Cal paper were checked on September 16, 2026. This is a source-based workflow and a blank recording template. RoboSkin has not run DIGIT, GelSight Mini, a calibration rig, TouchNet training or a force experiment for this guide. No measured accuracy or hardware compatibility is claimed. The November 3, 2026 extension reviews calibration validation and NIST uncertainty guidance; its scenarios and arithmetic are illustrative and no physical experiment was added.',
   quickAnswer: ['Tactile sensor calibration starts with a target quantity. A stable reference image supports image comparison; geometry calibration supports depth reconstruction; force estimation needs force reference measurements and its own validation.', 'DIGIT and GelSight Mini are vision-based tactile sensors. Their camera images and depth demonstrations should not be relabeled as calibrated newtons or pressure.'],
@@ -279,11 +279,13 @@ export const calibrationTutorial: ProgrammingPage = {
       ['Force estimation', 'Collect synchronized, independently measured normal/shear loads with a suitable load cell or force/torque reference across relevant contact conditions.', 'A depth model, gel stiffness assumption or uncalibrated motor current does not supply this reference.'],
     ] } },
     { id: 'source-scope', heading: 'What the DIGIT and GelSight Mini sources support', body: [
-      'The original DIGIT interface documents connecting by serial number, reading camera frames and selecting supported stream settings. The reviewed README specifies a default VGA 640 × 480 stream at 30 fps. Those defaults describe the interface, not a per-device calibration certificate. This guide concerns original DIGIT, not DIGIT 360 or other later sensors.',
+      'For original DIGIT at revision 87a28bb, the README describes VGA (640 × 480 at 30 FPS), while connect() requests QVGA (320 × 240 at 60 FPS). Save a reference frame and verify its shape and cadence before collecting calibration pairs. Changing the image grid can change the mapping from pixels to the reference target. Check the mapping again after a mode change.',
       'GelSight Mini’s official gsrobotics examples cover live image viewing, recording, marker tracking, depth estimation and point clouds. Pixel-to-millimetre conversion depends on the documented model and image resolution; do not transfer a constant to a different crop, lens, gel or reconstruction. Marker displacement is a useful observation but is not force in newtons without a corresponding reference calibration.',
       'The 3D Cal paper (arXiv:2511.03078v1) demonstrates automated probing of DIGIT and GelSight Mini with a repurposed FDM printer. TouchNet predicts surface gradients, which are integrated into depth maps. The paper explicitly describes force-sensor integration for normal and shear targets as future work. Its reconstruction results are the authors’ experiments; no numbers here are a RoboSkin reproduction.',
     ], links: [
       { label: 'Original DIGIT official sensor page', href: 'https://digit.ml/digit.html' },
+      { label: 'Check the capture mode before calibration', href: '/sensors/digit#digit-modes' },
+      { label: 'Connection request at the same commit', href: 'https://github.com/facebookresearch/digit-interface/blob/87a28bbf2beee8008a5308e9a12d72e1bc4fefb9/digit_interface/digit.py#L68-L75' },
       { label: 'DIGIT interface README at the inspected commit', href: 'https://github.com/facebookresearch/digit-interface/tree/87a28bbf2beee8008a5308e9a12d72e1bc4fefb9' },
       { label: 'GelSight Mini official product and developer entry', href: 'https://www.gelsightmini.com/' },
       { label: 'Official gsrobotics examples at the inspected commit', href: 'https://github.com/gelsightinc/gsrobotics/tree/321d6a22da64529138ff10237335038fd8c5189f' },
@@ -423,6 +425,7 @@ lerobotTutorial.sections.push(...[
     ]
   }
 ]);
-lerobotTutorial.updated = '2026-12-12';
+lerobotTutorial.updated = '2026-12-30';
+lerobotTutorial.revisionNote = 'December 30, 2026. Checked 39,693 numeric rows and camera metadata for 102 episodes. The October video check covers episode 0 only. ' + lerobotTutorial.revisionNote;
 lerobotTutorial.revisionNote += " December 4, 2026: added shared-shard versus selected-episode review and derived-output scope; no new loader run.";
 lerobotTutorial.revisionNote += ' December 12, 2026: reran both synthetic fixtures and 16 numeric tests, isolated a validity-mask error and added local checks. The public episode retains its October verification.';

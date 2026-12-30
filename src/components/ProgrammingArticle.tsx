@@ -9,7 +9,7 @@ import { buildSeoTopicGraph } from '@/lib/seo-topic';
 import { canonicalUrl } from '@/lib/seo';
 import './programming.css';
 
-export default function ProgrammingArticle({ page, intro, children }: { page: ProgrammingPage; intro?: ReactNode; children?: ReactNode }) {
+export default function ProgrammingArticle({ page, intro, lookup, children }: { page: ProgrammingPage; intro?: ReactNode; lookup?: { id: string; title: string; content: ReactNode }; children?: ReactNode }) {
   const breadcrumbs = [
     { href: '/', label: 'Home' },
     { href: '/resources', label: 'Resources' },
@@ -41,13 +41,14 @@ export default function ProgrammingArticle({ page, intro, children }: { page: Pr
           <aside className="tutorial-toc">
             <nav aria-label="On this page">
               <p className="section-label">On this page</p>
-              <ol>{page.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.heading}</a></li>)}</ol>
+              <ol>{lookup && <li><a href={`#${lookup.id}`}>{lookup.title}</a></li>}{page.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.heading}</a></li>)}</ol>
               {children && <a href="#complete-code">Complete Python script</a>}
               <a href="#faq">Common questions</a>
             </nav>
           </aside>
           <div className="tutorial-body">
             <div className="tutorial-verification" role="note"><strong>Verification scope</strong><p>{page.verification}</p></div>
+            {lookup?.content}
             {page.sections.map(section => (
               <section id={section.id} key={section.id} className="tutorial-section">
                 <h2>{section.heading}</h2>
