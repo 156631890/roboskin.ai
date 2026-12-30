@@ -30,15 +30,15 @@ export const pageSeo: Record<string, SeoRoute> = {
   '/guides/tacex-vs-tacto': {
     path: '/guides/tacex-vs-tacto',
     title: 'TacEx vs TACTO: Isaac Sim or PyBullet for Touch?',
-    description: 'Choose between TacEx for GelSight Mini in Isaac Sim and TACTO for DIGIT in PyBullet. Find paper and code links and a matched-contact validation plan.',
-    updated: '2026-12-14', priority: 0.8, changeFrequency: 'monthly', index: true,
+    description: 'Compare TacEx for Isaac Sim and TACTO for PyBullet. Find the Isaac Lab versions, GelSight Mini demos and DIGIT examples in the reviewed code.',
+    updated: '2026-12-30', priority: 0.8, changeFrequency: 'monthly', index: true,
     breadcrumbs: ['Home', 'TacEx vs TACTO'],
   },
   '/zh/guides/tacex-vs-tacto': {
     path: '/zh/guides/tacex-vs-tacto',
     title: 'TacEx 与 TACTO 对比：Isaac Sim 和 PyBullet 触觉仿真怎么选？',
-    description: '比较 TacEx 与 TACTO 的传感器模型、仿真环境和验证方法。找到 GelSight Mini、DIGIT 的论文与代码，区分同名的 TacEx 触觉探索算法。',
-    updated: '2026-12-14', priority: 0.8, changeFrequency: 'monthly', index: true,
+    description: '比较 TacEx 和 TACTO 的触觉仿真。核对 Isaac Sim、Isaac Lab 版本与实际文件名，直接查看 GelSight Mini、DIGIT 和 OmniTact 示例源码，并区分同名的 TacEx 探索算法。',
+    updated: '2026-12-30', priority: 0.8, changeFrequency: 'monthly', index: true,
     breadcrumbs: ['首页', '机器人触觉指南', 'TacEx 与 TACTO'], breadcrumbPaths: ['/', '/zh', '/zh/guides/tacex-vs-tacto'],
   },
   '/zh': {
@@ -150,8 +150,8 @@ export const pageSeo: Record<string, SeoRoute> = {
   '/technology': {
     path: '/technology',
     title: "What Is Tactile Sensing in Robotics?",
-    description: "Learn how tactile sensing in robotics turns physical contact into a usable signal. Compare mechanisms, calibration and the layers where a measurement can fail.",
-    updated: '2026-11-04',
+    description: "Learn how tactile sensing measures contact in robots. Compare six sensor mechanisms, check published sampling rates and trace delays in a real device.",
+    updated: '2026-12-30',
     priority: 0.85,
     changeFrequency: 'weekly',
     index: true,

@@ -1,10 +1,17 @@
+import { notFound } from 'next/navigation';
+import { TimestampCheck } from '@/components/ObservationTools';
+import SeoTopicArticle from '@/components/SeoTopicArticle';
 import { getSeoTopicPage } from '@/content/seo-topic-pages';
-import { createSeoTopicRoute } from '@/lib/seo-topic-route';
+import { buildSeoTopicMetadata } from '@/lib/seo-topic';
 
-const route = createSeoTopicRoute(
-  getSeoTopicPage('/guides/robot-touch-sensor'),
-  'Robot touch sensor topic not found',
-);
+const page = getSeoTopicPage('/guides/robot-touch-sensor');
 
-export const generateMetadata = route.generateMetadata;
-export default route.Page;
+export function generateMetadata() {
+  if (!page) return {};
+  return buildSeoTopicMetadata(page);
+}
+
+export default function RobotTouchSensorPage() {
+  if (!page) notFound();
+  return <SeoTopicArticle page={page} leadHref="#timestamp-check" leadLabel="Check reading intervals" leadContent={<TimestampCheck />} />;
+}

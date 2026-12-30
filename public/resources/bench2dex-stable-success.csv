@@ -1,0 +1,417 @@
+task_id,task,embodiment,policy,board_id,channel,rollouts_per_source,paper_successes,board_successes,board_minus_paper_successes,board_minus_paper_pp,arxiv,board_commit
+32,Baking Tray Prep,IIWA7 + Sharpa,ACT,ACT,None,50,9,9,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,ACT,ACT,Equi.,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,ACT,ACT,Inv.,50,1,1,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,ACT,ACT,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,Diffusion Policy,DPC,None,50,2,3,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,Diffusion Policy,DPC,Equi.,50,2,0,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,π0.5,PI05,None,50,7,25,18,36,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,π0.5,PI05,Equi.,50,1,8,7,14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,π0.5,PI05,Inv.,50,3,14,11,22,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,π0.5,PI05,Full,50,4,10,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,None,50,12,19,7,14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Equi.,50,7,7,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Inv.,50,1,3,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+32,Baking Tray Prep,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Full,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,ACT,ACT,None,50,17,17,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,ACT,ACT,Equi.,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,ACT,ACT,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,ACT,ACT,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,Diffusion Policy,DPC,None,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,π0.5,PI05,None,50,7,15,8,16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,π0.5,PI05,Equi.,50,4,4,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,π0.5,PI05,Inv.,50,6,2,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,π0.5,PI05,Full,50,7,3,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,None,50,17,10,-7,-14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Equi.,50,5,3,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Inv.,50,3,0,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+26,Canned Food Tray Arrangement,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Full,50,0,2,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,ACT,ACT,None,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,ACT,ACT,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,ACT,ACT,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,ACT,ACT,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,Diffusion Policy,DPC,None,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,π0.5,PI05,None,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,π0.5,PI05,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,π0.5,PI05,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,π0.5,PI05,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,None,50,10,10,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+73,Jigsaw Puzzle Assembly,IIWA7 + Sharpa,GR00T N1.5,GR00T_N15,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,ACT,ACT,None,50,25,25,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,ACT,ACT,Equi.,50,10,10,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,ACT,ACT,Inv.,50,17,17,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,ACT,ACT,Full,50,10,10,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,Diffusion Policy,DPC,None,50,7,5,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,Diffusion Policy,DPC,Equi.,50,6,3,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,Diffusion Policy,DPC,Inv.,50,4,2,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,Diffusion Policy,DPC,Full,50,1,2,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,π0.5,PI05,None,50,10,16,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,π0.5,PI05,Equi.,50,5,11,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,π0.5,PI05,Inv.,50,6,23,17,34,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,π0.5,PI05,Full,50,6,20,14,28,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,GR00T N1.5,GR00T_N15,None,50,41,32,-9,-18,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,GR00T N1.5,GR00T_N15,Equi.,50,17,8,-9,-18,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,GR00T N1.5,GR00T_N15,Inv.,50,34,29,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+80,Gaming Desk Setup,JAKA ZU7 + DexHand021,GR00T N1.5,GR00T_N15,Full,50,27,18,-9,-18,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,ACT,ACT,None,50,5,5,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,ACT,ACT,Equi.,50,1,1,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,ACT,ACT,Inv.,50,5,5,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,ACT,ACT,Full,50,4,4,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,Diffusion Policy,DPC,None,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,Diffusion Policy,DPC,Full,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,π0.5,PI05,None,50,3,15,12,24,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,π0.5,PI05,Equi.,50,0,2,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,π0.5,PI05,Inv.,50,3,14,11,22,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,π0.5,PI05,Full,50,3,12,9,18,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,GR00T N1.5,GR00T_N15,None,50,18,26,8,16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,GR00T N1.5,GR00T_N15,Equi.,50,3,3,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,GR00T N1.5,GR00T_N15,Inv.,50,3,11,8,16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+61,Medicine Shoebox Pack,Panda + Orca,GR00T N1.5,GR00T_N15,Full,50,2,5,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,ACT,ACT,None,50,17,17,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,ACT,ACT,Equi.,50,10,10,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,ACT,ACT,Inv.,50,8,8,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,ACT,ACT,Full,50,5,5,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,Diffusion Policy,DPC,None,50,14,16,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,Diffusion Policy,DPC,Equi.,50,6,10,4,8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,Diffusion Policy,DPC,Inv.,50,7,8,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,Diffusion Policy,DPC,Full,50,6,10,4,8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,π0.5,PI05,None,50,29,41,12,24,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,π0.5,PI05,Equi.,50,18,34,16,32,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,π0.5,PI05,Inv.,50,20,35,15,30,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,π0.5,PI05,Full,50,23,34,11,22,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,GR00T N1.5,GR00T_N15,None,50,27,32,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,GR00T N1.5,GR00T_N15,Equi.,50,15,20,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,GR00T N1.5,GR00T_N15,Inv.,50,21,31,10,20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+22,Tool Box Loading,Panda + Orca,GR00T N1.5,GR00T_N15,Full,50,17,33,16,32,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,ACT,ACT,None,50,4,4,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,ACT,ACT,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,ACT,ACT,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,ACT,ACT,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,Diffusion Policy,DPC,None,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,Diffusion Policy,DPC,Equi.,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,π0.5,PI05,None,50,4,21,17,34,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,π0.5,PI05,Equi.,50,3,9,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,π0.5,PI05,Inv.,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,π0.5,PI05,Full,50,4,11,7,14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,GR00T N1.5,GR00T_N15,None,50,15,13,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,GR00T N1.5,GR00T_N15,Equi.,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,GR00T N1.5,GR00T_N15,Inv.,50,2,0,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+64,Sports Ball Cup Sort,Panda + Allegro,GR00T N1.5,GR00T_N15,Full,50,1,2,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,ACT,ACT,None,50,6,6,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,ACT,ACT,Equi.,50,5,5,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,ACT,ACT,Inv.,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,ACT,ACT,Full,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,Diffusion Policy,DPC,None,50,3,0,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,Diffusion Policy,DPC,Equi.,50,2,0,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,Diffusion Policy,DPC,Inv.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,Diffusion Policy,DPC,Full,50,2,0,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,π0.5,PI05,None,50,5,7,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,π0.5,PI05,Equi.,50,1,6,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,π0.5,PI05,Inv.,50,3,9,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,π0.5,PI05,Full,50,5,9,4,8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,GR00T N1.5,GR00T_N15,None,50,24,10,-14,-28,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,GR00T N1.5,GR00T_N15,Equi.,50,11,6,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,GR00T N1.5,GR00T_N15,Inv.,50,18,11,-7,-14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+67,Faucet Cup Water Fill,RM65 + Revo2,GR00T N1.5,GR00T_N15,Full,50,13,6,-7,-14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,ACT,ACT,None,50,3,3,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,ACT,ACT,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,ACT,ACT,Inv.,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,ACT,ACT,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,Diffusion Policy,DPC,None,50,3,0,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,Diffusion Policy,DPC,Inv.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,π0.5,PI05,None,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,π0.5,PI05,Equi.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,π0.5,PI05,Inv.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,π0.5,PI05,Full,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,GR00T N1.5,GR00T_N15,None,50,5,0,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,GR00T N1.5,GR00T_N15,Equi.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,GR00T N1.5,GR00T_N15,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+24,Stationery Category Sorting,RM65 + Revo2,GR00T N1.5,GR00T_N15,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,ACT,ACT,None,50,6,1,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,ACT,ACT,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,ACT,ACT,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,ACT,ACT,Full,50,2,0,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,Diffusion Policy,DPC,None,50,1,2,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,Diffusion Policy,DPC,Inv.,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,π0.5,PI05,None,50,6,6,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,π0.5,PI05,Equi.,50,1,5,4,8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,π0.5,PI05,Inv.,50,1,2,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,π0.5,PI05,Full,50,5,2,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,GR00T N1.5,GR00T_N15,None,50,30,21,-9,-18,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,GR00T N1.5,GR00T_N15,Equi.,50,8,6,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,GR00T N1.5,GR00T_N15,Inv.,50,2,5,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+79,Bimanual Piano Melody,xArm7 + Ability,GR00T N1.5,GR00T_N15,Full,50,6,8,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,ACT,ACT,None,50,15,15,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,ACT,ACT,Equi.,50,11,11,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,ACT,ACT,Inv.,50,13,13,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,ACT,ACT,Full,50,13,13,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,Diffusion Policy,DPC,None,50,3,2,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,Diffusion Policy,DPC,Equi.,50,2,1,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,Diffusion Policy,DPC,Inv.,50,1,2,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,Diffusion Policy,DPC,Full,50,1,1,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,π0.5,PI05,None,50,11,16,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,π0.5,PI05,Equi.,50,7,14,7,14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,π0.5,PI05,Inv.,50,9,21,12,24,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,π0.5,PI05,Full,50,9,19,10,20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,GR00T N1.5,GR00T_N15,None,50,19,20,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,GR00T N1.5,GR00T_N15,Equi.,50,9,9,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,GR00T N1.5,GR00T_N15,Inv.,50,16,18,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+03,Wine Glass Plate Balance,xArm7 + Ability,GR00T N1.5,GR00T_N15,Full,50,13,18,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,ACT,ACT,None,50,34,34,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,ACT,ACT,Equi.,50,20,20,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,ACT,ACT,Inv.,50,7,7,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,ACT,ACT,Full,50,5,5,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,Diffusion Policy,DPC,None,50,11,3,-8,-16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,Diffusion Policy,DPC,Equi.,50,3,4,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,Diffusion Policy,DPC,Inv.,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,Diffusion Policy,DPC,Full,50,2,1,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,π0.5,PI05,None,50,30,36,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,π0.5,PI05,Equi.,50,13,21,8,16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,π0.5,PI05,Inv.,50,29,29,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,π0.5,PI05,Full,50,24,24,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,GR00T N1.5,GR00T_N15,None,50,35,22,-13,-26,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Equi.,50,18,20,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Inv.,50,24,22,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+09,Cleaner Box Loading,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Full,50,17,27,10,20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,ACT,ACT,None,50,19,19,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,ACT,ACT,Equi.,50,18,18,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,ACT,ACT,Inv.,50,11,11,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,ACT,ACT,Full,50,12,12,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,Diffusion Policy,DPC,None,50,6,6,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,Diffusion Policy,DPC,Equi.,50,5,1,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,Diffusion Policy,DPC,Inv.,50,5,1,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,Diffusion Policy,DPC,Full,50,3,3,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,π0.5,PI05,None,50,23,29,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,π0.5,PI05,Equi.,50,13,21,8,16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,π0.5,PI05,Inv.,50,23,28,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,π0.5,PI05,Full,50,21,24,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,GR00T N1.5,GR00T_N15,None,50,32,22,-10,-20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Equi.,50,15,14,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Inv.,50,18,15,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+62,Shoebox Accessory Pack,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Full,50,16,16,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,ACT,ACT,None,50,16,16,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,ACT,ACT,Equi.,50,19,19,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,ACT,ACT,Inv.,50,20,20,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,ACT,ACT,Full,50,13,13,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,Diffusion Policy,DPC,None,50,7,6,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,Diffusion Policy,DPC,Equi.,50,5,1,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,Diffusion Policy,DPC,Inv.,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,Diffusion Policy,DPC,Full,50,3,4,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,π0.5,PI05,None,50,26,21,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,π0.5,PI05,Equi.,50,19,22,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,π0.5,PI05,Inv.,50,15,25,10,20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,π0.5,PI05,Full,50,18,23,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,GR00T N1.5,GR00T_N15,None,50,32,32,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Equi.,50,12,20,8,16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Inv.,50,25,24,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+51,Toilet Lid Cleaner Pour,xArm7 + LEAP,GR00T N1.5,GR00T_N15,Full,50,21,25,4,8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,ACT,ACT,None,50,11,11,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,ACT,ACT,Equi.,50,6,6,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,ACT,ACT,Inv.,50,3,3,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,ACT,ACT,Full,50,1,1,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,Diffusion Policy,DPC,None,50,5,0,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,Diffusion Policy,DPC,Equi.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,Diffusion Policy,DPC,Inv.,50,2,1,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,Diffusion Policy,DPC,Full,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,π0.5,PI05,None,50,14,13,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,π0.5,PI05,Equi.,50,4,3,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,π0.5,PI05,Inv.,50,5,6,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,π0.5,PI05,Full,50,6,3,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,None,50,15,5,-10,-20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Equi.,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Inv.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+60,Breadbasket Fast-Food Loading,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,ACT,ACT,None,50,43,43,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,ACT,ACT,Equi.,50,20,20,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,ACT,ACT,Inv.,50,14,14,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,ACT,ACT,Full,50,26,26,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,Diffusion Policy,DPC,None,50,23,17,-6,-12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,Diffusion Policy,DPC,Equi.,50,7,3,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,Diffusion Policy,DPC,Inv.,50,9,4,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,Diffusion Policy,DPC,Full,50,6,3,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,π0.5,PI05,None,50,6,35,29,58,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,π0.5,PI05,Equi.,50,2,12,10,20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,π0.5,PI05,Inv.,50,5,34,29,58,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,π0.5,PI05,Full,50,4,32,28,56,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,None,50,48,45,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Equi.,50,22,17,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Inv.,50,24,23,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+07,Citrus Plate Loading,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Full,50,24,16,-8,-16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,ACT,ACT,None,50,8,8,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,ACT,ACT,Equi.,50,4,6,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,ACT,ACT,Inv.,50,4,14,10,20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,ACT,ACT,Full,50,6,6,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,Diffusion Policy,DPC,None,50,4,0,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,Diffusion Policy,DPC,Inv.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,π0.5,PI05,None,50,9,6,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,π0.5,PI05,Equi.,50,6,2,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,π0.5,PI05,Inv.,50,9,4,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,π0.5,PI05,Full,50,6,5,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,None,50,14,3,-11,-22,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Equi.,50,6,2,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Inv.,50,14,1,-13,-26,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+34,Fridge Wine Interhand Pour,UR5 + RH5DG2,GR00T N1.5,GR00T_N15,Full,50,8,5,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,ACT,ACT,None,50,34,34,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,ACT,ACT,Equi.,50,15,15,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,ACT,ACT,Inv.,50,13,13,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,ACT,ACT,Full,50,12,12,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,Diffusion Policy,DPC,None,50,15,24,9,18,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,Diffusion Policy,DPC,Equi.,50,6,3,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,Diffusion Policy,DPC,Inv.,50,9,6,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,Diffusion Policy,DPC,Full,50,6,9,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,π0.5,PI05,None,50,32,36,4,8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,π0.5,PI05,Equi.,50,9,10,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,π0.5,PI05,Inv.,50,26,12,-14,-28,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,π0.5,PI05,Full,50,20,19,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,None,50,41,37,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Equi.,50,8,8,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Inv.,50,11,12,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+06,Fruit Bowl Loading,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Full,50,5,6,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,ACT,ACT,None,50,16,16,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,ACT,ACT,Equi.,50,5,5,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,ACT,ACT,Inv.,50,18,18,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,ACT,ACT,Full,50,10,10,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,Diffusion Policy,DPC,None,50,18,8,-10,-20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,Diffusion Policy,DPC,Equi.,50,5,1,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,Diffusion Policy,DPC,Inv.,50,9,3,-6,-12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,Diffusion Policy,DPC,Full,50,9,6,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,π0.5,PI05,None,50,23,18,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,π0.5,PI05,Equi.,50,12,18,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,π0.5,PI05,Inv.,50,17,14,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,π0.5,PI05,Full,50,12,16,4,8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,None,50,35,16,-19,-38,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Equi.,50,18,10,-8,-16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Inv.,50,22,19,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+12,Screwdriver Box & Hammer,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Full,50,21,10,-11,-22,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,ACT,ACT,None,50,15,15,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,ACT,ACT,Equi.,50,6,6,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,ACT,ACT,Inv.,50,9,9,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,ACT,ACT,Full,50,7,7,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,Diffusion Policy,DPC,None,50,10,4,-6,-12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,Diffusion Policy,DPC,Equi.,50,8,3,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,Diffusion Policy,DPC,Inv.,50,4,2,-2,-4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,Diffusion Policy,DPC,Full,50,6,1,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,π0.5,PI05,None,50,31,19,-12,-24,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,π0.5,PI05,Equi.,50,14,18,4,8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,π0.5,PI05,Inv.,50,21,23,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,π0.5,PI05,Full,50,27,24,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,None,50,26,15,-11,-22,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Equi.,50,10,6,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Inv.,50,19,13,-6,-12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+42,Trash Disposal,UR5 + RH56DFX,GR00T N1.5,GR00T_N15,Full,50,14,7,-7,-14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,ACT,ACT,None,50,1,1,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,ACT,ACT,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,ACT,ACT,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,ACT,ACT,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,Diffusion Policy,DPC,None,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,π0.5,PI05,None,50,0,7,7,14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,π0.5,PI05,Equi.,50,0,3,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,π0.5,PI05,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,π0.5,PI05,Full,50,0,2,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,GR00T N1.5,GR00T_N15,None,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,GR00T N1.5,GR00T_N15,Equi.,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,GR00T N1.5,GR00T_N15,Inv.,50,0,1,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+43,Fridge Fruit Shelf Sorting,UR5 + Shadow,GR00T N1.5,GR00T_N15,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,ACT,ACT,None,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,ACT,ACT,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,ACT,ACT,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,ACT,ACT,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,Diffusion Policy,DPC,None,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,π0.5,PI05,None,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,π0.5,PI05,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,π0.5,PI05,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,π0.5,PI05,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,GR00T N1.5,GR00T_N15,None,50,5,1,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,GR00T N1.5,GR00T_N15,Equi.,50,1,0,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,GR00T N1.5,GR00T_N15,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+76,Soup Serving,UR5 + Shadow,GR00T N1.5,GR00T_N15,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,ACT,ACT,None,50,20,20,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,ACT,ACT,Equi.,50,8,8,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,ACT,ACT,Inv.,50,3,3,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,ACT,ACT,Full,50,7,7,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,Diffusion Policy,DPC,None,50,16,0,-16,-32,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,Diffusion Policy,DPC,Equi.,50,9,1,-8,-16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,Diffusion Policy,DPC,Inv.,50,4,0,-4,-8,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,π0.5,PI05,None,50,31,8,-23,-46,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,π0.5,PI05,Equi.,50,19,9,-10,-20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,π0.5,PI05,Inv.,50,16,7,-9,-18,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,π0.5,PI05,Full,50,14,6,-8,-16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,GR00T N1.5,GR00T_N15,None,50,39,32,-7,-14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,GR00T N1.5,GR00T_N15,Equi.,50,22,14,-8,-16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,GR00T N1.5,GR00T_N15,Inv.,50,30,33,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+08,Frypan Stand & Pour,UR5 + Schunk,GR00T N1.5,GR00T_N15,Full,50,18,26,8,16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,ACT,ACT,None,50,38,38,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,ACT,ACT,Equi.,50,29,29,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,ACT,ACT,Inv.,50,29,29,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,ACT,ACT,Full,50,29,29,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,Diffusion Policy,DPC,None,50,17,16,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,Diffusion Policy,DPC,Equi.,50,15,7,-8,-16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,Diffusion Policy,DPC,Inv.,50,6,7,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,Diffusion Policy,DPC,Full,50,4,3,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,π0.5,PI05,None,50,27,45,18,36,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,π0.5,PI05,Equi.,50,14,32,18,36,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,π0.5,PI05,Inv.,50,27,32,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,π0.5,PI05,Full,50,21,31,10,20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,GR00T N1.5,GR00T_N15,None,50,45,44,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,GR00T N1.5,GR00T_N15,Equi.,50,27,27,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,GR00T N1.5,GR00T_N15,Inv.,50,36,39,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+44,Microwave Bowl Loading,UR5 + Schunk,GR00T N1.5,GR00T_N15,Full,50,33,32,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,ACT,ACT,None,50,7,10,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,ACT,ACT,Equi.,50,6,5,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,ACT,ACT,Inv.,50,2,1,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,ACT,ACT,Full,50,2,2,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,Diffusion Policy,DPC,None,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,π0.5,PI05,None,50,8,7,-1,-2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,π0.5,PI05,Equi.,50,3,5,2,4,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,π0.5,PI05,Inv.,50,14,9,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,π0.5,PI05,Full,50,5,8,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,GR00T N1.5,GR00T_N15,None,50,31,21,-10,-20,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,GR00T N1.5,GR00T_N15,Equi.,50,3,4,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,GR00T N1.5,GR00T_N15,Inv.,50,11,6,-5,-10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+27,Ball Box Loading,UR5 + Wuji,GR00T N1.5,GR00T_N15,Full,50,1,7,6,12,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,ACT,ACT,None,50,12,12,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,ACT,ACT,Equi.,50,3,3,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,ACT,ACT,Inv.,50,3,3,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,ACT,ACT,Full,50,3,3,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,Diffusion Policy,DPC,None,50,2,3,1,2,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,Diffusion Policy,DPC,Equi.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,Diffusion Policy,DPC,Inv.,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,Diffusion Policy,DPC,Full,50,0,0,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,π0.5,PI05,None,50,12,15,3,6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,π0.5,PI05,Equi.,50,2,7,5,10,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,π0.5,PI05,Inv.,50,12,4,-8,-16,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,π0.5,PI05,Full,50,11,4,-7,-14,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,GR00T N1.5,GR00T_N15,None,50,13,4,-9,-18,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,GR00T N1.5,GR00T_N15,Equi.,50,4,4,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,GR00T N1.5,GR00T_N15,Inv.,50,3,0,-3,-6,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90
+21,Condiment Box Loading,UR5 + Wuji,GR00T N1.5,GR00T_N15,Full,50,1,1,0,0,2609.15726v1#S4.T2,6e4e5ef8b319e5efe37945320a28cfb9aab98f90

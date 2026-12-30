@@ -2316,8 +2316,8 @@ Per-motion baselines stop after success while failed runs consume their budgets.
   {
     id: 'tacex-tactile-curiosity-robot-exploration',
     title: 'TacEx makes tactile uncertainty a target for robot exploration',
-    seoTitle: "TacEx Tactile Curiosity: Paper, Code and VLA Results",
-    seoDescription: "Find the TacEx exploration paper and code, see how tactile uncertainty guides learning, or switch to the separate TacEx simulator for Isaac Sim.",
+    seoTitle: "TacEx Tactile Curiosity Paper, Code and VLA Results",
+    seoDescription: "Find TacEx exploration code and the LIBERO example. Check gripper and step settings against the paper, or open the separate Isaac Sim tactile simulator.",
     excerpt: 'TacEx decomposes model uncertainty by sensing modality and rewards uncertainty in touch, steering robot learning toward contact-rich experience.',
     category: 'Tactile robot learning',
     image: '/generated/news/tacex-tactile-curiosity-robot-exploration.png',
@@ -2328,6 +2328,8 @@ Per-motion baselines stop after success while failed runs consume their budgets.
     sources: [
       { title: "Current v3, revised October 13, 2026", url: "https://arxiv.org/html/2609.40134v3" },
       { title: "Author-linked implementation, reviewed revision d268cdb", url: "https://github.com/klemensiten/tacex/tree/d268cdb0d769fc9868fe37af462f81ef59c4412c" },
+      { title: 'LIBERO hyperparameters in Table 1', url: 'https://arxiv.org/html/2609.40134v3#A2.T1' },
+      { title: 'Simulation launcher arguments at d268cdb', url: 'https://github.com/klemensiten/tacex/blob/d268cdb0d769fc9868fe37af462f81ef59c4412c/examples/diffusion_steering/launch_train_sim.py' },
       { title: 'TacEx arXiv v1 record', url: 'https://arxiv.org/abs/2609.40134' },
       { title: 'Full TacEx v1 paper', url: 'https://arxiv.org/html/2609.40134v1' },
     ],
@@ -2336,8 +2338,8 @@ Per-motion baselines stop after success while failed runs consume their budgets.
     evidenceStatus: "CoRL 2026 according to author sources · arXiv v3 reviewed · simulation-only · public code documentation inspected, not executed",
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-10-01',
-    updated: "2026-12-14",
-    readTime: "6 min read",
+    updated: "2026-12-30",
+    readTime: "7 min read",
     content: `# TacEx makes tactile uncertainty a target for robot exploration
 
 Looking for the **TacEx simulator**? [Compare TacEx for Isaac Sim with TACTO for PyBullet](/guides/tacex-vs-tacto). For the exploration method covered here, start with the [paper](https://arxiv.org/abs/2609.40134) and [author code](https://github.com/klemensiten/tacex).
@@ -2390,7 +2392,22 @@ The [current v3 methods and appendices](https://arxiv.org/html/2609.40134v3) dis
 
 Bonus weights control which prediction disagreement is rewarded; they do not by themselves specify everything the policy observes. Changing a tactile weight to zero is therefore not automatically a no-touch input baseline. Likewise, “final return” in Figure 6 is averaged over the final 10% of the logged training horizon, whereas normalized area under the curve covers the full horizon. Neither is a physical production success rate.
 
-The public README adds a practical accounting issue: for replay-based steering, its max_steps configuration counts gradient updates, while environment steps are logged separately. Record the code revision and both counters before comparing an interaction budget. The examples were inspected as documentation, not executed by RoboSkin.
+## Which TacEx code example matches the paper?
+
+For a quick check of the training loop, the [Pendulum example](https://github.com/klemensiten/tacex/blob/d268cdb0d769fc9868fe37af462f81ef59c4412c/README.md#L82-L94) runs without tactile assets. For a first test with touch, the [insertion example](https://github.com/klemensiten/tacex/blob/d268cdb0d769fc9868fe37af462f81ef59c4412c/README.md#L96-L108) assigns a weight of one to tactile disagreement and zero to the latent and visual terms. Each short example sets max_steps to 20. Neither reproduces the eight-task study.
+
+For the frozen VLA, compare [Appendix Table 1](https://arxiv.org/html/2609.40134v3#A2.T1) with the [LIBERO example](https://github.com/klemensiten/tacex/blob/d268cdb0d769fc9868fe37af462f81ef59c4412c/README.md#L110-L135) at d268cdb.
+
+| Check | Paper | Example command |
+| --- | --- | --- |
+| Task selection | Eight LIBERO-90 IDs | Only task 58 in this command |
+| Gripper | PandaGripper | Panda robot with Robotiq85TactileGripper selected for touch |
+| Training budget | 500,000 environment steps in the table | max_steps of 500,000 counts gradient updates for replay learners |
+| Tactile array | 32 × 64 × 3 | Same dimensions, with tactile-only disagreement |
+
+The [argument parser](https://github.com/klemensiten/tacex/blob/d268cdb0d769fc9868fe37af462f81ef59c4412c/examples/diffusion_steering/launch_train_sim.py#L22-L37) distinguishes replay updates from PPO environment steps. Record the effective gripper class, training algorithm, environment steps and update count in the same run. A query can produce a chunk of actions. Multiplying the update counter by the query frequency cannot recover the executed trajectory.
+
+For GelSight Mini rendering, open the [separate Isaac Lab demo files](/guides/tacex-vs-tacto#simulator-files). [Download the code reference CSV](/resources/tactile-code-paths.csv) for pinned paths across the two TacEx repositories, TACTO and DexTaG.
 
 Finally, seeking uncertain contact is not a force limiter. The study does not separate real sensor noise, drift or wear from unfamiliar contact dynamics, and has no physical fragile-object validation. Proposed hardware work would need independent contact limits, reset accounting and sensor calibration. The [manipulation decision map](/robot-manipulation#contact-decisions) keeps exploration objectives separate from tested control and task completion.
 
@@ -2401,7 +2418,7 @@ Finally, seeking uncertain contact is not a force limiter. The study does not se
 - [RoboSkin tactile AI overview](/tactile-ai)
 - [RoboSkin visuo-tactile learning guide](/visuo-tactile)
 
-*Source review updated November 4, 2026. Original publication dates are retained. Results belong to the cited authors; RoboSkin has not run these systems or downloaded their experimental payloads.*
+Code and paper cross-check completed December 30, 2026. RoboSkin has not run the experiments or verified the training payloads.
 `,
   },
   {
@@ -3270,8 +3287,8 @@ This is a proposed evaluation checklist. Surface friction, compliance, policy tr
     id: 'dextag-tactile-guided-dexterous-retargeting',
     openingSectionHeading: "What DexTaG transfers from human touch",
     title: 'DexTaG uses human touch to guide dexterous policy retargeting',
-    seoTitle: "DexTaG: Paper, Code and Tactile-Free Robot Control",
-    seoDescription: "How does DexTaG use a tactile glove in training and run without touch at deployment? Find the paper, GitHub code, examples and limits of the robot trials.",
+    seoTitle: "DexTaG Paper, Code and Real Robot Trial Results",
+    seoDescription: "Check DexTaG code, checkpoints and robot trials. Compare hammer and pen placement per attempt and with retries, and trace where glove data enters training.",
     excerpt: 'DexTaG records full-hand tactile maps during human tool use, rewards simulated robot contact patterns during retargeting and distills a vision-proprioception controller.',
     category: 'Dexterous policy learning',
     image: '/generated/news/dextag-tactile-guided-dexterous-retargeting.png',
@@ -3280,6 +3297,9 @@ This is a proposed evaluation checklist. Surface friction, compliance, policy tr
     sourceTitle: 'DexTaG: Tactile-as-Guidance in Reinforcement Learning for Dexterous Manipulation',
     sourceUrl: 'https://arxiv.org/abs/2609.33882',
     sources: [
+      { title: 'Physical trial counts in Table VI', url: 'https://arxiv.org/html/2609.33882v1#S4.T6.fig2' },
+      { title: 'Retargeter evaluation at b4f5fd0', url: 'https://github.com/UMass-Embodied-AGI/DexTaG/blob/b4f5fd0f443969c02c1d6cde86de09c487d163b2/scripts/policy/run_ppo_single_hand_retargeting.py' },
+      { title: 'Student evaluation at b4f5fd0', url: 'https://github.com/UMass-Embodied-AGI/DexTaG/blob/b4f5fd0f443969c02c1d6cde86de09c487d163b2/scripts/policy/run_bc_single_hand_retargeting.py' },
       { title: 'DexTaG arXiv v1 record', url: 'https://arxiv.org/abs/2609.33882' },
       { title: 'Full DexTaG v1 paper', url: 'https://arxiv.org/html/2609.33882v1' },
       { title: 'Official DexTaG project page', url: 'https://dextag.github.io/' },
@@ -3290,8 +3310,8 @@ This is a proposed evaluation checklist. Surface friction, compliance, policy tr
     evidenceStatus: "Preprint · v1 · root code MIT · data/checkpoint links documented · payloads, third-party terms and runtime unverified",
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-09-29',
-    updated: "2026-12-14",
-    readTime: "6 min read",
+    updated: "2026-12-30",
+    readTime: "7 min read",
     content: `# DexTaG uses human touch to guide dexterous policy retargeting
 
 Does DexTaG require a tactile glove at deployment? The human demonstrator wears it during collection. Its signals shape the training reward. The student controller uses vision and proprioception when it runs. See the [project demonstrations](https://dextag.github.io/) and [DexTaG code](https://github.com/UMass-Embodied-AGI/DexTaG). For a benchmark that scores contact agreement, compare [TactiDex](/research/tactidex-tactile-guided-dexterous-benchmark-2026).
@@ -3318,7 +3338,20 @@ Across five training seeds, the complete tactile reward reaches 87.5% plus or mi
 
 OakInk2 does not supply the measured glove-touch references used in the two-tool study, so this scaling test does not establish the contribution of human tactile guidance. For OakInk2, DexTaG trains one policy per object and compares it with per-trajectory ManipTrans policies. Its trajectory-weighted completion is 67.5% with one reference and 67.2% with all references. ManipTrans with the WUJI hand falls from 58.5% to 30.0%. The compute budgets are not matched: each DexTaG policy trains for 24 hours and each ManipTrans policy for eight hours on an NVIDIA L40S. Sharing policies nevertheless reduces the authors' estimated aggregate training from 1,632 to 72 policy-hours across 204 trajectories.
 
-Real-world reporting requires special care. The primary table evaluates 30 training-set references per object with up to three attempts each and keeps the furthest stage reached. Hammer pickup, functional grasp and placement are 22/30, 17/30 and 15/30. Marker figures are 21/30, 13/30 and 10/30. Per recorded attempt, full placement is 15/83 for the hammer and 10/86 for the marker. The best-of-three percentage measures recovery with limited retries, not single-attempt reliability.
+### How often did the real robot place each tool?
+
+The hammer reached its final position for 15 of 30 references (50.0%). The same 15 placements account for 18.1% of 83 recorded attempts. The authors allowed up to three tries per training-set reference and kept the furthest stage reached. [Table VI](https://arxiv.org/html/2609.33882v1#S4.T6.fig2) reports both views.
+
+| Object and counting unit | Pickup | Functional grasp | Placement |
+| --- | --- | --- | --- |
+| Hammer, best stage per reference | 22/30 | 17/30 | 15/30 (50.0%) |
+| Hammer, each attempt | 31/83 | 19/83 | 15/83 (18.1%) |
+| Marker pen, best stage per reference | 21/30 | 13/30 | 10/30 (33.3%) |
+| Marker pen, each attempt | 28/86 | 14/86 | 10/86 (11.6%) |
+
+**Where did the attempts stop?** Subtract successive stage counts. Of the 83 hammer attempts, 52 ended before pickup, 12 between pickup and grasp, and 4 between grasp and placement. For the marker pen those counts are 58, 14 and 4. If you are planning a replication, log the starting pose and pickup outcome before tuning placement.
+
+[Download the 12 stage counts and denominators](/resources/dextag-stages.csv). The paper groups retries under each reference. These totals do not reveal how often the first attempt succeeded.
 
 ## What this means for robotics
 
@@ -3353,7 +3386,13 @@ Changing the hand requires more than loading a URDF: inspect mesh sampling, regi
 - [MIT-licensed code, data links and retargeter checkpoints](https://github.com/UMass-Embodied-AGI/DexTaG)
 - [RoboSkin robot-learning guide](/robot-learning)
 
-*Evidence review updated November 4, 2026. Original publication dates are retained. We inspected sources and public metadata; we did not run these robot systems or download their training archives.*
+## How many simulation runs does the example request?
+
+The [published commands](https://github.com/UMass-Embodied-AGI/DexTaG/blob/b4f5fd0f443969c02c1d6cde86de09c487d163b2/README.md#L76-L107) explicitly request one run per trajectory. At b4f5fd0 both the [teacher script](https://github.com/UMass-Embodied-AGI/DexTaG/blob/b4f5fd0f443969c02c1d6cde86de09c487d163b2/scripts/policy/run_ppo_single_hand_retargeting.py#L568-L575) and [student script](https://github.com/UMass-Embodied-AGI/DexTaG/blob/b4f5fd0f443969c02c1d6cde86de09c487d163b2/scripts/policy/run_bc_single_hand_retargeting.py#L680-L693) default to five. Preserve num_runs_per_traj, the object and the checkpoint when comparing logs. This setting controls simulation passes. It does not implement the physical three-try procedure.
+
+For the provided retargeters, the [file guide](https://github.com/UMass-Embodied-AGI/DexTaG/blob/b4f5fd0f443969c02c1d6cde86de09c487d163b2/README.md#L42-L56) pairs marker_pen with mp0917_oldgf_s3 and hammer_mixed with hm0917_oldgf_s3. The hammer command uses the object name hammer even though its folder includes mixed. [Download the pinned script paths](/resources/tactile-code-paths.csv).
+
+Code and trial counts checked December 30, 2026. RoboSkin has not executed these systems or downloaded the training archives.
 `,
   },
   {

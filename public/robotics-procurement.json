@@ -43,13 +43,14 @@
       "inquiry": "https://roboskin.ai/research-services#inquiry-brief-episodes"
     }
   ],
+  "priceReviewed": "2026-12-30",
   "prices": [
     {
       "key": "r1-air",
       "name": "Unitree R1 AIR",
       "usd": 4900,
       "basis": "list",
-      "check": "Tax and shipping excluded. Confirm actuator configuration and controller access for the AIR variant.",
+      "check": "20 joints. Unitree leaves secondary development and the dexterous hand unmarked for this configuration.",
       "source": "https://www.unitree.com/R1/"
     },
     {
@@ -57,7 +58,7 @@
       "name": "Unitree R1",
       "usd": 5900,
       "basis": "list",
-      "check": "Tax and shipping excluded. Confirm which hands, interfaces and accessories ship with the quoted revision.",
+      "check": "26 joints. The comparison table does not list development access or a dexterous hand for this edition.",
       "source": "https://www.unitree.com/R1/"
     },
     {
@@ -65,7 +66,7 @@
       "name": "Unitree R1 EDU",
       "usd": null,
       "basis": "quote",
-      "check": "Request the development edition, SDK version and supported joint commands in writing.",
+      "check": "26 to 40 joints. Secondary development is listed. The dexterous hand is optional. Request an itemized configuration.",
       "source": "https://www.unitree.com/R1/"
     },
     {
@@ -73,24 +74,40 @@
       "name": "Unitree G1",
       "usd": 13500,
       "basis": "list",
-      "check": "Check freight and import costs separately. For development access, request a distinct EDU quote.",
-      "source": "https://shop.unitree.com/products/unitree-g1"
+      "check": "23 joints. The listed price excludes tax and shipping. The base column does not list secondary development or a dexterous hand.",
+      "source": "https://www.unitree.com/g1/"
     },
     {
       "key": "g1-edu",
       "name": "Unitree G1 EDU",
       "usd": null,
       "basis": "quote",
-      "check": "The store directs SDK and programming inquiries to sales. Specify the hand, compute module and API you need.",
-      "source": "https://shop.unitree.com/products/unitree-g1"
+      "check": "23 to 43 joints, with secondary development. Confirm the optional three-finger hand and whether its tactile arrays are included.",
+      "source": "https://www.unitree.com/g1/"
+    },
+    {
+      "key": "h2-standard",
+      "name": "Unitree H2 standard",
+      "usd": 29900,
+      "basis": "list",
+      "check": "31 joints. The parameter table excludes tax and shipping and lists hand options in the EDU column.",
+      "source": "https://www.unitree.com/H2"
+    },
+    {
+      "key": "h2-edu",
+      "name": "Unitree H2 EDU",
+      "usd": null,
+      "basis": "quote",
+      "check": "31 joints. Unitree lists development access and multiple hand options. Ask which build and software are included.",
+      "source": "https://www.unitree.com/H2"
     },
     {
       "key": "h2",
-      "name": "Unitree H2",
+      "name": "Unitree H2 custom order",
       "usd": null,
       "basis": "quote",
-      "check": "Unitree explicitly says the displayed figure is not the actual price for this customized product. Ask for a written quote.",
-      "source": "https://shop.unitree.com/products/unitree-h2"
+      "check": "For a customized order, obtain a separate written price. The standard model listing cannot price a custom build.",
+      "source": "https://www.unitree.com/H2"
     },
     {
       "key": "neo-own",
