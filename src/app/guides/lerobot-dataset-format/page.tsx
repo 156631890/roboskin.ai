@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import ProgrammingArticle from '@/components/ProgrammingArticle';
+import EpisodeLookup from '@/components/EpisodeLookup';
 import CodeBlock from '@/components/CodeBlock';
 import { lerobotTutorial } from '@/content/engineering-pages';
 import { buildSeoTopicMetadata } from '@/lib/seo-topic';
@@ -26,6 +27,7 @@ function ValidationReports() {
         </li>
       </ul>
       <div>
+        <a href="#episode-lookup" data-resource-entry="lerobot-start">Locate any row across 102 episodes</a>
         <a href="#public-episode" data-resource-entry="lerobot-start">Inspect the public episode</a>
         <a href="#download" data-resource-entry="lerobot-start">Get the numeric checker</a>
         <a href="#run" data-resource-entry="lerobot-start">Reproduce both results</a>
@@ -37,7 +39,7 @@ function ValidationReports() {
 
 export default async function LeRobotDatasetFormatPage() {
   const source = await readFile(path.join(process.cwd(), 'public/tutorials/lerobot-validation/check_dataset.py'), 'utf8');
-  return <ProgrammingArticle page={lerobotTutorial} intro={<ValidationReports />}>
+  return <ProgrammingArticle page={lerobotTutorial} intro={<ValidationReports />} lookup={{ id: "episode-lookup", title: "Locate an episode and frame", content: <EpisodeLookup /> }}>
     <section id="complete-code" className="tutorial-section">
       <h2>Complete Python script</h2>
       <p>This is the same check_dataset.py supplied in the download. It reads small local Parquet snapshots and writes a separate JSON report.</p>

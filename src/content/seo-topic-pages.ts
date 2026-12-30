@@ -2496,11 +2496,12 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/applications/robot-gripper-tactile-sensor',
     title: 'Robot Gripper Tactile Sensors for Grip and Slip',
-    description: "Choose a tactile sensor for a robot gripper. Compare pressure, vibration and optical signals, then test slip timing, grip recovery and object damage.",
+    revisionNote: 'December 30, 2026. Added a timing check for bracketed slip onset and first jaw motion using the illustrative trial.',
+    description: "Choose a tactile sensor for a robot gripper. Compare pressure and vibration, then check if the measured slip response falls inside your timing limit.",
     h1: 'How to choose a tactile sensor for a robot gripper',
     kicker: 'Evaluation guide',
     intent: 'Buyer and evaluator page for robot gripper tactile sensor, tactile gripper, gripper slip detection, and contact-aware grasping queries.',
-    updated: '2026-12-20',
+    updated: '2026-12-30',
     priority: 0.79,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -2535,6 +2536,7 @@ export const seoTopicPages: SeoTopicPage[] = [
           ],
         }],
         links: [
+          { label: 'Calculate the delay range for a trial', href: '/applications/robot-gripper-tactile-sensor#response-window' },
           { label: 'Robotiq TSF-85 user guide, pressure and dynamic signal tables', href: 'https://robotiq.com/hubfs/Tactile%20Sensor%20Fingertips/Tactile%20Sensors%20TSF-85%20-%20User%20Guide.pdf' },
           { label: 'Check TSF-85 gripper compatibility and software', href: '/sensors/robotiq-tsf-85' },
           { label: 'Compare two optical fingertips and a magnetic skin for slip detection', href: '/sensors/digit#section-choosing-between-digit-gelsight-mini-and-reskin' },
@@ -5080,14 +5082,14 @@ export const seoTopicPages: SeoTopicPage[] = [
   {
     path: '/sensors',
     title: "Robot Tactile Sensor Comparison by Task",
-    description: "Compare robot tactile sensors by signal, sampling rate, force range and interface. Choose candidates for grasping, slip detection or full-hand coverage.",
+    description: "Compare robot tactile sensors by task, signal and sampling rate. Estimate how many pressure, vibration or camera updates fit in a short contact.",
     introduction: `Tactile sensing is the measurement of physical contact at a surface. Compare ${tactileSensorEntries.length} sensors by the decision you need to make. For tactile sensing on a gripper, a pressure array can show where a jaw touches an object. Optical or magnetic changes can help flag motion, but a slip alarm needs a separate timing check.`,
     h1: "Tactile sensing for robots by task and sensor type",
     kicker: 'Source-reviewed sensor directory',
     intent: 'Technical directory for tactile sensors for robots, tactile sensor robot hand, robot gripper sensors, optical tactile sensors, and magnetic tactile skins.',
     published: '2026-08-19',
-    updated: "2026-12-20",
-    revisionNote: "The comparison now includes reported rates for individual signals. Each record retains its source date. We have not tested the devices head to head.",
+    updated: "2026-12-30",
+    revisionNote: "December 30, 2026. Added a contact window calculation and compared DIGIT connection code with its README. Sensor records retain their source dates. Hardware performance remains untested here.",
     priority: 0.92,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -5096,6 +5098,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     startHere: {
       heading: "Choose a comparison route",
       links: [
+        { label: "Count possible updates", href: "/sensors#contact-window", description: "Check how many ideal samples fit in your contact interval." },
         { label: "Compare sensor signals and rates", href: "/sensors#sensor-specifications", description: "Check grip, slip and shear requirements against model specifications." },
         { label: "Robotiq TSF-85", href: "/sensors/robotiq-tsf-85", description: "Pressure and vibration rates, official SDK and integration limits." },
         { label: "DIGIT tactile sensor", href: "/sensors/digit", description: "Original hardware specifications, Python frames and calibration limits." },

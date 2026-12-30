@@ -1,0 +1,1655 @@
+{
+  "repository": "lerobot/koch_pick_place_1_lego",
+  "revision": "afc0b3e54679cb8a94283fbab5a4ccf0d405f10b",
+  "format": "v3.0",
+  "fps": 30,
+  "dataFile": "data/chunk-000/file-000.parquet",
+  "rows": 39693,
+  "cameras": {
+    "laptop": 5,
+    "phone": 6
+  },
+  "differentFiles": 29,
+  "differentOffsets": 84,
+  "lengths": {
+    "min": 298,
+    "median": 386.0,
+    "max": 555
+  },
+  "maxTimestampErrorSeconds": 8.900960288826809e-07,
+  "scope": "Numeric rows and episode metadata. Camera offsets are nominal ticks at 30 Hz. No video decode, hardware timing or calibration in this check.",
+  "episodes": [
+    {
+      "episode": 0,
+      "start": 0,
+      "stop": 445,
+      "length": 445,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 0
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 0
+      }
+    },
+    {
+      "episode": 1,
+      "start": 445,
+      "stop": 949,
+      "length": 504,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 445
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 445
+      }
+    },
+    {
+      "episode": 2,
+      "start": 949,
+      "stop": 1440,
+      "length": 491,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 949
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 949
+      }
+    },
+    {
+      "episode": 3,
+      "start": 1440,
+      "stop": 1811,
+      "length": 371,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 1440
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 1440
+      }
+    },
+    {
+      "episode": 4,
+      "start": 1811,
+      "stop": 2245,
+      "length": 434,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 1811
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 1811
+      }
+    },
+    {
+      "episode": 5,
+      "start": 2245,
+      "stop": 2688,
+      "length": 443,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 2245
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 2245
+      }
+    },
+    {
+      "episode": 6,
+      "start": 2688,
+      "stop": 3083,
+      "length": 395,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 2688
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 2688
+      }
+    },
+    {
+      "episode": 7,
+      "start": 3083,
+      "stop": 3481,
+      "length": 398,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 3083
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 3083
+      }
+    },
+    {
+      "episode": 8,
+      "start": 3481,
+      "stop": 3898,
+      "length": 417,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 3481
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 3481
+      }
+    },
+    {
+      "episode": 9,
+      "start": 3898,
+      "stop": 4349,
+      "length": 451,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 3898
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 3898
+      }
+    },
+    {
+      "episode": 10,
+      "start": 4349,
+      "stop": 4742,
+      "length": 393,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 4349
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 4349
+      }
+    },
+    {
+      "episode": 11,
+      "start": 4742,
+      "stop": 5150,
+      "length": 408,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 4742
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 4742
+      }
+    },
+    {
+      "episode": 12,
+      "start": 5150,
+      "stop": 5515,
+      "length": 365,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 5150
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 5150
+      }
+    },
+    {
+      "episode": 13,
+      "start": 5515,
+      "stop": 5998,
+      "length": 483,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 5515
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 5515
+      }
+    },
+    {
+      "episode": 14,
+      "start": 5998,
+      "stop": 6388,
+      "length": 390,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 5998
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 5998
+      }
+    },
+    {
+      "episode": 15,
+      "start": 6388,
+      "stop": 6793,
+      "length": 405,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 6388
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 6388
+      }
+    },
+    {
+      "episode": 16,
+      "start": 6793,
+      "stop": 7142,
+      "length": 349,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 6793
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 6793
+      }
+    },
+    {
+      "episode": 17,
+      "start": 7142,
+      "stop": 7492,
+      "length": 350,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 7142
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 7142
+      }
+    },
+    {
+      "episode": 18,
+      "start": 7492,
+      "stop": 7877,
+      "length": 385,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 7492
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 0
+      }
+    },
+    {
+      "episode": 19,
+      "start": 7877,
+      "stop": 8278,
+      "length": 401,
+      "laptop": {
+        "chunk": 0,
+        "file": 0,
+        "offsetTicks": 7877
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 385
+      }
+    },
+    {
+      "episode": 20,
+      "start": 8278,
+      "stop": 8636,
+      "length": 358,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 0
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 786
+      }
+    },
+    {
+      "episode": 21,
+      "start": 8636,
+      "stop": 9027,
+      "length": 391,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 358
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 1144
+      }
+    },
+    {
+      "episode": 22,
+      "start": 9027,
+      "stop": 9492,
+      "length": 465,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 749
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 1535
+      }
+    },
+    {
+      "episode": 23,
+      "start": 9492,
+      "stop": 9919,
+      "length": 427,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 1214
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 2000
+      }
+    },
+    {
+      "episode": 24,
+      "start": 9919,
+      "stop": 10289,
+      "length": 370,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 1641
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 2427
+      }
+    },
+    {
+      "episode": 25,
+      "start": 10289,
+      "stop": 10708,
+      "length": 419,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 2011
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 2797
+      }
+    },
+    {
+      "episode": 26,
+      "start": 10708,
+      "stop": 11067,
+      "length": 359,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 2430
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 3216
+      }
+    },
+    {
+      "episode": 27,
+      "start": 11067,
+      "stop": 11405,
+      "length": 338,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 2789
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 3575
+      }
+    },
+    {
+      "episode": 28,
+      "start": 11405,
+      "stop": 11762,
+      "length": 357,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 3127
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 3913
+      }
+    },
+    {
+      "episode": 29,
+      "start": 11762,
+      "stop": 12149,
+      "length": 387,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 3484
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 4270
+      }
+    },
+    {
+      "episode": 30,
+      "start": 12149,
+      "stop": 12493,
+      "length": 344,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 3871
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 4657
+      }
+    },
+    {
+      "episode": 31,
+      "start": 12493,
+      "stop": 12895,
+      "length": 402,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 4215
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 5001
+      }
+    },
+    {
+      "episode": 32,
+      "start": 12895,
+      "stop": 13282,
+      "length": 387,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 4617
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 5403
+      }
+    },
+    {
+      "episode": 33,
+      "start": 13282,
+      "stop": 13677,
+      "length": 395,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 5004
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 5790
+      }
+    },
+    {
+      "episode": 34,
+      "start": 13677,
+      "stop": 14057,
+      "length": 380,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 5399
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 6185
+      }
+    },
+    {
+      "episode": 35,
+      "start": 14057,
+      "stop": 14426,
+      "length": 369,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 5779
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 6565
+      }
+    },
+    {
+      "episode": 36,
+      "start": 14426,
+      "stop": 14882,
+      "length": 456,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 6148
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 6934
+      }
+    },
+    {
+      "episode": 37,
+      "start": 14882,
+      "stop": 15275,
+      "length": 393,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 6604
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 0
+      }
+    },
+    {
+      "episode": 38,
+      "start": 15275,
+      "stop": 15662,
+      "length": 387,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 6997
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 393
+      }
+    },
+    {
+      "episode": 39,
+      "start": 15662,
+      "stop": 16017,
+      "length": 355,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 7384
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 780
+      }
+    },
+    {
+      "episode": 40,
+      "start": 16017,
+      "stop": 16377,
+      "length": 360,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 7739
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 1135
+      }
+    },
+    {
+      "episode": 41,
+      "start": 16377,
+      "stop": 16708,
+      "length": 331,
+      "laptop": {
+        "chunk": 0,
+        "file": 1,
+        "offsetTicks": 8099
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 1495
+      }
+    },
+    {
+      "episode": 42,
+      "start": 16708,
+      "stop": 17070,
+      "length": 362,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 0
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 1826
+      }
+    },
+    {
+      "episode": 43,
+      "start": 17070,
+      "stop": 17428,
+      "length": 358,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 362
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 2188
+      }
+    },
+    {
+      "episode": 44,
+      "start": 17428,
+      "stop": 17772,
+      "length": 344,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 720
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 2546
+      }
+    },
+    {
+      "episode": 45,
+      "start": 17772,
+      "stop": 18140,
+      "length": 368,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 1064
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 2890
+      }
+    },
+    {
+      "episode": 46,
+      "start": 18140,
+      "stop": 18458,
+      "length": 318,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 1432
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 3258
+      }
+    },
+    {
+      "episode": 47,
+      "start": 18458,
+      "stop": 18765,
+      "length": 307,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 1750
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 3576
+      }
+    },
+    {
+      "episode": 48,
+      "start": 18765,
+      "stop": 19085,
+      "length": 320,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 2057
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 3883
+      }
+    },
+    {
+      "episode": 49,
+      "start": 19085,
+      "stop": 19383,
+      "length": 298,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 2377
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 4203
+      }
+    },
+    {
+      "episode": 50,
+      "start": 19383,
+      "stop": 19749,
+      "length": 366,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 2675
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 4501
+      }
+    },
+    {
+      "episode": 51,
+      "start": 19749,
+      "stop": 20203,
+      "length": 454,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 3041
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 4867
+      }
+    },
+    {
+      "episode": 52,
+      "start": 20203,
+      "stop": 20567,
+      "length": 364,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 3495
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 5321
+      }
+    },
+    {
+      "episode": 53,
+      "start": 20567,
+      "stop": 20956,
+      "length": 389,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 3859
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 5685
+      }
+    },
+    {
+      "episode": 54,
+      "start": 20956,
+      "stop": 21346,
+      "length": 390,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 4248
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 6074
+      }
+    },
+    {
+      "episode": 55,
+      "start": 21346,
+      "stop": 21689,
+      "length": 343,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 4638
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 6464
+      }
+    },
+    {
+      "episode": 56,
+      "start": 21689,
+      "stop": 22049,
+      "length": 360,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 4981
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 6807
+      }
+    },
+    {
+      "episode": 57,
+      "start": 22049,
+      "stop": 22356,
+      "length": 307,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 5341
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 7167
+      }
+    },
+    {
+      "episode": 58,
+      "start": 22356,
+      "stop": 22706,
+      "length": 350,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 5648
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 0
+      }
+    },
+    {
+      "episode": 59,
+      "start": 22706,
+      "stop": 23044,
+      "length": 338,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 5998
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 350
+      }
+    },
+    {
+      "episode": 60,
+      "start": 23044,
+      "stop": 23385,
+      "length": 341,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 6336
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 688
+      }
+    },
+    {
+      "episode": 61,
+      "start": 23385,
+      "stop": 23741,
+      "length": 356,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 6677
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 1029
+      }
+    },
+    {
+      "episode": 62,
+      "start": 23741,
+      "stop": 24107,
+      "length": 366,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 7033
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 1385
+      }
+    },
+    {
+      "episode": 63,
+      "start": 24107,
+      "stop": 24662,
+      "length": 555,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 7399
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 1751
+      }
+    },
+    {
+      "episode": 64,
+      "start": 24662,
+      "stop": 25157,
+      "length": 495,
+      "laptop": {
+        "chunk": 0,
+        "file": 2,
+        "offsetTicks": 7954
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 2306
+      }
+    },
+    {
+      "episode": 65,
+      "start": 25157,
+      "stop": 25610,
+      "length": 453,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 0
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 2801
+      }
+    },
+    {
+      "episode": 66,
+      "start": 25610,
+      "stop": 26104,
+      "length": 494,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 453
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 3254
+      }
+    },
+    {
+      "episode": 67,
+      "start": 26104,
+      "stop": 26519,
+      "length": 415,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 947
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 3748
+      }
+    },
+    {
+      "episode": 68,
+      "start": 26519,
+      "stop": 26906,
+      "length": 387,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 1362
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 4163
+      }
+    },
+    {
+      "episode": 69,
+      "start": 26906,
+      "stop": 27266,
+      "length": 360,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 1749
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 4550
+      }
+    },
+    {
+      "episode": 70,
+      "start": 27266,
+      "stop": 27675,
+      "length": 409,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 2109
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 4910
+      }
+    },
+    {
+      "episode": 71,
+      "start": 27675,
+      "stop": 28085,
+      "length": 410,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 2518
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 5319
+      }
+    },
+    {
+      "episode": 72,
+      "start": 28085,
+      "stop": 28479,
+      "length": 394,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 2928
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 5729
+      }
+    },
+    {
+      "episode": 73,
+      "start": 28479,
+      "stop": 28917,
+      "length": 438,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 3322
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 6123
+      }
+    },
+    {
+      "episode": 74,
+      "start": 28917,
+      "stop": 29369,
+      "length": 452,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 3760
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 6561
+      }
+    },
+    {
+      "episode": 75,
+      "start": 29369,
+      "stop": 29824,
+      "length": 455,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 4212
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 7013
+      }
+    },
+    {
+      "episode": 76,
+      "start": 29824,
+      "stop": 30259,
+      "length": 435,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 4667
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 0
+      }
+    },
+    {
+      "episode": 77,
+      "start": 30259,
+      "stop": 30654,
+      "length": 395,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 5102
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 435
+      }
+    },
+    {
+      "episode": 78,
+      "start": 30654,
+      "stop": 31033,
+      "length": 379,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 5497
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 830
+      }
+    },
+    {
+      "episode": 79,
+      "start": 31033,
+      "stop": 31392,
+      "length": 359,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 5876
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 1209
+      }
+    },
+    {
+      "episode": 80,
+      "start": 31392,
+      "stop": 31762,
+      "length": 370,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 6235
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 1568
+      }
+    },
+    {
+      "episode": 81,
+      "start": 31762,
+      "stop": 32111,
+      "length": 349,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 6605
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 1938
+      }
+    },
+    {
+      "episode": 82,
+      "start": 32111,
+      "stop": 32516,
+      "length": 405,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 6954
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 2287
+      }
+    },
+    {
+      "episode": 83,
+      "start": 32516,
+      "stop": 32918,
+      "length": 402,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 7359
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 2692
+      }
+    },
+    {
+      "episode": 84,
+      "start": 32918,
+      "stop": 33351,
+      "length": 433,
+      "laptop": {
+        "chunk": 0,
+        "file": 3,
+        "offsetTicks": 7761
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 3094
+      }
+    },
+    {
+      "episode": 85,
+      "start": 33351,
+      "stop": 33699,
+      "length": 348,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 0
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 3527
+      }
+    },
+    {
+      "episode": 86,
+      "start": 33699,
+      "stop": 34023,
+      "length": 324,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 348
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 3875
+      }
+    },
+    {
+      "episode": 87,
+      "start": 34023,
+      "stop": 34402,
+      "length": 379,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 672
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 4199
+      }
+    },
+    {
+      "episode": 88,
+      "start": 34402,
+      "stop": 34791,
+      "length": 389,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 1051
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 4578
+      }
+    },
+    {
+      "episode": 89,
+      "start": 34791,
+      "stop": 35138,
+      "length": 347,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 1440
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 4967
+      }
+    },
+    {
+      "episode": 90,
+      "start": 35138,
+      "stop": 35475,
+      "length": 337,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 1787
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 5314
+      }
+    },
+    {
+      "episode": 91,
+      "start": 35475,
+      "stop": 35876,
+      "length": 401,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 2124
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 5651
+      }
+    },
+    {
+      "episode": 92,
+      "start": 35876,
+      "stop": 36259,
+      "length": 383,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 2525
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 6052
+      }
+    },
+    {
+      "episode": 93,
+      "start": 36259,
+      "stop": 36602,
+      "length": 343,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 2908
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 6435
+      }
+    },
+    {
+      "episode": 94,
+      "start": 36602,
+      "stop": 36957,
+      "length": 355,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 3251
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 6778
+      }
+    },
+    {
+      "episode": 95,
+      "start": 36957,
+      "stop": 37303,
+      "length": 346,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 3606
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 7133
+      }
+    },
+    {
+      "episode": 96,
+      "start": 37303,
+      "stop": 37772,
+      "length": 469,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 3952
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 5,
+        "offsetTicks": 0
+      }
+    },
+    {
+      "episode": 97,
+      "start": 37772,
+      "stop": 38112,
+      "length": 340,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 4421
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 5,
+        "offsetTicks": 469
+      }
+    },
+    {
+      "episode": 98,
+      "start": 38112,
+      "stop": 38487,
+      "length": 375,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 4761
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 5,
+        "offsetTicks": 809
+      }
+    },
+    {
+      "episode": 99,
+      "start": 38487,
+      "stop": 38918,
+      "length": 431,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 5136
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 5,
+        "offsetTicks": 1184
+      }
+    },
+    {
+      "episode": 100,
+      "start": 38918,
+      "stop": 39316,
+      "length": 398,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 5567
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 5,
+        "offsetTicks": 1615
+      }
+    },
+    {
+      "episode": 101,
+      "start": 39316,
+      "stop": 39693,
+      "length": 377,
+      "laptop": {
+        "chunk": 0,
+        "file": 4,
+        "offsetTicks": 5965
+      },
+      "phone": {
+        "chunk": 0,
+        "file": 5,
+        "offsetTicks": 2013
+      }
+    }
+  ]
+}

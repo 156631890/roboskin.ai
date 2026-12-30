@@ -94,7 +94,7 @@ export const tactileSensorEntries: TactileSensorEntry[] = [
     principle: 'Vision-based tactile sensing',
     formFactor: 'Compact robotic fingertip',
     signals: ['High-resolution tactile RGB image', 'Contact geometry cues'],
-    reportedRate: 'The 2020 paper reports 60 FPS at 640 × 480; the official Python interface defaults to 640 × 480 at 30 FPS. Verify the stream supported by the actual unit.',
+    reportedRate: 'The 2020 paper reports 640 × 480 at 60 FPS. In revision 87a28bb the README lists VGA at 30 FPS, while connect() requests QVGA at 60 FPS. Verify the received frames on your host.',
     integration: 'Designed for in-hand manipulation; public manufacturing designs and a Python interface are available. The reviewed design and interface repositories are archived.',
     access: 'Design and interface files carry CC BY-NC 4.0 terms; commercial units have been offered through GelSight.',
     evidenceBoundary: 'Raw images do not automatically provide calibrated force, slip, or task success; those outputs depend on models and calibration.',

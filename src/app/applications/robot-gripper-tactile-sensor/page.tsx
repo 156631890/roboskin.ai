@@ -1,10 +1,16 @@
+import { notFound } from 'next/navigation';
+import SeoTopicArticle from '@/components/SeoTopicArticle';
+import { RecoveryTime } from '@/components/SensorChecks';
 import { getSeoTopicPage } from '@/content/seo-topic-pages';
-import { createSeoTopicRoute } from '@/lib/seo-topic-route';
+import { buildSeoTopicMetadata } from '@/lib/seo-topic';
 
-const route = createSeoTopicRoute(
-  getSeoTopicPage('/applications/robot-gripper-tactile-sensor'),
-  'Robot gripper tactile sensor topic not found',
-);
+const page = getSeoTopicPage('/applications/robot-gripper-tactile-sensor');
 
-export const generateMetadata = route.generateMetadata;
-export default route.Page;
+export function generateMetadata() {
+  return page ? buildSeoTopicMetadata(page) : { title: 'Robot gripper tactile sensor topic not found' };
+}
+
+export default function GripperSensorGuide() {
+  if (!page) notFound();
+  return <SeoTopicArticle page={page} leadLabel="Check response time" leadHref="#response-window" leadContent={<RecoveryTime />} />;
+}

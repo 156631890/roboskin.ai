@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DigitModes, HandCount, MiniField } from '@/components/SensorChecks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SeoTopicArticle from '@/components/SeoTopicArticle';
@@ -24,7 +25,10 @@ export default async function SensorPage({ params }: SensorPageProps) {
   const { id } = await params;
   const page = sensorDetailPages.find((item) => item.path === `/sensors/${id}`);
   if (!page) notFound();
-  return <SeoTopicArticle page={page}>
+  const tool = id === 'digit' ? { content: <DigitModes />, href: '#digit-modes', label: 'Check Python modes' }
+    : id === 'gelsight-mini' ? { content: <MiniField />, href: '#mini-field', label: 'Check patch fit' }
+    : id === 'xela-uskin' ? { content: <HandCount />, href: '#hand-count', label: 'Count positions' } : null;
+  return <SeoTopicArticle page={page} leadContent={tool?.content} leadHref={tool?.href} leadLabel={tool?.label}>
     {id === 'gelsight-mini' && <p className="container-shell pb-10"><Link href="/guides/gelsight-vs-digit" className="underline">Compare GelSight Mini and DIGIT for your experiment</Link></p>}
   </SeoTopicArticle>;
 }

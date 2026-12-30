@@ -1,3 +1,4 @@
+import { RateWindow } from '@/components/SensorChecks';
 import { SensorComparisonTable } from '@/components/HubComparisonTables';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -41,7 +42,7 @@ export default function TactileSensorsPage() {
           entries={tactileSensorEntries}
           organizationLinks={manufacturerOrganizationLinks}
           detailLinks={detailLinks}
-        /><SensorComparisonTable detailLinks={detailLinks} /></>
+        /><RateWindow /><SensorComparisonTable detailLinks={detailLinks} /></>
       } />
     </>
   );
