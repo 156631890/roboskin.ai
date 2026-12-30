@@ -1,0 +1,151 @@
+{
+  "checked": "2026-12-30",
+  "shadow": "https://www.shadowrobot.com/dexterous-hand-series/",
+  "specs": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+  "lite": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_lite_technical_specification-2025.pdf",
+  "franka": "https://frankarobotics.github.io/libfranka/0.15.0/classfranka_1_1Gripper.html",
+  "grips": [
+    {
+      "model": "Robotiq 2F-85",
+      "condition": "Form-fit or friction grip",
+      "kg": 5,
+      "note": "May 2025 reference sheet, 85 mm stroke. Verify the manual and contact geometry.",
+      "source": "https://robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf",
+      "page": "2"
+    },
+    {
+      "model": "OnRobot RG2-FT",
+      "condition": "Force fit",
+      "kg": 2,
+      "note": "Two fingers rely on gripping force. Check part finish and contact pads.",
+      "source": "https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf",
+      "page": "2"
+    },
+    {
+      "model": "OnRobot RG2-FT",
+      "condition": "Form fit",
+      "kg": 4,
+      "note": "Part geometry must support the load. Check the actual enclosure.",
+      "source": "https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf",
+      "page": "2"
+    },
+    {
+      "model": "OnRobot VG10",
+      "condition": "Rated vacuum payload",
+      "kg": 10,
+      "note": "Check seal, cup count, vacuum and acceleration.",
+      "source": "https://onrobot.com/storage/datasheets/vg10/datasheet_vg10_v2.6_en.pdf",
+      "page": "2"
+    },
+    {
+      "model": "OnRobot VG10",
+      "condition": "Maximum vacuum payload",
+      "kg": 15,
+      "note": "Upper specification. Confirm the operating conditions for the intended motion.",
+      "source": "https://onrobot.com/storage/datasheets/vg10/datasheet_vg10_v2.6_en.pdf",
+      "page": "2"
+    },
+    {
+      "model": "OnRobot SG-a-H",
+      "condition": "Hard tip",
+      "kg": 2.2,
+      "note": "65 mm diameter 3D-printed ABS cylinder. Shape, softness and friction matter.",
+      "source": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+      "page": "5"
+    },
+    {
+      "model": "OnRobot SG-a-S",
+      "condition": "Soft tip",
+      "kg": 1.5,
+      "note": "65 mm diameter 3D-printed ABS cylinder. Check deformation and damage.",
+      "source": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+      "page": "5"
+    },
+    {
+      "model": "OnRobot SG-b-H",
+      "condition": "Horizontal workpiece",
+      "kg": 1.1,
+      "note": "30 mm diameter 3D-printed ABS cylinder held horizontally.",
+      "source": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+      "page": "7–8"
+    }
+  ],
+  "hands": [
+    {
+      "variant": "Dexterous Hand",
+      "digits": 5,
+      "joints": 24,
+      "motors": 20,
+      "fitted": 2,
+      "maximum": 5
+    },
+    {
+      "variant": "Lite",
+      "digits": 4,
+      "joints": 16,
+      "motors": 13,
+      "fitted": 2,
+      "maximum": 4
+    },
+    {
+      "variant": "Extra Lite",
+      "digits": 3,
+      "joints": 12,
+      "motors": 10,
+      "fitted": 1,
+      "maximum": 3
+    },
+    {
+      "variant": "Super Lite",
+      "digits": 2,
+      "joints": 8,
+      "motors": 7,
+      "fitted": 1,
+      "maximum": 2
+    }
+  ],
+  "rates": [
+    {
+      "model": "OnRobot RG2-FT",
+      "signal": "Force / torque",
+      "hz": 150,
+      "label": "Product page",
+      "source": "https://onrobot.com/en/products/rg2-ft-finger-gripper"
+    },
+    {
+      "model": "OnRobot RG2-FT",
+      "signal": "Force / torque",
+      "hz": 125,
+      "label": "Datasheet v3, p. 3",
+      "source": "https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf"
+    },
+    {
+      "model": "OnRobot RG2-FT",
+      "signal": "Proximity",
+      "hz": 30,
+      "label": "Product page",
+      "source": "https://onrobot.com/en/products/rg2-ft-finger-gripper"
+    },
+    {
+      "model": "OnRobot RG2-FT",
+      "signal": "Proximity",
+      "hz": 20,
+      "label": "Datasheet v3, p. 3 (typical)",
+      "source": "https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf"
+    },
+    {
+      "model": "Shadow Dexterous Hand",
+      "signal": "Tactile",
+      "hz": 1000,
+      "label": "Specification, p. 8 (typical)",
+      "source": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf"
+    },
+    {
+      "model": "Shadow Dexterous Hand",
+      "signal": "Force",
+      "hz": 500,
+      "label": "Specification, p. 8 (typical)",
+      "source": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf"
+    }
+  ]
+}

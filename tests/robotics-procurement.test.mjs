@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { pilotCost, startingQuote, shortlistCsv } from '../src/lib/pilot-cost.mjs';
+import { pilotCost, startingQuote, shortlistCsv, budgetCsv } from '../src/lib/pilot-cost.mjs';
 import { selectedQuestion } from '../src/lib/quote.mjs';
 const read=p=>JSON.parse(readFileSync('public/'+p+'.json'));
 const data=read('robotics-procurement');
@@ -32,7 +32,10 @@ test('incomplete terms, malformed amounts and out-of-range horizons remain unres
 
 test('the vendor disclaimer and development editions cannot generate a false zero cost',()=>{
   const quotes=data.prices.filter(x=>x.usd===null);
-  assert.deepEqual(quotes.map(x=>x.key),['r1-edu','g1-edu','h2']);
+  assert.deepEqual(quotes.map(x=>x.key),['r1-edu','g1-edu','h2-edu','h2']);
+  assert.equal(data.prices.find(x=>x.key==='h2-standard').usd,29900);
+  assert.equal(data.prices.find(x=>x.key==='g1').usd,13500);
+  assert.equal(data.prices.find(x=>x.key==='h2').usd,null);
   for(const row of data.prices){
     const q=startingQuote(row);
     assert.equal(q.fixed,'');
@@ -54,6 +57,23 @@ test('all comparison records have first-party links and valid inquiry anchors wi
     assert.ok(row.name && u.hostname!=='roboskin.ai');
   }
   assert.equal(new Set(data.companies.map(x=>x.name)).size,10);
+});
+
+test('pilot export separates list, options per unit and a single project charge',()=>{
+  const options=['g1-edu','neo-sub'].map(key=>startingQuote(data.prices.find(row=>row.key===key)));
+  const exportCsv=()=>budgetCsv(data.prices,options,'2','12',data.priceReviewed);
+  assert.equal(exportCsv(),null);
+  for(const row of options){row.fixed='100.15';row.extrasPerRobot='10.30'}
+  assert.equal(exportCsv(),null);
+  options[0].upfront='14000';
+  const csv=exportCsv();
+  assert.ok(csv.includes('"quote","","2","12","14000","10.30","0","100.15","28120.75"'));
+  assert.ok(csv.includes('"monthly","499","2","12","0","10.30","499","100.15","12096.75"'));
+  for (const extra of ['','1e2','-1','0.001','=2']){
+    options[1].extrasPerRobot=extra;
+    assert.equal(exportCsv(),null);
+  }
+  assert.equal(pilotCost('12','2','0','0','100','50'),null);
 });
 
 test('shortlist CSV retains each selected request, escapes quotes and neutralizes formulas',()=>{

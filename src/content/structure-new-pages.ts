@@ -10,10 +10,10 @@ const robotiq = { label: 'Robotiq adaptive gripper specifications', href: 'https
 export const structureNewPages: SeoTopicPage[] = [
   {
     ...shared, path: '/robot-grippers', title: 'Robot Grippers: 5 Types and 4 Models Compared',
-    updated: '2026-12-19',
-    revisionNote: 'The quote calculator uses your figures. The model table links to manufacturer specifications. RoboSkin.ai has not tested these grippers.',
+    updated: '2026-12-30',
+    revisionNote: 'Added eight manufacturer load cases with the conditions behind each figure. Calculations compare published masses. RoboSkin has not tested the hardware.',
     h1: 'Robot Grippers: Types, Selection Guide and Vendors',
-    description: "Compare five robot gripper types and four Robotiq and OnRobot models. Check payload limits, finger fit and vacuum requirements, then compare two quotes.",
+    description: "Compare five robot gripper types and four models. Check a part mass against eight load cases for jaws, vacuum cups and soft fingers.",
     introduction: 'A robot gripper is the tool on a robot arm that holds and releases a part. Choose a robot gripper by how it touches the part. Try jaws for two accessible faces, vacuum for a surface that seals, or soft fingers for fragile shapes. Compare the four models below under the load conditions each manufacturer specifies.',
     kicker: 'End-effector selection', intent: 'Compare robot gripper types and select a sourced model for an actual contact task.', keywords: ['robot gripper', 'robot gripper types', 'gripper selection', 'tactile sensing'],
     quickAnswer: ['Choose the contact method from object geometry, surface leakage, fragility and the required placement accuracy.', 'Check the exact payload conditions, available grip force, tool mass and controller interface together. A form-fit payload is not a friction-grip guarantee.', 'Tactile sensor data can support contact detection or slip feedback, but the controller must actually consume it at the required latency.'],
@@ -123,7 +123,7 @@ export const structureNewPages: SeoTopicPage[] = [
     ],
     faqs: [{ question: 'Does a soft gripper automatically measure touch?', answer: 'No. Mechanical compliance and tactile measurement are different properties. Check whether sensors are installed, which signals are exposed and how the controller uses them.' }, { question: 'Why are prices marked Not published?', answer: 'The reviewed manufacturer pages request a quote or do not disclose a usable model price. A reseller listing or an older quote is not silently substituted.' }],
     relatedLinks: [sensors, datasets, { label: 'robot tactile sensor models', href: '/robot-tactile-sensors', description: 'Model-specific sensing and integration fields.' }],
-    sources: [robotiq, { label: 'OnRobot RG2-FT specifications', href: 'https://onrobot.com/en/products/rg2-ft-finger-gripper' }, { label: 'OnRobot VG10 specifications', href: 'https://onrobot.com/en/products/vg10-vacuum-gripper' }, { label: 'OnRobot Soft Gripper specifications', href: 'https://onrobot.com/en/products/soft-gripper' }],
+    sources: [robotiq, { label: 'OnRobot RG2-FT v3 datasheet', href: 'https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf' }, { label: 'OnRobot VG10 v2.6 datasheet', href: 'https://onrobot.com/storage/datasheets/vg10/datasheet_vg10_v2.6_en.pdf' }, { label: 'OnRobot silicone tool tests', href: 'https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf' }, { label: 'OnRobot RG2-FT specifications', href: 'https://onrobot.com/en/products/rg2-ft-finger-gripper' }, { label: 'OnRobot VG10 specifications', href: 'https://onrobot.com/en/products/vg10-vacuum-gripper' }, { label: 'OnRobot Soft Gripper specifications', href: 'https://onrobot.com/en/products/soft-gripper' }],
   },
   {
     ...shared, updated: '2026-11-04', revisionNote: 'November 4, 2026: added a material-to-controller measurement chain and source-reviewed textile/hydrogel comparisons. No device testing or reproduction claimed.', path: '/electronic-skin', title: 'Electronic Skin (E-Skin): Materials and Uses', h1: 'Electronic Skin: Materials, Sensing Mechanisms and Uses',

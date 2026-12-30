@@ -1,0 +1,7 @@
+model,signal,published_hz,nominal_period_ms_3dp,document,url,checked
+OnRobot RG2-FT,Force / torque,150,6.667,Product page,https://onrobot.com/en/products/rg2-ft-finger-gripper,2026-12-30
+OnRobot RG2-FT,Force / torque,125,8.000,"Datasheet v3, p. 3",https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf,2026-12-30
+OnRobot RG2-FT,Proximity,30,33.333,Product page,https://onrobot.com/en/products/rg2-ft-finger-gripper,2026-12-30
+OnRobot RG2-FT,Proximity,20,50.000,"Datasheet v3, p. 3 (typical)",https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf,2026-12-30
+Shadow Dexterous Hand,Tactile,1000,1.000,"Specification, p. 8 (typical)",https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf,2026-12-30
+Shadow Dexterous Hand,Force,500,2.000,"Specification, p. 8 (typical)",https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf,2026-12-30

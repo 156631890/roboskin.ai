@@ -1,0 +1,9 @@
+model,condition,published_kg,limitations,manufacturer,page,checked
+Robotiq 2F-85,Form-fit or friction grip,5,"May 2025 reference sheet, 85 mm stroke. Verify the manual and contact geometry.",https://robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf,2,2026-12-30
+OnRobot RG2-FT,Force fit,2,Two fingers rely on gripping force. Check part finish and contact pads.,https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf,2,2026-12-30
+OnRobot RG2-FT,Form fit,4,Part geometry must support the load. Check the actual enclosure.,https://onrobot.com/storage/datasheet_rg2-ft_v3_en.pdf,2,2026-12-30
+OnRobot VG10,Rated vacuum payload,10,"Check seal, cup count, vacuum and acceleration.",https://onrobot.com/storage/datasheets/vg10/datasheet_vg10_v2.6_en.pdf,2,2026-12-30
+OnRobot VG10,Maximum vacuum payload,15,Upper specification. Confirm the operating conditions for the intended motion.,https://onrobot.com/storage/datasheets/vg10/datasheet_vg10_v2.6_en.pdf,2,2026-12-30
+OnRobot SG-a-H,Hard tip,2.2,"65 mm diameter 3D-printed ABS cylinder. Shape, softness and friction matter.",https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf,5,2026-12-30
+OnRobot SG-a-S,Soft tip,1.5,65 mm diameter 3D-printed ABS cylinder. Check deformation and damage.,https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf,5,2026-12-30
+OnRobot SG-b-H,Horizontal workpiece,1.1,30 mm diameter 3D-printed ABS cylinder held horizontally.,https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf,7–8,2026-12-30

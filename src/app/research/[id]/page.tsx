@@ -8,6 +8,7 @@ import FramedImage from '@/components/FramedImage';
 import JsonLd from '@/components/JsonLd';
 import ResearchResourceActions from '@/components/ResearchResourceActions';
 import ResearchNextSteps from '@/components/ResearchNextSteps';
+import BenchResults from '@/components/BenchResults';
 import { site } from '@/content/site';
 import { blogPosts, getBlogPostById } from '@/lib/blog-data';
 import { getRelatedArticles } from '@/lib/related-articles';
@@ -137,7 +138,8 @@ export default async function ResearchArticlePage({ params }: ResearchArticlePag
                 </span>
               ))}
             </nav>
-            {post.id === 'bench2dex-visuo-tactile-bimanual-benchmark-2026' && <nav className="mt-4 flex flex-wrap gap-4" aria-label="Bench2Dex resources">
+            {post.id === 'bench2dex-visuo-tactile-bimanual-benchmark-2026' && <nav className="col-span-full flex flex-wrap gap-4 text-accent" aria-label="Bench2Dex resources">
+              <a className="underline" href="#bench2dex-results">Compare paper and leaderboard results</a>
               <a className="underline" href="https://github.com/Bench2Dex/Bench2Dex">Official code</a>
               <Link className="underline" href="/datasets#dataset-bench2dex">Simulation data and license notes</Link>
               <a className="underline" href="#section-how-should-i-split-the-public-episodes">Check train/test overlap</a>
@@ -159,6 +161,7 @@ export default async function ResearchArticlePage({ params }: ResearchArticlePag
             <figcaption>{annualReview ? 'One mark per directory record. Eight met both documentation criteria on December 12, 2026.' : 'RoboSkin.ai explanatory illustration; not a photograph or measurement from the cited experiment.'}</figcaption>
           </figure>
 
+          {post.id === 'bench2dex-visuo-tactile-bimanual-benchmark-2026' && <BenchResults />}
           <ResearchNextSteps articleId={post.id} />
 
           <div className="article-grid">

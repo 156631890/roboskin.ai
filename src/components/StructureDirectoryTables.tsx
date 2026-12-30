@@ -23,7 +23,7 @@ const gripperRows = (entries: typeof grippers) => entries.map(entry => [entry.na
 export function GripperDirectory() {
   return <section id="gripper-models" className="container-shell pb-12" aria-labelledby="gripper-models-heading">
     <h2 id="gripper-models-heading" className="text-2xl font-semibold text-white">Robot gripper models and selection fields</h2>
-    <p className="mt-3 text-soft">Four sourced models, checked 2026-10-30. Prices and protocols are marked Not published when the cited page does not establish them. Payload limits use different grasp conditions and are not a common performance ranking.</p>
+    <p className="mt-3 text-soft">Four models checked on 2026-12-30. Manufacturers specify different load conditions. <a href="#gripper-loads" className="underline">Compare a part mass with eight load cases</a> or <a href="#section-robot-gripper-types-and-contact-tradeoffs" className="underline">see all five gripper types</a>.</p>
     <DirectoryTable caption="All four gripper models" headers={gripperHeaders} rows={gripperRows(grippers)} />
     <h3 className="mt-7 text-xl font-semibold text-white">Filter by gripper type</h3>
     <p className="mt-3 text-soft">Open a type to view only matching rows. The complete comparison remains available above.</p>

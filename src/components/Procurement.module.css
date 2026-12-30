@@ -19,6 +19,8 @@
 .row dd {margin:0;font-size:.93rem;color:var(--text-soft)}
 .row .number {font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
 .lab,.sprint {margin-top:2rem;scroll-margin-top:6rem}
+.export {min-height:2.8rem;padding:.7rem 1rem;border-radius:.5rem;margin:.65rem 1rem .65rem 0;color:white;background:var(--accent);cursor:pointer}
+.export:disabled {background:#e9eef6;color:#495972;cursor:default}
 .lab fieldset {padding:1rem;background:#fff;border:1px solid var(--panel-border);border-radius:10px}
 .lab label {display:block;font-size:.88rem;margin-bottom:.6rem}
 .lab input,.lab select {display:block;background:#fff;color:var(--text);margin-top:.34rem;padding:.72rem;width:100%;min-height:46px;min-width:0;border:1px solid #9babca;border-radius:6px;font-size:1rem}

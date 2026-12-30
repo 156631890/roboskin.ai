@@ -30,20 +30,22 @@ function Episodes() {
 
 export default function Procurement({id}:{id:'brief-price'|'brief-companies'|'brief-forecast'|'brief-episodes'}) {
   const record=guide.entries.find(x=>x.id===id)!;
+  const reviewed = id === 'brief-price' ? guide.priceReviewed : guide.reviewed;
   const list = id==='brief-price'?guide.prices:id==='brief-companies'?guide.companies:id==='brief-forecast'?guide.models:[];
   return <section id="procurement" className={'container-shell '+styles.panel} aria-labelledby="procurement-heading">
     {list.length>0 && <JsonLd data={{'@context':'https://schema.org','@type':'ItemList','@id':record.url+'-list',name:record.title,
       url:record.url,numberOfItems:list.length,itemListOrder:'https://schema.org/ItemListUnordered',
       itemListElement:list.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,url:x.source}))}}/>}
-    <p className="eyebrow">Decision guide / Reviewed <time dateTime={guide.reviewed}>{guide.reviewed}</time></p>
+    <p className="eyebrow">Decision guide / Reviewed <time dateTime={reviewed}>{reviewed}</time></p>
     <h2 id="procurement-heading" className="mb-4 max-w-3xl text-3xl font-semibold text-white">{record.title}</h2>
     {id==='brief-price' && <>
-      <p>Each name links to the original manufacturer. Listed amounts are in US dollars. Check current prices, delivery region and included equipment with the seller. <a className={styles.link} href="#pilot-budget">Compare two budgets</a></p>
+      <p>Prices are in US dollars. Unitree excludes tax and shipping. A slash in its parameter table leaves a feature unconfirmed for that edition. Check local availability, the delivered build and costs with the seller. <a className={styles.link} href="#pilot-budget">Compare two budgets</a></p>
       <dl>{guide.prices.map(row=><div className={styles.row} key={row.key}>
         <dt><a className={styles.link} href={row.source}>{row.name}</a></dt>
         <dd className={styles.number}>{label(row)}</dd><dd>{row.check}</dd>
       </div>)}</dl>
-      <PilotBudget rows={guide.prices}/>
+      <p><a href="/resources/humanoid-price-check.csv" className={styles.link} download>Download the edition and plan checklist (CSV)</a>. Empty price fields need a quote. The custom H2 row is a budgeting prompt for a separate order.</p>
+      <PilotBudget rows={guide.prices} reviewed={reviewed}/>
     </>}
     {id==='brief-companies' && <CompanyList rows={guide.companies}/>}
     {id==='brief-forecast' && <>

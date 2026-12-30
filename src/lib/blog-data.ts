@@ -1032,13 +1032,13 @@ No official code, model-weight, or dataset download was found in the paper and a
   {
     id: 'bench2dex-visuo-tactile-bimanual-benchmark-2026',
     title: 'Bench2Dex benchmarks bimanual robots with simulated touch',
-    seoTitle: "Bench2Dex Dataset, Code and Bimanual Benchmark",
-    seoDescription: "Find Bench2Dex teleoperation data, code and evaluation protocols for 12 hand embodiments. Check simulated touch and duplicate episodes before training.",
+    seoTitle: "Bench2Dex Dataset, Code and Leaderboard Results",
+    seoDescription: "Compare Bench2Dex paper and leaderboard counts for 26 tasks and four policies. Download the CSV, find code and check simulated touch data for duplicates.",
     excerpt:
       'Bench2Dex connects teleoperation, replay, tactile maps, and evaluation across 12 hand embodiments. We examine the data contract and distinguish simulation access from physical sensor validation.',
     content: `# Bench2Dex benchmarks bimanual robots with simulated touch
 
-**Benchmark and resource review — September 14, 2026 preprint; access checked September 18, 2026**
+**September 14 preprint · Original release checked September 18 · Scores and code checked December 30, 2026**
 
 Bench2Dex is a simulation benchmark for long-horizon, two-handed robot manipulation. Its [preprint](https://arxiv.org/abs/2609.15726) describes 12 dexterous hand embodiments, 26 task–embodiment settings, and about 1,300 human-teleoperated demonstrations. Its contribution is a shared pipeline for collecting actions, replaying multimodal observations, and evaluating task completion under controlled scene changes.
 
@@ -1113,7 +1113,9 @@ These are author-reported Table 2 outcomes. The combined channel independently s
 
 ## Keep the paper result separate from the evolving leaderboard
 
-The table above is the September v1 experiment, not a live ranking. The [current official leaderboard](https://bench2dex.github.io/Bench2Dex-Leaderboard/), reviewed November 4, provides evaluation groups and explicitly asks contributors to disclose actual episode counts, execution budgets and protocol differences. Its reference setting uses 50 episodes per task and channel; contributions restricted to the Full channel are not four-channel means. The older leaderboard URL now redirects to this page.
+The [official leaderboard](https://bench2dex.github.io/Bench2Dex-Leaderboard/) evolves. On December 30 we checked the four entries labelled Paper Baselines in the [published data](https://github.com/Bench2Dex/Bench2Dex-Leaderboard/blob/6e4e5ef8b319e5efe37945320a28cfb9aab98f90/assets/data/leaderboard.json) against the September table. The Full channel illustrates why the citation matters. GR00T N1.5 and π0.5 have 258 and 256 successes in the paper, compared with 271 and 341 in this snapshot. Each total covers 1,300 rollouts. The order changes even with the same denominator.
+
+The [comparison file](/resources/bench2dex-stable-success.csv) keeps both counts on each row. Filter by board ID and channel, sum the successes for one source and divide by 50 times the number of retained settings. Report the settings you included. A Full-only result answers a different question from a four-channel mean.
 
 For a comparison record, retain:
 
@@ -1128,6 +1130,10 @@ For a comparison record, retain:
 Use the [benchmark comparison guide](/guides/tactile-sensor-benchmark-robot-manipulation) to define the comparison before choosing a score. We have not rerun these contributions or independently validated their logs.
 
 ## Public resources and software requirements
+
+**Which release is this?** The [December code notes](https://github.com/Bench2Dex/Bench2Dex/blob/cb534c1f297d3f10c4e2c9573af3af4aae9243a1/README.md#L43-L47) link Tactile 2.0 data and corresponding robot assets on ModelScope. The authors describe changes to patch alignment and coverage for all 12 hands. Our file-hash review below the introduction covers the earlier Hugging Face inventory. Recheck hashes, available fields and terms for the exact download you use.
+
+The [December ACT loader](https://github.com/Bench2Dex/Bench2Dex/blob/cb534c1f297d3f10c4e2c9573af3af4aae9243a1/policy/ACT/utils.py#L44-L55) still returns the full length if it cannot use a homing boundary. For an illustrative trace with simulation steps 10, 20, 30 and 40, a marker at 30 keeps the first two frames. A marker at 10 gives index zero and triggers the four-frame fallback. Flag that episode for inspection before treating the length as valid.
 
 On September 18, the official code repository and Hugging Face listings for demonstrations, assets, and checkpoints were accessible. We inspected repository revision f96a8b2, selected loader/writer code, and listing metadata; we did not download the complete data or run the simulator.
 
@@ -1157,13 +1163,13 @@ Use the [benchmark directory](/benchmarks) to compare evaluation questions and t
 `,
     author: 'RoboSkin.ai Editorial Team',
     date: '2026-09-18',
-    updated: "2026-12-20",
-    readTime: '8 min read',
+    updated: "2026-12-30",
+    readTime: '10 min read',
     category: 'Robot learning',
     image: '/generated/authority/tactile-ai-loop.webp',
     sourceTitle: 'Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands',
     sourceUrl: 'https://arxiv.org/abs/2609.15726',
-    citationUrls: ['https://arxiv.org/abs/2609.15726', 'https://arxiv.org/html/2609.15726v1', 'https://bench2dex.github.io/', 'https://github.com/Bench2Dex/Bench2Dex/tree/f96a8b2b4eb475483af66e9e03916b35bc43f1be', 'https://huggingface.co/datasets/Bench2Dex/teleopdata/blob/513a4600d09216596e7cfd885f6b05a27d204107/README.md', 'https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/513a4600d09216596e7cfd885f6b05a27d204107'],
+    citationUrls: ['https://arxiv.org/abs/2609.15726', 'https://github.com/Bench2Dex/Bench2Dex-Leaderboard/blob/6e4e5ef8b319e5efe37945320a28cfb9aab98f90/assets/data/leaderboard.json', 'https://github.com/Bench2Dex/Bench2Dex/blob/cb534c1f297d3f10c4e2c9573af3af4aae9243a1/README.md', 'https://github.com/Bench2Dex/Bench2Dex/blob/cb534c1f297d3f10c4e2c9573af3af4aae9243a1/policy/ACT/utils.py', 'https://arxiv.org/html/2609.15726v1', 'https://bench2dex.github.io/', 'https://github.com/Bench2Dex/Bench2Dex/tree/f96a8b2b4eb475483af66e9e03916b35bc43f1be', 'https://huggingface.co/datasets/Bench2Dex/teleopdata/blob/513a4600d09216596e7cfd885f6b05a27d204107/README.md', 'https://huggingface.co/datasets/Bench2Dex/teleopdata/tree/513a4600d09216596e7cfd885f6b05a27d204107'],
     technicalFocus: ['tactile simulation', 'bimanual manipulation', 'robot dataset validation', 'benchmark protocols'],
   },
   {

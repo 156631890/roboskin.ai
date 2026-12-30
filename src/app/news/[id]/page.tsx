@@ -149,6 +149,18 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
                 ))}
               </nav>
             )}
+            {post.id === 'tacex-tactile-curiosity-robot-exploration' && (
+              <nav aria-label="TacEx projects" className="col-span-full flex flex-wrap gap-4 text-accent underline underline-offset-4">
+                <a href="#section-which-tacex-code-example-matches-the-paper">Exploration code and settings</a>
+                <Link href="/guides/tacex-vs-tacto#simulator-files">TacEx simulator for Isaac Lab</Link>
+              </nav>
+            )}
+            {post.id === 'dextag-tactile-guided-dexterous-retargeting' && (
+              <nav aria-label="DexTaG results" className="col-span-full flex flex-wrap gap-4 text-accent underline underline-offset-4">
+                <a href="#section-how-often-did-the-real-robot-place-each-tool">Robot trial counts</a>
+                <a href="#section-how-many-simulation-runs-does-the-example-request">Simulation scripts and checkpoints</a>
+              </nav>
+            )}
           </header>
 
           <figure className="article-cover">

@@ -1,3 +1,4 @@
+import { SamplingDocuments } from '@/components/ContactExamples';
 import TactileTopicSections from '@/components/TactileTopicSections';
 import { technologyAdditions, tactileSources, senseAlignSection } from '@/content/tactile-topic-additions';
 import { practicalSensingSources } from '@/content/tactile-practical-guides';
@@ -153,7 +154,7 @@ export default function TechnologyPage() {
             vibration or changes in an optical image. The available measurements depend on the sensor and its calibration.
           </p>
           <PageHeroVisual visual={pageVisuals.technology} className="mt-10" priority />
-          <p className="mt-5 max-w-3xl text-sm text-soft">Updated <time dateTime="2026-10-21">October 21, 2026</time>: added SenseAlign recognition-fusion evidence and evaluation boundaries. Earlier optical/capacitive comparisons, Tactaxis reading routes, mechanism explanations and tactile super-resolution are retained.</p>
+          <p className="mt-5 max-w-3xl text-sm text-soft">Updated <time dateTime="2026-12-30">December 30, 2026</time> with a <a href="#sampling-documents" className="text-accent underline">comparison of published sensor sampling rates</a>. Individual research reviews retain their original dates.</p>
         </div>
       </section>
 
@@ -179,6 +180,8 @@ export default function TechnologyPage() {
           </div>
         </div>
       </section>
+
+      <SamplingDocuments />
 
     <section id={readingGuide.id} className="pb-14">
       <div className="container-shell">

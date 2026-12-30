@@ -15,11 +15,11 @@ const docs = (items: {name:string;source:string}[]) => Array.from(new Set(items.
 }));
 
 export const priceGuide: SeoTopicPage = {
-  ...common, path: hardware.href, visualKey: 'applications',
-  title: 'Humanoid Robot Prices: Unitree G1, R1 and NEO',
+  ...common, path: hardware.href, visualKey: 'applications', updated: guide.priceReviewed,
+  title: 'Humanoid Robot Prices for Unitree G1, R1, H2 and NEO',
   h1: 'How much does a humanoid robot cost?',
-  description: 'Compare Unitree G1, R1 and 1X NEO prices. Check which versions require a quote, separate subscriptions from ownership and estimate a pilot budget.',
-  introduction: 'Unitree lists the R1 AIR at $4,900, the R1 at $5,900 and the G1 at $13,500. For a programmable research robot, check the EDU terms first. For home use, 1X lists a $499 monthly subscription and a separate $20,000 ownership option.',
+  description: 'Unitree lists the G1 at $13,500 and the H2 at $29,900 before shipping and tax. Compare seven Unitree editions and 1X NEO plans, then export a pilot budget.',
+  introduction: 'The Unitree G1 starts at $13,500. Unitree also lists the R1 AIR at $4,900, the R1 at $5,900 and the H2 at $29,900 before shipping and tax. All three EDU editions require a quote. For home use, 1X lists NEO at $499 per month or $20,000 for Early Access ownership.',
   kicker: 'Humanoid robot buying guide',
   revisionNote: 'USD listings checked against manufacturers. Prices can change by region and configuration. RoboSkin does not sell or rent these robots.',
   intent: 'Compare the cost of a humanoid robot by edition, development access and pilot requirements.',
@@ -27,7 +27,7 @@ export const priceGuide: SeoTopicPage = {
   quickAnswer: [
     'If the robot must run your own policy, ask for the exact edition and its documented control interface. Price that configuration before choosing a hand or collecting demonstrations.',
     'Treat a deposit, a subscription and a purchase as different commitments. The $200 shown on the 1X order page is a deposit. Do not add it to the full price without checking how it is credited.',
-    'If a manufacturer says a number is a placeholder, leave the cost open. Unitree gives that warning on the H2 store page.',
+    'For H2, the standard and EDU columns each list 31 joints. Only the EDU column lists secondary development and hand options. The $29,900 standard price leaves those options unpriced.',
   ],
   sections: [
     { id: 'choose-edition', heading: 'Which edition belongs on your shortlist?',
@@ -38,7 +38,7 @@ export const priceGuide: SeoTopicPage = {
         ['Home assistance','Which steps require a remote operator?','A task list with assistance conditions, data access settings and cancellation terms.','The seller cannot explain who can view the camera feed during help sessions.'],
       ]},links:[{label:'Compare humanoid manufacturers by model',href:'/humanoid-robot-companies'},{label:'Separate operator input from autonomous operation',href:'/humanoid-robots#model-test'}] },
     { id: 'g1-edu',heading:'Unitree G1 vs G1 EDU for manipulation research',
-      body:['Unitree directs programming, SDK and API buyers to its EDU sales team. Ask for a quote that identifies the arm and hand revision, compute module, control rate, camera stream and any extra license. Check whether finger positions are commanded individually or through preset grasps.',
+      body:['The $13,500 G1 has 23 joints. The G1 EDU column lists 23 to 43 joints, secondary development and an optional three-finger hand. The Dex3-1 can itself take optional tactile arrays. Ask for a quote that identifies the arm and hand revision, compute module, control rate, camera stream and any extra license. Check whether finger positions are commanded individually or through preset grasps.',
       'For slip detection, request a trace containing one grasp, a disturbance and the recovery. Ask which values are measured at the fingertips, which are estimated from motor currents and whether they share a clock. If tactile sensing is an add-on, include the mounting hardware, drivers and calibration in the quote.'],
       links:[{label:'Check robot hand selection criteria',href:'/robot-hands'},{label:'Audit ROS 2 sensor timestamps',href:'/guides/ros2-tactile-sensing'}] },
     { id:'subscription',heading:'What does a year of a subscription buy?',
@@ -52,7 +52,7 @@ export const priceGuide: SeoTopicPage = {
   ],
   faqs:[
     {question:'Where can I buy a humanoid robot?',answer:'Start with the manufacturer links in the price table. Confirm the seller, shipping destination, exact revision, return terms and service region before paying. This page provides independent research only.'},
-    {question:'Is there a public G1 EDU price in the cited store listing?',answer:'The cited store directs development buyers to sales. Do not assign its $13,500 G1 price to a custom EDU configuration.'},
+    {question:'How much is a Unitree G1 EDU?',answer:'Unitree lists $13,500 for the standard G1 before shipping and tax. The G1 EDU row says to contact sales. Ask for separate prices for the hand, tactile arrays, compute and software access.'},
     {question:'How much should I allow for a robot hand?',answer:'Ask for the exact hand SKU, quantity, mounting adapter, controller and sensing option. A single-hand price can exclude integration or the second hand. Record a package already included in the base quote only once.'},
     {question:'Can the calculator compare ownership with a subscription?',answer:'It compares cash outlay over the same number of months. Enter the equipment and one-time charges for each option. It excludes resale value, financing, downtime and opportunity cost unless you model them separately.'},
   ],

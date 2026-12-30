@@ -1,0 +1,11 @@
+model_or_plan,usd,basis,scope,check,source,reviewed
+Unitree R1 AIR,4900,list,Manufacturer terms,20 joints. Unitree leaves secondary development and the dexterous hand unmarked for this configuration.,https://www.unitree.com/R1/,2026-12-30
+Unitree R1,5900,list,Manufacturer terms,26 joints. The comparison table does not list development access or a dexterous hand for this edition.,https://www.unitree.com/R1/,2026-12-30
+Unitree R1 EDU,,quote,Manufacturer terms,26 to 40 joints. Secondary development is listed. The dexterous hand is optional. Request an itemized configuration.,https://www.unitree.com/R1/,2026-12-30
+Unitree G1,13500,list,Manufacturer terms,23 joints. The listed price excludes tax and shipping. The base column does not list secondary development or a dexterous hand.,https://www.unitree.com/g1/,2026-12-30
+Unitree G1 EDU,,quote,Manufacturer terms,"23 to 43 joints, with secondary development. Confirm the optional three-finger hand and whether its tactile arrays are included.",https://www.unitree.com/g1/,2026-12-30
+Unitree H2 standard,29900,list,Manufacturer terms,31 joints. The parameter table excludes tax and shipping and lists hand options in the EDU column.,https://www.unitree.com/H2,2026-12-30
+Unitree H2 EDU,,quote,Manufacturer terms,31 joints. Unitree lists development access and multiple hand options. Ask which build and software are included.,https://www.unitree.com/H2,2026-12-30
+Unitree H2 custom order,,quote,Editorial quote prompt,"For a customized order, obtain a separate written price. The standard model listing cannot price a custom build.",https://www.unitree.com/H2,2026-12-30
+1X NEO Early Access,20000,ownership,Manufacturer terms,"Home robot ownership. Confirm regional availability, delivery and which tasks involve remote assistance.",https://www.1x.tech/order,2026-12-30
+1X NEO Standard,499,monthly,Manufacturer terms,"Monthly subscription. Request start date, minimum term, cancellation terms and return costs.",https://www.1x.tech/order,2026-12-30
