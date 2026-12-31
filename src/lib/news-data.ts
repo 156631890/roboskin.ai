@@ -931,14 +931,14 @@ For format preparation, use the [LeRobot dataset guide](/guides/lerobot-dataset-
   },
   {
     id: 'tactus-tactile-glove-data-collection',
-    openingSectionHeading: "Tactus glove measurements and test conditions",
+    openingSectionHeading: "How much does calibrating Tactus change the result?",
     title: 'How Meta’s Tactus glove records touch and hand pose for robot learning',
-    seoTitle: 'Meta Tactus Glove: Force and Hand Pose Tests',
-    seoDescription: 'What can Meta’s Tactus glove measure? Compare the 0.59 N touch threshold, slip detection and real-time hand pose error with the tests behind each result.',
+    seoTitle: 'Meta Tactus Glove: Calibration, Force & Hand Pose',
+    seoDescription: 'How does Meta’s Tactus glove work? Compare factory and session calibration, 0.59 N touch detection, hand pose error and task time against bare hands.',
     excerpt: 'Meta’s Tactus glove detected lighter touches than JQ and PPS in a fingertip test. JQ estimated force slightly more accurately. Which matters for your task?',
     author: 'RoboSkin.ai Editorial Team',
-    date: '2026-10-31', updated: '2026-12-29', sourceDate: '2026-12-09',
-    readTime: '7 min read', category: 'Tactile data collection',
+    date: '2026-10-31', updated: '2027-01-01', sourceDate: '2026-12-09',
+    readTime: '8 min read', category: 'Tactile data collection',
     image: '/generated/news/tactus-data-evidence.png',
     imageAlt: 'RoboSkin evaluation diagram separating contact measurement, hand pose, calibration and a later robot transfer test.',
     imageCaption: 'Original editorial evaluation framework. This is not a Tactus product image, disclosed architecture or experimental result.',
@@ -958,7 +958,19 @@ For format preparation, use the [LeRobot dataset guide](/guides/lerobot-dataset-
 
 Meta [first submitted the preprint on October 29, 2026](https://arxiv.org/abs/2610.39076v1). We checked the measurements below against the [December 9 revision](https://arxiv.org/html/2610.39076v4). The paper describes a research system. We could not verify a public dataset, reusable implementation or purchase option from the paper.
 
-## The measurements that need their qualifiers
+## How much does calibrating Tactus change the result?
+
+The Meta team fitted a scale factor for each wearing session. In [Table I of the December preprint](https://arxiv.org/html/2610.39076v4#S4.T1), median relative force error fell from **40.6%–98.1% with factory calibration to 27.7%–40.9% with session calibration**. These are ranges across the reported tests. Their endpoints do not identify matched trials.
+
+| Question | Evidence to use | What to keep with a recording |
+| --- | --- | --- |
+| How does the assembled glove respond to pressure? | Factory characterization at 47 locations | Glove ID and pressure curves |
+| Does the force estimate agree with a reference for this wearer? | A session-specific scale fitted against a reference sensor | Fit, scale factor, units and session ID |
+| Can the glove detect the first light contact? | Separate fingertip detection experiment | Contact threshold and detection criterion |
+
+For example, if a participant removes the glove at lunch, keep the morning and afternoon recordings separate until a reference press checks the new fit. That is a collection recommendation from RoboSkin. The paper does not establish a universal recalibration interval.
+
+## What does a 0.59 N touch threshold mean?
 
 How light a touch can the glove detect? How accurately can it estimate the applied force? The answers point to different gloves. In [Table III](https://arxiv.org/html/2610.39076v4#S5.T3), three participants pressed their fingertips against a Nano-17 force and torque sensor in different hand poses. The authors trained a separate model for each glove to estimate normal force, the component perpendicular to the surface, and used five-fold validation.
 
@@ -981,6 +993,12 @@ Tactus records pressure. A model looks for changes across eight fingertip channe
 | Tangential force in newtons | The external rig provided the reference load. The glove alone gives no direct shear-force measurement. |
 
 For a new gripper project, keep the test objects and pull directions separate from training. Count false alarms during stable holds and measure the delay from the reference onset to the first change in grip. A detector that fires promptly can still leave too little time to prevent a drop. The [tactile VLA comparison](/robot-vla-models#vla-project-files) shows where a policy or controller enters that loop.
+
+## Does wearing Tactus change how people complete a task?
+
+In [Table II](https://arxiv.org/html/2610.39076v4#S5.T2), five participants performed 23 tasks. Tactus and bare hands both reached 100% task success in this study. The completion time ratio for Tactus was **1.06** relative to bare hands at 1.00. That corresponds to a 6% increase in time across the reported comparison.
+
+For an intuitive scale, a 50-second bare-hand baseline multiplied by 1.06 gives 53 seconds. This is an illustration of the ratio. Individual tasks can differ, and the experiment measures human performance. It cannot tell you whether a robot trained on the resulting demonstrations will succeed.
 
 ## Start from the decision a recording must support
 
