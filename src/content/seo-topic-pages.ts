@@ -5914,8 +5914,8 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: 'Multimodal tactile AI pillar',
     intent: 'Pillar guide for visuo-tactile perception, visuo-tactile manipulation, vision touch fusion, multimodal tactile AI, and robot learning.',
     published: '2026-08-19',
-    updated: "2026-11-04",
-    revisionNote: "November 4, 2026: reviewed the full guide and primary sources; added training/runtime distinctions, task-specific evaluation decisions and six detailed report links. No robot reproduction is claimed.",
+    updated: "2026-12-31",
+    revisionNote: "December 31, 2026: added EgoTUI v1 evidence on synchronized sensing, complete-pose coverage and the distinction between recorded touch and reconstructed contact.",
     priority: 0.92,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -6034,6 +6034,8 @@ export const seoTopicPages: SeoTopicPage[] = [
         body: [
           'A visually observed object and a tactile frame are useful as a pair only when the system knows which contact, pose, action, and time produced them. Camera clocks, tactile frame rates, robot joint states, actions, and force measurements can drift or arrive at different rates.',
           'Datasets should preserve contact sequences and trajectories, not only extracted frames. That allows users to keep correlated events together during splitting and reconstruct the action-to-contact timeline.',
+          'A recent example is EgoTUI (arXiv v1, December 28, 2026). Table 2 describes ten fingertip tactile channels and stereo RGB at 30 Hz, synchronized by an exposure trigger and one-pulse-per-second reference; the three inertial units are logged at 200 Hz. Contact-force fields are reconstructed from tactile images using calibration and modeling. These are reported acquisition rates and estimates, not verified controller latency.',
+          'Synchronization alone does not make every frame a usable pose label. In three recordings (3,905 frames), Table 5 reports 441 complete 42-joint frames after the geometry-based completion and filtering cascade (11.3%). World-coordinate trajectory export still requires matched SLAM poses and metadata checks. Keep continuous sensor streams and a separate pose-validity mask; do not silently treat missing poses as measured ones. The reported physical pouring and writing examples use fingertip feedback at execution, unlike a system that uses touch only for training. They do not establish a matched success rate or GPT-Ada compatibility. The authors describe an open dataset release as future work. RoboSkin has not run this system.'
         ],
         bullets: [
           'Hardware timestamps or measured clock offsets for every modality',
@@ -6078,6 +6080,7 @@ export const seoTopicPages: SeoTopicPage[] = [
       { label: 'ObjectFolder project and benchmarks', href: 'https://objectfolder.stanford.edu/' },
       { label: 'FreeTacMan project', href: 'https://opendrivelab.com/FreeTacMan' },
       { label: 'Sparsh project and TacBench', href: 'https://sparsh-ssl.github.io/' },
+      { label: 'EgoTUI v1: Tables 2 and 5, Section 5.2 and limitations (December 28, 2026)', href: 'https://arxiv.org/pdf/2612.44148v1' },
     ],
     paperBriefIds: ['freetacman-robot-free-visuotactile-data-collection-2025', 'feelworld-visuo-tactile-world-model-2026'],
   },
