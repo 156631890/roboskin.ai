@@ -22,6 +22,15 @@ function unique(values: string[]) {
   return [...new Set(values)].sort((left, right) => left.localeCompare(right));
 }
 
+function licenseLinkLabel(url: string) {
+  if (url.startsWith('https://huggingface.co/datasets/')) return 'Dataset card';
+  if (url.startsWith('https://modelscope.cn/datasets/')) return 'Dataset page';
+  if (url.startsWith('https://creativecommons.org/licenses/') ||
+      url.startsWith('https://opensource.org/license/') ||
+      url.startsWith('https://www.apache.org/licenses/')) return 'License text';
+  return 'License source';
+}
+
 function DatasetLicense({ evidence }: { evidence: ReturnType<typeof getDatasetEvidence> }) {
   const { dataLicense, dataLicenseUrl, licenseStatus } = evidence;
   if (licenseStatus !== 'documented' || !dataLicenseUrl) return <>{dataLicense}</>;
@@ -30,7 +39,7 @@ function DatasetLicense({ evidence }: { evidence: ReturnType<typeof getDatasetEv
     <>
       {dataLicense}{' '}
       <a href={dataLicenseUrl} target="_blank" rel="noreferrer" className="text-[#ffd5c5] underline hover:text-white">
-        {dataLicenseUrl.startsWith('https://huggingface.co/datasets/') ? 'Dataset card' : 'License text'} ↗
+        {licenseLinkLabel(dataLicenseUrl)} ↗
       </a>
     </>
   );
@@ -342,7 +351,7 @@ export default function TactileDatasetExplorer({
                     {entry.generalization ? <p className="mt-3"><strong className="text-white">Generalization:</strong> {entry.generalization}</p> : null}
                   </td>
                   <td data-label="Format / license">{evidence.formatDetails}<br /><strong className="mt-3 inline-block text-white">Dataset-file license:</strong> <DatasetLicense evidence={evidence} />
-                    <p className="mt-3"><strong className="text-white">Code / source terms:</strong> {entry.license}</p>
+                    {entry.license !== evidence.dataLicense ? <p className="mt-3"><strong className="text-white">Code / source terms:</strong> {entry.license}</p> : null}
                     {entry.codeLicense ? <p className="mt-3"><strong className="text-white">Code license:</strong> {entry.codeLicense}</p> : null}
                     {entry.assetLicense ? <p className="mt-3"><strong className="text-white">Asset license:</strong> {entry.assetLicense}</p> : null}
                     {entry.modelLicense ? <p className="mt-3"><strong className="text-white">Model license:</strong> {entry.modelLicense}</p> : null}
