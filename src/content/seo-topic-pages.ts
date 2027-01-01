@@ -4911,7 +4911,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     paperBriefIds: ['feelworld-visuo-tactile-world-model-2026', 'dream-tac-tactile-world-action-model-2026'],
   },
   {
-    revisionNote: "November 4, 2026: added a worked metric-reading example and qualified no-touch comparisons. The 13 existing benchmark records retain their individual source dates; no benchmark run.",
+    revisionNote: "January 1, 2027: added BAAI REAL evidence on simulation-to-hardware score gaps and ranking reversals. The November 4 worked example and 13 existing benchmark records retain their source dates; no benchmark run.",
     path: '/benchmarks',
     title: "Tactile Robotics Benchmarks: Task Suites",
     description: "Interpret tactile benchmarks by scoring rule, trial unit, split and adaptation budget; separate partial progress from full success and repeated training.",
@@ -4920,7 +4920,7 @@ export const seoTopicPages: SeoTopicPage[] = [
     kicker: 'Structured benchmark directory',
     intent: 'Research directory for tactile benchmark robotics, tactile sensing benchmarks, robot manipulation evaluation, and visuo-tactile benchmark searches.',
     published: '2026-08-19',
-    updated: "2026-12-19",
+    updated: "2027-01-01",
     priority: 0.91,
     changeFrequency: 'weekly',
     schemaType: 'TechArticle',
@@ -4970,6 +4970,13 @@ export const seoTopicPages: SeoTopicPage[] = [
         },
         "subsections": [
           {
+            "heading": "Can simulation results predict hardware rankings?",
+            "body": [
+              "BAAI REAL v1 (December 29, 2026, Section 8) compared five robot model families on five two-arm tabletop tasks: 1,250 simulation episodes and 625 physical trials. Table 79 reports a Pearson correlation of 0.94 between model-average completion rates, yet the hardware mean was 20.2 percentage points lower. For within-task comparisons separated by under five points in simulation, 6 of 9 untied model pairs changed order on hardware; Figure 43 reports 5 of 31 reversals for gaps of at least ten points.",
+              "This is a comparison of two evaluation workflows, not direct transfer of a frozen simulation policy. The models were fine-tuned on environment-specific demonstrations, the physical and simulated dynamics were not calibrated to each other, and some success checks differed. For example, the physical bell had to ring while simulation credited contact. Use simulation for preliminary screening, validate close competitors on hardware, and log actual contact outcomes. The study does not isolate a tactile sensor effect or report GPT-Ada results."
+            ]
+          },
+          {
             "heading": "Match the intervention as well as the task",
             "body": [
               "For a tactile contribution claim, describe how the no-touch condition was produced. Disabling a stream at inference can create an observation distribution the policy never saw; retraining without touch can change training cost and model capacity. Either comparison can be informative when its question and adaptation budget are explicit. Neither automatically isolates all causal effects of adding hardware.",
@@ -4978,6 +4985,10 @@ export const seoTopicPages: SeoTopicPage[] = [
           }
         ],
         "links": [
+          {
+            "label": "BAAI REAL v1: simulation and hardware agreement (Section 8, Table 79, Figure 43)",
+            "href": "https://arxiv.org/html/2612.46224v1"
+          },
           {
             "label": "ReTouch v2: evaluation protocol and task scoring",
             "href": "https://arxiv.org/html/2608.01824v2#A2.SS3"
