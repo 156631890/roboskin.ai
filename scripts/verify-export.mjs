@@ -264,13 +264,35 @@ if (failures.length === 0) {
     if (pathname === '/datasets' || pathname === '/robotics-datasets') {
       const rows = domino.createDocument(html).querySelectorAll('tr[id^="dataset-"]');
       if (!rows.length) failures.push(`${pathname}: missing dataset rows`);
+      const entries = pathname === '/datasets' ? JSON.parse(await readFile(path.join(out, 'datasets.json'), 'utf8')).entries : [];
+      const labelExamples = new Map([
+        ['prism-industrial-skill', 'Dataset page ↗'],
+        ['touchscale', 'Dataset card ↗'],
+        ['clamp', 'License text ↗'],
+      ]);
       for (const row of rows) {
-        const evidence = getDatasetEvidence({ id: row.id.slice('dataset-'.length) });
+        const id = row.id.slice('dataset-'.length);
+        const evidence = getDatasetEvidence({ id });
         const expected = evidence.licenseStatus === 'documented' && evidence.dataLicenseUrl;
         const cell = row.querySelector('td[data-label="Format / license"]');
         const links = cell?.querySelectorAll('a[href]');
         if (!links || (expected ? links.length !== 1 || links[0].getAttribute('href') !== expected : links.length !== 0)) {
           failures.push(`${pathname}#${row.id}: dataset-file license link differs from documented evidence`);
+        }
+        if (labelExamples.has(id) && links?.[0]?.textContent.trim() !== labelExamples.get(id)) {
+          failures.push(`${pathname}#${row.id}: incorrect dataset-file license source label`);
+        }
+        const record = entries.find((item) => item.id === id);
+        if (record && cell) {
+          const terms = Array.from(cell.querySelectorAll('p'), (p) => p.textContent.trim());
+          const sourceTerms = terms.filter((text) => text.startsWith('Code / source terms:'));
+          const duplicate = record.license === evidence.dataLicense;
+          if (!cell.textContent.includes(evidence.dataLicense)
+            || sourceTerms.length !== (duplicate ? 0 : 1)
+            || (!duplicate && sourceTerms[0] !== `Code / source terms: ${record.license}`)
+            || (record.codeLicense && !terms.includes(`Code license: ${record.codeLicense}`))) {
+            failures.push(`${pathname}#${row.id}: missing or duplicated dataset and code terms`);
+          }
         }
       }
     }
